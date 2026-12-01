@@ -1,0 +1,982 @@
+{
+  "task": "CLEAN-118",
+  "cutoff_utc": "2026-11-21T05:00:00.0000000Z",
+  "cutoff_local": "2026-11-21 00:00 America/New_York",
+  "scope": "Old superseded binary packages, extracted copies and preview videos only. Source snapshots, logs, player saves, all recent builds and tiny evidence folders retained.",
+  "baseline": "86880d82f8eb3f44735ea6818ff6c04084983de6",
+  "missing_before_cleanup": "builds/LanceAndLaurel-v0.4.60-c5/LanceAndLaurel.exe",
+  "targets": [
+    {
+      "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包",
+      "bytes": 135005919,
+      "files": [
+        {
+          "modified_utc": "2026-11-18T03:29:05.5237277Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\build-manifest.json",
+          "bytes": 2681
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5197057Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5217190Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\PLAYER-GUIDE.txt",
+          "bytes": 3566
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5217190Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\RELEASE-NOTES.txt",
+          "bytes": 2059
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5237277Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5257364Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5257364Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:05.5257364Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:06.2443911Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-18T03:29:06.5144795Z",
+          "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包\\LanceAndLaurel-v0.4.57-c3\\runtime\\LanceAndLaurel.pck",
+          "bytes": 38129100
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087 移动测试 01",
+      "bytes": 130910172,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T01:23:53.7549835Z",
+          "path": "E:\\GALUMU\\builds\\COMM087 移动测试 01\\LanceAndLaurel.exe",
+          "bytes": 17920
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:37.8777398Z",
+          "path": "E:\\GALUMU\\builds\\COMM087 移动测试 01\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:38.2116714Z",
+          "path": "E:\\GALUMU\\builds\\COMM087 移动测试 01\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34166748
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01",
+      "bytes": 131024395,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T01:23:53.7549835Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\LanceAndLaurel.exe",
+          "bytes": 17920
+        },
+        {
+          "modified_utc": "2026-11-11T01:23:53.9439740Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\launcher-manifest.json",
+          "bytes": 597
+        },
+        {
+          "modified_utc": "2026-11-11T01:23:53.3364097Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\MemoryBound.generated.cs",
+          "bytes": 15161
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:22.4357910Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:23.6573830Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:23.6825669Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-10-24T00:54:10.6755591Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:37.8777398Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:38.2116714Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34166748
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01",
+      "bytes": 131041423,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T03:51:34.2066474Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\build-manifest.json",
+          "bytes": 2679
+        },
+        {
+          "modified_utc": "2026-11-11T03:42:47.2761433Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-11T03:51:34.2066474Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\PLAYER-GUIDE.txt",
+          "bytes": 3392
+        },
+        {
+          "modified_utc": "2026-11-11T03:42:46.7517280Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\RELEASE-NOTES.txt",
+          "bytes": 91
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:22.4357910Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-11T03:42:47.5246647Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-11T03:42:47.5557608Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-10-24T00:54:10.6755591Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:37.8777398Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T00:49:38.2116714Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34166748
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087-portable-r5",
+      "bytes": 131075866,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T05:58:04.7563809Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\build-manifest.json",
+          "bytes": 2681
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.1611006Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-11T04:11:37.6167912Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\PLAYER-GUIDE.txt",
+          "bytes": 3566
+        },
+        {
+          "modified_utc": "2026-11-11T05:57:29.6353101Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\RELEASE-NOTES.txt",
+          "bytes": 2446
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:22.4357910Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.3481261Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.3771622Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-10-24T00:54:10.6755591Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:02.3970465Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:02.6912008Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-portable-r5\\骑枪与桂冠 验收\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34198660
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收",
+      "bytes": 131076025,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T07:04:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\build-manifest.json",
+          "bytes": 2681
+        },
+        {
+          "modified_utc": "2026-11-11T07:04:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-11T04:11:36.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\PLAYER-GUIDE.txt",
+          "bytes": 3566
+        },
+        {
+          "modified_utc": "2026-11-11T07:02:08.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\RELEASE-NOTES.txt",
+          "bytes": 2605
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:22.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-11T07:04:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-11T07:04:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-10-24T00:54:10.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-11T07:03:34.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T07:03:34.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收\\LanceAndLaurel-v0.4.41-r6\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34198660
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check",
+      "bytes": 131075866,
+      "files": [
+        {
+          "modified_utc": "2026-11-11T05:58:04.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\build-manifest.json",
+          "bytes": 2681
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-11T04:11:36.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\PLAYER-GUIDE.txt",
+          "bytes": 3566
+        },
+        {
+          "modified_utc": "2026-11-11T05:57:28.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\RELEASE-NOTES.txt",
+          "bytes": 2446
+        },
+        {
+          "modified_utc": "2026-11-11T01:29:22.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1590
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:04.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-10-24T00:54:10.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:02.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-11T05:58:02.0000000Z",
+          "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check\\LanceAndLaurel-v0.4.41-r5\\runtime\\LanceAndLaurel.pck",
+          "bytes": 34198660
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包",
+      "bytes": 135166187,
+      "files": [
+        {
+          "modified_utc": "2026-11-20T03:48:48.0739430Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\build-manifest.json",
+          "bytes": 2679
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0719347Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0719347Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\PLAYER-GUIDE.txt",
+          "bytes": 3566
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0729343Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\RELEASE-NOTES.txt",
+          "bytes": 876
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0759400Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1815
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0769403Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0789409Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.0809405Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:48.9291322Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-20T03:48:49.2149004Z",
+          "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包\\LanceAndLaurel-v0.4.58-c1\\runtime\\LanceAndLaurel.pck",
+          "bytes": 38290328
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel",
+      "bytes": 118957291,
+      "files": [
+        {
+          "modified_utc": "2026-10-24T00:54:10.6755591Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel\\FONT_OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-10-24T02:18:36.6468913Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-24T02:18:37.0677193Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel\\LanceAndLaurel.pck",
+          "bytes": 22139948
+        },
+        {
+          "modified_utc": "2026-10-24T02:29:11.9273315Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel\\README.txt",
+          "bytes": 1815
+        },
+        {
+          "modified_utc": "2026-10-24T01:54:47.2330949Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel\\THIRD_PARTY_NOTICES.txt",
+          "bytes": 85636
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked",
+      "bytes": 170382991,
+      "files": [
+        {
+          "modified_utc": "2026-11-02T22:09:34.0000000Z",
+          "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked\\LanceAndLaurel-v0.4.17-r3\\build-manifest.json",
+          "bytes": 807
+        },
+        {
+          "modified_utc": "2026-11-02T22:07:46.0000000Z",
+          "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked\\LanceAndLaurel-v0.4.17-r3\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-02T22:07:48.0000000Z",
+          "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked\\LanceAndLaurel-v0.4.17-r3\\LanceAndLaurel.pck",
+          "bytes": 73655368
+        },
+        {
+          "modified_utc": "2026-11-02T22:09:36.0000000Z",
+          "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked\\LanceAndLaurel-v0.4.17-r3\\README.md",
+          "bytes": 1312
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\qa-v042-release",
+      "bytes": 126574564,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T21:20:25.9078232Z",
+          "path": "E:\\GALUMU\\builds\\qa-v042-release\\LanceAndLaurel-QA.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-27T21:20:26.0359818Z",
+          "path": "E:\\GALUMU\\builds\\qa-v042-release\\LanceAndLaurel-QA.pck",
+          "bytes": 29849060
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包",
+      "bytes": 135175090,
+      "files": [
+        {
+          "modified_utc": "2026-11-20T10:54:55.4993017Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\build-manifest.json",
+          "bytes": 2681
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.4982991Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\LanceAndLaurel.exe",
+          "bytes": 44544
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.4982991Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\PLAYER-GUIDE.txt",
+          "bytes": 3930
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.4982991Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\RELEASE-NOTES.txt",
+          "bytes": 1525
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.4993017Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\licenses\\ASSET-NOTICES.txt",
+          "bytes": 1815
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.5005758Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\licenses\\GODOT-LICENSE.txt",
+          "bytes": 1149
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.5015903Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\licenses\\GODOT-THIRD-PARTY.txt",
+          "bytes": 91338
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.5015903Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\licenses\\NOTO-SANS-SC-OFL.txt",
+          "bytes": 4388
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:55.9347481Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\runtime\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-20T10:54:56.0936095Z",
+          "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包\\LanceAndLaurel-v0.4.59-c1\\runtime\\LanceAndLaurel.pck",
+          "bytes": 38298216
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v0.4.14-unzip-check",
+      "bytes": 168949453,
+      "files": [
+        {
+          "modified_utc": "2026-10-31T02:51:28.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v0.4.14-unzip-check\\LanceAndLaurel-v0.4.14\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-31T02:51:28.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v0.4.14-unzip-check\\LanceAndLaurel-v0.4.14\\LanceAndLaurel.pck",
+          "bytes": 72223184
+        },
+        {
+          "modified_utc": "2026-10-31T02:52:52.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v0.4.14-unzip-check\\LanceAndLaurel-v0.4.14\\README.txt",
+          "bytes": 765
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v042-windows-verification",
+      "bytes": 126575873,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T21:20:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v042-windows-verification\\LanceAndLaurel-v0.4.2\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-27T21:20:26.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v042-windows-verification\\LanceAndLaurel-v0.4.2\\LanceAndLaurel.pck",
+          "bytes": 29849060
+        },
+        {
+          "modified_utc": "2026-10-27T21:24:30.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v042-windows-verification\\LanceAndLaurel-v0.4.2\\README.txt",
+          "bytes": 1309
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification",
+      "bytes": 126596993,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T23:28:58.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification\\LanceAndLaurel-v0.4.3-r2\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-27T23:28:58.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification\\LanceAndLaurel-v0.4.3-r2\\LanceAndLaurel.pck",
+          "bytes": 29869248
+        },
+        {
+          "modified_utc": "2026-10-27T23:15:18.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification\\LanceAndLaurel-v0.4.3-r2\\Play.cmd",
+          "bytes": 46
+        },
+        {
+          "modified_utc": "2026-10-27T23:31:36.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification\\LanceAndLaurel-v0.4.3-r2\\README-试玩说明.txt",
+          "bytes": 2195
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v043-windows-verification",
+      "bytes": 126596818,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T23:04:30.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-windows-verification\\LanceAndLaurel-v0.4.3\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-27T23:04:30.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-windows-verification\\LanceAndLaurel-v0.4.3\\LanceAndLaurel.pck",
+          "bytes": 29869152
+        },
+        {
+          "modified_utc": "2026-10-27T23:15:18.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-windows-verification\\LanceAndLaurel-v0.4.3\\Play.cmd",
+          "bytes": 46
+        },
+        {
+          "modified_utc": "2026-10-27T23:15:18.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v043-windows-verification\\LanceAndLaurel-v0.4.3\\README-试玩说明.txt",
+          "bytes": 2116
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v045-r3-Windows-native-verification",
+      "bytes": 126604762,
+      "files": [
+        {
+          "modified_utc": "2026-10-28T21:48:06.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-native-verification\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-28T21:48:06.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-native-verification\\LanceAndLaurel.pck",
+          "bytes": 29878560
+        },
+        {
+          "modified_utc": "2026-10-28T21:54:42.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-native-verification\\README.txt",
+          "bytes": 698
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v045-r3-Windows-verification",
+      "bytes": 126618112,
+      "files": [
+        {
+          "modified_utc": "2026-10-28T21:57:07.0806969Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-verification\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-28T21:57:07.6714813Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-verification\\LanceAndLaurel.pck",
+          "bytes": 29884416
+        },
+        {
+          "modified_utc": "2026-10-28T21:57:07.6734349Z",
+          "path": "E:\\GALUMU\\builds\\v045-r3-Windows-verification\\README.txt",
+          "bytes": 8192
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v046-r3-Windows-verification",
+      "bytes": 126609487,
+      "files": [
+        {
+          "modified_utc": "2026-10-29T00:41:22.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v046-r3-Windows-verification\\LanceAndLaurel-v0.4.6-r3\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-29T00:41:22.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v046-r3-Windows-verification\\LanceAndLaurel-v0.4.6-r3\\LanceAndLaurel.pck",
+          "bytes": 29882960
+        },
+        {
+          "modified_utc": "2026-10-29T00:42:20.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v046-r3-Windows-verification\\LanceAndLaurel-v0.4.6-r3\\README.txt",
+          "bytes": 1023
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\v055-unzip01",
+      "bytes": 168951100,
+      "files": [
+        {
+          "modified_utc": "2026-10-31T03:32:10.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v055-unzip01\\LanceAndLaurel-v0.4.15-r2\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-31T03:32:10.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v055-unzip01\\LanceAndLaurel-v0.4.15-r2\\LanceAndLaurel.pck",
+          "bytes": 72224816
+        },
+        {
+          "modified_utc": "2026-10-31T03:33:24.0000000Z",
+          "path": "E:\\GALUMU\\builds\\v055-unzip01\\LanceAndLaurel-v0.4.15-r2\\README.txt",
+          "bytes": 780
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip",
+      "bytes": 170370701,
+      "files": [
+        {
+          "modified_utc": "2026-11-02T17:35:04.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip\\build-manifest.json",
+          "bytes": 791
+        },
+        {
+          "modified_utc": "2026-11-02T17:25:16.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-11-02T17:25:20.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip\\LanceAndLaurel.pck",
+          "bytes": 73643192
+        },
+        {
+          "modified_utc": "2026-11-02T17:35:02.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip\\README.md",
+          "bytes": 1214
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\verify-v047r3-windows",
+      "bytes": 127244315,
+      "files": [
+        {
+          "modified_utc": "2026-10-29T02:25:38.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v047r3-windows\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-29T02:25:38.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v047r3-windows\\LanceAndLaurel.pck",
+          "bytes": 30517432
+        },
+        {
+          "modified_utc": "2026-10-29T02:26:44.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v047r3-windows\\README.txt",
+          "bytes": 1379
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\verify-v048-windows",
+      "bytes": 127256896,
+      "files": [
+        {
+          "modified_utc": "2026-10-29T02:59:00.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v048-windows\\LanceAndLaurel-v0.4.8\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-29T02:59:00.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v048-windows\\LanceAndLaurel-v0.4.8\\LanceAndLaurel.pck",
+          "bytes": 30530200
+        },
+        {
+          "modified_utc": "2026-10-29T03:04:26.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v048-windows\\LanceAndLaurel-v0.4.8\\README.txt",
+          "bytes": 1192
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\verify-v049-windows",
+      "bytes": 129361553,
+      "files": [
+        {
+          "modified_utc": "2026-10-29T23:19:38.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v049-windows\\LanceAndLaurel-v0.4.9\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-29T23:19:38.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v049-windows\\LanceAndLaurel-v0.4.9\\LanceAndLaurel.pck",
+          "bytes": 32634660
+        },
+        {
+          "modified_utc": "2026-10-29T23:35:32.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v049-windows\\LanceAndLaurel-v0.4.9\\README.txt",
+          "bytes": 1389
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\verify-v050-windows",
+      "bytes": 132072312,
+      "files": [
+        {
+          "modified_utc": "2026-10-30T03:01:48.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v050-windows\\LanceAndLaurel-v0.4.10\\LanceAndLaurel.exe",
+          "bytes": 96725504
+        },
+        {
+          "modified_utc": "2026-10-30T03:01:48.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v050-windows\\LanceAndLaurel-v0.4.10\\LanceAndLaurel.pck",
+          "bytes": 35345636
+        },
+        {
+          "modified_utc": "2026-10-30T02:56:52.0000000Z",
+          "path": "E:\\GALUMU\\builds\\verify-v050-windows\\LanceAndLaurel-v0.4.10\\README.txt",
+          "bytes": 1172
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.1-Windows.zip",
+      "bytes": 57164117,
+      "files": [
+        {
+          "modified_utc": "2026-10-24T02:34:23.0397952Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.1-Windows.zip",
+          "bytes": 57164117
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.2-Windows.zip",
+      "bytes": 92200851,
+      "files": [
+        {
+          "modified_utc": "2026-10-24T03:42:28.0710580Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.2-Windows.zip",
+          "bytes": 92200851
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.3-Windows.zip",
+      "bytes": 63277709,
+      "files": [
+        {
+          "modified_utc": "2026-10-24T18:32:21.6285480Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.3-Windows.zip",
+          "bytes": 63277709
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4-Windows.zip",
+      "bytes": 63279484,
+      "files": [
+        {
+          "modified_utc": "2026-10-24T20:07:51.3810888Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4-Windows.zip",
+          "bytes": 63279484
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.1-Windows.zip",
+      "bytes": 64567889,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T02:20:12.7876581Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.1-Windows.zip",
+          "bytes": 64567889
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.17-r3-Windows.zip",
+      "bytes": 106575053,
+      "files": [
+        {
+          "modified_utc": "2026-11-02T22:09:49.3513769Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.17-r3-Windows.zip",
+          "bytes": 106575053
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.2-Windows.zip",
+      "bytes": 64587201,
+      "files": [
+        {
+          "modified_utc": "2026-10-27T21:27:21.8788917Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.2-Windows.zip",
+          "bytes": 64587201
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-motion-preview.avi",
+      "bytes": 28625266,
+      "files": [
+        {
+          "modified_utc": "2026-10-28T21:40:13.1453451Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-motion-preview.avi",
+          "bytes": 28625266
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r2-motion-preview.avi",
+      "bytes": 28625266,
+      "files": [
+        {
+          "modified_utc": "2026-10-28T21:45:54.8061010Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r2-motion-preview.avi",
+          "bytes": 28625266
+        }
+      ],
+      "deleted": true
+    },
+    {
+      "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r3-motion-preview.avi",
+      "bytes": 28624078,
+      "files": [
+        {
+          "modified_utc": "2026-10-28T21:52:19.3690996Z",
+          "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r3-motion-preview.avi",
+          "bytes": 28624078
+        }
+      ],
+      "deleted": true
+    }
+  ],
+  "completed_utc": "2026-12-01T22:39:26.0364406Z",
+  "deleted_bytes": 3988801078
+}

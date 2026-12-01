@@ -1,0 +1,1042 @@
+[
+  {
+    "path": "E:\\GALUMU\\builds\\ANIM105 0.4.57-c3 中文 空格验包",
+    "name": "ANIM105 0.4.57-c3 中文 空格验包",
+    "bytes": 135005919,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-18T03:29:06.5144795Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087 移动测试 01",
+    "name": "COMM087 移动测试 01",
+    "bytes": 130910172,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T01:25:45.2255761Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-guard-probe01",
+    "name": "COMM087-guard-probe01",
+    "bytes": 25198,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T01:39:58.2108026Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa01",
+    "name": "COMM087-launcher-qa01",
+    "bytes": 131024395,
+    "files": 9,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T01:29:23.7011337Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-launcher-qa02",
+    "name": "COMM087-launcher-qa02",
+    "bytes": 61997,
+    "files": 5,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T03:03:07.9296198Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-launcher-r6-check",
+    "name": "COMM087-launcher-r6-check",
+    "bytes": 60776,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T07:02:45.6380779Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-missing-package01",
+    "name": "COMM087-missing-package01",
+    "bytes": 17920,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T01:23:53.7549835Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01",
+    "name": "COMM087-package-tool-qa01",
+    "bytes": 131041423,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T03:51:34.2066474Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-package-tool-qa01-packaging-evidence",
+    "name": "COMM087-package-tool-qa01-packaging-evidence",
+    "bytes": 60776,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T03:42:47.4610418Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-portable-r5",
+    "name": "COMM087-portable-r5",
+    "bytes": 131075866,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T06:22:12.0583485Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-r6-解压 验收",
+    "name": "COMM087-r6-解压 验收",
+    "bytes": 131076025,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T07:04:28.092607Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\COMM087-zip-r5-check",
+    "name": "COMM087-zip-r5-check",
+    "bytes": 131075866,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-11T06:30:17.9763045Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\CORE106 0.4.58-c1 中文 空格验包",
+    "name": "CORE106 0.4.58-c1 中文 空格验包",
+    "bytes": 135166187,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-20T03:48:49.2149004Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\feel075-polygon-audit",
+    "name": "feel075-polygon-audit",
+    "bytes": 130871204,
+    "files": 2,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-09T18:14:28.0449423Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel",
+    "name": "LanceAndLaurel",
+    "bytes": 118957291,
+    "files": 5,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T02:29:11.9273315Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\perf084-probe",
+    "name": "perf084-probe",
+    "bytes": 130885804,
+    "files": 2,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-10T17:20:17.7721217Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\qa-v0.4.17-r3-unpacked",
+    "name": "qa-v0.4.17-r3-unpacked",
+    "bytes": 170382991,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-02T22:10:43.5536265Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\qa-v042-release",
+    "name": "qa-v042-release",
+    "bytes": 126574564,
+    "files": 2,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:20:26.0359818Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\QA111 0.4.59-c1 中文 空格验包",
+    "name": "QA111 0.4.59-c1 中文 空格验包",
+    "bytes": 135175090,
+    "files": 10,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-20T10:54:56.0936095Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\smoke_work",
+    "name": "smoke_work",
+    "bytes": 0,
+    "files": 0,
+    "source": 0,
+    "links": 0,
+    "latest": null,
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v0.4.14-unzip-check",
+    "name": "v0.4.14-unzip-check",
+    "bytes": 168949453,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-31T02:52:56.8176102Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v03-source-verification",
+    "name": "v03-source-verification",
+    "bytes": 131634712,
+    "files": 263,
+    "source": 28,
+    "links": 0,
+    "latest": "2026-10-24T18:34:35.2881796Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v04-source-verification",
+    "name": "v04-source-verification",
+    "bytes": 149392821,
+    "files": 327,
+    "source": 31,
+    "links": 0,
+    "latest": "2026-10-27T01:20:22.8353831Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v041-source-verification",
+    "name": "v041-source-verification",
+    "bytes": 181204440,
+    "files": 433,
+    "source": 37,
+    "links": 0,
+    "latest": "2026-10-27T02:22:08.3735112Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v041-test-work",
+    "name": "v041-test-work",
+    "bytes": 0,
+    "files": 0,
+    "source": 0,
+    "links": 0,
+    "latest": null,
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v042-source-verification",
+    "name": "v042-source-verification",
+    "bytes": 218280251,
+    "files": 566,
+    "source": 47,
+    "links": 0,
+    "latest": "2026-10-27T21:29:35.1908573Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v042-windows-verification",
+    "name": "v042-windows-verification",
+    "bytes": 126575873,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:28:48.5292142Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-r2-source-verification",
+    "name": "v043-r2-source-verification",
+    "bytes": 244502324,
+    "files": 754,
+    "source": 69,
+    "links": 0,
+    "latest": "2026-10-27T23:33:48.7762173Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-r2-windows-verification",
+    "name": "v043-r2-windows-verification",
+    "bytes": 126596993,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:32:58.4264767Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-source-verification",
+    "name": "v043-source-verification",
+    "bytes": 237197929,
+    "files": 727,
+    "source": 68,
+    "links": 0,
+    "latest": "2026-10-27T23:23:30.7914695Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-windows-verification",
+    "name": "v043-windows-verification",
+    "bytes": 126596818,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:20:22.3931582Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v045-r3-source-native-verification",
+    "name": "v045-r3-source-native-verification",
+    "bytes": 264427599,
+    "files": 928,
+    "source": 91,
+    "links": 0,
+    "latest": "2026-10-28T21:58:28.7651842Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v045-r3-source-verification",
+    "name": "v045-r3-source-verification",
+    "bytes": 240337116,
+    "files": 888,
+    "source": 91,
+    "links": 0,
+    "latest": "2026-11-05T23:10:24.3133852Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v045-r3-Windows-native-verification",
+    "name": "v045-r3-Windows-native-verification",
+    "bytes": 126604762,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:54:42Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v045-r3-Windows-verification",
+    "name": "v045-r3-Windows-verification",
+    "bytes": 126618112,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:57:07.6734349Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v046-r3-source-verification",
+    "name": "v046-r3-source-verification",
+    "bytes": 333649880,
+    "files": 1111,
+    "source": 97,
+    "links": 0,
+    "latest": "2026-10-29T00:56:17.4730874Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v046-r3-Windows-verification",
+    "name": "v046-r3-Windows-verification",
+    "bytes": 126609487,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T00:51:55.0772357Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v055-unzip01",
+    "name": "v055-unzip01",
+    "bytes": 168951100,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-31T03:33:31.8037452Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v0.4.16-zip",
+    "name": "verify-v0.4.16-zip",
+    "bytes": 170370701,
+    "files": 4,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-02T17:35:04Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v047r3-source",
+    "name": "verify-v047r3-source",
+    "bytes": 345322041,
+    "files": 1199,
+    "source": 103,
+    "links": 0,
+    "latest": "2026-10-29T02:34:55.657957Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v047r3-windows",
+    "name": "verify-v047r3-windows",
+    "bytes": 127244315,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:26:44Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v048-windows",
+    "name": "verify-v048-windows",
+    "bytes": 127256896,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T03:04:30.5289724Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v049-windows",
+    "name": "verify-v049-windows",
+    "bytes": 129361553,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T23:36:17.9320153Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\verify-v050-windows",
+    "name": "verify-v050-windows",
+    "bytes": 132072312,
+    "files": 3,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-30T03:03:55.7491801Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\commit-message.txt",
+    "name": "commit-message.txt",
+    "bytes": 252,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T02:30:36.8316514Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\commit-v049-delivery.txt",
+    "name": "commit-v049-delivery.txt",
+    "bytes": 730,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T23:41:07.9085821Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\dev042-completion-worklog.patch",
+    "name": "dev042-completion-worklog.patch",
+    "bytes": 536,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:53:04.3993739Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\dev042-final-worklog.patch",
+    "name": "dev042-final-worklog.patch",
+    "bytes": 725,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:28:14.1748823Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\dev042-worklog.patch",
+    "name": "dev042-worklog.patch",
+    "bytes": 688,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T20:59:54.3996628Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\GALUMU-v0.4-source.zip",
+    "name": "GALUMU-v0.4-source.zip",
+    "bytes": 110838780,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T20:08:55.8115559Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\GALUMU-v0.4.6-r3-source.zip",
+    "name": "GALUMU-v0.4.6-r3-source.zip",
+    "bytes": 286361004,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T00:55:43.5097447Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\GALUMU-v0.4.7-r3-source.zip",
+    "name": "GALUMU-v0.4.7-r3-source.zip",
+    "bytes": 295686634,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:34:08.9775764Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.1-Windows.zip",
+    "name": "LanceAndLaurel-v0.1-Windows.zip",
+    "bytes": 57164117,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T02:34:23.0397952Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.2-Windows.zip",
+    "name": "LanceAndLaurel-v0.2-Windows.zip",
+    "bytes": 92200851,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T03:42:28.071058Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.3-Windows.zip",
+    "name": "LanceAndLaurel-v0.3-Windows.zip",
+    "bytes": 63277709,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T18:32:21.628548Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4-Windows.zip",
+    "name": "LanceAndLaurel-v0.4-Windows.zip",
+    "bytes": 63279484,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T20:07:51.3810888Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.1-Windows.zip",
+    "name": "LanceAndLaurel-v0.4.1-Windows.zip",
+    "bytes": 64567889,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T02:20:12.7876581Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.17-r3-Windows.zip",
+    "name": "LanceAndLaurel-v0.4.17-r3-Windows.zip",
+    "bytes": 106575053,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-11-02T22:09:49.3513769Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.2-Windows.zip",
+    "name": "LanceAndLaurel-v0.4.2-Windows.zip",
+    "bytes": 64587201,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:27:21.8788917Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-motion-preview.avi",
+    "name": "LanceAndLaurel-v0.4.5-motion-preview.avi",
+    "bytes": 28625266,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:40:13.1453451Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r2-motion-preview.avi",
+    "name": "LanceAndLaurel-v0.4.5-r2-motion-preview.avi",
+    "bytes": 28625266,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:45:54.806101Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.4.5-r3-motion-preview.avi",
+    "name": "LanceAndLaurel-v0.4.5-r3-motion-preview.avi",
+    "bytes": 28624078,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:52:19.3690996Z",
+    "eligible": true
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\motion-v045-study01.avi",
+    "name": "motion-v045-study01.avi",
+    "bytes": 28631204,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:17:47.9645137Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\motion-v045-study02.avi",
+    "name": "motion-v045-study02.avi",
+    "bytes": 28570726,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:25:59.1574632Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\qa-worklog055-stage.md",
+    "name": "qa-worklog055-stage.md",
+    "bytes": 20172,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-31T03:40:23.1841601Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v03.json",
+    "name": "release_manifest_v03.json",
+    "bytes": 3146,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T19:08:54.9853195Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v04.json",
+    "name": "release_manifest_v04.json",
+    "bytes": 3434,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T20:11:18.1971423Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v041.json",
+    "name": "release_manifest_v041.json",
+    "bytes": 1981,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T02:22:30.4717755Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v042.json",
+    "name": "release_manifest_v042.json",
+    "bytes": 2322,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T21:54:18.2698727Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v043-r2.json",
+    "name": "release_manifest_v043-r2.json",
+    "bytes": 3035,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:36:18.6382819Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v043.json",
+    "name": "release_manifest_v043.json",
+    "bytes": 2476,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:26:12.475227Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest_v045-r3.json",
+    "name": "release_manifest_v045-r3.json",
+    "bytes": 1225,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T22:02:31.7144892Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest-v0.2.json",
+    "name": "release_manifest-v0.2.json",
+    "bytes": 1681,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T03:42:56.040197Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\release_manifest.json",
+    "name": "release_manifest.json",
+    "bytes": 1888,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T02:37:25.9630768Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\req042-correction-worklog.patch",
+    "name": "req042-correction-worklog.patch",
+    "bytes": 508,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T19:59:43.2677265Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\req042-worklog.patch",
+    "name": "req042-worklog.patch",
+    "bytes": 721,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T19:52:56.5561805Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\req050-worklog-full.patch",
+    "name": "req050-worklog-full.patch",
+    "bytes": 1157,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T23:58:47.3087944Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\req050-worklog-own.patch",
+    "name": "req050-worklog-own.patch",
+    "bytes": 562,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T23:58:47.6202497Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\V03_DELIVERY_CHECK.md",
+    "name": "V03_DELIVERY_CHECK.md",
+    "bytes": 1384,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T18:46:21.2167021Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v03-diff.txt",
+    "name": "v03-diff.txt",
+    "bytes": 8192,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T18:26:05.6406494Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\V04_DELIVERY_CHECK.md",
+    "name": "V04_DELIVERY_CHECK.md",
+    "bytes": 1290,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-24T20:11:19.5226377Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\V041_DELIVERY_CHECK.md",
+    "name": "V041_DELIVERY_CHECK.md",
+    "bytes": 861,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T02:22:31.5442425Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v041-source-snapshot-import.log",
+    "name": "v041-source-snapshot-import.log",
+    "bytes": 4711,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T02:22:08.0798384Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-r2-work-log-all.patch",
+    "name": "v043-r2-work-log-all.patch",
+    "bytes": 1301,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:33:04.2022309Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-r2-work-log-own.patch",
+    "name": "v043-r2-work-log-own.patch",
+    "bytes": 706,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:33:04.2857147Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-work-log-all.patch",
+    "name": "v043-work-log-all.patch",
+    "bytes": 2319,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:20:57.0598298Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v043-work-log-own.patch",
+    "name": "v043-work-log-own.patch",
+    "bytes": 1724,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T23:20:57.2722802Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v046-work-log-owned.patch",
+    "name": "v046-work-log-owned.patch",
+    "bytes": 696,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T00:54:51.656078Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v046-work-log.patch",
+    "name": "v046-work-log.patch",
+    "bytes": 1291,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T00:54:51.594083Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v047-worklog-all.diff",
+    "name": "v047-worklog-all.diff",
+    "bytes": 1931,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:32:47.2869261Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v047-worklog-own.diff",
+    "name": "v047-worklog-own.diff",
+    "bytes": 1336,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:32:47.3408427Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v047-worklog-rest.diff",
+    "name": "v047-worklog-rest.diff",
+    "bytes": 875,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:33:45.5079523Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v047-worklog-trim.diff",
+    "name": "v047-worklog-trim.diff",
+    "bytes": 280,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T02:33:45.5435583Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v048-worklog-all.diff",
+    "name": "v048-worklog-all.diff",
+    "bytes": 1244,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T03:09:27.5165237Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v048-worklog-owned.diff",
+    "name": "v048-worklog-owned.diff",
+    "bytes": 649,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-29T03:09:48.317389Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v050-worklog-all.patch",
+    "name": "v050-worklog-all.patch",
+    "bytes": 1271,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-30T02:59:46.5242837Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\v050-worklog-own.patch",
+    "name": "v050-worklog-own.patch",
+    "bytes": 646,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-30T03:00:01.9710473Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\work-log-own.patch",
+    "name": "work-log-own.patch",
+    "bytes": 868,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-27T02:18:10.0902343Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-044-own.patch",
+    "name": "worklog-044-own.patch",
+    "bytes": 656,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T01:47:00.1305557Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-044.patch",
+    "name": "worklog-044.patch",
+    "bytes": 1251,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T01:47:00.0528737Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-045-own.patch",
+    "name": "worklog-045-own.patch",
+    "bytes": 1146,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:55:27.5029008Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-045-receipt-own.patch",
+    "name": "worklog-045-receipt-own.patch",
+    "bytes": 578,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T22:01:31.3372327Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-045-receipt.patch",
+    "name": "worklog-045-receipt.patch",
+    "bytes": 1173,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T22:01:31.2287417Z",
+    "eligible": false
+  },
+  {
+    "path": "E:\\GALUMU\\builds\\worklog-045.patch",
+    "name": "worklog-045.patch",
+    "bytes": 1741,
+    "files": 1,
+    "source": 0,
+    "links": 0,
+    "latest": "2026-10-28T21:55:27.3980894Z",
+    "eligible": false
+  }
+]

@@ -10,10 +10,15 @@
     },
     {
       "start_utc": "2026-12-01T14:20:04Z",
+      "end_utc": "2026-12-01T14:52:15Z",
+      "accounting": "Rule series, mirror/ground diagnostics, clone-isolation correction and saved/pushed fatigue milestone. Further dynamic verification is blocked by current launch-memory budgets; subsequent gaps must not be counted."
+    },
+    {
+      "start_utc": "2026-12-01T14:53:47Z",
       "end_utc": null,
-      "accounting": "Resumed active work. Update at actual stopping point; do not infer future work."
+      "accounting": "Memory rechecked at 1812 MiB available; resumed protected dynamic diagnostics. Previous turn made concrete progress, not a no-progress wait."
     }
   ],
   "interruption": "Execution did not continue throughout Nov 26-Dec 1. The goal tool's elapsed wall clock includes this gap and is not evidence of continuous work.",
-  "remaining_window_reference_utc": "2026-12-01T22:06:16Z"
+  "remaining_window_reference_utc": "2026-12-01T22:07:48Z"
 }

@@ -45,8 +45,24 @@ static func clone_body115(source,script):
 		if not (int(property.usage)&PROPERTY_USAGE_SCRIPT_VARIABLE) or property.name in ["posterior_pairs115","fast_joints115","fast_bones115"]:continue
 		var value=source.get(property.name)
 		if value==null:continue
-		target.set(property.name,value.duplicate(true) if value is Array or value is Dictionary else value)
+		target.set(property.name,clone_value115(value))
 	if target.has_method("compile_joints115"):target.compile_joints115()
 	else:target.posterior_pairs115=[[target.joints[4],target.joints[5]],[target.joints[6],target.joints[7]]]
 	if target.has_method("prepare_angles115"):target.prepare_angles115()
 	return target
+
+static func clone_value115(value: Variant) -> Variant:
+	# GDScript packed arrays are references too. Sharing p/prev/vel silently
+	# corrupts the source when a diagnostic recentres or advances its clone.
+	# Preserve typed containers while giving all mutable arrays their own data.
+	if value is Dictionary:
+		var copied_map:Dictionary=value.duplicate()
+		for key in value:copied_map[key]=clone_value115(value[key])
+		return copied_map
+	if value is Array:
+		var copied_array:Array=value.duplicate()
+		for index in range(value.size()):copied_array[index]=clone_value115(value[index])
+		return copied_array
+	if value is PackedByteArray or value is PackedInt32Array or value is PackedInt64Array or value is PackedFloat32Array or value is PackedFloat64Array or value is PackedStringArray or value is PackedVector2Array or value is PackedVector3Array or value is PackedColorArray or value is PackedVector4Array:
+		return value.duplicate()
+	return value

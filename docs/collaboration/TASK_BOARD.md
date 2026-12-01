@@ -14,6 +14,8 @@ PHYS-117补充认领：game/scripts/main.gd与game/scripts/ui/equipment_comparis
 
 12月1日恢复后补充：game/tests/run_phys115.ps1接入保护器已有256MiB轻量诊断档；只用于已知峰值低于其224MiB预警线的无画面规则/几何检查，不改保护器或降低系统余量，不冒充完整游戏及GPU验收。
 
+诊断工具补充认领：game/tests/test_solver_pair115.gd。ground10零速度也出现大位移，初步指向诊断副本共享PackedArray污染源样本；先直接复现隔离错误，再修工具，不将其误判为游戏摩擦错误。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

@@ -7,6 +7,7 @@ const WindowActivity = preload("res://scripts/core/window_activity.gd")
 const ShieldArt = preload("res://scripts/visual/shield_art.gd")
 const ShieldGeometry = preload("res://scripts/core/shield_geometry.gd")
 const Model = preload("res://scripts/core/joust_match.gd")
+const Trace117 = preload("res://scripts/core/frame_trace099.gd")
 
 var particles: Array = []
 var stains: Array = []
@@ -134,6 +135,9 @@ func fall(fighter: Dictionary, direction: int, event: Dictionary = {}, mounted: 
 	rider.z_index = -8 if float(fighter.get("lane_y",0))>=0 else -10
 	add_child(rider)
 	rider.setup(fighter,fall_event,mounted,shared)
+	# The parent advances all falls. Jobs own only an independent RefCounted
+	# body; nodes and signals are processed after both jobs finish.
+	rider.set_process(false)
 	rider.ground_struck117.connect(func(point: Vector2, force: float, impact_speed: float):
 		dust(point,-direction,force)
 		dust(point,direction,force)
@@ -145,6 +149,33 @@ func falls_settled() -> bool:
 		if is_instance_valid(body) and not body.settled:
 			return false
 	return true
+
+static func advance_falls117(riders: Array, delta: float, parallel: bool = true) -> void:
+	var active:Array=[]
+	for rider in riders:
+		if is_instance_valid(rider) and is_instance_valid(rider.visual) and not rider.settled:active.append(rider)
+	if active.size()!=2 or not parallel:
+		for rider in active:rider.advance(delta)
+		return
+	var started=Trace117.begin()
+	for rider in active:rider.begin_frame117(delta)
+	while active[0].needs_step117() or active[1].needs_step117():
+		var ready:Array=[]
+		for rider in active:
+			if rider.needs_step117():rider.prepare_step117();ready.append(rider)
+		var solve_started=Trace117.begin()
+		if ready.size()==2:
+			# No frame/yield/scene mutation occurs between launch and join. The
+			# first body is read again only after completion; every task is freed.
+			var job=WorkerThreadPool.add_task(ready[0].body.step.bind(ready[0].STEP_SECONDS))
+			ready[1].body.step(ready[1].STEP_SECONDS)
+			var status=WorkerThreadPool.wait_for_task_completion(job)
+			if status!=OK:push_error("Body task completion failed: "+str(status))
+		else:ready[0].body.step(ready[0].STEP_SECONDS)
+		Trace117.measure("fall_solve_pair117",solve_started)
+		for rider in ready:rider.complete_step117()
+	for rider in active:rider.finish_frame117()
+	Trace117.measure("fall_integrate",started)
 
 func _process(delta: float) -> void:
 	if WindowActivity.suspended():
@@ -170,6 +201,7 @@ func _process(delta: float) -> void:
 			particle.p.y = particle.floor
 			particle.v *= exp(-17.0*delta)
 	particles = particles.filter(func(p): return p.life > 0.0)
+	advance_falls117(bodies,delta)
 	if far_dust:
 		far_dust.queue_redraw()
 	queue_redraw()

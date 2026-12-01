@@ -1,0 +1,414 @@
+{
+  "source_reference_commit": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+  "reference_actor_sha256": "0f172ad7617966d814f983fbd41af67a1d65f371b0b5d64ded2cec059e103bcb",
+  "scope": "Only two independent free bodies solve concurrently. All Node, Rig rendering, signals, audio and loading stay on main thread. Tasks joined within same callback; no across-frame task lifetime.",
+  "same_process_actor_test": {
+    "run": "phys115-p117-parallel362",
+    "passed": true,
+    "rows": [
+      {
+        "cpu_us": [
+          1409897,
+          1448620,
+          963055
+        ],
+        "cues_equal": true,
+        "hz": 30,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 0.0,
+        "zone": "head"
+      },
+      {
+        "cpu_us": [
+          2762926,
+          2878847,
+          1860431
+        ],
+        "cues_equal": true,
+        "hz": 60,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 0.0,
+        "zone": "head"
+      },
+      {
+        "cpu_us": [
+          2918100,
+          3089631,
+          1960391
+        ],
+        "cues_equal": true,
+        "hz": 120,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 6.93889390390723e-18,
+        "zone": "head"
+      },
+      {
+        "cpu_us": [
+          5958773,
+          5892688,
+          4105598
+        ],
+        "cues_equal": true,
+        "hz": 30,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 5.55111512312578e-17,
+        "zone": "body"
+      },
+      {
+        "cpu_us": [
+          5223466,
+          5312376,
+          4002996
+        ],
+        "cues_equal": true,
+        "hz": 60,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 2.22044604925031e-16,
+        "zone": "body"
+      },
+      {
+        "cpu_us": [
+          5699758,
+          5971347,
+          4245512
+        ],
+        "cues_equal": true,
+        "hz": 120,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 2.22044604925031e-16,
+        "zone": "body"
+      },
+      {
+        "cpu_us": [
+          5641734,
+          5647433,
+          3994058
+        ],
+        "cues_equal": true,
+        "hz": 30,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 5.55111512312578e-17,
+        "zone": "shield"
+      },
+      {
+        "cpu_us": [
+          5777096,
+          5601706,
+          4060709
+        ],
+        "cues_equal": true,
+        "hz": 60,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 2.22044604925031e-16,
+        "zone": "shield"
+      },
+      {
+        "cpu_us": [
+          5826527,
+          5843653,
+          4153927
+        ],
+        "cues_equal": true,
+        "hz": 120,
+        "pose_time_exact": true,
+        "serial_error": 0.0,
+        "silhouette_error": 0.0,
+        "vector_exact": true,
+        "worker_error": 2.22044604925031e-16,
+        "zone": "shield"
+      }
+    ],
+    "cpu_totals_us": [
+      41218277,
+      41686301,
+      29346677
+    ],
+    "pair_reduction_percent": 28.80178615908666,
+    "serial_refactor_overhead_percent": 1.135476866245525,
+    "lifecycle_cases": 12,
+    "report_sha256": "fffa7bedf5a2bf61a7ccec7c0789d2832b1b169992c122a673126137f4cb216b"
+  },
+  "gpu_runs": [
+    {
+      "run": "phys115-p117-parallelcinema363",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallelcinema363/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "4b54672d378f4f835c37d6063d96876fbd3ec5a151fb2439725f273cd7d1f57d"
+    },
+    {
+      "run": "phys115-p117-parallellive364",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallellive364/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "53f4fd37d9ca2e8ef45cbc8b2c52a9a6a2c2d353b4c8ed69bc5edc3f49e5ac16"
+    }
+  ],
+  "limitations": [
+    "Pure-body and actor timing are not whole-game frame-rate measurements.",
+    "356 bit-exact double scalar assertion failed at 1.11e-16; failure retained. Float32 vectors, render shape, cues and rest timing checked separately in362.",
+    "Original physical acceptance gates and all 120Hz/substep/contact samples unchanged."
+  ],
+  "pure_body_recheck": {
+    "run": "phys115-p117-workers367",
+    "report": {
+      "bit_exact_required": false,
+      "failures": [],
+      "passed": true,
+      "rows": [
+        {
+          "sequential_us": 8684649,
+          "state_error": 3.46944695195361e-18,
+          "steps_per_job": 1,
+          "vectors_exact": true,
+          "worker_us": 4802974,
+          "zone": "head"
+        },
+        {
+          "sequential_us": 11378052,
+          "state_error": 8.673617379884e-19,
+          "steps_per_job": 2,
+          "vectors_exact": true,
+          "worker_us": 6208052,
+          "zone": "head"
+        },
+        {
+          "sequential_us": 9377984,
+          "state_error": 8.673617379884e-19,
+          "steps_per_job": 4,
+          "vectors_exact": true,
+          "worker_us": 5101245,
+          "zone": "head"
+        },
+        {
+          "sequential_us": 9472818,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 1,
+          "vectors_exact": true,
+          "worker_us": 5205960,
+          "zone": "body"
+        },
+        {
+          "sequential_us": 11123253,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 2,
+          "vectors_exact": true,
+          "worker_us": 6058997,
+          "zone": "body"
+        },
+        {
+          "sequential_us": 10902855,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 4,
+          "vectors_exact": true,
+          "worker_us": 6110123,
+          "zone": "body"
+        },
+        {
+          "sequential_us": 10379412,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 1,
+          "vectors_exact": true,
+          "worker_us": 5696392,
+          "zone": "shield"
+        },
+        {
+          "sequential_us": 9717523,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 2,
+          "vectors_exact": true,
+          "worker_us": 5231288,
+          "zone": "shield"
+        },
+        {
+          "sequential_us": 9862527,
+          "state_error": 1.11022302462516e-16,
+          "steps_per_job": 4,
+          "vectors_exact": true,
+          "worker_us": 5288516,
+          "zone": "shield"
+        }
+      ],
+      "scalar_epsilon": 1e-12,
+      "scope": "Isolated pure-body scheduling feasibility only. Same 120Hz and substeps, alternating same-process measurements. Exact float32 vectors, separate double precision bound (356 strict comparison retained as failure). Not integrated gameplay FPS or thread lifecycle acceptance."
+    }
+  },
+  "mixed_lifecycle": {
+    "run": "phys115-p117-parallelsoak368",
+    "passed": true,
+    "wall_seconds": 401.22,
+    "matches": 10,
+    "stable_home_nodes": [
+      42,
+      42,
+      42
+    ],
+    "receipt": {
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "cache_warning_count": 1,
+      "unexpected_engine_error": false,
+      "reports": [
+        {
+          "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallelsoak368/results/report.json",
+          "complete": null,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "shared_rest_capture_recheck": {
+    "run": "phys115-p117-sharedparallel370",
+    "report": {
+      "failures": [],
+      "fixture_hashes": {
+        "cloth_g00_opponent.var": "e0df5303d4f52468f72c4c570aa0d4ac0959bfec1c7122ee92bad799f019a55c",
+        "cloth_g21_player.var": "180533e6ba9d3d18a5c0bbf06568d89c46bf031ffd8c187bed50b8cf7fd6d2cb",
+        "cloth_g29_opponent.var": "781cc496557c4bb97366c13c081c77dd8a7f6db8449df18598d552793be28cb0",
+        "cloth_g29_player.var": "d11ef8f1a70ea80473a9a9502e17a37b696759a4951f8994fada9f5da4d2a13d"
+      },
+      "passed": true,
+      "rows": [
+        {
+          "cpu_us": [
+            311158,
+            308074,
+            200761
+          ],
+          "cues_equal": true,
+          "hz": 30,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "head"
+        },
+        {
+          "cpu_us": [
+            314959,
+            312989,
+            208065
+          ],
+          "cues_equal": true,
+          "hz": 120,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "head"
+        },
+        {
+          "cpu_us": [
+            928157,
+            906187,
+            535859
+          ],
+          "cues_equal": true,
+          "hz": 30,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 3.46944695195361e-18,
+          "zone": "body"
+        },
+        {
+          "cpu_us": [
+            1043376,
+            960847,
+            615275
+          ],
+          "cues_equal": true,
+          "hz": 120,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 3.46944695195361e-18,
+          "zone": "body"
+        },
+        {
+          "cpu_us": [
+            1038281,
+            1016662,
+            594256
+          ],
+          "cues_equal": true,
+          "hz": 30,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 8.673617379884e-19,
+          "zone": "shield"
+        },
+        {
+          "cpu_us": [
+            1017204,
+            1029288,
+            618984
+          ],
+          "cues_equal": true,
+          "hz": 120,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 8.673617379884e-19,
+          "zone": "shield"
+        }
+      ],
+      "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+      "shared_body_captures": true
+    }
+  }
+}

@@ -487,92 +487,105 @@ func advance(delta: float) -> void:
 	Trace099.measure("fall_integrate",trace_started)
 
 func advance_measured099(delta: float) -> void:
+	if not begin_frame117(delta):return
+	while needs_step117():
+		prepare_step117()
+		var solve_started115=Trace099.begin()
+		body.step(STEP_SECONDS)
+		Trace099.measure("fall_solve115",solve_started115)
+		complete_step117()
+	finish_frame117()
+
+func begin_frame117(delta: float) -> bool:
 	surface_correction115=0.0
 	ground_feedback_pending117.clear()
-	if settled or not is_instance_valid(visual):
-		return
-	# Keep the fractional render-time tail for the next call. The same
-	# captured hit settles on the same 120Hz trajectory at variable FPS.
-	step_remainder += clampf(delta,0.0,.25)
-	while step_remainder+0.000000001>=STEP_SECONDS:
-		var dt = STEP_SECONDS
-		step_remainder = maxf(0.0,step_remainder-dt)
-		age += dt
-		if shared115:render_previous115=render_current115
-		_muscles()
-		# Energy loss of armour and body on the floor, but only once the TRUNK
-		# lies on it: a body balanced on its helmet with the legs up is not at
-		# rest and must be free to topple (the first damping froze it there).
-		var lying = absf(wrapf(rotation+float(initial_pose.torso_transform.get_rotation()),-PI,PI))
-		var flat = smoothstep(.75,1.10,lying)*(1.0-smoothstep(2.05,2.40,lying))
-		resting114 = minf(resting114+dt,2.0) if body.torso_contact and flat>0.0 else maxf(0.0,resting114-2.0*dt)
-		# Dissipation needs trunk contact. A time-only whole-body damper was
-		# slowing an unsupported chest in mid-collapse merely because a boot
-		# touched down earlier, extending awkward squats for several seconds.
-		var late = smoothstep(2.6,3.2,ground_age) if resting114>0.0 else 0.0
-		body.rest = maxf(smoothstep(.15,.8,resting114)*flat,late)
-		body.rest_all = resting114>1.2
-		if shared115:_deliver_pending115(dt)
-		var solve_started115=Trace099.begin()
-		body.collect_ground_feedback117=true
-		body.step(dt)
-		Trace099.measure("fall_solve115",solve_started115)
-		var pose_started115=Trace099.begin()
-		_sync_from_body()
-		display114 = body.display_points()
-		_sync_joints(dt)
-		_update_pose()
-		Trace099.measure("fall_pose115",pose_started115)
-		# Exact-length drawing can differ slightly from the constraint solver.
-		# Keep that DISPLAY silhouette above the floor without moving physics.
-		# Feeding its projection back into every mass was an artificial lift,
-		# capable of supporting a folded body and slowing a real collapse.
-		var ground_started115=Trace099.begin()
-		var overlap = position.y+lowest_body_point()-ground_y
-		Trace099.measure("fall_hull115",ground_started115)
-		if overlap>0.0:
-			surface_correction115=maxf(surface_correction115,overlap)
-			position.y -= overlap
-		if shared115:
-			render_current115=Model.Rig115.body_pose(body,capture115,{},display114)
-			if overlap>0.0:Model.Rig115.translate_frame115(render_current115,Vector2(0,-overlap))
-			render_current115.lance_aim=held_aim114+rotation*int(fighter.direction)
-		if age>=.22 and not is_instance_valid(loose_lance):
-			_release_lance()
-		if grounded: ground_age += dt
-		for part in body.contacts:
-			if not contacted_parts113.has(part):
-				contacted_parts113[part] = age
-				contact_history113.append({"part":part,"age":age,"root_speed_y":velocity.y,"support_gap":support_gap()})
-		if not grounded and not body.contacts.is_empty():
-			_landing_response()
-		# Coalesce fixed-step contacts into the strongest cue for this display
-		# frame. Copy the tiny value record; the solver clears it next step.
-		if float(body.ground_feedback117.get("energy",0.0))>float(ground_feedback_pending117.get("energy",0.0)):
-			ground_feedback_pending117=body.ground_feedback117.duplicate()
-		if body.core_contact: trunk_supported113 = true
-		# Rest is judged by what is SEEN: the drawn joints and the trunk have
-		# moved no more than SETTLE_TRAVEL114 over the last .3 s. A solver's
-		# sub-pixel contact jitter reads as speed but is not visible motion.
-		if int(round(age/dt))%12==0:
-			# Foot and shield rotation can move the visible skin while all mass
-			# points stay still. Sleep must include those independent freedoms.
-			var sample = settle_pose115()
-			settle_samples114.append(sample)
-			if settle_samples114.size()>4: settle_samples114.pop_front()
-			# A body resting on an arm or shield (trunk just off the floor) may
-			# also finish once the late damping has stilled it.
-			var still = settle_samples114.size()==4 and grounded and (trunk_supported113 or ground_age>3.2) and ground_age>.5
-			if still:
-				still = samples_still115(settle_samples114)
-				if still and _unsupported_leg115():still=false
-			quiet114 = 1.0 if still else 0.0
-		# Time is not a physical rest condition. A seven-second hard freeze
-		# previously concealed unsupported or still-moving poses from the view.
-		settled = quiet114>0.0
-		if settled:
-			step_remainder = 0.0
-			break
+	if settled or not is_instance_valid(visual):return false
+	step_remainder+=clampf(delta,0.0,.25)
+	return true
+
+func needs_step117() -> bool:
+	return not settled and step_remainder+0.000000001>=STEP_SECONDS
+
+func prepare_step117() -> void:
+	var dt=STEP_SECONDS
+	step_remainder = maxf(0.0,step_remainder-dt)
+	age += dt
+	if shared115:render_previous115=render_current115
+	_muscles()
+	# Energy loss of armour and body on the floor, but only once the TRUNK
+	# lies on it: a body balanced on its helmet with the legs up is not at
+	# rest and must be free to topple (the first damping froze it there).
+	var lying = absf(wrapf(rotation+float(initial_pose.torso_transform.get_rotation()),-PI,PI))
+	var flat = smoothstep(.75,1.10,lying)*(1.0-smoothstep(2.05,2.40,lying))
+	resting114 = minf(resting114+dt,2.0) if body.torso_contact and flat>0.0 else maxf(0.0,resting114-2.0*dt)
+	# Dissipation needs trunk contact. A time-only whole-body damper was
+	# slowing an unsupported chest in mid-collapse merely because a boot
+	# touched down earlier, extending awkward squats for several seconds.
+	var late = smoothstep(2.6,3.2,ground_age) if resting114>0.0 else 0.0
+	body.rest = maxf(smoothstep(.15,.8,resting114)*flat,late)
+	body.rest_all = resting114>1.2
+	if shared115:_deliver_pending115(dt)
+	body.collect_ground_feedback117=true
+
+func complete_step117() -> void:
+	var dt=STEP_SECONDS
+	var pose_started115=Trace099.begin()
+	_sync_from_body()
+	display114 = body.display_points()
+	_sync_joints(dt)
+	_update_pose()
+	Trace099.measure("fall_pose115",pose_started115)
+	# Exact-length drawing can differ slightly from the constraint solver.
+	# Keep that DISPLAY silhouette above the floor without moving physics.
+	# Feeding its projection back into every mass was an artificial lift,
+	# capable of supporting a folded body and slowing a real collapse.
+	var ground_started115=Trace099.begin()
+	var overlap = position.y+lowest_body_point()-ground_y
+	Trace099.measure("fall_hull115",ground_started115)
+	if overlap>0.0:
+		surface_correction115=maxf(surface_correction115,overlap)
+		position.y -= overlap
+	if shared115:
+		render_current115=Model.Rig115.body_pose(body,capture115,{},display114)
+		if overlap>0.0:Model.Rig115.translate_frame115(render_current115,Vector2(0,-overlap))
+		render_current115.lance_aim=held_aim114+rotation*int(fighter.direction)
+	if age>=.22 and not is_instance_valid(loose_lance):
+		_release_lance()
+	if grounded: ground_age += dt
+	for part in body.contacts:
+		if not contacted_parts113.has(part):
+			contacted_parts113[part] = age
+			contact_history113.append({"part":part,"age":age,"root_speed_y":velocity.y,"support_gap":support_gap()})
+	if not grounded and not body.contacts.is_empty():
+		_landing_response()
+	# Coalesce fixed-step contacts into the strongest cue for this display
+	# frame. Copy the tiny value record; the solver clears it next step.
+	if float(body.ground_feedback117.get("energy",0.0))>float(ground_feedback_pending117.get("energy",0.0)):
+		ground_feedback_pending117=body.ground_feedback117.duplicate()
+	if body.core_contact: trunk_supported113 = true
+	# Rest is judged by what is SEEN: the drawn joints and the trunk have
+	# moved no more than SETTLE_TRAVEL114 over the last .3 s. A solver's
+	# sub-pixel contact jitter reads as speed but is not visible motion.
+	if int(round(age/dt))%12==0:
+		# Foot and shield rotation can move the visible skin while all mass
+		# points stay still. Sleep must include those independent freedoms.
+		var sample = settle_pose115()
+		settle_samples114.append(sample)
+		if settle_samples114.size()>4: settle_samples114.pop_front()
+		# A body resting on an arm or shield (trunk just off the floor) may
+		# also finish once the late damping has stilled it.
+		var still = settle_samples114.size()==4 and grounded and (trunk_supported113 or ground_age>3.2) and ground_age>.5
+		if still:
+			still = samples_still115(settle_samples114)
+			if still and _unsupported_leg115():still=false
+		quiet114 = 1.0 if still else 0.0
+	# Time is not a physical rest condition. A seven-second hard freeze
+	# previously concealed unsupported or still-moving poses from the view.
+	settled = quiet114>0.0
+	if settled:
+		step_remainder = 0.0
+
+func finish_frame117() -> void:
 	_ground_feedback117()
 	far_leg.z_index = 0 if age>.23 else (-3 if ground_y>12 else -1)
 	# After leaving the saddle, a distant fallen rider must remain readable

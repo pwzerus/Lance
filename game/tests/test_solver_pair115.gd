@@ -31,7 +31,17 @@ func run() -> void:
 					else:time_new+=elapsed
 				if tick%30==0:
 					error=maxf(error,old.body.x.distance_to(current.body.x))
-					for i in range(9):error=maxf(error,old.body.p[i].distance_to(current.body.p[i]))
+					error=maxf(error,old.body.pelvis_x.distance_to(current.body.pelvis_x))
+					error=maxf(error,old.body.v.distance_to(current.body.v))
+					error=maxf(error,old.body.pelvis_v.distance_to(current.body.pelvis_v))
+					for key in ["theta","omega","pelvis_theta","pelvis_omega","shield_theta115","shield_omega115","shield_roll"]:
+						error=maxf(error,absf(float(old.body.get(key))-float(current.body.get(key))))
+					for i in range(9):
+						error=maxf(error,old.body.p[i].distance_to(current.body.p[i]))
+						error=maxf(error,old.body.vel[i].distance_to(current.body.vel[i]))
+					for key in old.body.feet115:
+						for field in ["angle","omega"]:error=maxf(error,absf(float(old.body.feet115[key][field])-float(current.body.feet115[key][field])))
+					if old.settled!=current.settled:error=INF
 			if exact:check(error==0.0,"Compiled joint registration preserves exact trajectory",{"zone":zone,"facing":facing,"error":error})
 			rows.append({"facing":facing,"zone":zone,"old_us":time_old,"new_us":time_new,"error":error})
 			stage.free()

@@ -6,8 +6,9 @@ var count=128
 var fuzz_folder=""
 var broken_shield113=false
 func run()->void:
-	var path=""
+	var path="";var solver=""
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--solver="):solver=a.trim_prefix("--solver=")
 		if a.begins_with("--report="):path=a.trim_prefix("--report=")
 		if a.begins_with("--first="):first_case=int(a.trim_prefix("--first="))
 		if a.begins_with("--count="):count=int(a.trim_prefix("--count="))
@@ -37,6 +38,9 @@ func run()->void:
 		var stage=Node2D.new();root.add_child(stage);stage.visible=not fuzz_folder.is_empty()
 		var source=Rider.new();source.fighter=f
 		var actor=Probe.new();stage.add_child(actor);actor.setup(f,event,source);source.free()
+		if not solver.is_empty():
+			actor.body=load("res://tests/test_solver_pair115.gd").clone_body115(actor.body,load(solver))
+			if actor.body.has_method("configure_volume116"):actor.body.configure_volume116()
 		actor.set_process(false);actor.visual.set_process(false);actor.far_leg.set_process(false)
 		var row={"id":case_id,"level":level.number if level.has("number") else 1+(case_id*17)%80,"equipment":level.equipment,"fixture":f.duplicate(true),"event":event,"maximum_penetration":0.0,"maximum_bone_error":0.0,"landing_joint_motion":0.0,"settled_at":-1.0,"samples":[]}
 		if not fuzz_folder.is_empty():

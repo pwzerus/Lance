@@ -43,7 +43,8 @@ $meta=[ordered]@{target=$Target;executable=$exe;source_revision=$revision;pck_sh
 $meta.external_inputs=@()
 foreach($match in [regex]::Matches($Extra,'--(?:solver|reference|candidate|input|audit)=([^ ]+)')){
     $inputPath=$match.Groups[1].Value
-    if(Test-Path -LiteralPath $inputPath -PathType Leaf){$meta.external_inputs+=@{path=$inputPath;sha256=(Get-FileHash -LiteralPath $inputPath -Algorithm SHA256).Hash}}
+    if(!(Test-Path -LiteralPath $inputPath -PathType Leaf)){throw "Missing explicit diagnostic input: $inputPath"}
+    $meta.external_inputs+=@{path=$inputPath;sha256=(Get-FileHash -LiteralPath $inputPath -Algorithm SHA256).Hash}
 }
 if($Target -eq 'source'){
     $meta.source_fingerprints=@(Get-ChildItem -LiteralPath "$repo/game/scripts","$repo/game/data" -Recurse -File | Where-Object { $_.Extension -in @('.gd','.json') } | Sort-Object FullName | ForEach-Object { @{path=$_.FullName.Substring($repo.Length+1);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} })

@@ -24,6 +24,10 @@ PHYS-117补充：game/tests/test_dissipation117.gd及UID，检查后弯与髋末
 
 PHYS-117补充诊断认领：game/tests/test_physical_fuzz115.gd，仅补盾/脚踝/逐帧静止测量数据，不改64例输入或验收门。用于定位52号真实身体新回归。
 
+PHYS-117候选复验补充认领：game/tests/test_fall_fuzz105.gd，增加显式--solver副本参数，原128输入、1024MiB保护要求及四秒/支撑门不变；避免为测试候选反复覆盖生产文件。
+
+PHYS-117缓存复验补充认领：game/tests/test_cache117.gd及UID，验证接地缓存建立后盾牌破碎会更新轮廓、惯量和接触响应，防止优化保留完整盾的假碰撞。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

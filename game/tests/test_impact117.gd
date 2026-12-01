@@ -84,6 +84,7 @@ func measure117(id:int,setup:Dictionary,folder:String) -> Dictionary:
 	var actor=null;var detach=-1.0;var settle=-1.0;var transfer_error=0.0;var landing=-1.0;var landing_x=0.0
 	var detach_com=Vector2.ZERO;var detach_velocity=Vector2.ZERO;var min_y=start_com.y;var ground_travel=0.0;var ground_turn=0.0
 	var previous_com=start_com;var previous_angle=float(body.theta);var traces=[];var delivered_momentum=Vector2.ZERO
+	var visible_floor_peak=0.0;var visible_floor_final=0.0
 	var impact_min_y:float=start_com.y;var post_contact_travel=0.0;var post_contact_turn=0.0
 	for tick in range(960):
 		if actor==null:
@@ -98,6 +99,9 @@ func measure117(id:int,setup:Dictionary,folder:String) -> Dictionary:
 				check(actor.body==body,"Same-body transfer "+str(id))
 				for i in range(Body115.COUNT):transfer_error=maxf(transfer_error,maxf(old_points[i].distance_to(body.p[i]),old_velocity[i].distance_to(body.vel[i])))
 		else:actor.advance(1.0/120.0)
+		if actor!=null:
+			visible_floor_final=maxf(0.0,actor.position.y+actor.lowest_body_point()-actor.ground_y)
+			visible_floor_peak=maxf(visible_floor_peak,visible_floor_final)
 		var com:Vector2=body.system_centre()
 		impact_min_y=minf(impact_min_y,com.y)
 		if actor!=null:
@@ -137,6 +141,7 @@ func measure117(id:int,setup:Dictionary,folder:String) -> Dictionary:
 		"ground_measurement_scope":"ground_travel/turn count only steps with active contact; post_contact_* include subsequent airborne bounces; impact_rise starts at the hit, flight_rise at support loss.",
 		"landing_x":landing_x,"ground_displacement":com.x-landing_x if landing>=0 else 0.0,"ground_travel":ground_travel,"ground_turn":ground_turn,
 		"transfer_error":transfer_error,"support_gap":actor.support_gap() if actor!=null else 0.0,"unsupported_leg":actor._unsupported_leg115() if actor!=null else false,
+		"visible_floor_peak":visible_floor_peak,"visible_floor_final":visible_floor_final,
 		"final_kinetic":kinetic117(body),"trace":traces})
 	stage.free()
 	return row

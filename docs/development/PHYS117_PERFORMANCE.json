@@ -1,0 +1,51 @@
+{
+  "scope": "Protected isolated CPU comparisons alternate old/new bodies in one process. Exact state comparisons do not imply whole-game 60FPS. Final real-game tests still pending.",
+  "benchmarks": [
+    {
+      "run": "phys115-p117-cache244",
+      "passed": true,
+      "reference_us": 4965654,
+      "candidate_us": 4796774,
+      "improvement_percent": 3.4009618873969067,
+      "maximum_state_error": 0.0,
+      "report_sha256": "2fac3d84185994d2f4fa63faf2174212ba9d25b1728b561aca7d73b5d0740341"
+    },
+    {
+      "run": "phys115-p117-tissue245",
+      "passed": true,
+      "reference_us": 4692852,
+      "candidate_us": 4645216,
+      "improvement_percent": 1.015075693842465,
+      "maximum_state_error": 0.0,
+      "report_sha256": "c44a320d923d1d6df12646d473e158974b4c3ba739ab3936fbaadbbb3572b38b"
+    },
+    {
+      "run": "phys115-p117-inline246",
+      "passed": true,
+      "reference_us": 4755180,
+      "candidate_us": 4694578,
+      "improvement_percent": 1.2744417666628813,
+      "maximum_state_error": 0.0,
+      "report_sha256": "2a87cc5b6ce54e055afcc073c9475d0e29832db726fb518905286c8fdad88d1f"
+    },
+    {
+      "run": "phys115-p117-batch247",
+      "passed": true,
+      "reference_us": 4725076,
+      "candidate_us": 4771546,
+      "improvement_percent": -0.9834762446149015,
+      "maximum_state_error": 0.0,
+      "report_sha256": "d3aa04cd330ddee37e907fe0a28789845c0548013c30d3497bf121729e44baf5"
+    },
+    {
+      "run": "phys115-p117-merged251",
+      "passed": true,
+      "reference_us": 4905887,
+      "candidate_us": 4744124,
+      "improvement_percent": 3.2973242147648327,
+      "maximum_state_error": 0.0,
+      "report_sha256": "274c8d16030ee44208ff02b5d88275c8213224acc997855fce271645dc8a108f"
+    }
+  ],
+  "decision": "Adopt minimal immutable geometry cache plus shield-break invalidation. Extra tissue/contact inlining has no clear combined benefit over caching; batched rotation regressed this paired run. Do not claim additive percentages across different process runs."
+}

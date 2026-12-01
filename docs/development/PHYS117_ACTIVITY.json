@@ -1,0 +1,19 @@
+{
+  "scope": "Actual recorded activity segments; calendar gaps and suspended execution are not development time.",
+  "requested_active_seconds": 28800,
+  "segments": [
+    {
+      "start_utc": "2026-11-26T01:51:00Z",
+      "end_utc": "2026-11-26T02:04:48Z",
+      "accounting": "Conservative cutoff at last completed protected test; subsequent static reads are not added without a precise timestamp.",
+      "evidence": ["phys115-p117-horse01", "phys115-p117-impact02", "phys115-p117-horse04"]
+    },
+    {
+      "start_utc": "2026-12-01T14:20:04Z",
+      "end_utc": null,
+      "accounting": "Resumed active work. Update at actual stopping point; do not infer future work."
+    }
+  ],
+  "interruption": "Execution did not continue throughout Nov 26-Dec 1. The goal tool's elapsed wall clock includes this gap and is not evidence of continuous work.",
+  "remaining_window_reference_utc": "2026-12-01T22:06:16Z"
+}

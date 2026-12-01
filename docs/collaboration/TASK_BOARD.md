@@ -1,5 +1,19 @@
 # 任务、审查建议与文件认领
 
+## PHYS-117：冲量、地面接触与马匹疲劳平衡（2026-11-25 20:51 EST，Codex认领）
+
+基线：codex/v0.5，88c5aa7fa97c812c8770c4c0dc31bb3f1f7d7bc9；c4运行源码a2fb816。用户新增8小时优化窗口，2026-11-26 01:51–09:51 UTC；执行中断另记，不把空档算连续工作。保留V051两份审查、rules_v045_results.json及原未跟踪材料，不reset/stash/pull。
+
+| 负责人 | 当前独占文件 |
+| --- | --- |
+| Codex | game/scripts/visual/rider_body114.gd、fallen_rider.gd；game/scripts/core/mounted_body115.gd、joust_match.gd、horse_condition.gd、catalogue.gd；game/scripts/visual/horse_gait.gd；必要的game/scripts/battle.gd及既有ui装备说明（先补登记具体文件再修改）；game/data/equipment_expansion.json；game/tests/test_impact117.gd、test_ground117.gd、test_horse117.gd、test_live117.gd及相应UID、test_parse065.gd；docs/development/PHYS117_*、本阶段handoff；DESIGN_DECISIONS、HANDOFF、TASK_BOARD、WORK_LOG、PROJECT_STATE；交付时project.godot、export_presets.cfg和Play-Physics-Preview.cmd |
+
+完成标准：相同姿势下不同真实冲速/命中部位产生可解释的平移与转动，离鞍连续；地面接触有有限摩擦和翻滚耗能，不能凭时间定格或凭空加向上速度。疲劳适度缓和，十种马的速度、稳定性、耐力有可见取舍，装备进阶不产生全能马；轻重负载、持续/分段催马、双方同规则验证。保留画质/动作/120Hz及全部内存保护，后台隔离QA和实际包验证。保持原六收势修复，发现回归继续修。最后独立导出、交接、推送并核对SHA。
+
+PHYS-117补充认领：game/scripts/main.gd与game/scripts/ui/equipment_comparison.gd，仅用于坐骑三项特性和实际负载下耐力比较，沿用现有详情/比较布局；不增加战斗HUD数字。game/tests/test_mirror117.gd及UID用于调查左右物理支撑差异。
+
+12月1日恢复后补充：game/tests/run_phys115.ps1接入保护器已有256MiB轻量诊断档；只用于已知峰值低于其224MiB预警线的无画面规则/几何检查，不改保护器或降低系统余量，不冒充完整游戏及GPU验收。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

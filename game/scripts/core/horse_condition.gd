@@ -11,9 +11,10 @@ const RIDER_KG = 72.0
 const TACK_KG = 14.0
 # Stamina per second. Drain applies while urged; recovery depends on how hard
 # the horse is still working (cruising recovers slowly, standing quickly).
-# FEEL-079: a whole run-up at full effort must spend the finishing reserve.
+# PHYS-117: a fast horse must finish accelerating before it tires. The old
+# speed/load/overload multipliers exhausted some real kits in two seconds.
 # These are game pacing values, not equine physiology measurements.
-const DRAIN = 18.0
+const DRAIN = 8.5
 const RECOVERY = 13.0
 const REST_RECOVERY = 6.0
 # Below this stamina the gallop ceiling starts to fall toward FLOOR.
@@ -56,21 +57,28 @@ static func burden(stats: Dictionary) -> float:
 	return load_kg(stats)/capacity_kg(stats)
 
 static func drain_rate(stats: Dictionary) -> float:
-	# EQUIP-066: soft load threshold. Powell et al. 2008 saw little change at
-	# 15-20% of body weight and real stress at 25-30%; "comfortable capacity"
-	# (burden 1.0) sits near that band, so drain climbs steeply above .88.
-	var over = maxf(0.0,burden(stats)-.88)
-	return DRAIN*(.55+.60*burden(stats)+2.4*over)*pow(maxf(.5,float(stats.get("speed",1.0))),1.3)
+	# Carrying capacity already penalizes a light, fast mount. Keep the
+	# additional effort cost moderate instead of multiplying that penalty
+	# three times. Endurance is an independent catalogue tradeoff; neither
+	# price nor armour tier silently grants it to an otherwise perfect horse.
+	var load_ratio=burden(stats)
+	var over=maxf(0.0,load_ratio-1.0)
+	return DRAIN*(.65+.35*load_ratio+.75*over)*pow(maxf(.5,float(stats.get("speed",1.0))),.8)/endurance(stats)
+
+static func endurance(stats: Dictionary) -> float:
+	# Older saves store equipment IDs, but scripted/legacy kits may omit the
+	# new trait. Their neutral fallback keeps the same production code path.
+	return clampf(float(stats.get("endurance",1.0)),.70,1.30)
 
 static func recovery_rate(stats: Dictionary, speed: float, gallop: float, trot: float) -> float:
 	# Recovers fully while walking/trotting, only a third while still running fast.
 	var effort = clampf((speed-trot)/maxf(1.0,gallop-trot),0.0,1.0)
-	return RECOVERY*clampf(1.25-.35*burden(stats),.55,1.15)*lerpf(1.0,.33,effort)
+	return RECOVERY*sqrt(endurance(stats))*clampf(1.25-.35*burden(stats),.55,1.15)*lerpf(1.0,.33,effort)
 
 static func rest_rate(stats: Dictionary) -> float:
 	# Between passes (re-rack and countdown): partial recovery only, so a long
 	# match still wears the horse down.
-	return REST_RECOVERY*clampf(1.25-.35*burden(stats),.55,1.15)
+	return REST_RECOVERY*sqrt(endurance(stats))*clampf(1.25-.35*burden(stats),.55,1.15)
 
 static func load_speed_factor(stats: Dictionary) -> float:
 	# EQUIP-066: steeper than HORSE-065 (.08): Bannerlord's lesson was that a

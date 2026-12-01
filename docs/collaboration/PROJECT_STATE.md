@@ -1,5 +1,9 @@
 # 当前实现与接手地图
 
+## PHYS-117 开发中（2026-12-01恢复）
+
+基线88c5aa7/c4，Codex认领未释放。已修改horse_condition、catalogue和十马数据：温和消耗、独立耐力，所有装备ID/价格不变。24次候选首轮、18组三轮规则诊断完成，尚非最终平衡放行；冲击/落地/镜像诊断、坐骑卡片及完整画面仍在开发验证。原时间窗口有中断，按PHYS117_ACTIVITY分别记录，不声称连续八小时。没有新导出，预览仍c4；完整后台GPU因内存预算待验，保护未改。见PHYS117_REVIEW/HORSE_AUDIT及TASK_BOARD具体文件。
+
 ## PHYS-116：六项收势修复与c4开发预览（2026-11-25）
 
 实际分支 `codex/v0.5`，基线bb0369741efb5d3c4bc22658a41463516d813b7f；本轮运行源码 `a2fb8162da5924e22aeb99157a9ec9b7bb87eec5`，独立包 `v0.5.0-c4`。保留Claude基础、三份历史差异、所有旧包和正式存档。预览入口 `Play-Physics-Preview.cmd` 指向c4保护外层；默认 `Play-Latest.cmd` 仍为v0.4.60-c5。

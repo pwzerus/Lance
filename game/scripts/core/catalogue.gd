@@ -163,7 +163,7 @@ static func era_for_renown(renown: int) -> int:
 	return era
 
 static func stats(items: Array, equipped: Dictionary) -> Dictionary:
-	var result = {"armor": 0.10, "helmet": 0.08, "power": 1.0, "speed": 1.0, "stability": 1.0, "durability": 100.0, "reach": 247.0, "horse_color": "a87950", "armor_tier": 0, "helmet_tier": 0, "heraldry": "bend", "shield_capacity":78.0,"shield_handling":1.0,"lance_handling":1.0,"caparison_style":"none","caparison_kg":0.0}
+	var result = {"armor": 0.10, "helmet": 0.08, "power": 1.0, "speed": 1.0, "stability": 1.0, "endurance": 1.0, "durability": 100.0, "reach": 247.0, "horse_color": "a87950", "armor_tier": 0, "helmet_tier": 0, "heraldry": "bend", "shield_capacity":78.0,"shield_handling":1.0,"lance_handling":1.0,"caparison_style":"none","caparison_kg":0.0}
 	for slot in equipped:
 		var item = find(items, str(equipped[slot]))
 		for key in item.get("stats", {}):

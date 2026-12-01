@@ -1,0 +1,1380 @@
+{
+  "status": "Rules measured; final tuning/visual/campaign acceptance pending",
+  "scope": "Normal-coordinate production model; 24 old first approaches, 24 candidate first approaches, 18 candidate three-pass series against a late-urging opponent. No contact, AI or human naturalness claim.",
+  "runs": [
+    {
+      "id": "phys115-p117-horse01",
+      "report_sha256": "E0B4DA647B8F09AF94354265248D7A949A821B715A0CEA4D1C433D1CA59E5460",
+      "target_sha256": "6343F0C553993ADA73BCA8872EB33F6FA5493EB571F5ED196A3B5ECE2D4B8E93",
+      "cases": [
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "peak_speed": 493.18911613139,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 5.93333333333332,
+          "speed_at_contact": 246.594558065695,
+          "spent_at": 5.21666666666665,
+          "stamina_at_contact": 0.0,
+          "tier": 0,
+          "tired_at": 2.08333333333333,
+          "unseated": false,
+          "urged_seconds": 5.93333333333332
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "peak_speed": 493.18911613139,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 7.04999999999998,
+          "speed_at_contact": 215.770238307483,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": 2.08333333333333,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.5650319002624,
+          "peak_speed": 493.18911613139,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.64999999999998,
+          "speed_at_contact": 493.18911613139,
+          "spent_at": -1.0,
+          "stamina_at_contact": 64.1297143875918,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.86666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 215.770238307483,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.28333333333337,
+          "speed_at_contact": 215.770238307483,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 430.456925431866,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 7.11666666666665,
+          "speed_at_contact": 239.705930270575,
+          "spent_at": 3.81666666666666,
+          "stamina_at_contact": 0.0,
+          "tier": 5,
+          "tired_at": 1.53333333333333,
+          "unseated": false,
+          "urged_seconds": 7.11666666666665
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 430.456925431866,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 7.89999999999998,
+          "speed_at_contact": 209.742688986753,
+          "spent_at": -1.0,
+          "stamina_at_contact": 95.5591418473441,
+          "tier": 5,
+          "tired_at": 1.53333333333333,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 479.41186054115,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.84999999999998,
+          "speed_at_contact": 411.397971652261,
+          "spent_at": -1.0,
+          "stamina_at_contact": 49.3179983385005,
+          "tier": 5,
+          "tired_at": 7.44999999999998,
+          "unseated": false,
+          "urged_seconds": 1.93333333333333
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 209.742688986753,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.50000000000005,
+          "speed_at_contact": 209.742688986753,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299653,
+          "peak_speed": 422.57493787634,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 6.68333333333331,
+          "speed_at_contact": 291.822628144789,
+          "spent_at": 2.43333333333333,
+          "stamina_at_contact": 0.0,
+          "tier": 0,
+          "tired_at": 0.983333333333335,
+          "unseated": false,
+          "urged_seconds": 6.68333333333331
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299653,
+          "peak_speed": 422.57493787634,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 7.26666666666665,
+          "speed_at_contact": 255.344799626691,
+          "spent_at": 2.43333333333333,
+          "stamina_at_contact": 53.3916349600739,
+          "tier": 0,
+          "tired_at": 0.983333333333335,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "peak_speed": 515.39446236585,
+          "policy": "late",
+          "reached": true,
+          "seconds": 6.96666666666665,
+          "speed_at_contact": 381.906556474458,
+          "spent_at": -1.0,
+          "stamina_at_contact": 23.1520587271696,
+          "tier": 0,
+          "tired_at": 6.08333333333332,
+          "unseated": false,
+          "urged_seconds": 1.86666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 255.344799626691,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.04999999999998,
+          "speed_at_contact": 255.344799626691,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 350.658360686601,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 7.14999999999998,
+          "speed_at_contact": 280.959097417988,
+          "spent_at": 1.85,
+          "stamina_at_contact": 0.0,
+          "tier": 5,
+          "tired_at": 0.750000000000001,
+          "unseated": false,
+          "urged_seconds": 7.14999999999998
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 350.658360686601,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 7.78333333333331,
+          "speed_at_contact": 245.83921024074,
+          "spent_at": 1.85,
+          "stamina_at_contact": 54.7791382763338,
+          "tier": 5,
+          "tired_at": 0.750000000000001,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 465.70049600626,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.41666666666665,
+          "speed_at_contact": 280.959097417988,
+          "spent_at": 7.09999999999998,
+          "stamina_at_contact": 0.0,
+          "tier": 5,
+          "tired_at": 5.99999999999998,
+          "unseated": false,
+          "urged_seconds": 2.16666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 245.83921024074,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.31666666666666,
+          "speed_at_contact": 245.83921024074,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "peak_speed": 514.08,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 5.41666666666665,
+          "speed_at_contact": 263.000726068018,
+          "spent_at": -1.0,
+          "stamina_at_contact": 1.73924079949159,
+          "tier": 0,
+          "tired_at": 2.21666666666666,
+          "unseated": false,
+          "urged_seconds": 5.41666666666665
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "peak_speed": 514.08,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.48333333333332,
+          "speed_at_contact": 224.91,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": 2.21666666666666,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221511,
+          "peak_speed": 514.08,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.39999999999998,
+          "speed_at_contact": 514.08,
+          "spent_at": -1.0,
+          "stamina_at_contact": 67.3471938656772,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.8
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 224.91,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.95000000000002,
+          "speed_at_contact": 224.91,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "peak_speed": 505.252041158022,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 5.81666666666665,
+          "speed_at_contact": 252.626020579011,
+          "spent_at": 5.14999999999999,
+          "stamina_at_contact": 0.0,
+          "tier": 5,
+          "tired_at": 2.06666666666666,
+          "unseated": false,
+          "urged_seconds": 5.81666666666665
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "peak_speed": 505.252041158022,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.86666666666665,
+          "speed_at_contact": 221.047768006634,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": 2.06666666666666,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.62061684912277,
+          "peak_speed": 505.252041158022,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.51666666666665,
+          "speed_at_contact": 505.252041158022,
+          "spent_at": -1.0,
+          "stamina_at_contact": 64.3078224178009,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.83333333333333
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 221.047768006634,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.08333333333336,
+          "speed_at_contact": 221.047768006634,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        }
+      ],
+      "private_mib_sample_peak": 127.9
+    },
+    {
+      "id": "phys115-p117-horse04",
+      "report_sha256": "B8494A1B8AC5A7569263EBCBB423BA1151E303FBC7D3CA1C999F9935771EDAFB",
+      "target_sha256": "0D0726052E1DD772F93387EF3AD931BA639EBED3AEAF899C6060340971EBC36F",
+      "cases": [
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "peak_speed": 493.18911613139,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.66666666666666,
+          "speed_at_contact": 493.18911613139,
+          "spent_at": -1.0,
+          "stamina_at_contact": 62.2407176627507,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 4.66666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "peak_speed": 493.18911613139,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.46666666666665,
+          "speed_at_contact": 215.770238307483,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.5650319002624,
+          "peak_speed": 493.18911613139,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.64999999999998,
+          "speed_at_contact": 493.18911613139,
+          "spent_at": -1.0,
+          "stamina_at_contact": 84.8962870651003,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.86666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 215.770238307483,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.28333333333337,
+          "speed_at_contact": 215.770238307483,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 479.41186054115,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.79999999999999,
+          "speed_at_contact": 469.91186054115,
+          "spent_at": -1.0,
+          "stamina_at_contact": 58.9250448029875,
+          "tier": 5,
+          "tired_at": 4.68333333333332,
+          "unseated": false,
+          "urged_seconds": 4.79999999999999
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 479.41186054115,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.78333333333331,
+          "speed_at_contact": 209.742688986753,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "peak_speed": 479.41186054115,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.81666666666664,
+          "speed_at_contact": 479.41186054115,
+          "spent_at": -1.0,
+          "stamina_at_contact": 83.7411635678492,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.9
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 209.742688986753,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.50000000000005,
+          "speed_at_contact": 209.742688986753,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "peak_speed": 583.645256289578,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.48333333333332,
+          "speed_at_contact": 459.410781703447,
+          "spent_at": -1.0,
+          "stamina_at_contact": 43.0710654509736,
+          "tier": 0,
+          "tired_at": 3.16666666666666,
+          "unseated": false,
+          "urged_seconds": 4.48333333333332
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "peak_speed": 583.645256289578,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 5.49999999999999,
+          "speed_at_contact": 255.344799626691,
+          "spent_at": -1.0,
+          "stamina_at_contact": 93.4625172596084,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "peak_speed": 583.645256289578,
+          "policy": "late",
+          "reached": true,
+          "seconds": 6.79999999999998,
+          "speed_at_contact": 583.645256289578,
+          "spent_at": -1.0,
+          "stamina_at_contact": 78.4135638512983,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.7
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 255.344799626691,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.04999999999998,
+          "speed_at_contact": 255.344799626691,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 561.918194835976,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.89999999999999,
+          "speed_at_contact": 380.206895980262,
+          "spent_at": -1.0,
+          "stamina_at_contact": 26.4934823630096,
+          "tier": 5,
+          "tired_at": 2.66666666666666,
+          "unseated": false,
+          "urged_seconds": 4.89999999999999
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 561.918194835976,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 5.86666666666665,
+          "speed_at_contact": 245.83921024074,
+          "spent_at": -1.0,
+          "stamina_at_contact": 89.5596650003724,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "peak_speed": 561.918194835976,
+          "policy": "late",
+          "reached": true,
+          "seconds": 6.99999999999998,
+          "speed_at_contact": 561.918194835976,
+          "spent_at": -1.0,
+          "stamina_at_contact": 73.7476722725038,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.75
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 245.83921024074,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.31666666666666,
+          "speed_at_contact": 245.83921024074,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "peak_speed": 514.08,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.51666666666666,
+          "speed_at_contact": 514.08,
+          "spent_at": -1.0,
+          "stamina_at_contact": 62.5674855377115,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 4.51666666666666
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "peak_speed": 514.08,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.08333333333332,
+          "speed_at_contact": 224.91,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221511,
+          "peak_speed": 514.08,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.39999999999998,
+          "speed_at_contact": 514.08,
+          "spent_at": -1.0,
+          "stamina_at_contact": 85.0822451589404,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.8
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 224.91,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 8.95000000000002,
+          "speed_at_contact": 224.91,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 0,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "peak_speed": 505.252041158022,
+          "policy": "sustain",
+          "reached": true,
+          "seconds": 4.59999999999999,
+          "speed_at_contact": 505.252041158022,
+          "spent_at": -1.0,
+          "stamina_at_contact": 60.1043117056704,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 4.59999999999999
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "peak_speed": 505.252041158022,
+          "policy": "early_coast",
+          "reached": true,
+          "seconds": 6.26666666666665,
+          "speed_at_contact": 221.047768006634,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 2.51666666666666
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.62061684912277,
+          "peak_speed": 505.252041158022,
+          "policy": "late",
+          "reached": true,
+          "seconds": 7.51666666666665,
+          "speed_at_contact": 505.252041158022,
+          "spent_at": -1.0,
+          "stamina_at_contact": 84.0995445203758,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 1.83333333333333
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 3.00000000000001,
+          "peak_speed": 221.047768006634,
+          "policy": "cruise",
+          "reached": true,
+          "seconds": 9.08333333333336,
+          "speed_at_contact": 221.047768006634,
+          "spent_at": -1.0,
+          "stamina_at_contact": 100.0,
+          "tier": 5,
+          "tired_at": -1.0,
+          "unseated": false,
+          "urged_seconds": 0.0
+        }
+      ],
+      "private_mib_sample_peak": 128.0
+    },
+    {
+      "id": "phys115-p117-horse07",
+      "report_sha256": "E88F251EE7D4262292F1D46AB53A918D8ADF16D0A2B715889DAEF2633B7F07B9",
+      "target_sha256": "725654A66CE2B40262806FA690367EED2FD595F5B4835C50C891D0E5C5DDC9B4",
+      "cases": [
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 85.9751237033074,
+              "pass": 1,
+              "player_speed": 424.633997206488,
+              "player_stamina": 54.1494428761973,
+              "time": 5.66666666666665
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 85.9751237033074,
+              "pass": 2,
+              "player_speed": 424.633997206488,
+              "player_stamina": 54.1494428761973,
+              "time": 5.66666666666665
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 85.9751237033074,
+              "pass": 3,
+              "player_speed": 424.633997206488,
+              "player_stamina": 54.1494428761973,
+              "time": 5.66666666666665
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.5650319002624,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 84.8962870651003,
+              "pass": 1,
+              "player_speed": 493.18911613139,
+              "player_stamina": 84.8962870651003,
+              "time": 7.64999999999998
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 84.8962870651003,
+              "pass": 2,
+              "player_speed": 493.18911613139,
+              "player_stamina": 84.8962870651003,
+              "time": 7.64999999999998
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 84.8962870651003,
+              "pass": 3,
+              "player_speed": 493.18911613139,
+              "player_stamina": 84.8962870651003,
+              "time": 7.64999999999998
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.56503190026243,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 82.1991954695825,
+              "pass": 1,
+              "player_speed": 488.199783850788,
+              "player_stamina": 92.0435797932225,
+              "time": 6.89999999999998
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 82.1991954695825,
+              "pass": 2,
+              "player_speed": 488.199783850788,
+              "player_stamina": 92.0435797932225,
+              "time": 6.89999999999998
+            },
+            {
+              "opponent_speed": 493.18911613139,
+              "opponent_stamina": 82.1991954695825,
+              "pass": 3,
+              "player_speed": 488.199783850788,
+              "player_stamina": 92.0435797932225,
+              "time": 6.89999999999998
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 84.4542704289085,
+              "pass": 1,
+              "player_speed": 399.317794170275,
+              "player_stamina": 49.939898353641,
+              "time": 5.84999999999998
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 84.4542704289085,
+              "pass": 2,
+              "player_speed": 399.317794170275,
+              "player_stamina": 49.939898353641,
+              "time": 5.84999999999998
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 84.4542704289085,
+              "pass": 3,
+              "player_speed": 399.317794170275,
+              "player_stamina": 49.939898353641,
+              "time": 5.84999999999998
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 83.7411635678492,
+              "pass": 1,
+              "player_speed": 479.41186054115,
+              "player_stamina": 83.7411635678492,
+              "time": 7.81666666666664
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 83.7411635678492,
+              "pass": 2,
+              "player_speed": 479.41186054115,
+              "player_stamina": 83.7411635678492,
+              "time": 7.81666666666664
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 83.7411635678492,
+              "pass": 3,
+              "player_speed": 479.41186054115,
+              "player_stamina": 83.7411635678492,
+              "time": 7.81666666666664
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_bay",
+          "max_speed_step": 5.20983702957653,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 80.6034933791885,
+              "pass": 1,
+              "player_speed": 478.694733117856,
+              "player_stamina": 91.3000962950772,
+              "time": 7.13333333333331
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 80.6034933791885,
+              "pass": 2,
+              "player_speed": 478.694733117856,
+              "player_stamina": 91.3000962950772,
+              "time": 7.13333333333331
+            },
+            {
+              "opponent_speed": 479.41186054115,
+              "opponent_stamina": 80.6034933791885,
+              "pass": 3,
+              "player_speed": 478.694733117856,
+              "player_stamina": 91.3000962950772,
+              "time": 7.13333333333331
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 78.8368273051944,
+              "pass": 1,
+              "player_speed": 417.414711508823,
+              "player_stamina": 32.2778473766231,
+              "time": 5.33333333333332
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 76.0856148548697,
+              "pass": 2,
+              "player_speed": 294.642294424492,
+              "player_stamina": 0.724669544380933,
+              "time": 5.88333333333332
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 74.8158244931813,
+              "pass": 3,
+              "player_speed": 291.822628144789,
+              "player_stamina": 0.0,
+              "time": 6.48333333333332
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 78.4135638512983,
+              "pass": 1,
+              "player_speed": 583.645256289578,
+              "player_stamina": 78.4135638512983,
+              "time": 6.79999999999998
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 78.4135638512983,
+              "pass": 2,
+              "player_speed": 583.645256289578,
+              "player_stamina": 78.4135638512983,
+              "time": 6.79999999999998
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 78.4135638512983,
+              "pass": 3,
+              "player_speed": 583.645256289578,
+              "player_stamina": 78.4135638512983,
+              "time": 6.79999999999998
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.98476150299655,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 74.8158244931813,
+              "pass": 1,
+              "player_speed": 474.93645223157,
+              "player_stamina": 88.783518471753,
+              "time": 6.23333333333332
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 74.8158244931813,
+              "pass": 2,
+              "player_speed": 474.93645223157,
+              "player_stamina": 88.783518471753,
+              "time": 6.23333333333332
+            },
+            {
+              "opponent_speed": 583.645256289578,
+              "opponent_stamina": 74.8158244931813,
+              "pass": 3,
+              "player_speed": 474.93645223157,
+              "player_stamina": 88.783518471753,
+              "time": 6.23333333333332
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 72.4975614283373,
+              "pass": 1,
+              "player_speed": 335.249454130731,
+              "player_stamina": 14.492418259011,
+              "time": 5.69999999999999
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 68.9972510646712,
+              "pass": 2,
+              "player_speed": 280.959097417988,
+              "player_stamina": 0.0,
+              "time": 6.79999999999998
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 69.2472732335045,
+              "pass": 3,
+              "player_speed": 280.959097417988,
+              "player_stamina": 0.0,
+              "time": 6.68333333333331
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 73.7476722725038,
+              "pass": 1,
+              "player_speed": 561.918194835976,
+              "player_stamina": 73.7476722725038,
+              "time": 6.99999999999998
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 73.7476722725038,
+              "pass": 2,
+              "player_speed": 561.918194835976,
+              "player_stamina": 73.7476722725038,
+              "time": 6.99999999999998
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 73.7476722725038,
+              "pass": 3,
+              "player_speed": 561.918194835976,
+              "player_stamina": 73.7476722725038,
+              "time": 6.99999999999998
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_courser",
+          "max_speed_step": 4.62,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 69.2472732335045,
+              "pass": 1,
+              "player_speed": 461.77421024074,
+              "player_stamina": 86.2487807141687,
+              "time": 6.54999999999998
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 69.2472732335045,
+              "pass": 2,
+              "player_speed": 461.77421024074,
+              "player_stamina": 86.2487807141687,
+              "time": 6.54999999999998
+            },
+            {
+              "opponent_speed": 561.918194835976,
+              "opponent_stamina": 69.2472732335045,
+              "pass": 3,
+              "player_speed": 461.77421024074,
+              "player_stamina": 86.2487807141687,
+              "time": 6.54999999999998
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 86.1872640360559,
+              "pass": 1,
+              "player_speed": 444.014661391379,
+              "player_stamina": 54.5560986786235,
+              "time": 5.48333333333332
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 86.1872640360559,
+              "pass": 2,
+              "player_speed": 444.014661391379,
+              "player_stamina": 54.5560986786235,
+              "time": 5.48333333333332
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 86.1872640360559,
+              "pass": 3,
+              "player_speed": 444.014661391379,
+              "player_stamina": 54.5560986786235,
+              "time": 5.48333333333332
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221511,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 85.0822451589404,
+              "pass": 1,
+              "player_speed": 514.08,
+              "player_stamina": 85.0822451589404,
+              "time": 7.39999999999998
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 85.0822451589404,
+              "pass": 2,
+              "player_speed": 514.08,
+              "player_stamina": 85.0822451589404,
+              "time": 7.39999999999998
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 85.0822451589404,
+              "pass": 3,
+              "player_speed": 514.08,
+              "player_stamina": 85.0822451589404,
+              "time": 7.39999999999998
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.91721841221514,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 82.3196979661516,
+              "pass": 1,
+              "player_speed": 498.776533316418,
+              "player_stamina": 92.1267405005519,
+              "time": 6.61666666666665
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 82.3196979661516,
+              "pass": 2,
+              "player_speed": 498.776533316418,
+              "player_stamina": 92.1267405005519,
+              "time": 6.61666666666665
+            },
+            {
+              "opponent_speed": 514.08,
+              "opponent_stamina": 82.3196979661516,
+              "pass": 3,
+              "player_speed": 498.776533316418,
+              "player_stamina": 92.1267405005519,
+              "time": 6.61666666666665
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 0,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 85.111391687261,
+              "pass": 1,
+              "player_speed": 425.864603833578,
+              "player_stamina": 51.4313359895122,
+              "time": 5.59999999999999
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 85.111391687261,
+              "pass": 2,
+              "player_speed": 425.864603833578,
+              "player_stamina": 51.4313359895122,
+              "time": 5.59999999999999
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 85.111391687261,
+              "pass": 3,
+              "player_speed": 425.864603833578,
+              "player_stamina": 51.4313359895122,
+              "time": 5.59999999999999
+            }
+          ],
+          "policy": "sustain",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.62061684912277,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 84.0995445203758,
+              "pass": 1,
+              "player_speed": 505.252041158022,
+              "player_stamina": 84.0995445203758,
+              "time": 7.51666666666665
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 84.0995445203758,
+              "pass": 2,
+              "player_speed": 505.252041158022,
+              "player_stamina": 84.0995445203758,
+              "time": 7.51666666666665
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 84.0995445203758,
+              "pass": 3,
+              "player_speed": 505.252041158022,
+              "player_stamina": 84.0995445203758,
+              "time": 7.51666666666665
+            }
+          ],
+          "policy": "late",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        },
+        {
+          "horse": "horse_steady",
+          "max_speed_step": 5.6206168491228,
+          "opponent_policy": "late",
+          "passes": [
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 81.2085526149896,
+              "pass": 1,
+              "player_speed": 489.96892475751,
+              "player_stamina": 91.61612347438,
+              "time": 6.79999999999998
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 81.2085526149896,
+              "pass": 2,
+              "player_speed": 489.96892475751,
+              "player_stamina": 91.61612347438,
+              "time": 6.79999999999998
+            },
+            {
+              "opponent_speed": 505.252041158022,
+              "opponent_stamina": 81.2085526149896,
+              "pass": 3,
+              "player_speed": 489.96892475751,
+              "player_stamina": 91.61612347438,
+              "time": 6.79999999999998
+            }
+          ],
+          "policy": "pulse",
+          "reached": true,
+          "tier": 5,
+          "unseated": false
+        }
+      ],
+      "private_mib_sample_peak": 122.3
+    }
+  ]
+}

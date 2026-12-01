@@ -3757,9 +3757,10 @@
       "speed": 1.0,
       "stability": 1.02,
       "horse_color": "a87950",
-      "horse_quality": 0
+      "horse_quality": 0,
+      "endurance": 1.0
     },
-    "description": "折中配置：保留正常步态起伏，速度和稳定性均非最优。",
+    "description": "均衡的入门坐骑，适合练习起步与分段催马。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3779,9 +3780,10 @@
       "speed": 1.06,
       "stability": 0.91,
       "horse_color": "b7b2a3",
-      "horse_quality": 1
+      "horse_quality": 1,
+      "endurance": 1.06
     },
-    "description": "折中配置：保留正常步态起伏，速度和稳定性均非最优。",
+    "description": "轻快而耐跑，骑乘稳定性较低；重甲会加重它的负担。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3801,9 +3803,10 @@
       "speed": 0.9,
       "stability": 1.15,
       "horse_color": "a75c3b",
-      "horse_quality": 1
+      "horse_quality": 1,
+      "endurance": 1.18
     },
-    "description": "偏稳定：节奏更容易掌握，但速度低于疾驰配置。",
+    "description": "耐力充足、步态稳定，冲刺速度较低。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3823,9 +3826,10 @@
       "speed": 1.1,
       "stability": 0.93,
       "horse_color": "b4aaa0",
-      "horse_quality": 2
+      "horse_quality": 2,
+      "endurance": 1.12
     },
-    "description": "折中配置：保留正常步态起伏，速度和稳定性均非最优。",
+    "description": "适合持续奔行的轻快坐骑，稳定性仍逊于重型战骑。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3845,9 +3849,10 @@
       "speed": 0.97,
       "stability": 1.19,
       "horse_color": "846b56",
-      "horse_quality": 3
+      "horse_quality": 3,
+      "endurance": 1.14
     },
-    "description": "偏稳定：节奏更容易掌握，但速度低于疾驰配置。",
+    "description": "适合负重与持久冲锋，速度较低。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3867,9 +3872,10 @@
       "speed": 1.18,
       "stability": 0.94,
       "horse_color": "66564c",
-      "horse_quality": 4
+      "horse_quality": 4,
+      "endurance": 0.97
     },
-    "description": "偏速度：冲锋更快，起伏明显，需要跟随步态修正枪线。",
+    "description": "擅长高速冲锋，需要留意耐力和持枪稳定。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3889,9 +3895,10 @@
       "speed": 1.08,
       "stability": 1.12,
       "horse_color": "d1c7af",
-      "horse_quality": 5
+      "horse_quality": 5,
+      "endurance": 1.05
     },
-    "description": "折中配置：保留正常步态起伏，速度和稳定性均非最优。",
+    "description": "速度、稳定与续航均衡，单项表现不及专长坐骑。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3911,9 +3918,10 @@
       "speed": 0.94,
       "stability": 1.1,
       "horse_color": "745339",
-      "horse_quality": 1
+      "horse_quality": 1,
+      "endurance": 1.07
     },
-    "description": "折中配置：保留正常步态起伏，速度和稳定性均非最优。",
+    "description": "步态稳健、耐力适中，适合练习，速度较低。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3933,9 +3941,10 @@
       "speed": 1.24,
       "stability": 0.88,
       "horse_color": "453b35",
-      "horse_quality": 5
+      "horse_quality": 5,
+      "endurance": 0.88
     },
-    "description": "偏速度：冲锋更快，起伏明显，需要跟随步态修正枪线。",
+    "description": "速度最快，耐力与稳定性较低；重甲下更需安排催马时机。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",
@@ -3955,9 +3964,10 @@
       "speed": 1.02,
       "stability": 1.26,
       "horse_color": "c4bba5",
-      "horse_quality": 5
+      "horse_quality": 5,
+      "endurance": 0.94
     },
-    "description": "偏稳定：节奏更容易掌握，但速度低于疾驰配置。",
+    "description": "步态最稳定且善于负重，速度和耐力均非最优。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
     "historical_note": "不是十个真实中世纪马种；颜色、训练定位与速度／稳定参数为游戏配置。高价不能消除速度与稳定性的取舍。",
     "historical_window": "跨时期骑乘配置；按声望解锁",

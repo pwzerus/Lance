@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9_]+\.gd$')][string]$Script,
     [ValidateSet('source','bundle')][string]$Target='source',
     [string]$Bundle='',
-    [ValidateSet('gpu','normal','small')][string]$Budget='gpu',
+    [ValidateSet('gpu','normal','small','geometry')][string]$Budget='gpu',
     [switch]$FolderOutput,
     [switch]$ReportOnly,
     [string]$Extra='',
@@ -59,6 +59,7 @@ $folderArgument=if(!$ReportOnly -and ($Budget -eq 'gpu' -or $FolderOutput -or $S
 $parameters=@{Executable=$exe;Arguments="$headless $mount --audio-driver Dummy --script `"$driver`" --log-file `"$run/engine.log`" -- --test-profile $folderArgument --report=$run/report.json $Extra";TimeoutSeconds=$TimeoutSeconds;MemoryLog="$run/memory.log"}
 if($Budget -eq 'gpu'){$parameters.IsolatedDesktop=$true}
 elseif($Budget -eq 'small'){$parameters.HeadlessDiagnostics=$true}
+elseif($Budget -eq 'geometry'){$parameters.GeometryDiagnostics=$true}
 & "$repo/Start-MemoryBound.ps1" @parameters | Out-Null
 $exitCode=$LASTEXITCODE
 $memory=Get-Content -LiteralPath "$run/memory.log" -Raw

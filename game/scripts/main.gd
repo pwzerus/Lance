@@ -1163,7 +1163,14 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 	period.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	period.tooltip_text=period.text
 	UI.label(card,"已装备" if equipped else ("已收藏" if owned else ("%d 银币 · 声望 %d" % [item.price,Catalogue.required_renown(item)])),Vector2(14,94),15,UI.GOLD,218)
-	if item.slot=="shield":
+	if item.slot=="horse":
+		period.visible=false
+		UI.label(card,"特性",Vector2(14,48),13,UI.GOLD)
+		var traits=[float(item.stats.get("speed",1)),float(item.stats.get("stability",1)),float(item.stats.get("endurance",1))]
+		var limits=[Vector2(.90,1.24),Vector2(.88,1.26),Vector2(.88,1.18)]
+		for i in range(3):
+			_small_meter(card,["速度","稳定","耐力"][i],Vector2(65,49+i*13),.12+.88*inverse_lerp(limits[i].x,limits[i].y,traits[i]),130)
+	elif item.slot=="shield":
 		period.visible = false
 		var tag = "轻盾" if str(item.stats.get("shield_class","light"))=="light" else "重盾"
 		UI.label(card,tag,Vector2(14,48),13,UI.GOLD)
@@ -1273,6 +1280,7 @@ func _update_item_panel() -> void:
 			"durability": detail += "耐久  %d   " % value
 			"speed": detail += "速度  ×%.2f   " % value
 			"stability": detail += "鞍上稳定  ×%.2f   " % value
+			"endurance": detail += "耐力修正  ×%.2f   " % value
 			"lance_handling": detail += "调枪速度  ×%.2f   " % value
 			"shield_capacity": detail += "盾耐久  %d   " % value
 			"shield_handling": detail += "换盾速度  ×%.2f   " % float(item.stats.get("shield_speed",value))

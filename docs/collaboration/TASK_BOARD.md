@@ -16,6 +16,10 @@ PHYS-117补充认领：game/scripts/main.gd与game/scripts/ui/equipment_comparis
 
 诊断工具补充认领：game/tests/test_solver_pair115.gd。ground10零速度也出现大位移，初步指向诊断副本共享PackedArray污染源样本；先直接复现隔离错误，再修工具，不将其误判为游戏摩擦错误。
 
+持盾复验补充认领：game/tests/test_guard115.gd，仅增加显式旧求解器对照和几何诊断字段，不改原角度/连续性门槛。用于区分原有远侧低挡偏转与肘部候选回归。
+
+坐骑画面验证补充：game/tests/test_horse_ui117.gd，在隔离QA档打开实际军械库、遍历十马并记录卡片/详情，不修改正式收藏，不宣称真实鼠标操作。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

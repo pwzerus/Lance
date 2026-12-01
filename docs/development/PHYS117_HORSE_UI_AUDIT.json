@@ -1,0 +1,444 @@
+{
+  "scope": "Actual isolated GPU Main and engine selection signal; no OS input or human usability claim.",
+  "report": {
+    "failures": [],
+    "passed": true,
+    "rows": [
+      {
+        "card_ready": true,
+        "id": "horse_bay",
+        "selected": "horse_bay",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "◆ 褐色骑乘马",
+          "已装备",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_grey",
+        "selected": "horse_grey",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "灰色轻骑马",
+          "340 银币 · 声望 0",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_chestnut",
+        "selected": "horse_chestnut",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "栗色稳乘马",
+          "420 银币 · 声望 0",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_e1",
+        "selected": "horse_e1",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "敏捷行军马",
+          "630 银币 · 声望 6",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_e2",
+        "selected": "horse_e2",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "沉稳战骑",
+          "840 银币 · 声望 16",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_e3",
+        "selected": "horse_e3",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "疾驰战骑",
+          "1050 银币 · 声望 30",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_e4",
+        "selected": "horse_e4",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "宫廷均衡战骑",
+          "1260 银币 · 声望 52",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_cob",
+        "selected": "horse_cob",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "健壮练习马",
+          "220 银币 · 声望 0",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_courser",
+        "selected": "horse_courser",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "迅捷冲锋马",
+          "1430 银币 · 声望 52",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      },
+      {
+        "card_ready": true,
+        "id": "horse_steady",
+        "selected": "horse_steady",
+        "size": "(1440, 810)",
+        "visible_labels": [
+          "老练稳乘战骑",
+          "1430 银币 · 声望 52",
+          "特性",
+          "速度",
+          "稳定",
+          "耐力"
+        ]
+      }
+    ],
+    "scope": "Actual isolated GPU Main armoury and engine selection signals; not OS input, save migration or human usability acceptance."
+  },
+  "receipt": {
+    "exit_code": 0,
+    "guardian_exit_zero": true,
+    "isolated_desktop_closed": true,
+    "cache_warning_count": 1,
+    "unexpected_engine_error": false,
+    "reports": [
+      {
+        "passed": true,
+        "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ui42/report.json",
+        "complete": null
+      }
+    ]
+  },
+  "source": {
+    "target": "source",
+    "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+    "source_revision": "4f6e12ea207d54738367826c65e6ce74f40638ff",
+    "pck_sha256": null,
+    "budget": "gpu",
+    "extra": "",
+    "external_driver_chain": [
+      {
+        "path": "E:\\GALUMU\\game\\tests\\test_horse_ui117.gd",
+        "sha256": "E4329B6F6D60551E459F2ED5CF051F2C648944B4816D30EF9FB5FE3C7063249E"
+      }
+    ],
+    "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+    "external_inputs": [],
+    "source_fingerprints": [
+      {
+        "path": "game\\data\\caparisons_v066.json",
+        "sha256": "28BEBEFCA0DBD8C4303C39C21336DAEBBE220A0973B6852036954D2EA4211ED5"
+      },
+      {
+        "path": "game\\data\\crests_v093.json",
+        "sha256": "2FFEFC6465FFFF5A5D0AF35D85AFB3F25A1976FA9F6C449315D5EDA3945DF06D"
+      },
+      {
+        "path": "game\\data\\equipment_art_v051.json",
+        "sha256": "79067F8F786B2B6C4D705F7100B316D66C8CC0190CC52F477B65DA0C3D5D9D97"
+      },
+      {
+        "path": "game\\data\\equipment_expansion.json",
+        "sha256": "8E8535A64AE905C5E2BBC7D63E7A4B9D0DD421751C95BF498EEEECDD0B2D2D23"
+      },
+      {
+        "path": "game\\data\\equipment_fit_v052.json",
+        "sha256": "D50A5A923FACB9159D7822B011FF6C3D4EFECF2020D1F93104C6A9984ACEB352"
+      },
+      {
+        "path": "game\\data\\equipment_weights_v066.json",
+        "sha256": "893C28D737D2D1814B5D033A93B6EE25BAA92B3798D90B853CF7CACD30F7BDF3"
+      },
+      {
+        "path": "game\\data\\equipment.json",
+        "sha256": "44B0184E734937EC20DB60501D5045953229ADA8FCB3F1BB7913880694BF21F2"
+      },
+      {
+        "path": "game\\data\\head_contacts_v115.json",
+        "sha256": "3319B113150FCE63F8F63DB37A0B9D35D63330E022781D80D66C21ED1EDBC9C0"
+      },
+      {
+        "path": "game\\data\\helmet_vision_v090.json",
+        "sha256": "97A3C17EBD44F3F88D2BE97C5715322311FBD7BAAC5E297662539157A8A3D47D"
+      },
+      {
+        "path": "game\\data\\history_v051_de_it.json",
+        "sha256": "4385AFF6A0825BF5E0118D954BB40A845B24B37232CBAB5A64A2785B1203BA40"
+      },
+      {
+        "path": "game\\data\\history_v051_en_fr.json",
+        "sha256": "1C9C22199B4AD2473599CCB33FD44CF179A977219FAAB97AEF20B98B8CB37BEC"
+      },
+      {
+        "path": "game\\scripts\\battle.gd",
+        "sha256": "DE3CD9A050CF888D73FBAD48D81266B8A5C8E54760FFD38D8E5BA7F07895FD46"
+      },
+      {
+        "path": "game\\scripts\\core\\audio_mix.gd",
+        "sha256": "61A97E829FCADCCAD7AA64AE7C9E42E5F4B065B623B0B35CC9166DB3009B44AD"
+      },
+      {
+        "path": "game\\scripts\\core\\campaign.gd",
+        "sha256": "F0CD5DA90AE3F2CDE968E533FBB5BA46956CC19ADECB00E7764A9D05F867014E"
+      },
+      {
+        "path": "game\\scripts\\core\\catalogue.gd",
+        "sha256": "0C6413CA45DF0C20441E54A32EA60B5690FBABC300D5000A3D5D32B003F169D2"
+      },
+      {
+        "path": "game\\scripts\\core\\character_appearance.gd",
+        "sha256": "7C56A07F239DCFA01B64440EA482C7FB7D50EACC7B3F0C6E4335048FDDAE1506"
+      },
+      {
+        "path": "game\\scripts\\core\\contact_feedback.gd",
+        "sha256": "5B5483C13374AEE6562A43EFB32D6FB9167F47DB480E17757984EA103DED0060"
+      },
+      {
+        "path": "game\\scripts\\core\\desktop_input_audit.gd",
+        "sha256": "B6D2F81CAAD4FA5093F7076E2249AF81449AC4EA1ED6E1A4AF20F5A5D54D8C97"
+      },
+      {
+        "path": "game\\scripts\\core\\frame_trace099.gd",
+        "sha256": "FBB00DCF845D49762DEF702328381EF784042CF1F2F03451D18C1DFB71AC7D0C"
+      },
+      {
+        "path": "game\\scripts\\core\\game_state.gd",
+        "sha256": "EB3B4C327C362F5ECAC832C7EAD67D78CFA0E82A3703D3E2A50EAA62D6268D17"
+      },
+      {
+        "path": "game\\scripts\\core\\horse_condition.gd",
+        "sha256": "FB85DB5CDD9848F680FBD34512441870701FB7FB324C8937918C4D9875E90685"
+      },
+      {
+        "path": "game\\scripts\\core\\horse_surface.gd",
+        "sha256": "31FFF02BB3E0D7126E8457954C3C60EDA07CF9E00A6E84944F26AFA9C789D89B"
+      },
+      {
+        "path": "game\\scripts\\core\\joust_match.gd",
+        "sha256": "3021767A30A8006E79FC77DD5230E71CB8501B047B06BC78D3B2BB532733FAD5"
+      },
+      {
+        "path": "game\\scripts\\core\\mounted_body115.gd",
+        "sha256": "14919A38925262E693C6B1AC47E5658AAF134F5895D7E1B152C792457FE60089"
+      },
+      {
+        "path": "game\\scripts\\core\\opponent_ai.gd",
+        "sha256": "024C3490F04ADB59F1D1BB27989ADB5F93D8926BA81D72DA724DE6765545C8BB"
+      },
+      {
+        "path": "game\\scripts\\core\\practice_guide.gd",
+        "sha256": "091F67668820D91352FC325B2E7D6631862ECED2EC406D559EEABD6D85ACEA41"
+      },
+      {
+        "path": "game\\scripts\\core\\rider_condition.gd",
+        "sha256": "01ADCF63671718C120E159EE64B71B898F9814F778503166C45707D8A8698590"
+      },
+      {
+        "path": "game\\scripts\\core\\rider_rig115.gd",
+        "sha256": "E3906C9579B98C3CCD081CFC1C23439D18E236F3D53ECB2A0C0E93B2992DFEE0"
+      },
+      {
+        "path": "game\\scripts\\core\\shield_geometry.gd",
+        "sha256": "FE1D2BF018CD6A1814F29DFE799B34D48B327F38D1E312CFB280CEB7F530000C"
+      },
+      {
+        "path": "game\\scripts\\core\\window_activity.gd",
+        "sha256": "C0956423C43DE7971DF8D1094AFCE6D9153339D6FE0CBA5B6E2189F6ADB6F4CC"
+      },
+      {
+        "path": "game\\scripts\\main.gd",
+        "sha256": "7EDE038759F60633D7A5176F0A59A41EF909114FD1A890C6B4FC3A6F7C57256C"
+      },
+      {
+        "path": "game\\scripts\\ui\\build_queue.gd",
+        "sha256": "BF0EA99F28446C8FF445D4F190A29346DC61D812EACF72303C0B0AB9F3424920"
+      },
+      {
+        "path": "game\\scripts\\ui\\combat_report.gd",
+        "sha256": "E95018518804BECD7B3D2B8D388B5F90C038A6FFD586AE574D95847CD6012C74"
+      },
+      {
+        "path": "game\\scripts\\ui\\combat_status098.gd",
+        "sha256": "1854A4C25F71F52AA57E66C9AB2ACBB96C3F973AF101F5843E74599D60169639"
+      },
+      {
+        "path": "game\\scripts\\ui\\equipment_comparison.gd",
+        "sha256": "15322A68EEF4670D80B5BE3B2DDC074D835F2DD8B48AAEF11174441D35D52486"
+      },
+      {
+        "path": "game\\scripts\\ui\\equipment_icon.gd",
+        "sha256": "3BDA9827232C8C31147B70467A41465075CD27C4B5FC2451A6426754C4C8C341"
+      },
+      {
+        "path": "game\\scripts\\ui\\help_pages.gd",
+        "sha256": "BB69C0DAAA479FE7E47C57B3676B3C3915A3E5EF45B7B104FAE565D693A43D13"
+      },
+      {
+        "path": "game\\scripts\\ui\\home_camp.gd",
+        "sha256": "3BA8A0B9A1525F7C4D5CD0EF7A77600498941AFAE060BDE5E28777B58523B86D"
+      },
+      {
+        "path": "game\\scripts\\ui\\result_prewarm099.gd",
+        "sha256": "B61CBB6E90173999C7909B03730F30F56470C842F72E9ABDFA731DCCC1C7EEBA"
+      },
+      {
+        "path": "game\\scripts\\ui\\ui_factory.gd",
+        "sha256": "0B9D796B0E5A8A0D5609C8EB6FAF18EC356152BA81684FE9802505A35F48A585"
+      },
+      {
+        "path": "game\\scripts\\visual\\character_face.gd",
+        "sha256": "BFED6560CF309146FDAE2ACA9E346A4C71E8AA662ED9AC8D3F1A6D422C14E564"
+      },
+      {
+        "path": "game\\scripts\\visual\\combat_cues.gd",
+        "sha256": "10AB50831FBFB524BAF1AA2ACCD89B5EBEDFED1CD9A0B721A46B82E220B415EC"
+      },
+      {
+        "path": "game\\scripts\\visual\\equipment_art.gd",
+        "sha256": "9D2641F9BB4C26C7D6D8857DB436BA5C740883429ECE5B203B850219FB63D032"
+      },
+      {
+        "path": "game\\scripts\\visual\\exchange_director.gd",
+        "sha256": "7E8D280CF23E0544E4693767D5ED1186C4CFD0F2591CBD49280B2E8EA5F0F4EF"
+      },
+      {
+        "path": "game\\scripts\\visual\\fallen_rider.gd",
+        "sha256": "5A5567109E2469F0240AF5CD850ABB2434F2DA67E72BB3770C17AAEBED987EDF"
+      },
+      {
+        "path": "game\\scripts\\visual\\head_fit.gd",
+        "sha256": "454BAC0B2C30E7CE1CC24E4DC5B13D3BA67C199329AFEDA5C6F5E0F9C0CA7B79"
+      },
+      {
+        "path": "game\\scripts\\visual\\helmet_view.gd",
+        "sha256": "11FDDAB01145076842A15877EBFB0BAE4BA7E07A00A6AD1B9E5754FBEFB909CD"
+      },
+      {
+        "path": "game\\scripts\\visual\\heraldry.gd",
+        "sha256": "1E82693E80E9639D36AFAE7B41811C71D038F7487F752E6E3ADC2EEA0C7EF735"
+      },
+      {
+        "path": "game\\scripts\\visual\\hit_zone_overlay.gd",
+        "sha256": "FEE4C190B0222030C235FEC827BB6FBE0E0D516476E581B489B93401378D65DA"
+      },
+      {
+        "path": "game\\scripts\\visual\\horse_art.gd",
+        "sha256": "7A49B62714AE821733A8569592DD093CA6592CB90BC082D4C44FACE8C0B09B48"
+      },
+      {
+        "path": "game\\scripts\\visual\\horse_gait.gd",
+        "sha256": "10372943289492D97585F5573C61A74FDF4EE2240DDFC4CFCAFEF031DAEC1C16"
+      },
+      {
+        "path": "game\\scripts\\visual\\horse_skin.gd",
+        "sha256": "48A2EF771834D086881D88FA547C568FDCB95F5AE728F543C29A3AECD3B4C743"
+      },
+      {
+        "path": "game\\scripts\\visual\\impact_fx.gd",
+        "sha256": "EB1A8D0D5D4AB004CD57CC07D1F65C53951A556E283468C5CF8B97CE6F4B5220"
+      },
+      {
+        "path": "game\\scripts\\visual\\lance_art.gd",
+        "sha256": "33A89471236590F96A85B615BD15C32775761F239E03AC9F744C0E05FE6553E0"
+      },
+      {
+        "path": "game\\scripts\\visual\\lance_shard.gd",
+        "sha256": "C642690FC35127E443918E1FF61F9C355473D7177A3357B592D08D9EAAAF4BA1"
+      },
+      {
+        "path": "game\\scripts\\visual\\rider_arm_art.gd",
+        "sha256": "66DCAB34F819471B6DA1EAF431B8D7368D28CB4E56AF71404D71B346B04D3852"
+      },
+      {
+        "path": "game\\scripts\\visual\\rider_body114.gd",
+        "sha256": "130D586C6FDC1AB7564BB0EE79C9A90FE06C9A58CAF4890C26867B9C7C0A107D"
+      },
+      {
+        "path": "game\\scripts\\visual\\rider_view.gd",
+        "sha256": "1C93F68EE211F684C2B454447034849522AAFDD3BC952A247ED184277CB0A7CC"
+      },
+      {
+        "path": "game\\scripts\\visual\\shield_arms098.gd",
+        "sha256": "94311B70FB2394DF81A4B420BF9F90C6C629AC75A80E7A01285203E146FDEB6B"
+      },
+      {
+        "path": "game\\scripts\\visual\\shield_art.gd",
+        "sha256": "D37A982BAB6E3CFD1ED0C9420CC68DA328DCC3AEBBAE47AE97D8F25EE2544DC6"
+      },
+      {
+        "path": "game\\scripts\\visual\\sound_bank.gd",
+        "sha256": "51F4EBB38F11F176E4CEE1053172C2936C0228D1F81CAE12DEF9D15EE782D4A0"
+      }
+    ],
+    "project_settings_sha256": "F3985069892AB3F6C6E41B226A2A30C00052CC86F60C637FF29006E272720B4B"
+  },
+  "visually_reviewed": [
+    "horse_bay.png",
+    "horse_courser.png"
+  ],
+  "review": "1440x810: labels, meters, descriptions and comparison visible; scroll clipping contained within card panel; no new battle HUD figures.",
+  "images": {
+    "horse_bay.png": "4e69878c31ccf256461a71806e023eb6faf1d9db2cf14a9871d89bc4fcdadbb9",
+    "horse_chestnut.png": "20267b43e37e3f1a5429fdd4d4672b1e0c4eaa3a4fd3ff303a73e8ddb67b48c7",
+    "horse_cob.png": "34a27a639dcbaf4b6ccf3272b04ce76d9a0366516ee939b8d93e417771858439",
+    "horse_courser.png": "fa9b25fe9cd6f95cad5ae2d39442b009e3cfeefbe4a82dbe9e4d568718bbf7ac",
+    "horse_e1.png": "098b5f85ab3d2fc4c64196bd619f0c604a67de824c118716dca8789ac57f0b7d",
+    "horse_e2.png": "afa28ecb093034a21bea80faac7c669f4dddfb52a0d0e468194913cde9ca4832",
+    "horse_e3.png": "26f467bba9086e202ac8332ce1d85c7d904dc8af11542c5face156898866bd2b",
+    "horse_e4.png": "a96e97343846a4f3ef4453d930612329814d89a7ce329701ea5c8261906a8cd8",
+    "horse_grey.png": "8d74daf006bebb2fe83b9bca8157c65295af8025e8efa2c9801b6c79723f466f",
+    "horse_steady.png": "da69708dcb27dc46961aa990ee42a5a2692ec07b70ffbcd90ffc6e111478c481"
+  }
+}

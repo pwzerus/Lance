@@ -57,7 +57,7 @@ static func summarize(items: Array, equipped: Dictionary, item: Dictionary) -> D
 		match slot:
 			"armor": rows.append("腿甲花纹仅作装饰，不增加防护。")
 			"helmet": rows.append("有效头部重击仍可能结束实战。")
-			"horse": rows.append("速度与稳定性有取舍，配装越重越易累。")
+			"horse": rows.append("速度、稳定与耐力各有取舍；负重也会影响续航。")
 			"lance": rows.append("大幅调枪会耗臂力，稳住后再接触。")
 			"shield": rows.append("盾心吃力重，盾缘容易把枪滑开。")
 			"caparison": rows.append("装饰也有重量，会计入坐骑负担。")

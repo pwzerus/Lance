@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-01T20:38:02.458194+00:00",
+  "scope": "Read-only hashes; no save content copied or changed. Compared with prior protected baseline.",
+  "files": [
+    {
+      "name": "profile_v1.backup.json",
+      "bytes": 1254,
+      "unchanged": true
+    },
+    {
+      "name": "profile_v1.json",
+      "bytes": 1254,
+      "unchanged": true
+    }
+  ]
+}

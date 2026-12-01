@@ -221,5 +221,36 @@
       ],
       "report_sha256": "8889bf7b53f51bece23ee4ce1940f12bf317a72c2e5491805a80c9284f0c2847"
     }
-  ]
+  ],
+  "package_lifecycle_check": {
+    "run": "phys115-p117-packagesoak387",
+    "version": "0.5.0-c6",
+    "passed": true,
+    "wall_seconds": 401.108,
+    "matches": 10,
+    "stable_home_nodes": [
+      42,
+      42,
+      42
+    ],
+    "private_mib_sample_peak": 709.0,
+    "scope": "Real-time source or packaged Main, actual GPU, audio mixing muted at Master, three 75-second hidden intervals including pending armoury jobs and charge. Engine window-mode and menu calls on isolated desktop, no OS user input. Private memory/exit authority is external guard log.",
+    "receipt": {
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "cache_warning_count": 1,
+      "unexpected_engine_error": false,
+      "reports": [
+        {
+          "complete": null,
+          "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagesoak387/results/report.json",
+          "passed": true
+        }
+      ]
+    },
+    "report_sha256": "36365dbf04c54b645da4e03f5d480d54bea8811d4e5d6d76c3bd5707f4a6b658",
+    "memory_log_sha256": "f2a64ec62c9f45b1b56b130af7388382b55def46c96ea71caab597a93ebbd998",
+    "note": "Three 75-second hidden intervals completed. No sustained growth observed in reviewed guard trace; this bounded run does not prove every historical 40GB cause is removed."
+  }
 }

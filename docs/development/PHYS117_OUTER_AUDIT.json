@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-01T21:21:11.210182+00:00",
+  "raw_receipt_passed": false,
+  "raw_failure_preserved": true,
+  "classification": "Exactly one existing isolated GLES user-cache directory warning; no script error. Do not change raw receipt or claim zero warnings.",
+  "gameplay_passed": true,
+  "protected_exit_passed": true,
+  "games": 4,
+  "falls": 7,
+  "report_sha256": "b99cc2c2a4d065f2d6cb2530878e7240c5cc438519671a27cd576ee3e6502c02",
+  "raw_receipt_sha256": "e6650523d3c14916bbe25ccb7e9ba7d6d091e7c5fdae13d58c37d86d921f21fc",
+  "memory_sha256": "5182b31def7255fa7c21c41648a20cc7cee3e4488f20fe98d5ad80b295f8584a",
+  "scope": "Actual c6 outer launcher from Unicode/space relocation on isolated desktop, four window sizes. No OS input or human acceptance."
+}

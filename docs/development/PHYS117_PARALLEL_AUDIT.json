@@ -410,5 +410,127 @@
       "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
       "shared_body_captures": true
     }
-  }
+  },
+  "irregular_frames": [
+    {
+      "run": "phys115-p117-irregular380",
+      "passed": true,
+      "frame_deltas": [
+        0.0,
+        0.00833333333333333,
+        0.0166666666666667,
+        0.0416666666666667,
+        0.094,
+        0.3
+      ],
+      "rows": [
+        {
+          "cpu_us": [
+            1402217,
+            1250554,
+            895062
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 6.93889390390723e-18,
+          "zone": "head"
+        },
+        {
+          "cpu_us": [
+            5531679,
+            5423818,
+            4028813
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "body"
+        },
+        {
+          "cpu_us": [
+            5281226,
+            5614054,
+            4067452
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "shield"
+        }
+      ],
+      "report_sha256": "8e15a8abbfa2773fab8b43c22dd724f377006284dd72651c0a8deca86a8d2a05"
+    },
+    {
+      "run": "phys115-p117-sharedirregular381",
+      "passed": true,
+      "frame_deltas": [
+        0.0,
+        0.00833333333333333,
+        0.0166666666666667,
+        0.0416666666666667,
+        0.094,
+        0.3
+      ],
+      "rows": [
+        {
+          "cpu_us": [
+            311294,
+            314069,
+            199958
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "head"
+        },
+        {
+          "cpu_us": [
+            309957,
+            307809,
+            201830
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 3.46944695195361e-18,
+          "zone": "body"
+        },
+        {
+          "cpu_us": [
+            685430,
+            874817,
+            532462
+          ],
+          "cues_equal": true,
+          "hz": 60,
+          "pose_time_exact": true,
+          "serial_error": 0.0,
+          "silhouette_error": 0.0,
+          "vector_exact": true,
+          "worker_error": 0.0,
+          "zone": "shield"
+        }
+      ],
+      "report_sha256": "ae92fa1972e49d5401aaa29cf5f66db6e0235c5e059b13526a035486aa7374a8"
+    }
+  ]
 }

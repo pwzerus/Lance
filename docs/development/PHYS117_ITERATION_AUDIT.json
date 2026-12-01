@@ -17021,6 +17021,2196 @@
         "memory.log": "57fef53b6b93804d3bda7360d21c6c55f14e13e4e7ac7b80802797b8f121cce1"
       },
       "count": 4
+    },
+    {
+      "run": "phys115-p117-cinema298",
+      "passed": false,
+      "failures": [
+        "Expected fall count: left_head",
+        "Expected fall count: double_body",
+        "Paired camera fall has actual support loss with life remaining",
+        "Expected fall count: no_slow"
+      ],
+      "files": {
+        "report.json": "509d32858774010d28561b354e4ce4099003a3855d1ab2a35ba0e58bb27c17e8",
+        "receipt.json": "84ce8d9749f18e180a9a71a9fd63ca9732a3765044fc887558c8c9c73ba1582f",
+        "target.json": "f215abdb9d9a4a5ab13882348bcf382541fbdad22aeb0b4afeb82fab656e5c4d",
+        "engine.log": "98bd445d25c38fee3eb33e6900dcb1494d336b13b7e69a77872337483c429aa6",
+        "memory.log": "75810b563135559c3d278ae2f6284bdd6fd8946f9a23537b60bf8309468f0c4d"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema300",
+      "passed": false,
+      "failures": [
+        "Expected fall count: right_body",
+        "Expected fall count: double_body",
+        "Paired camera fall has actual support loss with life remaining"
+      ],
+      "files": {
+        "report.json": "664d5f91fc54068ac7b383141412dc0a737823dc455dd8cdd5765a4daa3fb5e1",
+        "receipt.json": "41a5f85a1fe86cb45b1288b153cb03ff4322fb0b174682d9bc5f14343fda0dd0",
+        "target.json": "f130fdbde525e27a76801bb54aef92ea1b2755338d3d569756a53e3e3fe61d3a",
+        "engine.log": "7d024407fead65dfb39a1bcceda697a70234048ab6e2c09914d3104a1d5eaccf",
+        "memory.log": "346139fad4e68ac7adebf82f481867d894d02b1f6a60473c1912962b1fd586e4"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema303",
+      "passed": false,
+      "failures": [
+        "Expected fall count: left_head",
+        "Pause exercised an actual airborne body",
+        "Expected fall count: double_head",
+        "Paired camera fall has actual support loss with life remaining"
+      ],
+      "files": {
+        "report.json": "13cdf68f16fcaf4f08b18212855471525317b20c9b550a1b07a3264a2a3a3595",
+        "receipt.json": "b289e8041d077f7cab3ec0997575525a9b1b89a98cd4c7b3e6ee076d0e406658",
+        "target.json": "bcbf023125e2e3daf6ba3149d7d0e85452eb5b1620b7d78ee69494501bb4c1a8",
+        "engine.log": "112286fe515bff1cd5abdc5fb6224726cf49f0a71e3c3bb3da1c2940d1dbceaf",
+        "memory.log": "d5a8b3da231068fb2a88b4b59b622c54bf1b68bf4d5617f89c935e42b8b36795"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema305",
+      "passed": false,
+      "failures": [
+        "Expected fall count: right_body",
+        "Expected fall count: double_body",
+        "Paired camera fall has actual support loss with life remaining"
+      ],
+      "files": {
+        "report.json": "0c9ec6830ed67cdc53a213fe6fb0fb9930990e0ec49d6336a970d799a9fecbb4",
+        "receipt.json": "24c015177359d8528833903df2aeebf147ceb0400d7728bf471c7c8432b58ad8",
+        "target.json": "14b0e4fd21d24e849d6f7521a1c407438ced87d81e6ee115d77c73ae9c425b96",
+        "engine.log": "6386e4bb27c18993526cc2de1f47c1f6b319d51c1cfa749ff67db71a74b8e425",
+        "memory.log": "0d043a2f0532750bcce8b6884452445cc6ebced1ad9af9e9f4b56b122440d055"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema306",
+      "passed": false,
+      "failures": [
+        "Expected fall count: double_body",
+        "Paired camera fall has actual support loss with life remaining"
+      ],
+      "files": {
+        "report.json": "38c458305d7ebb73660dbc3c309e7d2aeb40dde32e5b856382dc927abdd2e5f6",
+        "receipt.json": "48a112163b367920435552f5925374dfbee0ac7ee406cfc851eaaa13bad9f336",
+        "target.json": "6664dfcc19e6e02f5f9ebcbe4a7876364aec7b0cffdbc79a2959348ed30860c5",
+        "engine.log": "9296b40679f32fab15343a26063f5fc4a3c9f331e041baab7bd8eca545856067",
+        "memory.log": "e65853e20c610c238e2583016d0620e583f7dad27f1f24c8f23fa6a222a28bf1"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema307",
+      "passed": false,
+      "failures": [
+        "Expected fall count: left_head",
+        "Pause exercised an actual airborne body"
+      ],
+      "files": {
+        "report.json": "a75b31148e366ed80322e05d5aa858d444fc56d8847b742c7568fcf7a3ee38ed",
+        "receipt.json": "1d3447fdaaffef9217acf645780446acb75fc40777e1b8697a87daf9220a5607",
+        "target.json": "91d16dee12c392a20985461dacaa66f1fd2fc71b9778f1f0638d6281de604053",
+        "engine.log": "f253d4557f58c932e17c109fcf3ecdba83f58f696756b2236770bb4020e47714",
+        "memory.log": "19f32cf6b4bfc4f7360882a1f996e8e8d855f55ac5e5dc339cd176ad9ba2153c"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema308",
+      "passed": false,
+      "failures": [
+        "Expected fall count: right_body",
+        "Incapacitated but supported rider stays mounted"
+      ],
+      "files": {
+        "report.json": "3e7f8cb838aa965555382996dd52bbd174167289650e6f5b55cf6f375e98a7a5",
+        "receipt.json": "9b0750bac67ebd3781424da7ead50e0d0b63c14919e9f8bafc8be768ff56865d",
+        "target.json": "d4704d4e35f292715c635a6375ba87fe07f7be8b8fb135220dca3a25f0583864",
+        "engine.log": "4297160d2acec5267abfe4f4276deae9ec2ae16aacc4a645c3fe9c0428aa08a6",
+        "memory.log": "8da5fd15b4245dbd6ec8287069fbe216082749b53db62d52f13a1e6b4b3a71e2"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema309",
+      "passed": false,
+      "failures": [
+        "Detached body remains inside HUD-safe view: double_body"
+      ],
+      "files": {
+        "report.json": "f6f1081773f373f269c9abbaa364f168b5096661f2d0ad0ac09d0b3fa06624ea",
+        "receipt.json": "fab25a1deffb4b4a583605e39ab928963cca764587c3ded13e433f2fe5a6ae40",
+        "target.json": "57c4c6e93a0d65378e51f8724bd25fd22245117d4a5023bfa57d29870bd494ed",
+        "engine.log": "2b8749410b699f11d0348f994dfef4a73565b508593e4deaf9ad7592bffd4161",
+        "memory.log": "28112e4c7b0f43646534b09c0145fa94dd033dd1e07fd85239a7e4ae5983e179"
+      }
+    },
+    {
+      "run": "phys115-p117-cinema310",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "dd7289796592b16c3ba48c01fc27bdf663c58081eebfe24b9def7a1b737925ed",
+        "receipt.json": "26233895dd34b7d48118c67626e01ec5dc317a77074c64c8aa171838ae1bb4d1",
+        "target.json": "df6cff271ec70801294428efa49cc1bffcdcf01150e3ab827dca0350ed04cea4",
+        "engine.log": "182c8e4e2f86d3b9a8dae8c6b28eb2773264730d10bc4edd27e6927181806b27",
+        "memory.log": "4fd82adb7a1aa552cce3c4114ed637861ef8a24b9131d21344fa4e1d2362d7be"
+      }
+    },
+    {
+      "run": "phys115-p117-cloth299",
+      "passed": null,
+      "failures": [],
+      "files": {
+        "report.json": "1c39ae3ebebc7ab0af4fbf188d68e4ceaec20083ab72650a26906e4c90599fdd",
+        "receipt.json": "afea7140de5ecaf964b2c209e898345dc8fc304bf740a4a59322ccf10f177a4e",
+        "target.json": "f3dcb0889af13356e4c4bdfd7d80221767f38892a32f9a25f3d363d1fbcc66d5",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0",
+        "memory.log": "f17dbf1767bd22c3c1b7eb340d521e295351e7898d54f4921eeaabe83af6ef7c"
+      },
+      "count": 25
+    },
+    {
+      "run": "phys115-p117-cloth301",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "8fceaae1dbc70bbb0e11a13d0d4f2868166906abcc6bad3ac80a326ce14441cf",
+        "receipt.json": "a2bc314b7f8a264d1676f3991b682305c979daf8396c90ea5a80e5b3e2ea4844",
+        "target.json": "70a00a0318ce86c2c87c26a779ec400e6d322081224cca5cfa81368f122ad47d",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "76a3bc3dd899f49726001afeba14107f35dca0a86389d5399ed1492075bdeeb0"
+      },
+      "count": 37
+    },
+    {
+      "run": "phys115-p117-cloth302",
+      "passed": null,
+      "failures": [],
+      "files": {
+        "report.json": "1c39ae3ebebc7ab0af4fbf188d68e4ceaec20083ab72650a26906e4c90599fdd",
+        "receipt.json": "67fa2402cb44bbca14874933cfc821cf0b6116eadb5e65b6dbe706f077b5a1bc",
+        "target.json": "50f315dc608abf7084de606e46c75a3412d4993ff9acb85ee493573d90025d81",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0",
+        "memory.log": "88a2caa8c8f19b01c361131adc12ba4942b0ce782342ed8e1d76acc16ed3b440"
+      },
+      "count": 25
+    },
+    {
+      "run": "phys115-p117-cloth304",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "dab834a8bd51abef261401e24a9215adced2231618da9d800d8892c2bd8a8aa3",
+        "receipt.json": "d064184c33f194af02a492a6e8dfea483e251429825a4a9e1664b2d95f101be8",
+        "target.json": "6136f601be3845499c802be34eed04e90febe53b26f67eb3dea39afba2927937",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "699b82361fd15256a70a0750a63345d0c58d584d3ea0d6a871821d4bae6be231"
+      },
+      "count": 37
+    },
+    {
+      "run": "phys115-p117-live288",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "5a3f5cbddee28b48799c8826512886ed35f6f09520c2cb3ca9605bcf2a791265",
+        "receipt.json": "7f18be8fe30648601c53f51f1831f69db3e023b99537247dafac6ff91fadb9e3",
+        "target.json": "7d8693a8cb3eff773cada291f94d0d01628a654a198a0581fde03b1e850ca682",
+        "engine.log": "b6f3a908d34bc1df4794f8a91bf06f15426741486f6eddc07b5fcd7e382f6855",
+        "memory.log": "bed5ee10d3051d6a83245107883ebb423fe779b160ae56b224dd0c9210e90600"
+      },
+      "count": 4
+    },
+    {
+      "run": "phys115-p117-live289",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "f88200da47bb3d1133c0b23ee5428a86f2db86a0e9c67c7ff638af2a1f41e2c5",
+        "receipt.json": "d9084c6048bbaae55d5ff13f198c007a9a1320e5f32b77afae942f6a68df1599",
+        "target.json": "41d3fe3082c41c0d6e797ee6ea9d1d00e6c7a32f2b65f76f237598051058e39e",
+        "engine.log": "847807a2223343819806ee71260d0f3455318fb51b19b0f45d4b2886894dfa18",
+        "memory.log": "a9ed3f2194c281db85689d3af06cd72d6b64380659cb28c71d2341492517ce59"
+      },
+      "count": 4
+    },
+    {
+      "run": "phys115-p117-live292",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "fec62799765d4d6f8de644cd02cfdfaf1223c34297fc2bb35004711e685801d1",
+        "receipt.json": "53170caf314f1db9911f5ddece366617ea7ddd0401db67a640ecec5eea9f7090",
+        "target.json": "d94fb94263ac807d6a42e956eaca23723262a397671598a7dcf9d43f6e1fcae9",
+        "engine.log": "1a5108756a39f5a6e62177ff8e8d353d7c48f1d37090b8a6307dae415d29bdde",
+        "memory.log": "3f322b99aa9fd8d468b78e1c4a74f9df2b059e16b271fecdaea59fdcb3aabfda"
+      },
+      "count": 4
+    },
+    {
+      "run": "phys115-p117-live294",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "3ebf4d42facaaba84928df946b26f07da092462931b4c5f83f23ee4ffde10115",
+        "receipt.json": "513474d74e02c7ba913d5941517b6a8703b8e23ac974ce04fd250b738325d34d",
+        "target.json": "a1f88fb1ab1667ced764eff33e4ea4a8b6fe36945903881e5943cc5e75b4f4b9",
+        "engine.log": "c7a804f2545f9c61efc84f58f26303b3f2350ab004ea27cec23b6e6e8f9114f9",
+        "memory.log": "554a8bfaaf78baa48dd4de0622b9bad472800386a43bf9ec2ecbf2a248ee7934"
+      },
+      "count": 4
+    },
+    {
+      "run": "phys115-p117-live295",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "8a45592a287e8c2830e866e09010f28fd99ce994264e93f866ccaef66cfe411f",
+        "receipt.json": "40fbe19c20948999b2989437cedbe45ff39845fff7a8db2945df9203d6adc9a7",
+        "target.json": "46056fa0adbd72c92868abe32ceea7fff5a488a8eb9e10e7e8e1e4ceeb53c2ce",
+        "engine.log": "130c739ae82291c936bb83864499f1e3edf67b6b46b63acbb992a062557d997f",
+        "memory.log": "590de8e80bb1dc63e6d0024c55af1c4ae6c62025d73cb92ed91725c58f366d39"
+      },
+      "count": 2
+    },
+    {
+      "run": "phys115-p117-newfuzz287",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "a79180d2ea42f6a4c5f834de55cb631329cc8291400ca1853be1a6fd3bed3688",
+        "receipt.json": "b54a4c2a54a8bd3d509d67b2f5ad51d3bc0a1770d3132d8153f8d63d00579ef1",
+        "target.json": "f69a56ca8733a4f148aed7d3966fa959d7b6d33da403ebb4990e5a1982243176",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "9dbf0ff5d32c81047678fe2ec6e8ee4d76f946636dd7052ea911c2174c392a36"
+      },
+      "count": 128
+    },
+    {
+      "run": "phys115-p117-occlusion290",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "1cbf44bc8a371a67918fd69992c4fb9a723539975b806d5d63883559e45d3f20",
+        "receipt.json": "016207a2e9e2627ba7fb145bf93c0ae5c40df791ecbc152dab20937e66146ecf",
+        "target.json": "34a84cdfc3df51133ae45ae11af8dbcfff6ad655b4c6d6056efa09a92e842c1e",
+        "engine.log": "9c9f1187f8815ad95d4f6f42c4e9b3b704a82ddfdd2efd9acaf26206d4e7c5ba",
+        "memory.log": "674099195807c52ccf7d2c49421b2e9acea3a306bc6b5130060ffe24e4891468"
+      }
+    },
+    {
+      "run": "phys115-p117-occlusion291",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "6692e10a271cb31b57ca91370616e5183abffe4e96eefd78ad0d485bf17f9758",
+        "receipt.json": "fa3eb0929a1ec29b92482dddb825100c495a0f8b23c813db1dfb929bdcff7255",
+        "target.json": "864967ad7c792efe88d540a8f45a0f4253ea14ea21a8ad20a5f1373259dfe483",
+        "engine.log": "9c9f1187f8815ad95d4f6f42c4e9b3b704a82ddfdd2efd9acaf26206d4e7c5ba",
+        "memory.log": "088eb2147752517559b05cb6343b1510ef674c739f10e8b5a35f2a9fcb5c579c"
+      }
+    },
+    {
+      "run": "phys115-p117-outline297",
+      "passed": null,
+      "failures": [],
+      "files": {
+        "report.json": "1c39ae3ebebc7ab0af4fbf188d68e4ceaec20083ab72650a26906e4c90599fdd",
+        "receipt.json": "7771f05547dda2ffdbcbdab7c0dd4b7035079e8be33036d45179ed27dad8996e",
+        "target.json": "9f420a8ab2e38e685925659b9d5fab1133b60cd6575e107dbab10c984e483031",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0",
+        "memory.log": "70d3345b711a4e8e17c00e0e318b8fc09e839abc0d8aa6d9e9ce6f4089d04949"
+      },
+      "count": 25
+    },
+    {
+      "run": "phys115-p117-seat293",
+      "passed": null,
+      "failures": [],
+      "files": {
+        "report.json": "1c39ae3ebebc7ab0af4fbf188d68e4ceaec20083ab72650a26906e4c90599fdd",
+        "receipt.json": "9f2e4bb132dfb9cea5c2c7c073cc70bbc57ba0e3891fb2f599cc0289016c3e52",
+        "target.json": "c4f2b71decebc21216566760ff087c0017a8505043ebbf6bcb257233b39bb4ea",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0",
+        "memory.log": "f38b07d41e4c2b7bed53007f58774bf6d0a4d749a62e012962314c4a25a47c00"
+      },
+      "count": 25
+    },
+    {
+      "run": "phys115-p117-soft135149",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "529768e7fb85642395ec81b848a0a0139677d279bf3ce129b0dcc57e9a3b2bd6",
+        "receipt.json": "3c4c2fd34044f8ff63f64083da6ca5802470224ead8cf28a3b31cbd486405480",
+        "target.json": "5aca70379052b0c071e83bdb1bd4a7152e89d85eb6f5ce7a048051ceaa9ce502",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "02f32b345bb708df038c92356c9d495774707c923debae650bbb5d84fe0d60a4"
+      },
+      "count": 5
+    },
+    {
+      "run": "phys115-p117-soft145156",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "9fdb179c69278f41b22c03814cac21f6a89e07bd1c239434f133e54d34c9ca31",
+        "receipt.json": "20d9710d90a471735893c2f6fbac99d82c894c21cd612891bbec46b2a0bd7335",
+        "target.json": "9b90cadd988d154904190838c7181fcc120bc02757100221aded41e724c8f8a9",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "ad81dc069b62f53e118288bb8f65bfafce49165bcbe88c67555459c0907af49d"
+      },
+      "count": 7
+    },
+    {
+      "run": "phys115-p117-tactics296",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "5a90a3016dd454cf56b298a5facbedad02ea199d3e267312a46b7c0f35898a97",
+        "receipt.json": "0e284b6a86c18901dc086ffcc72ea70e015c046b1683c80df080e5e19d7b0a36",
+        "target.json": "8303facc0740a11db83ebdfb97443520179fa073a46eef6d3e4cbffbb08b130e",
+        "engine.log": "66b285336207906aacb1a44ab252084d956ebe98201b39ae718ce71f020762f1",
+        "memory.log": "52bd98791f75ec0d912dd7a52b7a4a484b662606c455dd9e7950c65259407fe1"
+      },
+      "count": 4
+    },
+    {
+      "run": "phys115-p117-cloth312",
+      "passed": false,
+      "failures": [],
+      "files": {
+        "receipt.json": "9f4ebc6baba87ba01aabbf39e269e168d9e184f9443fb10eab2ffdcc19dcba89",
+        "target.json": "8270fa1295439f2c6bef35c4acb33de720e15ef20575a6860545be41121b8258",
+        "engine.log": "88559e599c10df6e8f22459c4fef4579bf946e8b4d13befc13db9c7e30c48f94",
+        "memory.log": "bfcdf148026f57e1ee9a84cc05550b61e58cef5a2b44de8c745966f7117befe1"
+      }
+    },
+    {
+      "run": "phys115-p117-cloth316",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "9f17f1fc27eebce12d70b2c333cc096340bbc472e3fd9b6292753135ffcfd8d2",
+        "receipt.json": "e2714aaed798287963ad1267e50a7b61182dfc277ca0054be15a90118c013d34",
+        "target.json": "96cceca92a963435d32de8dbd63a187dda517c85e24c1eae992b3b5c366b27ac",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "d6e84e7e9427dd66fbdd77bdcd3ddf47e79d87d0b071d8700849e294e672aa13"
+      }
+    },
+    {
+      "run": "phys115-p117-cloth317",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "report.json": "f1696077d7ccf6f59c625fdc879cbec80503a6923b1687021364104909baa8e7",
+        "receipt.json": "f7b8e28d8b349bb32392a036df5adf4d7955ea4cfd0473cbec53be3282f3fabe",
+        "target.json": "c8e9f49352bd7370adfab6b600200f222da66295c981d974ccbb0e09e80823bb",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "6bba19f0c40ff180be65780cbdf2b778337d256bcfd92d80a897d92408ea3c0e"
+      }
+    },
+    {
+      "run": "phys115-p117-parse315",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "10114a0524fd913795c101b375025f832dac893a5cbc4e038ac99ed3052cd42c",
+        "engine.log": "5270112f3a8d6a2d75613dde87a3c8ecc63cd6a7b03e8026aa578b3ea5f26370",
+        "memory.log": "e46eef03eaf597e0536d4d7bbe62c98f37926a37f7bfcfd07248f0690f19331b"
+      }
+    },
+    {
+      "run": "phys115-p117-soak311",
+      "passed": true,
+      "failures": [],
+      "files": {
+        "results/report.json": "c2da8a3ca122e90123c3dcb86c7a71def9b7cfc744247feccc6bd6ee4461948f",
+        "receipt.json": "9ff6ef1754ccc996cb994a5564f7c20e2f9d6f046cabf75d9538f7ce4dfe20e1",
+        "target.json": "c8216f366952f0906baec15ba3c3bc27c8916d5e6addf9b6ac50189ab4514c39",
+        "engine.log": "615bfef74a2361310ff4216213cdd2500972c90a9403baa618cdb1accf5de576",
+        "memory.log": "91bb7cf7bb97e370bb922dc96db1835df13a789fb4c6b4f99bb8ead83c7d645b"
+      }
+    },
+    {
+      "run": "phys115-p117-hidden318",
+      "passed": true,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden318/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "files": {
+        "report.json": "5fd4f03ff04b051d971fcaec1ff992ab556157f679fff2cde2e1ebb004b11fb7",
+        "receipt.json": "19450f4bfa9b4dde5a490d287cb3535a276c0c027f9c55228933d4b919eba700",
+        "target.json": "249af24c98865a261fb80034b22a8261779249f87c61b7fd8372284eee39d4e3",
+        "engine.log": "9c9f1187f8815ad95d4f6f42c4e9b3b704a82ddfdd2efd9acaf26206d4e7c5ba",
+        "memory.log": "0aa2ca4fb97ac151176988e39d3a70637d4740b0e3d525cb1e7cf48ba5703934"
+      }
+    },
+    {
+      "run": "phys115-p117-hidden324",
+      "passed": false,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden324/report.json",
+            "complete": null
+          }
+        ]
+      },
+      "files": {
+        "report.json": "9d29a661bb73e5a5eaf819a7b13461d225b745ffc77f4bf5b7ba832edbf5b608",
+        "receipt.json": "1e4bb3aa554aa89f9d85f6cf8bc4bd6ba36610e9b56667ed0769155d11c2b939",
+        "target.json": "fd5bb77293841a4e444f0fc47b07d8ab386bf13f8b171caa26c7e0bb1b21204b",
+        "engine.log": "2f65227ebb0ac405b856684ebf6d3c5993551d59c2146712ef86dede9acfb7dd",
+        "memory.log": "7e493c27ff64ef4a5b2f20f093a7d761d3f32c207b5ff7e7e8d98a3766be1f7f"
+      }
+    },
+    {
+      "run": "phys115-p117-hidden328",
+      "passed": false,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden328/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "files": {
+        "report.json": "8f576f918e94e137cf2c43daf277df3826a35a8ed1de40585403c8186ae6c449",
+        "receipt.json": "8d2b93dfa2488882cf67406926b7ef19bdb94f256fe99d995d04acb8bd730816",
+        "target.json": "1bd9ecf75fcf45500e6733aa876970d98850385f81ff2c2c08dbafd91d2eb39d",
+        "engine.log": "2f65227ebb0ac405b856684ebf6d3c5993551d59c2146712ef86dede9acfb7dd",
+        "memory.log": "714da9b072ca0b51e1eff04734c8950d22b56279afabe88837b6e1b2d3fecd20"
+      }
+    },
+    {
+      "run": "phys115-p117-parse319",
+      "passed": false,
+      "failures": [],
+      "receipt": {
+        "exit_code": 125,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "files": {
+        "receipt.json": "bcd583835f4c6a86ac941ee7f53f880c15e5669ae4ee0fbfa71e281fbed48860",
+        "target.json": "0b6e2618e54bc5c9cc0dd03b15f1f36d4d84e11e45d33fe997d1efd45d568478",
+        "engine.log": "34ca1430ea656a8318dbcddef14a904758166e72a54ac0f7fab61b0aef08776b",
+        "memory.log": "2b385c35ab142479353918599c2c308e99623f653f42a41d4c4f077d8d884275"
+      }
+    },
+    {
+      "run": "phys115-p117-parse323",
+      "passed": true,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "10114a0524fd913795c101b375025f832dac893a5cbc4e038ac99ed3052cd42c",
+        "engine.log": "5270112f3a8d6a2d75613dde87a3c8ecc63cd6a7b03e8026aa578b3ea5f26370",
+        "memory.log": "57dc3e68dc93a9573c219ea1d1254ceced0c685f815bc015feee70a1126ba2f3"
+      }
+    },
+    {
+      "run": "phys115-p117-parse327",
+      "passed": true,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "3b9d833ad3a042f17b2d83cea293487290f00285ec34d6139b197dc162a0742e",
+        "engine.log": "5270112f3a8d6a2d75613dde87a3c8ecc63cd6a7b03e8026aa578b3ea5f26370",
+        "memory.log": "bba73441d498f04328ab07a63725892a39f2029df3d4e98121fb46e5e756f9bf"
+      }
+    },
+    {
+      "run": "phys115-p117-parse329",
+      "passed": true,
+      "failures": [],
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "b88fb42785a7cfdf6580af253608d883fb08b3e31eda1f2da011d534681ccde3",
+        "engine.log": "5270112f3a8d6a2d75613dde87a3c8ecc63cd6a7b03e8026aa578b3ea5f26370",
+        "memory.log": "d0acdedf3e7d693dee7325b36c80f8fcb837daafddf87a4e51c469ad201ee1f2"
+      }
+    },
+    {
+      "run": "phys115-p117-archive354",
+      "receipt": null,
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "2258bc6d65e8db72dd66902fc21be6c424d5813bf7057fda8b286f848df8f57d"
+      },
+      "note": "Import/export/archive may have no gameplay receipt; absent evidence is not a pass."
+    },
+    {
+      "run": "phys115-p117-bundle349",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-bundle349/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "b386a8e6608b258d6289de80dea2cf31337a848ee35edfcbebdeb467949a75b1",
+        "receipt.json": "24111ecf246a818ae08825bd0141ea5683779ed3611c140d8743e114153d7231",
+        "target.json": "499a4e7365aa17c29925cdba0fef8832900c1acadcfa79c5eb75a6c0e6b10382",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "727aab6796e9d0466b60fa56476b290f3745466daa5de96302182f73cd9c5168"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-export348",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "45d31a8b624d5de03a3289391d55bd2f6b16248f78350ffa9e5a3cbdb5fa3ce4",
+        "memory.log": "c46f7b4ba0d16d4139b09600f4853beff06316b338c8afc05747e5824363edc2"
+      },
+      "note": "Import/export/archive may have no gameplay receipt; absent evidence is not a pass."
+    },
+    {
+      "run": "phys115-p117-ground336",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground336/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "316efa696a1339d7231f0421f55eecc87ba75ff829f69e027af2c3dbb2cadb05",
+        "receipt.json": "20b4ecfb8d1f02dd4edde55b8e95213d7f9c699390bf12d0badfc5eb7420ba05",
+        "target.json": "28f6df9070b02172debf71c451f981710f943efaccb22c0210b735aefc5adfd3",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "6425f80802f2c6f5e73adf2a2bcaa736bc1e629321d901d56ce22d3f537fc4d0"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-ground338",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "passed": true,
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground338/report.json"
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "2f313c47fd4a512040501ea4911fec8a05d881b2a05f8b4b5d6740dd4eae5fad",
+        "receipt.json": "27d8b2b8aed85bbc0150489ba4593b9af130837bb8e8cd64feb809f523404b17",
+        "target.json": "be7a13fffc0faeb4e011082bc411b0bf4f70e8e1f5572db1f6a4ec7c73418cfb",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "bbb386aae4b8593c1537abd8748236f909070c0bdd48a320f1af721b4de54f28"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-ground340",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground340/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "49c768e9f827956e7228ee3799118370faaa55481803de24d78887f198cbb622",
+        "receipt.json": "1cb471fefe557953f4cade9b6aded4259df6db98fc52035cb68039174f871eeb",
+        "target.json": "35595c3499007f836b22bf760064c60ebadd55ad73c539aa1de34b26df373b5b",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "28d81b9ba85756320700fe3408ad40fcffe92954f006a48d0c7931878204aa72"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-ground341",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground341/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "9db3999c75d712d89b6b588485c0fb83ace54bd9bdb083c0664081a4fecb3451",
+        "receipt.json": "728c5bba375b22abca3e44eda265214ddf9f8e7170642298808326da6613be18",
+        "target.json": "ebece7e8c9f0a2da94099155b5be769f3d021004e67d57be02bc672cef4d539d",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "ce9821e621e7a8e2051718f22390a368de2aeed791242d7e029c5c266afa1a86"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-groundfeedback346",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-groundfeedback346/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "f37f6cd0c2bc68a7922fa5d630d9affeede3403bb580b97480d423c036f9f555",
+        "receipt.json": "d72721056b40742f4e8e0caa8a6f8af608149f46d1803a4247df71700854f303",
+        "target.json": "12022746b97567ca923c431e385a61537d8b1f4da918af8f17e674f884082193",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "e87d8ae656cccba72da3c3301512b7af3ab9af0c7ec7ddb0e0c8c8ac90cd9eb3"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-hidden330",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden330/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "8889bf7b53f51bece23ee4ce1940f12bf317a72c2e5491805a80c9284f0c2847",
+        "receipt.json": "ce5e8ac81f1f8f2809fb064024f111547a278a42b947977ff12f329df2fb5e7f",
+        "target.json": "94d40e369f655751a1a6cce773d81b210e8a0f320a70e913ceb1ce32a5b355ce",
+        "engine.log": "9c9f1187f8815ad95d4f6f42c4e9b3b704a82ddfdd2efd9acaf26206d4e7c5ba",
+        "memory.log": "a3fbece7ea24a4faa1d3145fb9f69af31eda2c4078387e5d2bb12d3b990f1de1"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-import347",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "44728e28dfff90d1b4cdc09b23bcfea889c6263a27b361f1786f4ba47d73e76b",
+        "memory.log": "c42ed8dc1fa00cd1e4c642b510e55eb8ef8c7bda1e550cad31e1c9e6f0a009ec"
+      },
+      "note": "Import/export/archive may have no gameplay receipt; absent evidence is not a pass."
+    },
+    {
+      "run": "phys115-p117-incapacity332",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-incapacity332/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "ce10b119c79823f279155b035f78897c2ac2f305f2c5a26adf7bd3a9b6ccda5c",
+        "receipt.json": "1d4da8a755e753b28cd7c2844c67e27b5d06ae06424e2145bb840898ea0e9ef8",
+        "target.json": "9777b1d1c8ca70ec69426f928320b5fa1c021918eb34b385210f9b2778bcb539",
+        "engine.log": "182c8e4e2f86d3b9a8dae8c6b28eb2773264730d10bc4edd27e6927181806b27",
+        "memory.log": "120b4d6c6d8a845bec397b39dd08a653947d468647a10ad2dcdd356b128d7bdd"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-landingmix366",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-landingmix366/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "e1562041fd3fb6320cff48a8d767d779174e09af6267f1f87c6e92610f95d5bd",
+        "receipt.json": "f305ea1be70d95c26b18a503dccd0151e2cc1258f5143e70c09d86802cf90a44",
+        "target.json": "9b1249da20a66776a53d4f11ce4c841a11c142a88847d27cfeb39b42f0f97338",
+        "engine.log": "99507c4ee3f880c0bf30d7a9608b9c3b3e145536b543432c4c94886f3b3eb032",
+        "memory.log": "fab20f1cd09945ac6001ae54fb37f011d1a82d81e7e20b5f3281504820e5185c"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-live342",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-live342/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "a263f710c6e9d82898e74ee1ee2f227f06c6c6c125d7571e13d7f662b747b7d3",
+        "receipt.json": "00143de45231a095d0753c92b71eec1db33749b3e00f24ec5e6e96c64c7ca68d",
+        "target.json": "ac2c0215fd0bea1dc67b190c093a951bd01a34598a64c70908fc6a4a63621051",
+        "engine.log": "0a3a9d8995373fa536093a08c62762e8a22dff5c71b7ccbaf2b50ce2098179d4",
+        "memory.log": "4bfbfe1993bae8e8b56003f82a903aacf3efa173d8539bdb93e15bdd5589531a"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-live344",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-live344/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "a7b72fcd6c399585cc8f305ce667e91f88f67565cd5092e3f1447cfe498a5f61",
+        "receipt.json": "8924bcb5e6dd1d20eae7cac4d9318ac013381156d34beb6b717c5bf873da3580",
+        "target.json": "1db10f847b994b3650b13bcea433d6dbeb43451d8ffd26dc11c63a0ebaad9f8b",
+        "engine.log": "6c864609f86094a448fcd5091005ce03856a80db3440e8a56d634ed655821295",
+        "memory.log": "8ae57958755cabde427d7ab51aef37809019516641454167283ada4fe92812ad"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagecinema351",
+      "receipt": {
+        "exit_code": 2,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "f91673313562197d058b21ae0bdd49580e9cf8bb045e9da792660cccaee96efd",
+        "target.json": "f4fe73d92cb1fe083aa16df39c49be6a3210589136a1911ea50c19906abbfad3",
+        "engine.log": "d3e9a446b1d299604cec36d89f803d7e5d8829027a457e3562b1ed5e439253c0",
+        "memory.log": "136263a653dee654cf4023307e199084f436887781d564dc20c380a83df431b6"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagecinema357",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagecinema357/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "132055bdad6668b21588fb9d950f3d0dd204e2fc54c9999aa4f8235d39ebef66",
+        "receipt.json": "e2609f80d1bae34da30bf3cb5c8bd7ef8c9c7d895026ab662b2af45bf2149e78",
+        "target.json": "44cd3a10084a5b473e0434b5896e9e5cc1d663dcfd6f3e53ece2c12774e402ed",
+        "engine.log": "c1ec973f0bf59437461df23dce999caefe26a1fb5fd239534c149ea5b943111e",
+        "memory.log": "2c86334ac635e0575686bbb4a98a6d10c37e8c596e97b2658ed34e62ba9ebce4"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagefuzz350",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagefuzz350/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "38f9a2e6b1c511cc2741e1a723bd914f7ad97eb72c41f1d05598723cc1ae390d",
+        "receipt.json": "099e3c5465786893f19e2ca1939b74c9a470e0c4c7cfd4f2c9b6d877d4a9edcf",
+        "target.json": "1c85972f1588be91736f61b8f383caca9a18793309b8e6229cb62b5edff4fdd0",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "5454170af18c93b99b02af089c2cc4545e30ad8880f3447789e7a2748ad4cd25"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packageheavy359",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageheavy359/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "369bcdaabb6320e9b21df199914c6e082d9630954110eea21b30bf670a4e9824",
+        "receipt.json": "e889a08a1fe1b2b1c0a017579a36eff43aa11ee668432829485b4e781beae360",
+        "target.json": "7cd608a4963e1c15c82ecfae3abaf1b0f873426982d4704b95b5424ea6f3414a",
+        "engine.log": "f3aff58a7d512aef07afde003ce85b981777f9a1714adccf2594e9cca5bba060",
+        "memory.log": "47fc3bccee3113e3485675f9d57486a85c19bc6c3dcfcd36533343e5ad9bd817"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagelive358",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagelive358/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "2b69898fb89bb09f2970195cff79af9fa947d7ba03793f3f09c35c0547347b49",
+        "receipt.json": "302809b83caa6623fb18078f494e6431fea74398d9c691706bc5e11971666595",
+        "target.json": "4026e50d43205a8bdec0770d9cf83d4a6b91501c7cb906c9153250b7663b0553",
+        "engine.log": "3594ffa5168c916ac88ad6020475e91318ebcc467e25789f0a1f5a172e523bdf",
+        "memory.log": "afc576fb61ad34b92329a8fa24ddca2fa9304cbed78734d0b510ffc16020fb94"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parallel362",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallel362/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "fffa7bedf5a2bf61a7ccec7c0789d2832b1b169992c122a673126137f4cb216b",
+        "receipt.json": "2a5528e13a10b661b2db5c25efebab7826bca5a38885a9e0ff296dcb99684915",
+        "target.json": "026d82185724874c1239bc039ec6dff545190890041aba1fc66979650fcb76f3",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "a6310fedbde7f4aeecccecab95ecbf2818ba90d0e35cc9d4e3e45a6eb67a85ad"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parallelcinema363",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallelcinema363/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "0c18efd15f2d3427d8ed83e2e7b27c2672b4491b365aa3e057857fea66875c87",
+        "receipt.json": "ff915f27a9d321e8bddc5fd4da9196d206e3bb59d1b8cc1ea2249628201341c1",
+        "target.json": "4b54672d378f4f835c37d6063d96876fbd3ec5a151fb2439725f273cd7d1f57d",
+        "engine.log": "c1ec973f0bf59437461df23dce999caefe26a1fb5fd239534c149ea5b943111e",
+        "memory.log": "c9f620a4c99f0a5d4d0532b3da9f61aab393041e7168b97c36545a218a4b0374"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parallellive364",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallellive364/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "aa632caf02a82468d3c73a7411349cde57919615b10bc6eb589674c0a5191b6c",
+        "receipt.json": "eaaa465da7e008a77c24df8e5ad031dee8bfd28af7f6e45e3d09952dadbaf54e",
+        "target.json": "53f4fd37d9ca2e8ef45cbc8b2c52a9a6a2c2d353b4c8ed69bc5edc3f49e5ac16",
+        "engine.log": "ceec0cb96164b8604231ff18cf85fd26c79ebe34e9c69efe0f378fbf9302f04b",
+        "memory.log": "dc46245e6858a7107292e1898313469b54a2d4ec81c471671ad33d399cca3a2a"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parallelsoak368",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallelsoak368/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "d9f8c690ac951d7584d444b9b9ca8eadd990f748abd233cf4fc7d8cacd42eef1",
+        "receipt.json": "c40af21755dad5700a1d33ecf4b6ecae472ddf51191340d852f871b1ec11cfcf",
+        "target.json": "7b8aaf8b72aed69e32cba373baf5367463443cde61946d8688bf2b9471f015e6",
+        "engine.log": "053412a5b879926d2935bc6d6a22c8be5eeecf27eca8010053227f917ce32758",
+        "memory.log": "2e669c73e32b9b5677e6b6abb6e16a87c0246012ae622e6eec12fd83eeb52db1"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse335",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "5f6a9113ead381dd0160a6316943b7d48081d7cfabfc1f002058ffcbcf0d3bad",
+        "engine.log": "652da57d182a7800d2bf47da623c93ab672e6d1f29cb39be2636ce6e03442cf9",
+        "memory.log": "eef6925e2167177d06708a0cc23da32b5799bc76dd8308c9ff7978326265bf20"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse337",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "3133661235e5b488a68499d7cb71b1283f2c4c9f8ac35b538270073a266454f1",
+        "engine.log": "652da57d182a7800d2bf47da623c93ab672e6d1f29cb39be2636ce6e03442cf9",
+        "memory.log": "0be8764fcb0730726cc720061f45017e9e7ae56536256e04624253f08459d760"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse339",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "da31bafdb390f763a4667a9128df73a3f232d9041475bf2d10e5467a8caf8ee6",
+        "engine.log": "652da57d182a7800d2bf47da623c93ab672e6d1f29cb39be2636ce6e03442cf9",
+        "memory.log": "186a09584d3d046131fae359a6941cd0bcdd3335f9705203a72bf44cae021ddb"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse343",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "29fb085f92fb0480e6df909237c71dbd46129f302c5c6fe11721df1e50e53ebb",
+        "engine.log": "652da57d182a7800d2bf47da623c93ab672e6d1f29cb39be2636ce6e03442cf9",
+        "memory.log": "2714fbb9ebcd3ae9142c2bb8035adde2e73e38693f23947f697d142eb7bfdb9d"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse345",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "2a79dd87310883df328d200ae74bb9baef17b9f9e24458a6b83a19d7f48c0dce",
+        "engine.log": "652da57d182a7800d2bf47da623c93ab672e6d1f29cb39be2636ce6e03442cf9",
+        "memory.log": "aaa5392be3e474ea5a30dead45861b34b73aa3c94fa555c515240d437702247e"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse355",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "2a651235bddade15dae50279ba27faac61f84e824d4c38e2a5419ff9fa863a47",
+        "engine.log": "0675812e30821150869c8159fb4f946bb7035cfedecbe6568c56ed40895d49e1",
+        "memory.log": "ada1bcaee1b025921e130f7318766a27c9bd882ca4605dcced157820d657ed51"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse361",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "0b2079797e1c76d3478ad64fd5c26ee2e92b10863b4aaf9431e76c51585dd3cb",
+        "engine.log": "1a59bc42cf8be0944997c92b72a6a04ecec75675a0d81992ff0f21b999d865a4",
+        "memory.log": "7b70832b85e01ab43a29a89848ee5022e0795744574192da8ca0178ec7e7218c"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse365",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "f8b97d7552a1adb66c80b13d15c8f0356a5b22e094f9d2871d7483df02fe99df",
+        "engine.log": "db914dac003b52b93797972c0bf32b68f430433316bb36d0508e56e5f4221169",
+        "memory.log": "fbffb4ddbc8abd0ffb8f1af43862b21d7e1f45b05fcd35b25e044255e9e6ce2c"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse369",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "4b69bfc36d128cf27f2e85249655bcac1494feabc8707d0de31c3093f826f351",
+        "engine.log": "db914dac003b52b93797972c0bf32b68f430433316bb36d0508e56e5f4221169",
+        "memory.log": "592a6cc623f86ee6cc283078e0d99ca7f9b811fc8d0e392e0fd69f914ef14252"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-scene331",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-scene331/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "536ab1833c2e68d012f4ade9af40ea690ae936ae3c45bfa991691b0e9bd9da13",
+        "receipt.json": "b0ed8e007de06078fdc44bbb171befc26774e41fa8b1d272242fe8415d2729d1",
+        "target.json": "89efa5dad8b28fe9d493e68417d64f418d70161fa977f61ca246ff318c90f3d4",
+        "engine.log": "182c8e4e2f86d3b9a8dae8c6b28eb2773264730d10bc4edd27e6927181806b27",
+        "memory.log": "7d7f52c96d157cf9c55b0a4f3c93fc5aaba84c6b43fcdb63cb857d8b0ef092ee"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-soak333",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-soak333/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "001de79a0a98c0d3fbf0f53a8c1524afe5184058126fee4fbc70f630c33b947d",
+        "receipt.json": "540811eb80f544115b8be3d181f8232cda81065438e821f97f40a2806d5c192a",
+        "target.json": "dc44dff0e4f6ea8a84f71a6aeebf62bab2758dc04ce2a22f47029e7dd4d3f857",
+        "engine.log": "cd2468606a7e2ef0dfaabe01db23e6ba91f8816ce7a74dfd7e279c2cbb6818c9",
+        "memory.log": "55e466613f5fdcd62205a24def7cf543d3722c0a7c1b1cafaa5b8ffa1ef0fb9a"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-workers356",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-workers356/report.json",
+            "complete": null,
+            "passed": false
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": false,
+          "failures": [
+            "Worker preserves exact state"
+          ]
+        }
+      ],
+      "files": {
+        "report.json": "be38f97f2955f90ebee40dc2829a4b995e3e7e6887a00873f40db765e49d5c43",
+        "receipt.json": "f0824aa7462164d42954e4c6e54d3ef3b5bd7a2755cc5e57ce6762a67a4eeb62",
+        "target.json": "bb96d32f6264dd26c5be8b71d25fa0b03d503f1958bde3a5d3d931f7dd6f7c63",
+        "engine.log": "5a50182476cb20430cc0a063f6896aee19bd692dc6e249332ca95a25cb125de3",
+        "memory.log": "742db02e828be77c341263d932e39b338d336d710cdc5c83397ed932d77eb39f"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-workers367",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-workers367/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "f9b5bbc9cc3a052cb85def7529197aa10a317b698df28390b77f704d61075c9c",
+        "receipt.json": "e7450cfd56fb5fe52a896bbdcf98f3faee9238da4bee396989e129c26ccb2cca",
+        "target.json": "f817bf1139922c835d4fe68239993f0490a12f33dd86feee3c1b7b81888ceb40",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "b857fb37d91440fe5fff4cfd09643ecbbb66a5cdc3bdd0b3027df80cd98d5440"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-archive378",
+      "receipt": null,
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "4447995b475d1f3d2da4b81c029bbddba2fadc9f75a9947e28b02a1519c5c0ed"
+      },
+      "note": "Import/export/archive/portable helper evidence is not a gameplay receipt; see review."
+    },
+    {
+      "run": "phys115-p117-bundle376",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-bundle376/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "01171c2af87c037e4c48d7450da93b30e127ae9a8a93346bf3b115ac0c360b21",
+        "receipt.json": "adc38bdaecb7d60edcec87f63673b8512ceece2d472a3f34a2344ee2b61a69e5",
+        "target.json": "249c4000d3923cdf281601ee7e198972d5ea2afbc627a7df57dea0628b5254d7",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "f2921fa217c7c53450d0926dc7c9fc537db6b8eac9bdb6ec3784765a028907b5"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-export372",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "523dde04c0c4bf3b1e53c7fd954f8b2469f39e978e63428da29ce79f48cba7b3",
+        "memory.log": "3b730fbcc066224b363ac9296ed424abea6fe950edb0d2c879407d07be5b5a5c"
+      },
+      "note": "Import/export/archive/portable helper evidence is not a gameplay receipt; see review."
+    },
+    {
+      "run": "phys115-p117-export375",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "a2759b1af2babb84048e4c249c0893ee082f3fb75e31cfa7dae3d8d536ad5811",
+        "memory.log": "adb75647f09e4e3363a674a795e324a99efa15193d7a54046cbf9683ef051102"
+      },
+      "note": "Import/export/archive/portable helper evidence is not a gameplay receipt; see review."
+    },
+    {
+      "run": "phys115-p117-import371",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "ff494cd25bbb16df38b33865dce19425ff077be8b0abe12c67439372076e165b",
+        "memory.log": "484ed82f7d46616701a7ff69d8ebc95720e0fd9621829b7d5269d9052240eac0"
+      },
+      "note": "Import/export/archive/portable helper evidence is not a gameplay receipt; see review."
+    },
+    {
+      "run": "phys115-p117-irregular380",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-irregular380/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "8e15a8abbfa2773fab8b43c22dd724f377006284dd72651c0a8deca86a8d2a05",
+        "receipt.json": "e1a767e5310a29a23969f5551a386d6c73510a4074112e9212578b744402c35e",
+        "target.json": "64c3637f1897d7f8a766b15e60162d875fce8c22b8bce4975f62c86d6786780c",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "f194ba6f969d16aff257d968cbe5ff91cdbfe20367cf44e99eb298e8e50f2ee3"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagecinema385",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagecinema385/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "87ca4600b9262dbacbd3ba20f9207c033a2cbae6e7806939f302155905e3cb4d",
+        "receipt.json": "fababcb2cfdbdee33c17229f465e88f70061f6459191a61fe2b9727190de5ca3",
+        "target.json": "1e925b2898da329dc32f1d15f675a5821a64cee467e8bfde65d8c0e301ef2ba2",
+        "engine.log": "99603ab2c45e26a891c7e7a070391574d539e991b0f7d68fa4c5b3d345d8d11b",
+        "memory.log": "bcd9c6c0ba2f50192ab84d4438d25da3b01fb7491f2a0d0e5d285686f2d13169"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagefuzz386",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagefuzz386/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "38f9a2e6b1c511cc2741e1a723bd914f7ad97eb72c41f1d05598723cc1ae390d",
+        "receipt.json": "191bb59045f81e9c07324f81d755b29ed88dc3ae7f20f75d444e0d2a5accc182",
+        "target.json": "0a7d8ecc027ffb24e78227fcb2cf9ee2391177502dce63f3674c927adbf14b6b",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "4d125c974d390c13d31a651e45bd3792f5b71a6cc5a2db35a86f7f5186234526"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packageperf377",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageperf377/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "c9556b60e606926ef15877cb9e653895e8600c1038f93c2f25d9139c82939d1b",
+        "receipt.json": "34673e4addead805c5bdff4ce45aaa017128f3ea4531287bea9878281ccb6894",
+        "target.json": "1a49066688a1cbd4a8ae916d3e1771c40620de351f73ed9c632b00f8af878eae",
+        "engine.log": "9389f51b06eb61bdd06e3958d437d4c9985f6e585c0cee2afc0a4f2f96449a2f",
+        "memory.log": "b202fe9eb94c70127af09547ed1e1c23b25ec9b5b05eb2d436fad804f208e291"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packageprofile384",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageprofile384/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "results\\report.json": "b6e546f35cef50e5b27fad7a876935a1c0d2895b47d6a423cd6909b58affd77a",
+        "receipt.json": "5f410a8a4be131ca673b68facdd61e00084118658e0a119cc54c173cf2dea37f",
+        "target.json": "cf88012ae43877cad78acb78cdedd4d33af8e7f8b86f03358a30d806a5d56bb4",
+        "engine.log": "3dec80101e8b7d3673287992c1f603ea6e3ec0d02d25e0150b4aac50ec948ccc",
+        "memory.log": "9b1a235c837bf1d4260d98438f85d070c2dbedda0ac743546bb63e73a87b83e5"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-parse379",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "2baba6ec3dcb3ccc876cc85a7c9b1d70b4cceaf26ff774e7513e55b1f90dee8f",
+        "engine.log": "db914dac003b52b93797972c0bf32b68f430433316bb36d0508e56e5f4221169",
+        "memory.log": "5640c8e4806df9d1c7c9c79a867bbf6ac4587af5ca18a1ae079022413e004ad0"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-sharedirregular381",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-sharedirregular381/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "ae92fa1972e49d5401aaa29cf5f66db6e0235c5e059b13526a035486aa7374a8",
+        "receipt.json": "f7fd96e7279f9b1677cd0f5e057699cce3fe2f5a4c6a3a81aebf83fc4429407f",
+        "target.json": "ceacf73b4b26c39e25378e69406cefaf7fe153938b87bef0d2fb66245bfe148b",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "1fa3165f132a8b02b9e1d1b7330dc2716402a3383d1e934d085dde7f50e6bf16"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-sharedparallel370",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-sharedparallel370/report.json",
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": []
+        }
+      ],
+      "files": {
+        "report.json": "27837e535c70b2827a9b96b8a47b2c64b97d5c1151154091036c1368cf63ebf1",
+        "receipt.json": "279016d2e40bbfec90641a1dadd24d23d0a94ed2b015cfd9853186b08166fbf6",
+        "target.json": "eeade546a82935dc42c40b89e529d6d16ad25a182d416fd5d465fb52482e4ac7",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "93ee60dde5cb74e4814870b9d2e00f1349d67020e8ac7538fc473721d70b9bb9"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagesoak387",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagesoak387/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "version": "0.5.0-c6",
+          "wall_seconds": 401.108,
+          "stable_home_nodes": [
+            42,
+            42,
+            42
+          ],
+          "rows_count": 385
+        }
+      ],
+      "files": {
+        "results/report.json": "36365dbf04c54b645da4e03f5d480d54bea8811d4e5d6d76c3bd5707f4a6b658",
+        "receipt.json": "d73a9a601163aa329f692e274589331754d91e6dcd8d801f0f9857e9d450dca7",
+        "target.json": "0b2b72cd9fb3ccfb88c8845341bf350b972a6103d84556386910b56009c2f22f",
+        "engine.log": "c296fc3d210d6629a4c86207229f5a89de7d45343be1bc6d63fa784f7e9704e9",
+        "memory.log": "f2a64ec62c9f45b1b56b130af7388382b55def46c96ea71caab597a93ebbd998"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-bodyprofile388",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-bodyprofile388/report.json"
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "rows_count": 3
+        }
+      ],
+      "files": {
+        "report.json": "12beabfc724689e204a6bd208bd3fce933d9c48644fd72f15c56b6046a08d116",
+        "receipt.json": "00a830ba5942d4e4342c2c234ac1fe8c6251fb211788e1206de22f76823af5d7",
+        "target.json": "7973a784d282de3caf83e30fc816670eb33ba2cbabf870b233c8e4c6a66c6030",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "memory.log": "f0d7e3205cad24f680c64db0aceaf852832ec3ec459076d33b7d1e00dd470842"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagehorseui389",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagehorseui389/report.json"
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "rows_count": 10
+        }
+      ],
+      "files": {
+        "report.json": "58ca2344f9a7834c7215b16a64034093128f9464abaf3d4068a3156750bcdebb",
+        "receipt.json": "76976dcc1a0136f3d2f7abee452372c661338584425d2d805e6ebafadee88a47",
+        "target.json": "f663ad807de8071eccff8ae76451437c08ffb52d0323226bb68cb1210d8dec7a",
+        "engine.log": "7c8356cbe241ecc7dbbed44227c005774b905fcefddd2c9cf6e1620f63170a55",
+        "memory.log": "2efa2d9a04d9a74a5de58aa922e4f81648bcfd80d285f9be5f242e8b6b2db7ff"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packageten390",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "complete": null,
+            "passed": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageten390/results/report.json"
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": false
+        }
+      ],
+      "files": {
+        "results/report.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "receipt.json": "eda199725294d31ba86309d718a9339c15a95dde6a12d583af0319aaf476c54c",
+        "target.json": "6015ba743d5ffb4536472a482dae7dd74c960e74065d97a71c4de236c1b2674c",
+        "engine.log": "bcad5c45970700a2c34e6cf00703c20144b96865941ec70046b209ec1c87f398",
+        "memory.log": "b8d99274b36be580f78e44417c94a6217d48e32039dd6958fe88d1a5c49cd371"
+      },
+      "note": "Failed: original diagnostic emitted non-finite untriggered cue time and replaced report with null; preserved. Fixed in test_live117, verified 392 and full 393–395 reruns. Not a production change."
+    },
+    {
+      "run": "phys115-p117-reportpair392",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-reportpair392/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 1
+        },
+        {
+          "path": "results/report.base.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 1
+        }
+      ],
+      "files": {
+        "results/report.json": "2f333885b4719672edf5d5e184166a446b2a10b06d7b56047d039c37fb9f275a",
+        "results/report.base.json": "8c7b69d434290068c1bfb8748f1376f7e691931dee01398b3f08b0f44dcf882b",
+        "receipt.json": "e90519b204015a8fe40758c94e5edeb175ab4e03d5f086139dbe810918c4f463",
+        "target.json": "3f7217761164a53327263cb81c88cc4e1b6379c82dca92f8bd27e256b53e3489",
+        "engine.log": "4344b83b547bd7954b24666b267e8f44e3a753e148808af29c9c68f0f752d26e",
+        "memory.log": "cb6cf93bb77da9897ad4a2d7020835aa86c996c9e0a5760fa9803fadf24d8231"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packageten393",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageten393/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        },
+        {
+          "path": "results/report.base.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        }
+      ],
+      "files": {
+        "results/report.json": "65aeb00ad9c9d07e90705d3b293863d8972c3772dbff8716de6912144d5447dc",
+        "results/report.base.json": "587c892dfadda045fed350170c57c2c10cf0da8e25e1ea826523b6f1975546c1",
+        "receipt.json": "3e59f8931c6242b88df05b2652d88fe835f9707241394bdc34181d668ed2040f",
+        "target.json": "6b05de7fe8f70e6f8359a08e0c50bff6086944f8d4ef0542c4286426a892d36d",
+        "engine.log": "8a80210c7b1a5f3288b1126d80627aea555077aed0096d92ea7a6f4860e2040d",
+        "memory.log": "afa4bce3226036724f2580b0c69f9867b48bda314dfe81750505e5e66bdb9107"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagemid394",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagemid394/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        },
+        {
+          "path": "results/report.base.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        }
+      ],
+      "files": {
+        "results/report.json": "8f99b9b1d58b78d830f85ee1aab3a12d85ab2274efd1eda1ecca92ff6abb620a",
+        "results/report.base.json": "f6b157d4d453e864695b15127f1c7de1e36ba2e362d3e5ed401c934d39ec903d",
+        "receipt.json": "c7a6f2fc701d5d31933a5e6da38dfb045631f4fdc0f19c9e9fb92d5684644c15",
+        "target.json": "4bc0c66cb14eb13aea284f6af870df7669a3835ecf81c921735caf87e35b2d4e",
+        "engine.log": "7903d27d11a1adc70ada162462433cd0cd96e48bc2b31220fa826e9e5636434d",
+        "memory.log": "81b22dbdfbedd7d9d8a79d1843ede00ab64079098a537ba8dd9a8fb2f79b1727"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-packagehigh395",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagehigh395/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        },
+        {
+          "path": "results/report.base.json",
+          "valid_dictionary": true,
+          "passed": true,
+          "failures": [],
+          "games_count": 10
+        }
+      ],
+      "files": {
+        "results/report.json": "1fa4d7876f538f000bd08b12316bdae75fa7e50fa9341313ce0a19ee3a6083b4",
+        "results/report.base.json": "d31e27d99b45a10bc742425646f9db0bf6317744756355ba8104a4f5d9dec219",
+        "receipt.json": "0627e82716f54f4bf673158469ef7174ca0a73bc9b5ddf46b40c4b853d806281",
+        "target.json": "a098ed5304c470de4bdba2b4b25e42c60b42234ca57e590820b227ea0ec5ad0a",
+        "engine.log": "bfa1cbd0a5d167a1ad1d0cc622173500bc7ae28eb4381fe458893c25b8b29d06",
+        "memory.log": "78df7a9d74a9db15ca993f4d7a5017db99a01bba79ca9190cd9982c0e5d6a500"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-finalparse397",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "reports": [],
+      "files": {
+        "receipt.json": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+        "target.json": "2baba6ec3dcb3ccc876cc85a7c9b1d70b4cceaf26ff774e7513e55b1f90dee8f",
+        "engine.log": "db914dac003b52b93797972c0bf32b68f430433316bb36d0508e56e5f4221169",
+        "memory.log": "ac20df43d15549b426796c7f1dce36fa9a7b113a514c67717bbdeaf1d248d1b4"
+      },
+      "note": ""
+    },
+    {
+      "run": "phys115-p117-import396",
+      "receipt": null,
+      "reports": [],
+      "files": {
+        "engine.log": "0da88e5450f300ec8084e8295d3d900bbc89a99b2fa400b698ffa8f885fc8a3f",
+        "memory.log": "47f779d6c6ec90f5d17e02ff81934cda3b3f78d0f511ff844e5ba4c1f134628a"
+      },
+      "note": "Protected editor import, exit 0; restricted cache/editor-settings save warnings retained. Not a clean runtime receipt. Profile UID generated; final parser397 passed.",
+      "guardian_exit_zero": true,
+      "script_error": false
     }
   ]
 }

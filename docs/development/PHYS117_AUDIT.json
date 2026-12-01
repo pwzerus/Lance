@@ -1,0 +1,1423 @@
+{
+  "utc": "2026-12-01T21:51:23.621043+00:00",
+  "status": "development_candidate_with_recorded_remaining_issues",
+  "scope": "Protected background rules/rendering/injected input only; no human or desktop input acceptance.",
+  "version": "0.5.0-c6",
+  "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+  "bundle": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.5.0-c6",
+  "manifest_sha256": "2137B56CB04F7B8429FCDD1654E425498C60C2E467D53FEBD3D8FE068698DE05",
+  "files": [
+    {
+      "path": "LanceAndLaurel.exe",
+      "bytes": 44544,
+      "sha256": "476E58888F066B05B60F7E0166BE3A909D31601B490C5C60F485424550686BBC",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/ASSET-NOTICES.txt",
+      "bytes": 1815,
+      "sha256": "F4EE37FF877518B3705D5AC77E9560EF0797CB70F102B642B2346B8BFAF5F2D0",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/GODOT-LICENSE.txt",
+      "bytes": 1149,
+      "sha256": "B0435E3B3E4E55238F05F4B306F30524A1B2E20147810D436EAA554FA6855C80",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/GODOT-THIRD-PARTY.txt",
+      "bytes": 91338,
+      "sha256": "25EFD44DF9346C7469B21AE5CB0488CF6FFF63854D4473A6AF95E08508A87B17",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/NOTO-SANS-SC-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1C05C68C34F9708415AADA51F17E1B0092D2CEA709BF4A94CD38114F9E73D7D9",
+      "matches_manifest": true
+    },
+    {
+      "path": "PLAYER-GUIDE.txt",
+      "bytes": 4544,
+      "sha256": "D961B26E53BA9488E8B59AB17692C7B5BBD1D87E2F7E075B2F80DE5EE96A84B1",
+      "matches_manifest": true
+    },
+    {
+      "path": "RELEASE-NOTES.txt",
+      "bytes": 1170,
+      "sha256": "73C697DF9423A19CEA3029D58AFB5E0A7A6CFAFFD0568C112368B5C49D96B706",
+      "matches_manifest": true
+    },
+    {
+      "path": "runtime/LanceAndLaurel.exe",
+      "bytes": 96725504,
+      "sha256": "78CCC576E8F8BFFD7EF6AD6F36EBD72A41E609A1052225A55B3407C96EA84065",
+      "matches_manifest": true
+    },
+    {
+      "path": "runtime/LanceAndLaurel.pck",
+      "bytes": 38452316,
+      "sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+      "matches_manifest": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "phys115-p117-angles240",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-angles240/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "3B1669725E4F0C221FB56691F1D8E2ACC72E7EB7A1EC37C7FE3B74B07B3C1A0D",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "3cae1c27317e41b410e07a203bede49de2ec304b",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--solver=E:/GALUMU/docs/development/logs/phys115-p117-shield236/candidate.gd --count=72 --angles --enforce-rest",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_impact117.gd",
+            "sha256": "81BEBF554C847F4C30B6EE7A6764ED869FEFF7EB3FFF4C1545E63A33005207F8"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_rules115.gd",
+            "sha256": "4C9E1C7E325FAC44765B933B24CC7793A321A34CEAB17318C01980039232B960"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_rules098.gd",
+            "sha256": "E6229A7CDB05CAAC5D10255FB839C81DE4E4C851ECE2639E7ECB811EF9AD03F7"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-shield236/candidate.gd",
+            "sha256": "05F3EE919BE433B6F3D4425921E76EEB880595A6AE14689545F603CE3B19C98C"
+          }
+        ],
+        "project_settings_sha256": "F3985069892AB3F6C6E41B226A2A30C00052CC86F60C637FF29006E272720B4B"
+      },
+      "target_sha256": "7108E33B677341C9714C65CC8122D2963BF6CEADD0EA8B6407CF45A35A3483DF",
+      "private_mib_sample_peak": 156.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-angles240/report.json",
+          "sha256": "FDE2D6C922F5A633A0FDEC40BF16FBEA734DF32BC6DF6ABDB6AE7E45F7E09054",
+          "passed": true,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "cases_count": 72
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-horizontal257",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-horizontal257/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "4C595002ED725467FD0A71B2D79758BB8965B7DDD2F11F6DCD8A49787A32C5A2",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "3cae1c27317e41b410e07a203bede49de2ec304b",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--count=72 --enforce-rest",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_impact117.gd",
+            "sha256": "81BEBF554C847F4C30B6EE7A6764ED869FEFF7EB3FFF4C1545E63A33005207F8"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_rules115.gd",
+            "sha256": "4C9E1C7E325FAC44765B933B24CC7793A321A34CEAB17318C01980039232B960"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_rules098.gd",
+            "sha256": "E6229A7CDB05CAAC5D10255FB839C81DE4E4C851ECE2639E7ECB811EF9AD03F7"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "F3985069892AB3F6C6E41B226A2A30C00052CC86F60C637FF29006E272720B4B"
+      },
+      "target_sha256": "77D8E79AB7568B46E3287B928EEE9B82B7D9014BF563DF8BF70EB286138A0B52",
+      "private_mib_sample_peak": 151.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-horizontal257/report.json",
+          "sha256": "CEDAEA64240947F770510866D4CE35A7C95F7DFDEC028B24AFE3A9FD3BC40205",
+          "passed": true,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "cases_count": 72
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-newfuzz287",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-newfuzz287/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "B54A4C2A54A8BD3D509D67B2F5AD51D3BC0A1770D3132D8153F8D63D00579EF1",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "b6b3b1de93a0639a6b0393df5857cb9b43b08b34",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=64 --count=128",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_physical_fuzz115.gd",
+            "sha256": "21E39C8B175B682BE22D4A927E583A6DCA57580E98171C2959DB500B25DB18DB"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_support115.gd",
+            "sha256": "9878949B5E287B93B9EF08640E5D7C3348EFEA7736978C454D1A33AC5F1523B3"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "F3985069892AB3F6C6E41B226A2A30C00052CC86F60C637FF29006E272720B4B"
+      },
+      "target_sha256": "F69A56CA8733A4F148AED7D3966FA959D7B6D33DA403EBB4990E5A1982243176",
+      "private_mib_sample_peak": 151.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-newfuzz287/report.json",
+          "sha256": "A79180D2EA42F6A4C5F834DE55CB631329CC8291400CA1853BE1A6FD3BED3688",
+          "passed": true,
+          "failures": [],
+          "releases": 104,
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "cases_count": 128
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-hidden330",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden330/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "CE5E8AC81F1F8F2809FB064024F111547A278A42B947977FF12F329DF2FB5E7F",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "54a4e27b6ea028344556c73380b7fb1666f00c89",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--heavy --helmet-off --seconds=85",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_hidden117.gd",
+            "sha256": "794BC6A7ED3BA0AB8A10C486A10BD73A6D8BDB6F9DBB8AEE1DB9236787D0FAF3"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "F3985069892AB3F6C6E41B226A2A30C00052CC86F60C637FF29006E272720B4B"
+      },
+      "target_sha256": "94D40E369F655751A1A6CCE773D81B210E8A0F320A70E913CEB1CE32A5B355CE",
+      "private_mib_sample_peak": 670.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-hidden330/report.json",
+          "sha256": "8889BF7B53F51BECE23EE4CE1940F12BF317A72C2E5491805A80C9284F0C2847",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual paused Battle, isolated GPU, engine window-mode calls only. Baseline/off/baseline viewport comparison; external guardian private-memory log is authoritative. No human input or original 40GB root-cause claim.",
+          "rows_count": 252
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-parallel362",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallel362/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "2A5528E13A10B661B2DB5C25EFEBAB7826BCA5A38885A9E0FF296DCB99684915",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--reference=E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_parallel117.gd",
+            "sha256": "6243DC7C4CAC5B63EAA53469522932A437E948ED51D15721B771855F645EE2B8"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd",
+            "sha256": "D97821CCD93B9973EEA6AAA0AE25FB6A1B439F09130D6BEEA5FFEE38F88E35CF"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd",
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+            "sha256": "0F172AD7617966D814F983FBD41AF67A1D65F371B0B5D64DED2CEC059E103BCB"
+          }
+        ],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "026D82185724874C1239BC039EC6DFF545190890041ABA1FC66979650FCB76F3",
+      "private_mib_sample_peak": 165.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-parallel362/report.json",
+          "sha256": "FFFA7BEDF5A2BF61A7CCEC7C0789D2832B1B169992C122A673126137F4CB216B",
+          "passed": true,
+          "failures": [],
+          "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz. Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+          "rows_count": 9
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-parallellive364",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallellive364/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "EAAA465DA7E008A77C24DF8E5AD031DEE8BFD28AF7F6E45E3D09952DADBAF54E",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--first=20 --count=4 --tactics",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_live117.gd",
+            "sha256": "D9B58A992654E7B985200E37F0D2F879B550BBF5C0049D82A7CE120DF80B6799"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_games115.gd",
+            "sha256": "ABAE7219A82EC156668B34D3E75FADB599C9A7A4CF0DE02CF239DF30041555B0"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_games114.gd",
+            "sha256": "84531B8C0C8076761F855167D00164D8B6660621ED28CD105819F01A01423732"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "53F4FD37D9CA2E8EF45CBC8B2C52A9A6A2C2D353B4C8ED69BC5EDC3F49E5AC16",
+      "private_mib_sample_peak": 686.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-parallellive364/results/report.json",
+          "sha256": "AA632CAF02A82468D3C73A7411349CDE57919615B10BC6EB589674C0A5191B6C",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual Main/Battle with engine-set pointer/spur/lean/guard command targets; normal finite set_controls path and real AI. Four declared policies target head/body/flank/shield and vary throttle. This bypasses pointer mapping/OS input; not human reaction or campaign affordability evidence. Isolated GPU, QA-only inventory, Master muted. Inherited fall/terminal gates unchanged.",
+          "games_count": 4
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-landingmix366",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-landingmix366/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "F305EA1BE70D95C26B18A503DCCD0151E2CC1258F5143E70C09D86802CF90A44",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--run-dir=E:/GALUMU/docs/development/logs/phys115-p117-landingmix366/results",
+        "external_driver_chain": [
+          {
+            "sha256": "1E118138C65B2DC0995F2F1FC9B251E954DEA7917FEE68ACD630D8DAC76E26FC",
+            "path": "E:\\GALUMU\\game\\tests\\test_landing_mix117.gd"
+          },
+          {
+            "sha256": "95A5DFFB7939302C2F128D47A42BE268F7B7A4C33457B015A03EFE97A5973653",
+            "path": "E:\\GALUMU\\game\\tests\\test_contact_mix106.gd"
+          },
+          {
+            "sha256": "A99D48233F01203A5B2F7E9E924DA8A434302472B3343F11C6C88FCC97D54A43",
+            "path": "E:\\GALUMU\\game\\tests\\test_contact_mix_v056.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "9B1249DA20A66776A53D4F11CE4C841A11C142A88847D27CFEB39B42F0F97338",
+      "private_mib_sample_peak": 56.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-landingmix366/results/report.json",
+          "sha256": "E1562041FD3FB6320CFF48A8D767D779174E09AF6267F1F87C6E92610F95D5BD",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual AudioEffectRecord Master output before final mute, saved WAV PCM read-back for these representative/explicit stress schedules. Not every possible gameplay mix, LUFS, hardware loudness, true-peak certification, collision verification or human listening.",
+          "rows_count": 17
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-workers367",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-workers367/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "E7450CFD56FB5FE52A896BBDCF98F3FAEE9238DA4BEE396989E129C26CCB2CCA",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "sha256": "383E4667D4F5B2C2820529F29BD0AB4EEA61367E0598B2E38102D4419F984C7D",
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd"
+          },
+          {
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D",
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "F817BF1139922C835D4FE68239993F0490A12F33DD86FEEE3C1B7B81888CEB40",
+      "private_mib_sample_peak": 163.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-workers367/report.json",
+          "sha256": "F9B5BBC9CC3A052CB85DEF7529197AA10A317B698DF28390B77F704D61075C9C",
+          "passed": true,
+          "failures": [],
+          "scope": "Isolated pure-body scheduling feasibility only. Same 120Hz and substeps, alternating same-process measurements. Exact float32 vectors, separate double precision bound (356 strict comparison retained as failure). Not integrated gameplay FPS or thread lifecycle acceptance.",
+          "rows_count": 9
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-parallelsoak368",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-parallelsoak368/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "C40AF21755DAD5700A1D33ECF4B6ECAE472DDF51191340D852F871B1EC11CFCF",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "sha256": "AF316D130B7C5E4A93C8AE24875EBBD487836892ED09A330B48B7AD7BE9B7DAE",
+            "path": "E:\\GALUMU\\game\\tests\\test_soak087.gd"
+          },
+          {
+            "sha256": "DEB884085B35869E71350459C297C01275945B3E8CBD13FE0A8081C22E01343D",
+            "path": "E:\\GALUMU\\game\\tests\\test_icons085.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "7B8AAF8B72AED69E32CBA373BAF5367463443CDE61946D8688BF2B9471F015E6",
+      "private_mib_sample_peak": 752.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-parallelsoak368/results/report.json",
+          "sha256": "D9F8C690AC951D7584D444B9B9CA8EADD990F748ABD233CF4FC7D8CACD42EEF1",
+          "passed": true,
+          "failures": [],
+          "wall_seconds": 401.22,
+          "version": "0.5.0-c5",
+          "scope": "Real-time source or packaged Main, actual GPU, audio mixing muted at Master, three 75-second hidden intervals including pending armoury jobs and charge. Engine window-mode and menu calls on isolated desktop, no OS user input. Private memory/exit authority is external guard log.",
+          "rows_count": 387
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-sharedparallel370",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-sharedparallel370/report.json",
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "279016D2E40BBFEC90641A1DADD24D23D0A94ED2B015CFD9853186B08166FBF6",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "5162612ea11af5b2fa387e45e571cb1cef9b867a",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--shared --reference=E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_parallel117.gd",
+            "sha256": "9382C51929BC40702584FAA9CEC130D658827D70E77DE484D977AFD8823285D4"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd",
+            "sha256": "383E4667D4F5B2C2820529F29BD0AB4EEA61367E0598B2E38102D4419F984C7D"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd",
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+            "sha256": "0F172AD7617966D814F983FBD41AF67A1D65F371B0B5D64DED2CEC059E103BCB"
+          }
+        ],
+        "project_settings_sha256": "0AD3EF3461A0546C39296A71CD393E6F2BECE5473BD66F41D1A38597644E79B5"
+      },
+      "target_sha256": "EEADE546A82935DC42C40B89E529D6D16AD25A182D416FD5D465FB52482E4AC7",
+      "private_mib_sample_peak": 165.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-sharedparallel370/report.json",
+          "sha256": "27837E535C70B2827A9B96B8A47B2C64B97D5C1151154091036C1368CF63EBF1",
+          "passed": true,
+          "failures": [],
+          "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+          "rows_count": 6
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-bundle376",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-bundle376/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "ADC38BDAECB7D60EDCEC87F63673B8512CEECE2D472A3F34A2344EE2B61A69E5",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "normal",
+        "extra": "--expected-version=0.5.0-c6",
+        "external_driver_chain": [
+          {
+            "sha256": "43B80F8E429A44EB4C3D785FDAB60D096CEEEDE43B6811072CB39ABB6D2B0041",
+            "path": "E:\\GALUMU\\game\\tests\\test_bundle115.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "249C4000D3923CDF281601EE7E198972D5EA2AFBC627A7DF57DEA0628B5254D7",
+      "private_mib_sample_peak": 0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-bundle376/report.json",
+          "sha256": "01171C2AF87C037E4C48D7450DA93B30E127AE9A8A93346BF3B115AC0C360B21",
+          "passed": true,
+          "failures": [],
+          "version": "0.5.0-c6"
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packageperf377",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageperf377/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "34673E4ADDEAD805C5BDFF4CE45AAA017128F3EA4531287BEA9878281CCB6894",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--seconds=480 --mode=war --kit=heavy",
+        "external_driver_chain": [
+          {
+            "sha256": "EE017A04BE243E8895FD5546FD87260DB5AD663B44E5CFC400C2809186AB7E0A",
+            "path": "E:\\GALUMU\\game\\tests\\test_play087.gd"
+          },
+          {
+            "sha256": "C32E903841681581FC02261D1571834C0016460B32EB8B88F36BEE95778D10D8",
+            "path": "E:\\GALUMU\\game\\tests\\test_live084.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "1A49066688A1CBD4A8AE916D3E1771C40620DE351F73ED9C632B00F8AF878EAE",
+      "private_mib_sample_peak": 660.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packageperf377/results/report.json",
+          "sha256": "C9556B60E606926EF15877CB9E653895E8600C1038F93C2F25D9139C82939D1B",
+          "passed": true,
+          "failures": [],
+          "all_frames": {
+            "fps": 57.2905261077758,
+            "frames": 27500,
+            "max_ms": 48.195,
+            "over_33ms": 319,
+            "over_50ms": 0,
+            "p50_ms": 16.721,
+            "p95_ms": 24.075,
+            "p99_ms": 34.06
+          },
+          "wall_seconds": 480.019888,
+          "version": "0.5.0-c6",
+          "scope": "Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates.",
+          "matches_count": 36
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-irregular380",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-irregular380/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "E1A767E5310A29A23969F5551A386D6C73510A4074112E9212578B744402C35E",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--irregular --reference=E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+        "external_driver_chain": [
+          {
+            "sha256": "4A0FEB4CB25D61E9A0CAAC0442D5EF2534DAA90548071D85A1F0D57087C544D0",
+            "path": "E:\\GALUMU\\game\\tests\\test_parallel117.gd"
+          },
+          {
+            "sha256": "383E4667D4F5B2C2820529F29BD0AB4EEA61367E0598B2E38102D4419F984C7D",
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd"
+          },
+          {
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D",
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "sha256": "0F172AD7617966D814F983FBD41AF67A1D65F371B0B5D64DED2CEC059E103BCB",
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd"
+          }
+        ],
+        "project_settings_sha256": "D4EE554576B5A0519C39FD620186C72B72A4DFCAC99C205D1537C01A3715108C"
+      },
+      "target_sha256": "64C3637F1897D7F8A766B15E60162D875FCE8C22B8BCE4975F62C86D6786780C",
+      "private_mib_sample_peak": 165.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-irregular380/report.json",
+          "sha256": "8E15A8ABBFA2773FAB8B43C22DD724F377006284DD72651C0A8DECA86A8D2A05",
+          "passed": true,
+          "failures": [],
+          "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+          "rows_count": 3
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-sharedirregular381",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-sharedirregular381/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "F7FD96E7279F9B1677CD0F5E057699CCE3FE2F5A4C6A3A81AEBF83FC4429407F",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--shared --irregular --reference=E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd",
+        "external_driver_chain": [
+          {
+            "sha256": "4A0FEB4CB25D61E9A0CAAC0442D5EF2534DAA90548071D85A1F0D57087C544D0",
+            "path": "E:\\GALUMU\\game\\tests\\test_parallel117.gd"
+          },
+          {
+            "sha256": "383E4667D4F5B2C2820529F29BD0AB4EEA61367E0598B2E38102D4419F984C7D",
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd"
+          },
+          {
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D",
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "sha256": "0F172AD7617966D814F983FBD41AF67A1D65F371B0B5D64DED2CEC059E103BCB",
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-parallel-baseline360/fallen_reference.gd"
+          }
+        ],
+        "project_settings_sha256": "D4EE554576B5A0519C39FD620186C72B72A4DFCAC99C205D1537C01A3715108C"
+      },
+      "target_sha256": "CEACF73B4B26C39E25378E69406CEFAF7FE153938B87BEF0D2FB66245BFE148B",
+      "private_mib_sample_peak": 165.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-sharedirregular381/report.json",
+          "sha256": "AE92FA1972E49D5401AAA29CF5F66DB6E0235C5E059B13526A035486AA7374A8",
+          "passed": true,
+          "failures": [],
+          "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+          "rows_count": 3
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packageprofile384",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageprofile384/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "5F410A8A4BE131CA673B68FACDD61E00084118658E0A119CC54C173CF2DEA37F",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--trace099 --kit=heavy --mode=war --seconds=120",
+        "external_driver_chain": [
+          {
+            "sha256": "22617067D9E318FADFEBE9F47534F8F30702C7150DE0829AB1A525278C1916F2",
+            "path": "E:\\GALUMU\\game\\tests\\profile_result099.gd"
+          },
+          {
+            "sha256": "EE017A04BE243E8895FD5546FD87260DB5AD663B44E5CFC400C2809186AB7E0A",
+            "path": "E:\\GALUMU\\game\\tests\\test_play087.gd"
+          },
+          {
+            "sha256": "C32E903841681581FC02261D1571834C0016460B32EB8B88F36BEE95778D10D8",
+            "path": "E:\\GALUMU\\game\\tests\\test_live084.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "CF88012AE43877CAD78ACB78CDEDD4D33AF8E7F8B86F03358A30D806A5D56BB4",
+      "private_mib_sample_peak": 656.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packageprofile384/results/report.json",
+          "sha256": "B6E546F35CEF50E5B27FAD7A876935A1C0D2895B47D6A423CD6909B58AFFD77A",
+          "passed": true,
+          "failures": [],
+          "all_frames": {
+            "fps": 55.6264541951646,
+            "frames": 6676,
+            "max_ms": 49.327,
+            "over_33ms": 160,
+            "over_50ms": 0,
+            "p50_ms": 16.846,
+            "p95_ms": 27.368,
+            "p99_ms": 37.766
+          },
+          "wall_seconds": 120.017154,
+          "version": "0.5.0-c6",
+          "scope": "Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates.",
+          "matches_count": 9
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagecinema385",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagecinema385/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "FABABCB2CFDBDEE33C17229F465E88F70061F6459191A61FE2B9727190DE5CA3",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--part=battle --captures=E:/GALUMU/docs/development/logs/phys115-p117-packagecinema385/captures",
+        "external_driver_chain": [
+          {
+            "sha256": "7599B8D275AC8B311B605BB7A43A30CC2DD2C17710177D0039E09AD0A3B44DF6",
+            "path": "E:\\GALUMU\\game\\tests\\test_cinema099.gd"
+          },
+          {
+            "sha256": "A563340B48C79CFF114A0216AE401577E274A43B79AB70E7848BE6132F02872E",
+            "path": "E:\\GALUMU\\game\\tests\\test_impact097.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "1E925B2898DA329DC32F1D15F675A5821A64CEE467E8BFDE65D8C0E301EF2BA2",
+      "private_mib_sample_peak": 650.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagecinema385/report.json",
+          "sha256": "87CA4600B9262DBACBD3BA20F9207C033A2CBAE6E7806939F302155905E3CB4D",
+          "passed": true,
+          "failures": [],
+          "version": "0.5.0-c6"
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagefuzz386",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagefuzz386/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "191BB59045F81E9C07324F81D755B29ED88DC3AE7F20F75D444E0D2A5ACCC182",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "normal",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "sha256": "21E39C8B175B682BE22D4A927E583A6DCA57580E98171C2959DB500B25DB18DB",
+            "path": "E:\\GALUMU\\game\\tests\\test_physical_fuzz115.gd"
+          },
+          {
+            "sha256": "9878949B5E287B93B9EF08640E5D7C3348EFEA7736978C454D1A33AC5F1523B3",
+            "path": "E:\\GALUMU\\game\\tests\\test_support115.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "0A7D8ECC027FFB24E78227FCB2CF9EE2391177502DCE63F3674C927ADBF14B6B",
+      "private_mib_sample_peak": 133.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagefuzz386/report.json",
+          "sha256": "38F9A2E6B1C511CC2741E1A723BD914F7AD97EB72C41F1D05598723CC1AE390D",
+          "passed": true,
+          "failures": [],
+          "releases": 53,
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "cases_count": 64
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagesoak387",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagesoak387/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "D73A9A601163AA329F692E274589331754D91E6DCD8D801F0F9857E9D450DCA7",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "sha256": "AF316D130B7C5E4A93C8AE24875EBBD487836892ED09A330B48B7AD7BE9B7DAE",
+            "path": "E:\\GALUMU\\game\\tests\\test_soak087.gd"
+          },
+          {
+            "sha256": "DEB884085B35869E71350459C297C01275945B3E8CBD13FE0A8081C22E01343D",
+            "path": "E:\\GALUMU\\game\\tests\\test_icons085.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "0B2B72CD9FB3CCFB88C8845341BF350B972A6103D84556386910B56009C2F22F",
+      "private_mib_sample_peak": 709.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagesoak387/results/report.json",
+          "sha256": "36365DBF04C54B645DA4E03F5D480D54BEA8811D4E5D6D76C3BD5707F4A6B658",
+          "passed": true,
+          "failures": [],
+          "wall_seconds": 401.108,
+          "version": "0.5.0-c6",
+          "scope": "Real-time source or packaged Main, actual GPU, audio mixing muted at Master, three 75-second hidden intervals including pending armoury jobs and charge. Engine window-mode and menu calls on isolated desktop, no OS user input. Private memory/exit authority is external guard log.",
+          "rows_count": 385
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-bodyprofile388",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-bodyprofile388/report.json"
+          }
+        ]
+      },
+      "receipt_sha256": "00A830BA5942D4E4342C2C234AC1FE8C6251FB211788E1206DE22F76823AF5D7",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\profile_body117.gd",
+            "sha256": "D4B0953686E303D7B86069E69556E33AB02A72B64A90029006CC53E000894D3B"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_workers117.gd",
+            "sha256": "383E4667D4F5B2C2820529F29BD0AB4EEA61367E0598B2E38102D4419F984C7D"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_fall_v057.gd",
+            "sha256": "FF6C5F84B5171B6C4EF69A64A08EDDD2690472CA39157BA8C2E064CDF67C6E6D"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "D4EE554576B5A0519C39FD620186C72B72A4DFCAC99C205D1537C01A3715108C"
+      },
+      "target_sha256": "7973A784D282DE3CAF83E30FC816670EB33BA2CBABF870B233C8E4C6A66C6030",
+      "private_mib_sample_peak": 163.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-bodyprofile388/report.json",
+          "sha256": "12BEABFC724689E204A6BD208BD3FCE933D9C48644FD72F15C56B6046A08D116",
+          "passed": true,
+          "failures": [],
+          "scope": "Pure-body inherited timing probe, three controlled captures. Nested method times overlap and add measurement cost. Not a whole-game or uninstrumented FPS benchmark.",
+          "rows_count": 3
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagehorseui389",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagehorseui389/report.json"
+          }
+        ]
+      },
+      "receipt_sha256": "76976DCC1A0136F3D2F7ABEE452372C661338584425D2D805E6EBAFADEE88A47",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_horse_ui117.gd",
+            "sha256": "E4329B6F6D60551E459F2ED5CF051F2C648944B4816D30EF9FB5FE3C7063249E"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "F663AD807DE8071ECCFF8AE76451437C08FFB52D0323226BB68CB1210D8DEC7A",
+      "private_mib_sample_peak": 494.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagehorseui389/report.json",
+          "sha256": "58CA2344F9A7834C7215B16A64034093128F9464ABAF3D4068A3156750BCDEBB",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual isolated GPU Main armoury and engine selection signals; not OS input, save migration or human usability acceptance.",
+          "rows_count": 10
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-reportpair392",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-reportpair392/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "E90519B204015A8FE40758C94E5EDEB175AB4E03D5F086139DBE810918C4F463",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--first=7 --count=1",
+        "external_driver_chain": [
+          {
+            "sha256": "50101625D2EE749287D6F0ED30518BE53E031A20D2E14EB65199C4D22A6D55A9",
+            "path": "E:\\GALUMU\\game\\tests\\test_live117.gd"
+          },
+          {
+            "sha256": "ABAE7219A82EC156668B34D3E75FADB599C9A7A4CF0DE02CF239DF30041555B0",
+            "path": "E:\\GALUMU\\game\\tests\\test_games115.gd"
+          },
+          {
+            "sha256": "84531B8C0C8076761F855167D00164D8B6660621ED28CD105819F01A01423732",
+            "path": "E:\\GALUMU\\game\\tests\\test_games114.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "3F7217761164A53327263CB81C88CC4E1B6379C82DCA92F8BD27E256B53E3489",
+      "private_mib_sample_peak": 661.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-reportpair392/results/report.json",
+          "sha256": "2F333885B4719672EDF5D5E184166A446B2A10B06D7B56047D039C37FB9F275A",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations.",
+          "games_count": 1
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packageten393",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packageten393/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "receipt_sha256": "3E59F8931C6242B88DF05B2652D88FE835F9707241394BDC34181D668ED2040F",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--first=0 --count=10",
+        "external_driver_chain": [
+          {
+            "sha256": "50101625D2EE749287D6F0ED30518BE53E031A20D2E14EB65199C4D22A6D55A9",
+            "path": "E:\\GALUMU\\game\\tests\\test_live117.gd"
+          },
+          {
+            "sha256": "ABAE7219A82EC156668B34D3E75FADB599C9A7A4CF0DE02CF239DF30041555B0",
+            "path": "E:\\GALUMU\\game\\tests\\test_games115.gd"
+          },
+          {
+            "sha256": "84531B8C0C8076761F855167D00164D8B6660621ED28CD105819F01A01423732",
+            "path": "E:\\GALUMU\\game\\tests\\test_games114.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "6B05DE7FE8F70E6F8359A08E0C50BFF6086944F8D4EF0542C4286426A892D36D",
+      "private_mib_sample_peak": 667.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packageten393/results/report.json",
+          "sha256": "65AEB00AD9C9D07E90705D3B293863D8972C3772DBFF8716DE6912144D5447DC",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations.",
+          "games_count": 10
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagemid394",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagemid394/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "C7A6F2FC701D5D31933A5E6DA38DFB045631F4FDC0F19C9E9FB92D5684644C15",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--first=10 --count=10",
+        "external_driver_chain": [
+          {
+            "sha256": "50101625D2EE749287D6F0ED30518BE53E031A20D2E14EB65199C4D22A6D55A9",
+            "path": "E:\\GALUMU\\game\\tests\\test_live117.gd"
+          },
+          {
+            "sha256": "ABAE7219A82EC156668B34D3E75FADB599C9A7A4CF0DE02CF239DF30041555B0",
+            "path": "E:\\GALUMU\\game\\tests\\test_games115.gd"
+          },
+          {
+            "sha256": "84531B8C0C8076761F855167D00164D8B6660621ED28CD105819F01A01423732",
+            "path": "E:\\GALUMU\\game\\tests\\test_games114.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "4BC0C66CB14EB13AEA284F6AF870DF7669A3835ECF81C921735CAF87E35B2D4E",
+      "private_mib_sample_peak": 690.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagemid394/results/report.json",
+          "sha256": "8F99B9B1D58B78D830F85EE1AAB3A12D85AB2274EFD1EDA1ECCA92FF6ABB620A",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations.",
+          "games_count": 10
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-packagehigh395",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-packagehigh395/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "0627E82716F54F4BF673158469EF7174CA0A73BC9B5DDF46B40C4B853D806281",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--first=20 --count=10",
+        "external_driver_chain": [
+          {
+            "sha256": "50101625D2EE749287D6F0ED30518BE53E031A20D2E14EB65199C4D22A6D55A9",
+            "path": "E:\\GALUMU\\game\\tests\\test_live117.gd"
+          },
+          {
+            "sha256": "ABAE7219A82EC156668B34D3E75FADB599C9A7A4CF0DE02CF239DF30041555B0",
+            "path": "E:\\GALUMU\\game\\tests\\test_games115.gd"
+          },
+          {
+            "sha256": "84531B8C0C8076761F855167D00164D8B6660621ED28CD105819F01A01423732",
+            "path": "E:\\GALUMU\\game\\tests\\test_games114.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": []
+      },
+      "target_sha256": "A098ED5304C470DE4BDBA2B4B25E42C60B42234CA57E590820B227EA0EC5AD0A",
+      "private_mib_sample_peak": 690.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-packagehigh395/results/report.json",
+          "sha256": "1FA4D7876F538F000BD08B12316BDAE75FA7E50FA9341313CE0A19EE3A6083B4",
+          "passed": true,
+          "failures": [],
+          "scope": "Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations.",
+          "games_count": 10
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-finalparse397",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "receipt_sha256": "BC8995976F8AE005293158B0E6AA9CE3392558448138E6DABBD80E187F401D6F",
+      "target": {
+        "target": "source",
+        "executable": "E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "",
+        "external_driver_chain": [
+          {
+            "sha256": "9C39FAC21D9D8088DF2D5FFABB707A98E3266BC67108A2DAC883726EEDA6F305",
+            "path": "E:\\GALUMU\\game\\tests\\test_parse065.gd"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [],
+        "project_settings_sha256": "D4EE554576B5A0519C39FD620186C72B72A4DFCAC99C205D1537C01A3715108C"
+      },
+      "target_sha256": "2BABA6EC3DCB3CCC876CC85A7C9B1D70B4CCEAF26FF774E7513E55B1F90DEE8F",
+      "private_mib_sample_peak": 180.9,
+      "reports": []
+    }
+  ],
+  "formal_save_baseline_utc": "2026-11-25T03:58:18.865936+00:00",
+  "formal_saves": [
+    {
+      "name": "profile_v1.backup.json",
+      "bytes": 1254,
+      "unchanged": true
+    },
+    {
+      "name": "profile_v1.json",
+      "bytes": 1254,
+      "unchanged": true
+    }
+  ],
+  "commercial_or_human_acceptance": false
+}

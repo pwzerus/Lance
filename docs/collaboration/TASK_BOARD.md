@@ -30,6 +30,26 @@ PHYS-117缓存复验补充认领：game/tests/test_cache117.gd及UID，验证接
 
 PHYS-117续查补充：game/scripts/battle.gd 的疲劳趋势显示跟随实际催马耗力；game/tests/test_horse117.gd 增加有界耗力检查。继续对现有足部接触热点做等轨迹优化，不删采样或降低频率。
 
+PHYS-117遮挡时钟复查：game/scripts/battle.gd 的落马遮挡淡出目前在物理与绘制回调重复积分，且读取缩放后的绘制时间；新增game/tests/test_occlusion117.gd记录基线，再固定为一次真实绘制时间推进。只调透明度时钟，不改人物可见性、层级或物理位置。
+
+PHYS-117落地轮廓复查：game/tests/test_replay_body115.gd 增加可选轮廓叠加，核对真实第21例的盾面、胸甲下摆与地面接触，先区分具体部件，不依据截图猜测穿模来源。
+
+轮廓确认后补充认领：game/scripts/visual/rider_view.gd、fallen_rider.gd、game/tests/test_cloth117.gd及UID。只处理落马衣摆接地变形，不改人体位置、材质或骨骼求解。另认领game/tests/test_cinema099.gd：原夹具禁用了实际Battle物理回调，却未推进终局骑乘身体，造成无落马及空数组访问；恢复与实际终局相同的推进路径，保留镜头/暂停/时间门。
+
+复现资料补充：game/tests/fixtures/phys117/ 保存四个实际落姿及相对路径清单（约120KB），供另一工作区独立复现衣摆穿地；完整37姿态仍在本地日志及PHYS117_CLOTH_AUDIT.json。Battle镜头同时修复双落马时当前倍率超出新包络的短暂裁切。
+
+内存续查认领：game/tests/test_hidden117.gd及UID、必要时game/scripts/core/window_activity.gd。311混合生命周期检查虽通过，但暂停对局最小化约75秒内私有内存持续上升，恢复后下降；先对照引擎静态内存、渲染资源与视口停用，不将其直接断言为历史40GB根因。不改保护预算。
+
+2026-12-01 内存定位补充认领：game/scripts/visual/helmet_view.gd。闭面头盔视野层继承 Battle 的 ALWAYS 处理，隐藏时缺少与其他画布相同的暂停绘制检查；重甲隐藏已复现持续增长。先以同场景停用该层处理做 A/B/A，再修补并检查恢复后的视野不变，不改头盔限制或画质。
+
+PHYS-117 接地反馈补充认领（2026-12-01）：game/scripts/visual/rider_body114.gd、fallen_rider.gd、impact_fx.gd、必要时sound_bank.gd，game/tests/test_ground_feedback117.gd及编译登记。静态审查发现：首次任意部位碰地便用求解后的整人速度播放一次落地声；横向滑动会被当成重砸，手先触地后的胸部重落又无独立反馈。先用受控平移/下落复现，再从真实接触法向速度及有效质量生成有界反馈；保持求解轨迹、落马判定和原landed事件语义，严禁为了音效给物理加力。
+
+PHYS-117 性能可行性补充认领：game/tests/test_workers117.gd及UID，仅测两个完全独立RefCounted身体的顺序/工作线程求解，所有节点、资源加载、画面和读取比较留在主线程。任务逐个等待释放，不改生产调度，不调低动作频率或保护预算；只有测得明确收益且真实场景生命周期可安全集成才考虑采用。
+
+PHYS-117 双身体调度候选认领：game/scripts/visual/fallen_rider.gd与impact_fx.gd；新增game/tests/test_parallel117.gd及UID。基于356纯身体任务耗时约减少四成的证据，拆分单步准备/求解/完成，仅两个独立落马身体同时求解，所有节点、Rig表现、声音、信号和读回留主线程，每个任务在本帧内等待回收。c5与360源码保留；须验证原单体路径、动作/时间/声音等值及暂停/重开/退出，未验收不替换预览入口。
+
+PHYS-117 接地混音复验认领：game/tests/test_landing_mix117.gd及UID。用已有AudioEffectRecord在Master静音前录制盾/头/甲、断枪、步态和双人多次接地的混合边界，检查实际PCM削波、音频池与退出；保持硬件输出静音，不以波形测试冒充真人听音。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。
@@ -829,3 +849,9 @@ QA-111 11:05 UTC追加测试认领：game/tests/test_shop_timing111.gd、test_ea
 PHYS-115续验补充：Codex认领test_replay_body115.gd求解器副本参数，用于200真实对局新增屈膝失败的相同状态重放。生产修改仍限原四文件。
 
 PHYS-115 c2交付补充认领：docs/development/PHYS115_C2_AUDIT.json、PHYS115_C2_VISUAL.json、PHYS115_C2_DELIVERY.json、PHYS115_C2_CAPTURES/dual_rest.png与head_rest.png、PHYS115_C2_RELEASE_NOTES.txt；仅复制实际包QA帧，不修改美术。复验指南与体验复核补本轮证据，历史段保留。
+
+PHYS-117收尾补充：test_parallel117.gd增加显式--irregular输入，仅验证0时长、短帧、长帧与超过0.25秒积累上限时旧/串行/并行同轨迹。不改生产上限或原门槛，不以固定30/60Hz覆盖代替卡顿时序证据。
+
+PHYS-117剩余慢帧定位：新增game/tests/profile_body117.gd及UID，在继承诊断体上统计关节、骨长、接触、耗能调用耗时；同时与未插桩体逐步比对位置/速度与收势，不改生产求解器。依据384实际包慢帧仍以单体求解为主，定位下一步是否存在不降采样的可靠优化。
+
+PHYS-117报告修复认领：game/tests/test_live117.gd。390十场完成后报告解析失败，接地采样记录了另一名尚未触地骑手的-INF时间；改用null表示未发生，保留原始基础报告并对解析失败非零退出，不覆盖成null。生产物理和c6包不改。

@@ -1,0 +1,104 @@
+{
+  "status": "development_preview_verified; performance and subjective acceptance limitations remain",
+  "runtime_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+  "branch": "codex/v0.5",
+  "bundle": "builds/LanceAndLaurel-v0.5.0-c6",
+  "preview_entry": "Play-Physics-Preview.cmd",
+  "stable_entry_unchanged": "Play-Latest.cmd",
+  "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+  "zip_bytes": 71400227,
+  "zip_sha256": "121E3D7E4B5AC2A455E6A2492C0E05E4B27626E77A185AD313FCB4BA7103EDC9",
+  "matrix": [
+    {
+      "run": "phys115-p117-packageten393",
+      "passed": true,
+      "games": 10,
+      "horses": [
+        "horse_bay",
+        "horse_chestnut",
+        "horse_cob",
+        "horse_courser",
+        "horse_e1",
+        "horse_e2",
+        "horse_e3",
+        "horse_e4",
+        "horse_grey",
+        "horse_steady"
+      ],
+      "falls": 10,
+      "max_settle_game_seconds": 3.89999999999999,
+      "unsupported_leg_count": 0,
+      "report_sha256": "65aeb00ad9c9d07e90705d3b293863d8972c3772dbff8716de6912144d5447dc"
+    },
+    {
+      "run": "phys115-p117-packagemid394",
+      "passed": true,
+      "games": 10,
+      "horses": [
+        "horse_bay",
+        "horse_chestnut",
+        "horse_cob",
+        "horse_courser",
+        "horse_e1",
+        "horse_e2",
+        "horse_e3",
+        "horse_e4",
+        "horse_grey",
+        "horse_steady"
+      ],
+      "falls": 12,
+      "max_settle_game_seconds": 3.19999999999999,
+      "unsupported_leg_count": 0,
+      "report_sha256": "8f99b9b1d58b78d830f85ee1aab3a12d85ab2274efd1eda1ecca92ff6abb620a"
+    },
+    {
+      "run": "phys115-p117-packagehigh395",
+      "passed": true,
+      "games": 10,
+      "horses": [
+        "horse_bay",
+        "horse_chestnut",
+        "horse_cob",
+        "horse_courser",
+        "horse_e1",
+        "horse_e2",
+        "horse_e3",
+        "horse_e4",
+        "horse_grey",
+        "horse_steady"
+      ],
+      "falls": 13,
+      "max_settle_game_seconds": 3.79999999999999,
+      "unsupported_leg_count": 0,
+      "report_sha256": "1fa4d7876f538f000bd08b12316bdae75fa7e50fa9341313ce0a19ee3a6083b4"
+    }
+  ],
+  "whole_game_no_trace": {
+    "run": "phys115-p117-packageperf377",
+    "seconds": 480.01,
+    "matches": 36,
+    "average_fps": 57.2905,
+    "charge_fps": 59.7368,
+    "contact_fps": 59.8088,
+    "ended_fall_fps": 45.3468,
+    "max_frame_ms": 48.195,
+    "stable_60_achieved": false
+  },
+  "verification_mode": "QA-only background rules and isolated GPU with engine input; no OS input, screen takeover, human play or hearing acceptance",
+  "protection": {
+    "hard_limit_mib": 1024,
+    "early_limit_mib": 900,
+    "system_reserve_mib": 500,
+    "cpu_percent": 25,
+    "single_instance": true,
+    "qa_isolation": true
+  },
+  "remaining": [
+    "Stable 60FPS during ground-body solving not achieved.",
+    "2D projection overlap and supported half-seated rests remain; no full 3D or complete body self-collision.",
+    "Human play, listening and general ten-horse strategy balance not accepted."
+  ],
+  "formal_saves": "Two baseline formal saves unchanged at final audit; see PHYS117_AUDIT.json.",
+  "source_push": "Runtime c4c5f61 already verified on origin; final documentation commit is recorded by Git history and final ls-remote check, not self-referential here.",
+  "binary_upload": "Local bundle and ZIP only; no GitHub Release upload."
+}

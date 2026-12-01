@@ -1,0 +1,10 @@
+{
+  "verification": "All 9 package file hashes and launcher version match original manifest. No engine launch, screen control, save access or source change.",
+  "pck_sha256": "CBCA07BFC1C495C5F1C409B8B43565931426B9EEB249838F0131B918557E6DB6",
+  "source": "E:\\GALUMU\\builds\\DEV113 0.4.60-c5 中文 空格验包\\LanceAndLaurel-v0.4.60-c5",
+  "task": "RESTORE-119",
+  "utc": "2026-12-01T22:58:55.9500884Z",
+  "version": "0.4.60-c5",
+  "manifest_sha256": "9AF166389507349E0AE5E82813D10F903795492C0C8C1DE863F05E90035DFF76",
+  "destination": "E:/GALUMU/builds/LanceAndLaurel-v0.4.60-c5"
+}

@@ -6,7 +6,11 @@
       "start_utc": "2026-11-26T01:51:00Z",
       "end_utc": "2026-11-26T02:04:48Z",
       "accounting": "Conservative cutoff at last completed protected test; subsequent static reads are not added without a precise timestamp.",
-      "evidence": ["phys115-p117-horse01", "phys115-p117-impact02", "phys115-p117-horse04"]
+      "evidence": [
+        "phys115-p117-horse01",
+        "phys115-p117-impact02",
+        "phys115-p117-horse04"
+      ]
     },
     {
       "start_utc": "2026-12-01T14:20:04Z",
@@ -15,10 +19,13 @@
     },
     {
       "start_utc": "2026-12-01T14:53:47Z",
-      "end_utc": null,
+      "end_utc": "2026-12-01T22:08:19Z",
       "accounting": "Memory rechecked at 1812 MiB available; resumed protected dynamic diagnostics. Previous turn made concrete progress, not a no-progress wait."
     }
   ],
   "interruption": "Execution did not continue throughout Nov 26-Dec 1. The goal tool's elapsed wall clock includes this gap and is not evidence of continuous work.",
-  "remaining_window_reference_utc": "2026-12-01T22:07:48Z"
+  "remaining_window_reference_utc": "2026-12-01T22:07:48Z",
+  "recorded_active_seconds": 28831,
+  "status": "requested_active_work_window_completed",
+  "final_accounting": "Recorded 8h00m31s of actual development, review, protected tests and handoff preparation. Nov26–Dec1 execution gap excluded. Later final commit/push time not added to this conservative total."
 }

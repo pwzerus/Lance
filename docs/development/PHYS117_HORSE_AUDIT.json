@@ -1,5 +1,5 @@
 {
-  "status": "Rules measured; final tuning/visual/campaign acceptance pending",
+  "status": "120 approach cases and later three-tier actual-package matrix verified; broader tactical and human acceptance remain limited.",
   "scope": "Normal-coordinate production model; 24 old first approaches, 24 candidate first approaches, 18 candidate three-pass series against a late-urging opponent. No contact, AI or human naturalness claim.",
   "runs": [
     {
@@ -1389,6 +1389,152 @@
       "phys115-p117-horse275"
     ],
     "all_120_mechanical_passed": true,
-    "actual_ai_and_human_balance": "Additional AI and GPU matrix in progress; no human acceptance."
+    "actual_ai_and_human_balance": "Actual c6 ten-horse/three-tier matrix393-395 passed. Additional398/399 light/heavy probes completed96 rows with two new seeds/four levels/both sides. Sustained-urging payoff remains a balance risk; see PHYS117_STRATEGY_AUDIT. No human acceptance."
+  },
+  "final_trait_profiles": {
+    "source_report_sha256": "38c0e272ef586ad20e6d5e00be69243ef7f4341589cbe9e419c45792ed4e4480",
+    "scope": "Unchanged catalogue traits and unified English tier5 armor/helmet/shield, ash lance and wool caparison diagnostic loadout; not every country highest-price kit. Speed/stability/endurance are game multipliers; drain is full-gallop stamina per second under this load.",
+    "rows": [
+      {
+        "capacity_kg": 130.301712720762,
+        "drain": 7.24852150535513,
+        "endurance": 1.0,
+        "fresh_top_speed": 479.41186054115,
+        "horse": "horse_bay",
+        "load_kg": 131.1,
+        "name": "褐色骑乘马",
+        "recovery_cruise": 11.6721246402316,
+        "rest": 5.38713444933765,
+        "speed": 1.0,
+        "stability": 1.02,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 114.207411947464,
+        "drain": 8.27446608179723,
+        "endurance": 1.06,
+        "fresh_top_speed": 493.748527149737,
+        "horse": "horse_grey",
+        "load_kg": 131.1,
+        "name": "灰色轻骑马",
+        "recovery_cruise": 11.3529941745238,
+        "rest": 5.23984346516485,
+        "speed": 1.06,
+        "stability": 0.91,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 153.008927579995,
+        "drain": 5.32739968299125,
+        "endurance": 1.18,
+        "fresh_top_speed": 444.371378408112,
+        "horse": "horse_chestnut",
+        "load_kg": 131.1,
+        "name": "栗色稳乘马",
+        "recovery_cruise": 13.4171654831476,
+        "rest": 6.19253791529891,
+        "speed": 0.9,
+        "stability": 1.15,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 114.326861331558,
+        "drain": 8.05757245754215,
+        "endurance": 1.12,
+        "fresh_top_speed": 512.507197846963,
+        "horse": "horse_e1",
+        "load_kg": 131.1,
+        "name": "敏捷行军马",
+        "recovery_cruise": 11.6756579451819,
+        "rest": 5.38876520546858,
+        "speed": 1.1,
+        "stability": 0.93,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 151.990473429022,
+        "drain": 5.86723638569304,
+        "endurance": 1.14,
+        "fresh_top_speed": 478.398965894524,
+        "horse": "horse_e2",
+        "load_kg": 131.1,
+        "name": "沉稳战骑",
+        "recovery_cruise": 13.1599036337256,
+        "rest": 6.07380167710411,
+        "speed": 0.97,
+        "stability": 1.19,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 111.451016596109,
+        "drain": 10.1168623327082,
+        "endurance": 0.97,
+        "fresh_top_speed": 546.428564045683,
+        "horse": "horse_e3",
+        "load_kg": 131.1,
+        "name": "疾驰战骑",
+        "recovery_cruise": 10.7331159239229,
+        "rest": 4.95374581104134,
+        "speed": 1.18,
+        "stability": 0.94,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 136.393700473076,
+        "drain": 7.19353291482014,
+        "endurance": 1.05,
+        "fresh_top_speed": 522.424019167637,
+        "horse": "horse_e4",
+        "load_kg": 131.1,
+        "name": "宫廷均衡战骑",
+        "recovery_cruise": 12.1698876089706,
+        "rest": 5.61687120414028,
+        "speed": 1.08,
+        "stability": 1.12,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 143.846553050777,
+        "drain": 6.20538012038853,
+        "endurance": 1.07,
+        "fresh_top_speed": 459.196360864456,
+        "horse": "horse_cob",
+        "load_kg": 131.1,
+        "name": "健壮练习马",
+        "recovery_cruise": 12.519632228902,
+        "rest": 5.77829179795477,
+        "speed": 0.94,
+        "stability": 1.1,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 102.455088312504,
+        "drain": 12.7070090512926,
+        "endurance": 0.88,
+        "fresh_top_speed": 561.918194835976,
+        "horse": "horse_courser",
+        "load_kg": 131.1,
+        "name": "迅捷冲锋马",
+        "recovery_cruise": 9.78222603536581,
+        "rest": 4.51487355478422,
+        "speed": 1.24,
+        "stability": 0.88,
+        "tier": 5
+      },
+      {
+        "capacity_kg": 156.042670569451,
+        "drain": 7.34652060662825,
+        "endurance": 0.94,
+        "fresh_top_speed": 505.252041158022,
+        "horse": "horse_steady",
+        "load_kg": 131.1,
+        "name": "老练稳乘战骑",
+        "recovery_cruise": 12.0487101334168,
+        "rest": 5.56094313850005,
+        "speed": 1.02,
+        "stability": 1.26,
+        "tier": 5
+      }
+    ]
   }
 }

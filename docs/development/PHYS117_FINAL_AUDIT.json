@@ -1,0 +1,189 @@
+{
+  "utc": "2026-12-01T22:08:19.122007+00:00",
+  "status": "development_candidate_with_recorded_remaining_issues",
+  "scope": "Protected background rules/rendering/injected input only; no human or desktop input acceptance.",
+  "version": "0.5.0-c6",
+  "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+  "bundle": "E:\\GALUMU\\builds\\LanceAndLaurel-v0.5.0-c6",
+  "manifest_sha256": "2137B56CB04F7B8429FCDD1654E425498C60C2E467D53FEBD3D8FE068698DE05",
+  "files": [
+    {
+      "path": "LanceAndLaurel.exe",
+      "bytes": 44544,
+      "sha256": "476E58888F066B05B60F7E0166BE3A909D31601B490C5C60F485424550686BBC",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/ASSET-NOTICES.txt",
+      "bytes": 1815,
+      "sha256": "F4EE37FF877518B3705D5AC77E9560EF0797CB70F102B642B2346B8BFAF5F2D0",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/GODOT-LICENSE.txt",
+      "bytes": 1149,
+      "sha256": "B0435E3B3E4E55238F05F4B306F30524A1B2E20147810D436EAA554FA6855C80",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/GODOT-THIRD-PARTY.txt",
+      "bytes": 91338,
+      "sha256": "25EFD44DF9346C7469B21AE5CB0488CF6FFF63854D4473A6AF95E08508A87B17",
+      "matches_manifest": true
+    },
+    {
+      "path": "licenses/NOTO-SANS-SC-OFL.txt",
+      "bytes": 4388,
+      "sha256": "1C05C68C34F9708415AADA51F17E1B0092D2CEA709BF4A94CD38114F9E73D7D9",
+      "matches_manifest": true
+    },
+    {
+      "path": "PLAYER-GUIDE.txt",
+      "bytes": 4544,
+      "sha256": "D961B26E53BA9488E8B59AB17692C7B5BBD1D87E2F7E075B2F80DE5EE96A84B1",
+      "matches_manifest": true
+    },
+    {
+      "path": "RELEASE-NOTES.txt",
+      "bytes": 1170,
+      "sha256": "73C697DF9423A19CEA3029D58AFB5E0A7A6CFAFFD0568C112368B5C49D96B706",
+      "matches_manifest": true
+    },
+    {
+      "path": "runtime/LanceAndLaurel.exe",
+      "bytes": 96725504,
+      "sha256": "78CCC576E8F8BFFD7EF6AD6F36EBD72A41E609A1052225A55B3407C96EA84065",
+      "matches_manifest": true
+    },
+    {
+      "path": "runtime/LanceAndLaurel.pck",
+      "bytes": 38452316,
+      "sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+      "matches_manifest": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "phys115-p117-strategylight398",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-strategylight398/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "5998EB33CF73A2C0F0EDE47EA2D6AFF49B4C4FA000AFC30A1AD002C343CA2403",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "small",
+        "extra": "--audit=E:/GALUMU/docs/development/logs/phys115-p117-audit276/report.json --levels=6,24,48,72 --cases=2 --seed-base=11720 --strategies=continuous,reserve,coast --kit=light",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_campaign115.gd",
+            "sha256": "B41D8B21AA1A6C1E24B66E79CCBD56FC9D94037E9C72958DD950DE092817FE98"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_campaign_probe107.gd",
+            "sha256": "B17B71523BD851013552A8662968E0FFF05477C223EA43E784551911C689CDAC"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-audit276/report.json",
+            "sha256": "7D9327DE8DF381FD8D7430CF819ED97003212C22077435E987A937A4C8FF24B5"
+          }
+        ]
+      },
+      "target_sha256": "5A55945E423065D87347700D55AFCF141B9F0B71CE2E8B741F9AF686D0CAC60A",
+      "private_mib_sample_peak": 122.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-strategylight398/report.json",
+          "sha256": "A609B659483324290366503AD77CFFDCDE8BB5A65EA84108C95B1FA2331507BA",
+          "passed": true,
+          "failures": [],
+          "scope": "120Hz rule simulation; each seed played on BOTH sides; 250ms visible-pose delay plus 600ms command cadence, +/-8px aim error. Default no lean/spur inside 3000; brace=.55 or forward=1 inside 1600, backlean=-1 throughout, continuous=spur throughout. Legal-budget snapshots assume preceding first clears, not actual earned wins or real purchases. No human or visual acceptance. Reserve urges inside 1500; coast urges outside 1500 then releases. Suffix _forward combines that throttle with full forward lean inside 1600. Any horse/AI/pace overrides are explicit counterfactuals."
+        }
+      ]
+    },
+    {
+      "name": "phys115-p117-strategyheavy399",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-strategyheavy399/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "receipt_sha256": "CD516470475EC733DCB43C47EDE92D7A661B9599E215C190B3E928ED6E04E037",
+      "target": {
+        "target": "bundle",
+        "executable": "E:/GALUMU/builds/LanceAndLaurel-v0.5.0-c6/runtime/LanceAndLaurel.exe",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "small",
+        "extra": "--audit=E:/GALUMU/docs/development/logs/phys115-p117-audit276/report.json --levels=6,24,48,72 --cases=2 --seed-base=11720 --strategies=continuous,reserve,coast --kit=heavy",
+        "external_driver_chain": [
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_campaign115.gd",
+            "sha256": "B41D8B21AA1A6C1E24B66E79CCBD56FC9D94037E9C72958DD950DE092817FE98"
+          },
+          {
+            "path": "E:\\GALUMU\\game\\tests\\test_campaign_probe107.gd",
+            "sha256": "B17B71523BD851013552A8662968E0FFF05477C223EA43E784551911C689CDAC"
+          }
+        ],
+        "scope": "Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.",
+        "external_inputs": [
+          {
+            "path": "E:/GALUMU/docs/development/logs/phys115-p117-audit276/report.json",
+            "sha256": "7D9327DE8DF381FD8D7430CF819ED97003212C22077435E987A937A4C8FF24B5"
+          }
+        ]
+      },
+      "target_sha256": "94E995D6D756C5F76960A247048E807261BDA5321AE8748AAEEED484826524B3",
+      "private_mib_sample_peak": 122.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-p117-strategyheavy399/report.json",
+          "sha256": "60E57AE51C9C7A117C3D7B2D048F4523115094808B5F641C525077C500F9ED48",
+          "passed": true,
+          "failures": [],
+          "scope": "120Hz rule simulation; each seed played on BOTH sides; 250ms visible-pose delay plus 600ms command cadence, +/-8px aim error. Default no lean/spur inside 3000; brace=.55 or forward=1 inside 1600, backlean=-1 throughout, continuous=spur throughout. Legal-budget snapshots assume preceding first clears, not actual earned wins or real purchases. No human or visual acceptance. Reserve urges inside 1500; coast urges outside 1500 then releases. Suffix _forward combines that throttle with full forward lean inside 1600. Any horse/AI/pace overrides are explicit counterfactuals."
+        }
+      ]
+    }
+  ],
+  "formal_save_baseline_utc": "2026-11-25T03:58:18.865936+00:00",
+  "formal_saves": [
+    {
+      "name": "profile_v1.backup.json",
+      "bytes": 1254,
+      "unchanged": true
+    },
+    {
+      "name": "profile_v1.json",
+      "bytes": 1254,
+      "unchanged": true
+    }
+  ],
+  "commercial_or_human_acceptance": false
+}

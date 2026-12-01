@@ -1,10 +1,12 @@
 # 任务、审查建议与文件认领
 
-## PHYS-117：冲量、地面接触与马匹疲劳平衡（2026-11-25 20:51 EST，Codex认领）
+## PHYS-117：冲量、地面接触与马匹疲劳平衡（2026-12-01交出，占用已释放）
+
+实际工作累计8小时31秒，c6预览已导出复验；运行源码c4c5f61、诊断5ba9589、验包c967d87已推送。全程后台保护；稳定60和策略收益见R1/R2，不能视为商业验收。全部本轮文件占用于2026-12-01 22:08 UTC释放，以下认领文字为历史范围。
 
 基线：codex/v0.5，88c5aa7fa97c812c8770c4c0dc31bb3f1f7d7bc9；c4运行源码a2fb816。用户新增8小时优化窗口，2026-11-26 01:51–09:51 UTC；执行中断另记，不把空档算连续工作。保留V051两份审查、rules_v045_results.json及原未跟踪材料，不reset/stash/pull。
 
-| 负责人 | 当前独占文件 |
+| 负责人 | 本轮文件范围（已释放） |
 | --- | --- |
 | Codex | game/scripts/visual/rider_body114.gd、fallen_rider.gd；game/scripts/core/mounted_body115.gd、joust_match.gd、horse_condition.gd、catalogue.gd；game/scripts/visual/horse_gait.gd；必要的game/scripts/battle.gd及既有ui装备说明（先补登记具体文件再修改）；game/data/equipment_expansion.json；game/tests/test_impact117.gd、test_ground117.gd、test_horse117.gd、test_live117.gd及相应UID、test_parse065.gd；docs/development/PHYS117_*、本阶段handoff；DESIGN_DECISIONS、HANDOFF、TASK_BOARD、WORK_LOG、PROJECT_STATE；交付时project.godot、export_presets.cfg和Play-Physics-Preview.cmd |
 
@@ -855,3 +857,8 @@ PHYS-117收尾补充：test_parallel117.gd增加显式--irregular输入，仅验
 PHYS-117剩余慢帧定位：新增game/tests/profile_body117.gd及UID，在继承诊断体上统计关节、骨长、接触、耗能调用耗时；同时与未插桩体逐步比对位置/速度与收势，不改生产求解器。依据384实际包慢帧仍以单体求解为主，定位下一步是否存在不降采样的可靠优化。
 
 PHYS-117报告修复认领：game/tests/test_live117.gd。390十场完成后报告解析失败，接地采样记录了另一名尚未触地骑手的-INF时间；改用null表示未发生，保留原始基础报告并对解析失败非零退出，不覆盖成null。生产物理和c6包不改。
+
+
+PHYS-117-R1（后续，待认领）：重甲接地阶段稳定60FPS仍未达，实际c6约45FPS；沿靴底/骨长/关节约束热点做等轨迹优化，保持120Hz和全部采样。
+
+PHYS-117-R2（后续，待认领）：398额外轻装备种子中持续催马收益偏低，后程催马与先催后收各有优势；先看399重装备对照，再固定命中部位/时机分离疲劳与命中分布原因。不得用自动探针胜率替代真人平衡验收或直接加入策略专属隐藏加成。

@@ -1,0 +1,346 @@
+{
+  "scope": "Additional bounded rule probes; no human or visual acceptance.",
+  "light": {
+    "scope": "120Hz rule simulation; each seed played on BOTH sides; 250ms visible-pose delay plus 600ms command cadence, +/-8px aim error. Default no lean/spur inside 3000; brace=.55 or forward=1 inside 1600, backlean=-1 throughout, continuous=spur throughout. Legal-budget snapshots assume preceding first clears, not actual earned wins or real purchases. No human or visual acceptance. Reserve urges inside 1500; coast urges outside 1500 then releases. Suffix _forward combines that throttle with full forward lean inside 1600. Any horse/AI/pace overrides are explicit counterfactuals.",
+    "level_summaries": {
+      "24": {
+        "continuous": {
+          "wins": 2,
+          "losses": 2,
+          "draws": 0,
+          "player_hit_zones": {
+            "shield": 3,
+            "head": 2,
+            "flank": 1
+          },
+          "first_contact_stamina_mean": 59.897542866397444,
+          "first_contact_speed_mean": 512.8262012678588
+        },
+        "reserve": {
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "player_hit_zones": {
+            "head": 2,
+            "body": 2
+          },
+          "first_contact_stamina_mean": 89.47380283617892,
+          "first_contact_speed_mean": 513.172555434525
+        },
+        "coast": {
+          "wins": 1,
+          "losses": 3,
+          "draws": 0,
+          "player_hit_zones": {
+            "head": 4,
+            "body": 2,
+            "flank": 1
+          },
+          "first_contact_stamina_mean": 90.61045423363883,
+          "first_contact_speed_mean": 224.512993002605
+        }
+      },
+      "48": {
+        "continuous": {
+          "wins": 0,
+          "losses": 1,
+          "draws": 3,
+          "player_hit_zones": {
+            "shield": 3
+          },
+          "first_contact_stamina_mean": 74.8608586840515,
+          "first_contact_speed_mean": 487.956617550095
+        },
+        "reserve": {
+          "wins": 1,
+          "losses": 1,
+          "draws": 2,
+          "player_hit_zones": {
+            "body": 2,
+            "shield": 1,
+            "head": 2
+          },
+          "first_contact_stamina_mean": 94.55879253449665,
+          "first_contact_speed_mean": 487.956617550095
+        },
+        "coast": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 1,
+          "player_hit_zones": {
+            "shield": 2,
+            "head": 3,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 91.63930275486443,
+          "first_contact_speed_mean": 234.76911755009726
+        }
+      },
+      "6": {
+        "continuous": {
+          "wins": 0,
+          "losses": 4,
+          "draws": 0,
+          "player_hit_zones": {
+            "flank": 2,
+            "shield": 3,
+            "head": 1,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 63.76707870645845,
+          "first_contact_speed_mean": 496.062447511173
+        },
+        "reserve": {
+          "wins": 2,
+          "losses": 0,
+          "draws": 2,
+          "player_hit_zones": {
+            "shield": 2,
+            "head": 3,
+            "body": 1,
+            "flank": 1
+          },
+          "first_contact_stamina_mean": 90.68240183012595,
+          "first_contact_speed_mean": 496.062447511173
+        },
+        "coast": {
+          "wins": 3,
+          "losses": 1,
+          "draws": 0,
+          "player_hit_zones": {
+            "body": 1,
+            "head": 4,
+            "flank": 3
+          },
+          "first_contact_stamina_mean": 91.85232147438235,
+          "first_contact_speed_mean": 217.027320786138
+        }
+      },
+      "72": {
+        "continuous": {
+          "wins": 1,
+          "losses": 0,
+          "draws": 3,
+          "player_hit_zones": {
+            "shield": 4
+          },
+          "first_contact_stamina_mean": 70.45636430180282,
+          "first_contact_speed_mean": 530.253588981316
+        },
+        "reserve": {
+          "wins": 2,
+          "losses": 0,
+          "draws": 2,
+          "player_hit_zones": {
+            "head": 1,
+            "shield": 3,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 93.54740397332755,
+          "first_contact_speed_mean": 530.253588981316
+        },
+        "coast": {
+          "wins": 2,
+          "losses": 0,
+          "draws": 2,
+          "player_hit_zones": {
+            "shield": 4,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 86.19755214528948,
+          "first_contact_speed_mean": 295.3994223146515
+        }
+      }
+    },
+    "report_sha256": "a609b659483324290366503ad77cffdcde8bb5a65ea84108c95b1fa2331507ba",
+    "source_run": "phys115-p117-strategylight398",
+    "tuning_change_made": false,
+    "interpretation": "Two new seeds and both sides across four levels. Sustained urging underperformed these delayed-input policies; contact locations differ, so this is a balance risk, not causal fatigue proof or human win rate."
+  },
+  "heavy": {
+    "scope": "120Hz rule simulation; each seed played on BOTH sides; 250ms visible-pose delay plus 600ms command cadence, +/-8px aim error. Default no lean/spur inside 3000; brace=.55 or forward=1 inside 1600, backlean=-1 throughout, continuous=spur throughout. Legal-budget snapshots assume preceding first clears, not actual earned wins or real purchases. No human or visual acceptance. Reserve urges inside 1500; coast urges outside 1500 then releases. Suffix _forward combines that throttle with full forward lean inside 1600. Any horse/AI/pace overrides are explicit counterfactuals.",
+    "level_summaries": {
+      "24": {
+        "continuous": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 1,
+          "player_hit_zones": {
+            "shield": 2,
+            "head": 3,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 68.2512468241577,
+          "first_contact_speed_mean": 453.6
+        },
+        "reserve": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 1,
+          "player_hit_zones": {
+            "head": 1,
+            "shield": 2
+          },
+          "first_contact_stamina_mean": 91.68179086780943,
+          "first_contact_speed_mean": 453.6
+        },
+        "coast": {
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "player_hit_zones": {
+            "head": 3,
+            "shield": 1,
+            "body": 2
+          },
+          "first_contact_stamina_mean": 100.0,
+          "first_contact_speed_mean": 198.45
+        }
+      },
+      "48": {
+        "continuous": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 1,
+          "player_hit_zones": {
+            "head": 1,
+            "shield": 2,
+            "flank": 1
+          },
+          "first_contact_stamina_mean": 74.61530714515293,
+          "first_contact_speed_mean": 485.444670640618
+        },
+        "reserve": {
+          "wins": 2,
+          "losses": 2,
+          "draws": 0,
+          "player_hit_zones": {
+            "flank": 1,
+            "body": 1,
+            "shield": 2
+          },
+          "first_contact_stamina_mean": 94.46903071373319,
+          "first_contact_speed_mean": 485.444670640618
+        },
+        "coast": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 1,
+          "player_hit_zones": {
+            "flank": 1,
+            "body": 1,
+            "head": 1
+          },
+          "first_contact_stamina_mean": 92.34981124725745,
+          "first_contact_speed_mean": 219.1112736896115
+        }
+      },
+      "6": {
+        "continuous": {
+          "wins": 2,
+          "losses": 1,
+          "draws": 1,
+          "player_hit_zones": {
+            "flank": 2,
+            "head": 3,
+            "body": 1
+          },
+          "first_contact_stamina_mean": 67.52683350740867,
+          "first_contact_speed_mean": 470.739327760673
+        },
+        "reserve": {
+          "wins": 1,
+          "losses": 2,
+          "draws": 1,
+          "player_hit_zones": {
+            "body": 3,
+            "shield": 2,
+            "head": 1
+          },
+          "first_contact_stamina_mean": 91.38406294947153,
+          "first_contact_speed_mean": 470.739327760673
+        },
+        "coast": {
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "player_hit_zones": {
+            "body": 3,
+            "head": 6,
+            "flank": 1
+          },
+          "first_contact_stamina_mean": 96.5582077535033,
+          "first_contact_speed_mean": 205.948455895294
+        }
+      },
+      "72": {
+        "continuous": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 1,
+          "player_hit_zones": {
+            "shield": 4
+          },
+          "first_contact_stamina_mean": 68.50896819189242,
+          "first_contact_speed_mean": 509.205421331206
+        },
+        "reserve": {
+          "wins": 2,
+          "losses": 2,
+          "draws": 0,
+          "player_hit_zones": {
+            "shield": 3
+          },
+          "first_contact_stamina_mean": 93.11219489025083,
+          "first_contact_speed_mean": 509.205421331206
+        },
+        "coast": {
+          "wins": 3,
+          "losses": 0,
+          "draws": 1,
+          "player_hit_zones": {
+            "shield": 5
+          },
+          "first_contact_stamina_mean": 85.12362494479717,
+          "first_contact_speed_mean": 268.39292133120824
+        }
+      }
+    },
+    "report_sha256": "60e57ae51c9c7a117c3d7b2d048f4523115094808b5f641c525077c500f9ed48",
+    "source_run": "phys115-p117-strategyheavy399",
+    "tuning_change_made": false,
+    "totals": {
+      "continuous": {
+        "wins": 7,
+        "losses": 5,
+        "draws": 4
+      },
+      "reserve": {
+        "wins": 6,
+        "losses": 8,
+        "draws": 2
+      },
+      "coast": {
+        "wins": 12,
+        "losses": 2,
+        "draws": 2
+      }
+    },
+    "receipt": {
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "cache_warning_count": 0,
+      "unexpected_engine_error": false,
+      "reports": [
+        {
+          "complete": null,
+          "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-strategyheavy399/report.json",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "completed_rows": 96,
+  "limitations": "Two new seeds, four levels, both sides and delayed scripted controls. This does not establish human win rates, causal fatigue effects, or absence of a universal optimum."
+}

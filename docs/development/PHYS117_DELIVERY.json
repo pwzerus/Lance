@@ -96,9 +96,15 @@
   "remaining": [
     "Stable 60FPS during ground-body solving not achieved.",
     "2D projection overlap and supported half-seated rests remain; no full 3D or complete body self-collision.",
-    "Human play, listening and general ten-horse strategy balance not accepted."
+    "Human play, listening and general ten-horse strategy balance not accepted.",
+    "Sustained urging underperforms in the added light-kit probe; coast often wins in heavy kits. No human or causal balance acceptance."
   ],
   "formal_saves": "Two baseline formal saves unchanged at final audit; see PHYS117_AUDIT.json.",
   "source_push": "Runtime c4c5f61 already verified on origin; final documentation commit is recorded by Git history and final ls-remote check, not self-referential here.",
-  "binary_upload": "Local bundle and ZIP only; no GitHub Release upload."
+  "binary_upload": "Local bundle and ZIP only; no GitHub Release upload.",
+  "post_export_production_diff": "No source, data, art or version/export-setting changes versus c4c5f61; later commits contain diagnostics, evidence and preview entry only.",
+  "verified_preview_commit": "c967d87321eadb9d1557622dd6bbfa77c8e2d7d6",
+  "recorded_active_seconds": 28831,
+  "final_audit": "PHYS117_FINAL_AUDIT.json",
+  "additional_strategy_probe": "96 rows across two new seeds, four levels, both sides and light/heavy kits completed; see PHYS117_STRATEGY_AUDIT.json."
 }

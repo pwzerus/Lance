@@ -19211,6 +19211,74 @@
       "note": "Protected editor import, exit 0; restricted cache/editor-settings save warnings retained. Not a clean runtime receipt. Profile UID generated; final parser397 passed.",
       "guardian_exit_zero": true,
       "script_error": false
+    },
+    {
+      "run": "phys115-p117-strategylight398",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-strategylight398/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "rows": 48
+        }
+      ],
+      "files": {
+        "report.json": "a609b659483324290366503ad77cffdcde8bb5a65ea84108c95b1fa2331507ba",
+        "receipt.json": "5998eb33cf73a2c0f0ede47ea2d6aff49b4c4fa000afc30a1ad002c343ca2403",
+        "target.json": "5a55945e423065d87347700d55afcf141b9f0b71ce2e8b741f9af686d0cac60a",
+        "engine.log": "c2cea9ea0ffd88485cf1082c66d1f166b21e3040e38b7ede8e430e0e10a545ac",
+        "memory.log": "68dc4616cf0c5705f8274f3510a63ac101d64597728857d81d795932aa2e2261"
+      },
+      "note": "Actual c6 PCK headless delayed-input policy probe; not visual or human acceptance."
+    },
+    {
+      "run": "phys115-p117-strategyheavy399",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-strategyheavy399/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "rows": 48
+        }
+      ],
+      "files": {
+        "report.json": "60e57ae51c9c7a117c3d7b2d048f4523115094808b5f641c525077c500f9ed48",
+        "receipt.json": "cd516470475ec733dcb43c47ede92d7a661b9599e215c190b3e928ed6e04e037",
+        "target.json": "94e995d6d756c5f76960a247048e807261bda5321ae8748aaeeed484826524b3",
+        "engine.log": "4a6985c74314ab5ad9066ec86fc4321a7a9680a28a0fb1f55256e4e08b4e597d",
+        "memory.log": "21c6c625e878065a751afc70f40d3b068c1845623d41e29be4796b8b9548c169"
+      },
+      "note": "Actual c6 PCK headless delayed-input policy probe; not visual or human acceptance."
     }
   ]
 }

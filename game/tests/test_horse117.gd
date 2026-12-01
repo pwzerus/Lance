@@ -25,6 +25,16 @@ func run() -> void:
 		if item.slot!="horse":continue
 		for tier in [0,3,5]:
 			var stats=loadout(str(item.id),tier)
+			var gallop=Model.GALLOP_SPEED*float(stats.speed)*Condition.load_speed_factor(stats)
+			var trot=Model.TROT_SPEED*float(stats.speed)*Condition.load_speed_factor(stats)
+			var previous_cost=0.0
+			for speed in [0.0,trot,(trot+gallop)*.5,gallop,gallop*1.5]:
+				var cost=Condition.urged_rate(stats,speed,gallop,trot)
+				if not is_finite(cost) or cost<=0.0 or cost>Condition.drain_rate(stats)+.00001 or cost<previous_cost:
+					failures.append("Unbounded or reversed urge cost: "+str([item.id,tier,speed,cost]))
+				previous_cost=cost
+			if absf(Condition.urged_rate(stats,gallop,gallop,trot)-Condition.drain_rate(stats))>.00001:
+				failures.append("Full gallop must retain its load/endurance cost: "+str([item.id,tier]))
 			profiles.append({"horse":item.id,"name":item.name,"tier":tier,"speed":stats.speed,"stability":stats.stability,
 				"endurance":stats.get("endurance",1.0),"load_kg":Condition.load_kg(stats),"capacity_kg":Condition.capacity_kg(stats),
 				"drain":Condition.drain_rate(stats),"recovery_cruise":Condition.recovery_rate(stats,Model.TROT_SPEED,Model.GALLOP_SPEED,Model.TROT_SPEED),

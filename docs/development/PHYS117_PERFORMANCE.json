@@ -47,5 +47,84 @@
       "report_sha256": "274c8d16030ee44208ff02b5d88275c8213224acc997855fce271645dc8a108f"
     }
   ],
-  "decision": "Adopt minimal immutable geometry cache plus shield-break invalidation. Extra tissue/contact inlining has no clear combined benefit over caching; batched rotation regressed this paired run. Do not claim additive percentages across different process runs."
+  "decision": "Adopt minimal immutable geometry cache plus shield-break invalidation. Extra tissue/contact inlining has no clear combined benefit over caching; batched rotation regressed this paired run. Do not claim additive percentages across different process runs.",
+  "source_main264": {
+    "all_frames": {
+      "fps": 51.7321697906146,
+      "frames": 6208,
+      "max_ms": 118.181,
+      "over_33ms": 167,
+      "over_50ms": 52,
+      "p50_ms": 17.081,
+      "p95_ms": 28.874,
+      "p99_ms": 46.573
+    },
+    "phases": {
+      "charge": {
+        "fps": 53.6807308324183,
+        "frames": 3083,
+        "max_ms": 43.242,
+        "over_33ms": 21,
+        "over_50ms": 0,
+        "p50_ms": 17.108,
+        "p95_ms": 27.604,
+        "p99_ms": 32.441
+      },
+      "contact": {
+        "fps": 57.2223133807972,
+        "frames": 634,
+        "max_ms": 31.026,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "p50_ms": 17.133,
+        "p95_ms": 23.875,
+        "p99_ms": 27.224
+      },
+      "ended": {
+        "fps": 32.2320616346087,
+        "frames": 560,
+        "max_ms": 118.181,
+        "over_33ms": 137,
+        "over_50ms": 46,
+        "p50_ms": 25.528,
+        "p95_ms": 65.613,
+        "p99_ms": 100.661
+      },
+      "ready": {
+        "fps": 56.3300505527646,
+        "frames": 1304,
+        "max_ms": 33.456,
+        "over_33ms": 1,
+        "over_50ms": 0,
+        "p50_ms": 16.908,
+        "p95_ms": 24.949,
+        "p99_ms": 27.445
+      },
+      "result": {
+        "fps": 57.538030773683,
+        "frames": 540,
+        "max_ms": 103.19,
+        "over_33ms": 8,
+        "over_50ms": 6,
+        "p50_ms": 16.665,
+        "p95_ms": 17.105,
+        "p99_ms": 35.762
+      },
+      "turn": {
+        "fps": 54.9738368768289,
+        "frames": 87,
+        "max_ms": 30.786,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "p50_ms": 17.763,
+        "p95_ms": 25.059,
+        "p99_ms": 28.317
+      }
+    },
+    "passed": true,
+    "matches": 7,
+    "wall_seconds": 120.004523,
+    "trace099": false,
+    "scope": "Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."
+  }
 }

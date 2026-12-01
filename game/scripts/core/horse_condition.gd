@@ -14,7 +14,7 @@ const TACK_KG = 14.0
 # PHYS-117: a fast horse must finish accelerating before it tires. The old
 # speed/load/overload multipliers exhausted some real kits in two seconds.
 # These are game pacing values, not equine physiology measurements.
-const DRAIN = 8.5
+const DRAIN = 7.2
 const RECOVERY = 13.0
 const REST_RECOVERY = 6.0
 # Below this stamina the gallop ceiling starts to fall toward FLOOR.
@@ -69,6 +69,14 @@ static func endurance(stats: Dictionary) -> float:
 	# Older saves store equipment IDs, but scripted/legacy kits may omit the
 	# new trait. Their neutral fallback keeps the same production code path.
 	return clampf(float(stats.get("endurance",1.0)),.70,1.30)
+
+static func urged_rate(stats: Dictionary, speed: float, gallop: float, trot: float) -> float:
+	# Paying full gallop cost while starting, or while too tired to reach it,
+	# made a slow approach drain even more stamina and slow the next pass again.
+	# Urging always costs effort, including at zero speed; sustained full-speed
+	# work still pays the full load/endurance-dependent rate. Game pacing only.
+	var effort = clampf((speed-trot)/maxf(1.0,gallop-trot),0.0,1.0)
+	return drain_rate(stats)*lerpf(.45,1.0,effort)
 
 static func recovery_rate(stats: Dictionary, speed: float, gallop: float, trot: float) -> float:
 	# Recovers fully while walking/trotting, only a third while still running fast.

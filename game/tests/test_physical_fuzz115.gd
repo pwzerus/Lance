@@ -82,6 +82,8 @@ func run() -> void:
 		if actor!=null and (settled_at<0 or settled_at>4.0+.00001):failures.append("Four-second shared-body rest: "+str(id))
 		if raised or (actor!=null and gap>14):failures.append("Unsupported shared-body pose: "+str(id))
 		rows.append({"id":id,"level":level.number,"zone":zone,"force":force,"facing":facing,"equipment":level.equipment,"detach_time":detach,"settled_at":settled_at,"final_gap":gap,"unsupported_leg":raised,"transfer_error":transfer_error,"raw_bone_error":bone_error,"unconscious":f.unconscious,"trace":trace})
+		var profiled_body=actor.body if actor!=null else model.bodies115[0].body
+		if profiled_body.has_method("profile117"):rows[-1]["profile117"]=profiled_body.profile117()
 		stage.free()
 		if (id-first)%8==7:FileAccess.open(path+".partial",FileAccess.WRITE).store_string(JSON.stringify({"cases":rows,"failures":failures},"\t"))
 	if releases==0:failures.append("Fixture produced no actual releases")

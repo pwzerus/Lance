@@ -28,6 +28,8 @@ PHYS-117候选复验补充认领：game/tests/test_fall_fuzz105.gd，增加显�
 
 PHYS-117缓存复验补充认领：game/tests/test_cache117.gd及UID，验证接地缓存建立后盾牌破碎会更新轮廓、惯量和接触响应，防止优化保留完整盾的假碰撞。
 
+PHYS-117续查补充：game/scripts/battle.gd 的疲劳趋势显示跟随实际催马耗力；game/tests/test_horse117.gd 增加有界耗力检查。继续对现有足部接触热点做等轨迹优化，不删采样或降低频率。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

@@ -587,7 +587,7 @@ func step(delta: float) -> void:
 		# instead of the old hard stop at 1% stamina.
 		var multiplier = float(fighter.stats.get("speed", 1.0))*Condition.load_speed_factor(fighter.stats)
 		var accelerating = bool(fighter.boost)
-		var stamina_rate = -Condition.drain_rate(fighter.stats) if accelerating else Condition.recovery_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier)
+		var stamina_rate = -Condition.urged_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier) if accelerating else Condition.recovery_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier)
 		fighter.stamina = clampf(float(fighter.stamina)+stamina_rate*delta,0.0,100.0)
 		var ceiling = Condition.gallop_ceiling(float(fighter.stamina))
 		var target_speed = (maxf(GALLOP_SPEED*ceiling,TROT_SPEED) if accelerating else TROT_SPEED) * multiplier

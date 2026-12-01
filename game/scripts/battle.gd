@@ -1048,7 +1048,7 @@ func _update_hud() -> void:
 	speed_label.add_theme_color_override("font_color",Color("c2d8ce").lerp(Color("f1bd67"),pace_color))
 	var C = Model.Condition
 	var stamina = float(f.stamina)
-	var rate = -C.drain_rate(f.stats) if bool(f.boost) and phase=="charge" else (C.rest_rate(f.stats) if phase in ["ready","turn"] else C.recovery_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target))
+	var rate = -C.urged_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target) if bool(f.boost) and phase=="charge" else (C.rest_rate(f.stats) if phase in ["ready","turn"] else C.recovery_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target))
 	if phase=="ended" or stamina<=0.0 and rate<0.0 or stamina>=100.0 and rate>0.0:
 		rate = 0.0 # Display the clamped change, not impossible gain/loss at a limit.
 	var load_ratio = C.load_kg(f.stats)/maxf(1.0,C.capacity_kg(f.stats))

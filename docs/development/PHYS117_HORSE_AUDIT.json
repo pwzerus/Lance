@@ -1376,5 +1376,19 @@
       ],
       "private_mib_sample_peak": 122.3
     }
-  ]
+  ],
+  "december_1_effort_revision": {
+    "base_drain": 7.2,
+    "urge_at_low_speed_fraction": 0.45,
+    "full_gallop_fraction": 1,
+    "why": "Constant full-gallop cost during slow starting/exhausted travel caused a worsening time/drain spiral. Positive urging cost remains, with identical rules for both riders. Game pacing, not physiological measurement.",
+    "three_pass_before": "phys115-p117-series268",
+    "three_pass_after": "phys115-p117-series271",
+    "all_horse_approaches": [
+      "phys115-p117-horse274",
+      "phys115-p117-horse275"
+    ],
+    "all_120_mechanical_passed": true,
+    "actual_ai_and_human_balance": "Additional AI and GPU matrix in progress; no human acceptance."
+  }
 }

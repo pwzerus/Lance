@@ -38,7 +38,7 @@ func configure_game(index:int,battle) -> void:
 		if ground_samples117.size()<16:
 			var falls=[]
 			for actor in battle.effects.bodies:
-				falls.append({"age":actor.age,"cue_at":actor.ground_feedback_last_at117,"count":actor.ground_feedback_count117,"contact":actor.ground_feedback_pending117.duplicate(true)})
+				falls.append({"age":actor.age,"cue_at":float(actor.ground_feedback_last_at117) if is_finite(float(actor.ground_feedback_last_at117)) else null,"count":actor.ground_feedback_count117,"contact":actor.ground_feedback_pending117.duplicate(true)})
 			ground_samples117.append({"speed":speed,"phase":battle.match_model.phase,"time":battle.match_model.time_elapsed,"wall_msec":Time.get_ticks_msec(),"falls":falls}))
 	if tactics117:
 		battle.autoplay=false
@@ -81,7 +81,16 @@ func run() -> void:
 	await super.run()
 	var path=folder+"/report.json"
 	if not FileAccess.file_exists(path):return
-	var report=JSON.parse_string(FileAccess.get_file_as_string(path))
+	var source_text=FileAccess.get_file_as_string(path)
+	# Keep the base report before annotating it. Undefined event times are
+	# null, never +/-INF: Godot stringifies those as invalid JSON numbers.
+	FileAccess.open(folder+"/report.base.json",FileAccess.WRITE).store_string(source_text)
+	var parser=JSON.new()
+	var parsed=parser.parse(source_text)
+	if parsed!=OK or not parser.data is Dictionary:
+		push_error("Live report parse failed at line "+str(parser.get_error_line())+": "+parser.get_error_message())
+		quit(1);return
+	var report:Dictionary=parser.data
 	report.scope="Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations."
 	if tactics117:
 		report.scope="Actual Main/Battle with engine-set pointer/spur/lean/guard command targets; normal finite set_controls path and real AI. Four declared policies target head/body/flank/shield and vary throttle. This bypasses pointer mapping/OS input; not human reaction or campaign affordability evidence. Isolated GPU, QA-only inventory, Master muted. Inherited fall/terminal gates unchanged."

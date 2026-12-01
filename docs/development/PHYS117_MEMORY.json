@@ -1,0 +1,225 @@
+{
+  "scope": "Controlled isolated GPU hidden-window diagnostics. Private memory from external guardian. Stage clock aligned using report write timestamp and guardian UTC start; trim 12/8 seconds from stage edges. Diagnostic assertions do not supersede engine-error receipts. Not proof of the historical 40GB root cause.",
+  "runs": [
+    {
+      "run": "phys115-p117-hidden318",
+      "script_checks_passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden318/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "alignment_offset_seconds": 12.631090791702263,
+      "stages": [
+        {
+          "label": "baseline_0",
+          "samples": 67,
+          "private_mib_first": 615.7,
+          "private_mib_last": 615.5,
+          "slope_mib_per_second": -0.002120730536273042,
+          "interval_guard_seconds": [
+            25.0,
+            92.0
+          ]
+        },
+        {
+          "label": "viewport_off",
+          "samples": 68,
+          "private_mib_first": 365.1,
+          "private_mib_last": 365.1,
+          "slope_mib_per_second": -0.003407140126565403,
+          "interval_guard_seconds": [
+            113.0,
+            181.0
+          ]
+        },
+        {
+          "label": "baseline_2",
+          "samples": 67,
+          "private_mib_first": 361.7,
+          "private_mib_last": 361.6,
+          "slope_mib_per_second": -0.006556772291837942,
+          "interval_guard_seconds": [
+            202.0,
+            269.0
+          ]
+        }
+      ],
+      "report_sha256": "5fd4f03ff04b051d971fcaec1ff992ab556157f679fff2cde2e1ebb004b11fb7"
+    },
+    {
+      "run": "phys115-p117-hidden324",
+      "script_checks_passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "passed": true,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden324/report.json",
+            "complete": null
+          }
+        ]
+      },
+      "alignment_offset_seconds": 48.769658426284764,
+      "stages": [
+        {
+          "label": "baseline_0",
+          "samples": 68,
+          "private_mib_first": 655.2,
+          "private_mib_last": 753.8,
+          "slope_mib_per_second": 1.4464438882983446,
+          "interval_guard_seconds": [
+            61.0,
+            129.0
+          ]
+        },
+        {
+          "label": "viewport_off",
+          "samples": 67,
+          "private_mib_first": 564.4,
+          "private_mib_last": 659.3,
+          "slope_mib_per_second": 1.4076057159089224,
+          "interval_guard_seconds": [
+            150.0,
+            217.0
+          ]
+        },
+        {
+          "label": "baseline_2",
+          "samples": 67,
+          "private_mib_first": 558.1,
+          "private_mib_last": 654.3,
+          "slope_mib_per_second": 1.439425443004617,
+          "interval_guard_seconds": [
+            238.0,
+            305.0
+          ]
+        }
+      ],
+      "report_sha256": "9d29a661bb73e5a5eaf819a7b13461d225b745ffc77f4bf5b7ba832edbf5b608"
+    },
+    {
+      "run": "phys115-p117-hidden328",
+      "script_checks_passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden328/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "alignment_offset_seconds": 48.87222515296935,
+      "stages": [
+        {
+          "label": "baseline_0",
+          "samples": 29,
+          "private_mib_first": 657.1,
+          "private_mib_last": 698.5,
+          "slope_mib_per_second": 1.4809852216748767,
+          "interval_guard_seconds": [
+            61.0,
+            89.0
+          ]
+        },
+        {
+          "label": "helmet_off",
+          "samples": 27,
+          "private_mib_first": 491.7,
+          "private_mib_last": 492.0,
+          "slope_mib_per_second": 0.012962655256927589,
+          "interval_guard_seconds": [
+            110.0,
+            137.0
+          ]
+        },
+        {
+          "label": "baseline_2",
+          "samples": 28,
+          "private_mib_first": 436.7,
+          "private_mib_last": 475.9,
+          "slope_mib_per_second": 1.4493705528188288,
+          "interval_guard_seconds": [
+            158.0,
+            185.0
+          ]
+        }
+      ],
+      "report_sha256": "8f576f918e94e137cf2c43daf277df3826a35a8ed1de40585403c8186ae6c449"
+    },
+    {
+      "run": "phys115-p117-hidden330",
+      "script_checks_passed": true,
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden330/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "alignment_offset_seconds": 48.469812665939344,
+      "stages": [
+        {
+          "label": "baseline_0",
+          "samples": 67,
+          "private_mib_first": 645.5,
+          "private_mib_last": 645.5,
+          "slope_mib_per_second": -0.00011120999021911531,
+          "interval_guard_seconds": [
+            61.0,
+            128.0
+          ]
+        },
+        {
+          "label": "helmet_off",
+          "samples": 68,
+          "private_mib_first": 420.0,
+          "private_mib_last": 420.6,
+          "slope_mib_per_second": 0.007452333684773553,
+          "interval_guard_seconds": [
+            149.0,
+            217.0
+          ]
+        },
+        {
+          "label": "baseline_2",
+          "samples": 67,
+          "private_mib_first": 416.0,
+          "private_mib_last": 416.9,
+          "slope_mib_per_second": 0.0053094327702582645,
+          "interval_guard_seconds": [
+            238.0,
+            305.0
+          ]
+        }
+      ],
+      "report_sha256": "8889bf7b53f51bece23ee4ce1940f12bf317a72c2e5491805a80c9284f0c2847"
+    }
+  ]
+}

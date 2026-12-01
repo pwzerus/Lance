@@ -7,6 +7,7 @@ extends Control
 ## any rule. The AI pays the same cost as a later observation (opponent_ai).
 ## Drawn on its own CanvasLayer under the HUD, so menus and readouts stay clear.
 const Model = preload("res://scripts/core/joust_match.gd")
+const WindowActivity = preload("res://scripts/core/window_activity.gd")
 var battle: Node = null
 var strength = 0.0
 var eye_y = 405.0
@@ -20,6 +21,10 @@ static func gap_for(vision: float, height: float) -> float:
 	return lerpf(130.0,height*1.05,smoothstep(.45,1.0,clampf(vision,0,1)))
 
 func _process(delta: float) -> void:
+	# This layer inherits Battle's ALWAYS processing. A paused hidden window
+	# cannot consume its repeated canvas uploads; closed helmets accumulated
+	# private memory even with the root viewport disabled (PHYS-117).
+	if WindowActivity.suspended():return
 	if battle==null or battle.match_model==null or battle.riders.is_empty():
 		return
 	var fighter: Dictionary = battle.match_model.fighters[0]
@@ -34,6 +39,9 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	# Also suppress a draw queued immediately before minimize. WindowActivity
+	# explicitly redraws the tree on restore, retaining the same sight mask.
+	if WindowActivity.suspended():return
 	if strength<=.001 or battle==null:
 		return
 	var fighter: Dictionary = battle.match_model.fighters[0]

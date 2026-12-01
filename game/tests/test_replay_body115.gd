@@ -35,8 +35,22 @@ func run() -> void:
 		stage.scale=Vector2.ONE*1.7
 		var line=Line2D.new();line.points=PackedVector2Array([Vector2(-20000,body.ground),Vector2(20000,body.ground)]);line.width=1;line.default_color=Color("a99664");stage.add_child(line)
 	var rows=[]
+	var outlines=Node2D.new()
+	stage.add_child(outlines)
 	for tick in range(721):
 		if not folder.is_empty() and tick in [0,30,120,300,720]:
+			if "--outlines" in OS.get_cmdline_user_args():
+				for child in outlines.get_children():child.free()
+				var pose:Dictionary=actor.visual.detached_pose
+				var transform=Transform2D(actor.rotation,actor.position)
+				var polygons={"shield":PackedVector2Array(),"torso":PackedVector2Array()}
+				for point in actor.shield_contact_outline113:polygons.shield.append(transform*pose.shield_transform*point)
+				for point in actor.TORSO_OUTLINE114:polygons.torso.append(transform*pose.torso_transform*Rider.torso_surface115(point,pose))
+				for key in polygons:
+					var border=Line2D.new();var points:PackedVector2Array=polygons[key]
+					points.append(points[0]);border.points=points;border.width=1
+					border.default_color=Color.CYAN if key=="shield" else Color.MAGENTA
+					outlines.add_child(border)
 			stage.position=Vector2(550-actor.position.x*1.7,600-body.ground*1.7)
 			await process_frame
 			await RenderingServer.frame_post_draw

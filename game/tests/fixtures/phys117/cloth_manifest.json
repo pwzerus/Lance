@@ -1,0 +1,33 @@
+{
+  "scope": "Four immutable actual Main fall snapshots. Source run IDs and SHA256 retained; replay only, never player save data. Full 37-case audit remains in docs/development.",
+  "bodies": [
+    {
+      "path": "cloth_g00_opponent.var",
+      "sha256": "e0df5303d4f52468f72c4c570aa0d4ac0959bfec1c7122ee92bad799f019a55c",
+      "game": 0.0,
+      "rider": "opponent",
+      "run": "live277"
+    },
+    {
+      "path": "cloth_g21_player.var",
+      "sha256": "180533e6ba9d3d18a5c0bbf06568d89c46bf031ffd8c187bed50b8cf7fd6d2cb",
+      "game": 21.0,
+      "rider": "player",
+      "run": "live292"
+    },
+    {
+      "path": "cloth_g29_player.var",
+      "sha256": "d11ef8f1a70ea80473a9a9502e17a37b696759a4951f8994fada9f5da4d2a13d",
+      "game": 29.0,
+      "rider": "player",
+      "run": "live295"
+    },
+    {
+      "path": "cloth_g29_opponent.var",
+      "sha256": "781cc496557c4bb97366c13c081c77dd8a7f6db8449df18598d552793be28cb0",
+      "game": 29.0,
+      "rider": "opponent",
+      "run": "live295"
+    }
+  ]
+}

@@ -374,6 +374,9 @@ func _draw_measured099() -> void:
 	_draw_rider(arm_pose(fighter),seated,Vector2(float(fighter.x),float(fighter.get("lane_y",0.0))))
 
 var torso_deform115 = Transform2D.IDENTITY
+var cloth_floor117 = INF
+var cloth_torso_frame117 = Transform2D.IDENTITY
+var cloth_up117 = Vector2.UP
 
 func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	torso_deform115 = pose.get("pelvis_deform",Transform2D.IDENTITY)
@@ -382,6 +385,9 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var design = str(fighter.stats.get("heraldry","bend"))
 	var torso_transform: Transform2D = pose.torso_transform
 	torso_transform.origin -= origin
+	if cloth_floor117!=INF:
+		cloth_torso_frame117=Transform2D(get_parent().rotation,get_parent().position)*torso_transform
+		cloth_up117=cloth_torso_frame117.affine_inverse().basis_xform(Vector2.UP)
 	var torso_inverse: Transform2D = pose.torso_transform.affine_inverse()
 	var right_arm = _arm_in_space(pose.right,torso_inverse)
 	var left_arm = _arm_in_space(pose.left,torso_inverse)
@@ -587,7 +593,7 @@ func _draw_seated_leg(pose: Dictionary, tint: Color, near: bool) -> void:
 	var stirrup_tint = Color(tint,tint.a*stirrup_alpha)
 	draw_line(strap_top,stirrup,Color("30261d")*stirrup_tint,4)
 	draw_line(strap_top+Vector2(1,0),stirrup+Vector2(1,0),Color("805b34")*stirrup_tint,2)
-	_draw_rider_leg_patch(Rect2(687,633,204,117),Vector2(749,663),Vector2(823,748),pose.hip,pose.knee,.30,tint)
+	_draw_rider_leg_patch(Rect2(687,633,204,117),Vector2(749,663),Vector2(823,748),pose.hip,pose.knee,.30,tint,true)
 	_draw_boot115(pose,tint)
 	_draw_leg_ornament(pose,tint)
 	var loop = PackedVector2Array([stirrup+Vector2(-9,-7),stirrup+Vector2(-12,9),stirrup+Vector2(14,9),stirrup+Vector2(10,-7)])
@@ -641,13 +647,30 @@ func _draw_leg_ornament(pose: Dictionary, tint: Color) -> void:
 			for sign_value in [-1,1]:
 				draw_line(center+along*5,center-along*4+across*4*sign_value,trim,1.5,false)
 
-func _draw_rider_leg_patch(region: Rect2, source_a: Vector2, source_b: Vector2, a: Vector2, b: Vector2, thickness: float, tint: Color) -> void:
+func _draw_rider_leg_patch(region: Rect2, source_a: Vector2, source_b: Vector2, a: Vector2, b: Vector2, thickness: float, tint: Color, cloth: bool = false) -> void:
 	var points = PackedVector2Array()
 	var uv = PackedVector2Array()
+	var floor_frame=Transform2D.IDENTITY
+	if cloth and cloth_floor117!=INF:floor_frame=Transform2D(get_parent().rotation,get_parent().position)*Transform2D(Vector2(int(fighter.direction),0),Vector2.DOWN,Vector2.ZERO)
 	for corner in [region.position,Vector2(region.end.x,region.position.y),region.end,Vector2(region.position.x,region.end.y)]:
-		points.append(leg_patch_point113(corner,source_a,source_b,a,b,thickness))
+		var point=leg_patch_point113(corner,source_a,source_b,a,b,thickness)
+		if cloth and cloth_floor117!=INF:
+			point=cloth_contact117(point,floor_frame,cloth_floor117)
+		points.append(point)
 		uv.append(corner/ATLAS.get_size())
+	if cloth and cloth_floor117!=INF:
+		# Fixed triangles preserve the textured cloth when the free flap folds
+		# against the floor; a flattened triangle must not reach triangulation.
+		var indices=PackedInt32Array()
+		for triangle in [Vector3i(0,1,2),Vector3i(0,2,3)]:
+			if absf((points[triangle.y]-points[triangle.x]).cross(points[triangle.z]-points[triangle.x]))>.00001:indices.append_array(PackedInt32Array([triangle.x,triangle.y,triangle.z]))
+		if not indices.is_empty():RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),indices,points,PackedColorArray([tint]),uv,PackedInt32Array(),PackedFloat32Array(),ATLAS.get_rid())
+		return
 	draw_polygon(points,PackedColorArray([tint]),uv,ATLAS)
+
+static func cloth_contact117(point: Vector2, frame: Transform2D, floor_y: float) -> Vector2:
+	var depth=(frame*point).y-floor_y
+	return point+frame.affine_inverse().basis_xform(Vector2.UP)*maxf(0.0,depth)
 
 static func leg_patch_point113(point: Vector2, source_a: Vector2, source_b: Vector2, a: Vector2, b: Vector2, thickness: float) -> Vector2:
 	return Rig115.leg_patch_point113(point,source_a,source_b,a,b,thickness)
@@ -819,7 +842,14 @@ func _torso_surface_point(point: Vector2) -> Vector2:
 	# no longer the entire impact response or a substitute for moving joints.
 	var t = clampf((point.y+94.0)/104.0,0,1)
 	var deformed = point.lerp(torso_deform115*point,smoothstep(-45.0,-8.0,point.y))
-	return deformed+Vector2(-int(fighter.direction)*1.5*clampf(impact_recoil,-1,1)*sin(PI*t),0)
+	deformed+=Vector2(-int(fighter.direction)*1.5*clampf(impact_recoil,-1,1)*sin(PI*t),0)
+	# Loose cloth extends past the narrow sitting-bone collider. Fold its
+	# lower rows at the floor without lifting any rigid body or boot. The
+	# original texture/UVs remain intact; cloth supplies no support force.
+	if cloth_floor117!=INF and point.y>=-28.0:
+		var depth=(cloth_torso_frame117*deformed).y-cloth_floor117
+		if depth>0.0:deformed+=cloth_up117*depth
+	return deformed
 
 var torso_sources116=PackedVector2Array()
 var torso_uv116=PackedVector2Array()

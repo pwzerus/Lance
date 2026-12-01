@@ -152,6 +152,7 @@ func _create_renderers115(mounted: RiderView) -> void:
 		renderer.blood_enabled = mounted.blood_enabled if is_instance_valid(mounted) else false
 		renderer.detached_far_only = far_only
 		renderer.detached_far_visible = false
+		renderer.cloth_floor117=ground_y
 		renderer.detached_pose = initial_pose.duplicate(true)
 		renderer.detached_legs = initial_legs.duplicate(true)
 		if is_instance_valid(mounted):

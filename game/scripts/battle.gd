@@ -787,6 +787,7 @@ func _process_measured099(delta: float) -> void:
 		_update_scenery115()
 	if match_model and match_model.phase == "ended" and world:
 		_update_views()
+	_advance_occlusion117(real_delta)
 	_update_hud()
 	if is_instance_valid(impact_grade):
 		impact_grade.queue_redraw()
@@ -899,6 +900,10 @@ func _update_camera(real_delta: float, now: int) -> void:
 	var response = 10.0 if match_model.phase=="ready" else (24.0 if focus_weight>0.0 else (5.0 if approach_slow else 4.0))
 	var blend = 1.0-exp(-real_delta*response)
 	camera.zoom = camera.zoom.lerp(Vector2.ONE*desired_zoom,blend)
+	# Two falling bodies can expand the framing envelope faster than the
+	# eased zoom-out. Constrain the current zoom as well as its target;
+	# otherwise there is no camera position that can fit the new envelope.
+	if fall_rect.has_area():camera.zoom=camera.zoom.min(Vector2.ONE*zoom_limit)
 	var viewport_center_y = get_viewport_rect().size.y*.5
 	var framing_y = (vertical_bounds.x+vertical_bounds.y)*.5-(safe.get_center().y-viewport_center_y)/maxf(.01,camera.zoom.y)
 	camera.position = camera.position.lerp(Vector2(center_x,framing_y),blend)
@@ -960,15 +965,29 @@ func _fall_camera_rect() -> Rect2:
 	fall_frame_size=fall_frame_size.max(rect.size+Vector2(64,64))
 	return Rect2(rect.get_center()-fall_frame_size*.5,fall_frame_size)
 
-func _update_views() -> void:
-	# Terminal readability only: retain lane order and world-space ballistics,
-	# but let the fallen silhouette show through foreground occluders.
+func _advance_occlusion117(real_delta: float) -> void:
+	# A visual clock advances once per displayed frame, not once per physics
+	# catch-up callback. Use wall time like the contact camera so bullet time
+	# does not hide the fallen body behind an opaque horse for longer.
+	if paused or real_delta<=0.0:return
 	var far_fall = false
 	for fallen in effects.bodies:
 		if is_instance_valid(fallen) and float(fallen.fighter.get("lane_y",0))<0:
 			far_fall = true
-	var fade_blend = 1.0-exp(-8.0*get_process_delta_time())
+	# Retain the former normal-speed 60FPS terminal fade (three view updates
+	# per render frame), with one explicit rate and no duplicate integration.
+	var fade_blend = 1.0-exp(-24.0*minf(real_delta,.1))
 	rail.modulate.a = lerpf(rail.modulate.a,.22 if far_fall else 1.0,fade_blend)
+	for i in range(2):
+		var fighter = match_model.fighters[i]
+		var obscures_fall = false
+		for fallen in effects.bodies:
+			if is_instance_valid(fallen) and float(fighter.get("lane_y",0))>float(fallen.fighter.get("lane_y",0)) and absf(riders[i].position.x-fallen.position.x)<360.0:
+				obscures_fall = true
+		# Only the horse occludes the distant fall. Never fade its mounted rider.
+		riders[i].horse_opacity = lerpf(riders[i].horse_opacity,.20 if obscures_fall else 1.0,fade_blend)
+
+func _update_views() -> void:
 	for i in range(2):
 		var fighter = match_model.fighters[i]
 		var departing = 0.0
@@ -980,12 +999,6 @@ func _update_views() -> void:
 		# switching only the renderer to standing disconnected their geometry.
 		riders[i].moving = match_model.phase=="charge" or (match_model.phase=="turn" and fighter.gait_moving) or (match_model.phase=="ended" and float(fighter.speed)>.5)
 		riders[i].visible = true
-		var obscures_fall = false
-		for fallen in effects.bodies:
-			if is_instance_valid(fallen) and float(fighter.get("lane_y",0))>float(fallen.fighter.get("lane_y",0)) and absf(riders[i].position.x-fallen.position.x)<360.0:
-				obscures_fall = true
-		# Only the horse occludes the distant fall. Never fade its mounted rider.
-		riders[i].horse_opacity = lerpf(riders[i].horse_opacity,.20 if obscures_fall else 1.0,fade_blend)
 		riders[i].blood_enabled = GameState.profile.settings.blood
 	effects.blood_enabled = GameState.profile.settings.blood
 	for fallen in effects.bodies:

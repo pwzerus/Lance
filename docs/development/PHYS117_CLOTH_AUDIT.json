@@ -1,0 +1,264 @@
+{
+  "scope": "Captured real Main/Battle rest states; exact original body snapshots preserved. Used only for render cloth contact checks, not new fall outcome claims.",
+  "bodies": [
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live277/results/body00.var",
+      "sha256": "e0df5303d4f52468f72c4c570aa0d4ac0959bfec1c7122ee92bad799f019a55c",
+      "game": 0.0,
+      "rider": "opponent",
+      "run": "live277"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live277/results/body01.var",
+      "sha256": "53e97cc7e3489d6cd9e5db41ff5687f761613d1ba18eb1f8852b945853f6881f",
+      "game": 1.0,
+      "rider": "opponent",
+      "run": "live277"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live277/results/body02.var",
+      "sha256": "b589ab253a165f1a5fe1eb2dfb075e34878abb09bff0c85501704a4e4a861cab",
+      "game": 2.0,
+      "rider": "opponent",
+      "run": "live277"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live277/results/body03.var",
+      "sha256": "dab61337974b32b9a9331112ac210138ab6f0b64493d5e8a8f89a5ae4f938f1c",
+      "game": 3.0,
+      "rider": "opponent",
+      "run": "live277"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live280/results/body00.var",
+      "sha256": "25114b3c286e50223cb5fc527fbe14bc3342f58e9fd249e93beb0bb38430ea7f",
+      "game": 4.0,
+      "rider": "opponent",
+      "run": "live280"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live280/results/body01.var",
+      "sha256": "ba60dd122167980f0fcd1fa323aae668efbf75914f22c69f5cb85889dc224175",
+      "game": 6.0,
+      "rider": "opponent",
+      "run": "live280"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live280/results/body02.var",
+      "sha256": "ab3f347f0f5348a9faa0ff47e83d734525f08b104b838dcd3f6f1026e475e812",
+      "game": 7.0,
+      "rider": "opponent",
+      "run": "live280"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live280/results/body03.var",
+      "sha256": "64c16a000a8cce368c0d23e8843718ce482b167ee1fbce48ad3b5f6be3636ea9",
+      "game": 7.0,
+      "rider": "player",
+      "run": "live280"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live281/results/body00.var",
+      "sha256": "27786ef1ab1dacf44a4fb00b6f775326710b9e897727e228788dacf5b54df468",
+      "game": 8.0,
+      "rider": "opponent",
+      "run": "live281"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live281/results/body01.var",
+      "sha256": "707213fbac23d6727602c563e6c6602ba6e0c6d97581572b0de298d0fa4d1cae",
+      "game": 9.0,
+      "rider": "opponent",
+      "run": "live281"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live281/results/body02.var",
+      "sha256": "d628efd8f30cd5eb810227da7918facdadf58cafbe829fecbbeed1a09c4e7252",
+      "game": 10.0,
+      "rider": "opponent",
+      "run": "live281"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live281/results/body03.var",
+      "sha256": "d0dca1a5f54a1c93ad140de66fb1c2e3bbf80f193941878b8b8e12e381dc8863",
+      "game": 10.0,
+      "rider": "player",
+      "run": "live281"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live288/results/body00.var",
+      "sha256": "857731ac0927cbec64e01a7dc2cf366b461458ed8fdc8d933d2830a88a17731b",
+      "game": 13.0,
+      "rider": "opponent",
+      "run": "live288"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live288/results/body01.var",
+      "sha256": "56095f7c80927d4a3524c1473aae5c30caf75f8d4bb2c7ed0e8b2f29d844efa0",
+      "game": 13.0,
+      "rider": "player",
+      "run": "live288"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live288/results/body02.var",
+      "sha256": "d232291a9adc3633fe5bbe6fe6bb5f1aaace6c5b5dca2e9ca58da967a6dc86c0",
+      "game": 14.0,
+      "rider": "opponent",
+      "run": "live288"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live288/results/body03.var",
+      "sha256": "cbf66ebdcfa3ce002979143d56be6be015cc7473af2a3ccf97fc50918aaa7938",
+      "game": 15.0,
+      "rider": "opponent",
+      "run": "live288"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live289/results/body00.var",
+      "sha256": "e9957e55ee2a71cc32ecb6de496f9df5bc0601d2c1aa5832d44f890e0118c7ee",
+      "game": 16.0,
+      "rider": "opponent",
+      "run": "live289"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live289/results/body01.var",
+      "sha256": "118d54b72f685cd7e8259c1b3300cde02c6d5c0e02a0b08123332447f19ab405",
+      "game": 16.0,
+      "rider": "player",
+      "run": "live289"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live289/results/body02.var",
+      "sha256": "e3a140a195be666acdbb0195806a1408cdd6e6f09e95ab67eaef144a01c55565",
+      "game": 17.0,
+      "rider": "opponent",
+      "run": "live289"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live289/results/body03.var",
+      "sha256": "5b9890a3d6c2d3b5aae4a1efbd749753bf5182f4e6e4d6fa0f8cf5780cb8f038",
+      "game": 19.0,
+      "rider": "opponent",
+      "run": "live289"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live289/results/body04.var",
+      "sha256": "b7c3eaa4453a0da308928c99b440e90c6b23aae7edcb4c0e3a5bea9ed8196c26",
+      "game": 19.0,
+      "rider": "player",
+      "run": "live289"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body00.var",
+      "sha256": "28571d997bac32db40619d2073f284343609f4cc154711c46f49d318ee6de415",
+      "game": 20.0,
+      "rider": "opponent",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body01.var",
+      "sha256": "953ca37dcdc40ffd19adc84dd8144d47728cb8b85710f08c80bfc0c505e2cde4",
+      "game": 20.0,
+      "rider": "player",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body02.var",
+      "sha256": "180533e6ba9d3d18a5c0bbf06568d89c46bf031ffd8c187bed50b8cf7fd6d2cb",
+      "game": 21.0,
+      "rider": "player",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body04.var",
+      "sha256": "10976e9df964948bb6b3e4bb38e8fad8b3b5159587679754cd1801face2aa170",
+      "game": 22.0,
+      "rider": "player",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body03.var",
+      "sha256": "2bb5b80c86300f05ef66746c7264ff4576cdaf13c565883a07dad654b3b5fe8f",
+      "game": 22.0,
+      "rider": "opponent",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live292/results/body05.var",
+      "sha256": "2a8efd4ac8500ef4f24178a4d77f86ab331157ebb4ea982647d30837d9c0d9fc",
+      "game": 23.0,
+      "rider": "opponent",
+      "run": "live292"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live294/results/body00.var",
+      "sha256": "331c91de5e77bc1fda6f963da9da3fd77a74fa833c6ab09127c7359a0448d431",
+      "game": 24.0,
+      "rider": "player",
+      "run": "live294"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live294/results/body01.var",
+      "sha256": "36e905c45fb9bacc3e60bb1e87768c1641e68cdb36a59c098ff4cb6fb045ed0f",
+      "game": 25.0,
+      "rider": "opponent",
+      "run": "live294"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live294/results/body02.var",
+      "sha256": "b2adaa09d03e611b592b94b3fdca75eff8fcf7ba4fa92e5db84d8e70def02c8a",
+      "game": 26.0,
+      "rider": "player",
+      "run": "live294"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live294/results/body03.var",
+      "sha256": "8bdcacfa222c647ad6f233eb82fdf16aba2a9874eff4027eb3014b1b08db9f73",
+      "game": 27.0,
+      "rider": "player",
+      "run": "live294"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live295/results/body00.var",
+      "sha256": "b3bce98a577a153e80fa1f0b06ded50c3f590cabcae37f866ce726d9b3c6839d",
+      "game": 28.0,
+      "rider": "opponent",
+      "run": "live295"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live295/results/body01.var",
+      "sha256": "781cc496557c4bb97366c13c081c77dd8a7f6db8449df18598d552793be28cb0",
+      "game": 29.0,
+      "rider": "opponent",
+      "run": "live295"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-live295/results/body02.var",
+      "sha256": "d11ef8f1a70ea80473a9a9502e17a37b696759a4951f8994fada9f5da4d2a13d",
+      "game": 29.0,
+      "rider": "player",
+      "run": "live295"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-tactics296/results/body00.var",
+      "sha256": "e87d79c4864344149e7efcec8a1f1356f25739be8162fe8c134a5c46e898eb9d",
+      "game": 20.0,
+      "rider": "opponent",
+      "run": "tactics296"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-tactics296/results/body01.var",
+      "sha256": "0f9cd8905e06f7ca20093965cd996f5efdd576062567c294311bd029e0e11194",
+      "game": 22.0,
+      "rider": "player",
+      "run": "tactics296"
+    },
+    {
+      "path": "E:/GALUMU/docs/development/logs/phys115-p117-tactics296/results/body02.var",
+      "sha256": "99ad430b25e52dd18f276428c8408c7a3bfe46c5ccc6cda4795879f3009deeef",
+      "game": 23.0,
+      "rider": "player",
+      "run": "tactics296"
+    }
+  ]
+}

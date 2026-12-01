@@ -134,10 +134,10 @@ func fall(fighter: Dictionary, direction: int, event: Dictionary = {}, mounted: 
 	rider.z_index = -8 if float(fighter.get("lane_y",0))>=0 else -10
 	add_child(rider)
 	rider.setup(fighter,fall_event,mounted,shared)
-	rider.landed.connect(func(point: Vector2, force: float):
+	rider.ground_struck117.connect(func(point: Vector2, force: float, impact_speed: float):
 		dust(point,-direction,force)
 		dust(point,direction,force)
-		rider_landed.emit(rider.landing_speed))
+		rider_landed.emit(impact_speed))
 	bodies.append(rider)
 
 func falls_settled() -> bool:

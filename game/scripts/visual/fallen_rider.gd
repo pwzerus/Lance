@@ -13,6 +13,11 @@ const Trace099 = preload("res://scripts/core/frame_trace099.gd")
 ## (DEV-113 and earlier) could not straighten a hip or lower a riding arm;
 ## lying on the back left the thighs pointing up and the shield held high.
 signal landed(point: Vector2, strength: float)
+signal ground_struck117(point: Vector2, strength: float, impact_speed: float)
+var ground_feedback_count117 = 0
+var ground_feedback_last_at117 = -INF
+var ground_feedback_last_energy117 = 0.0
+var ground_feedback_pending117: Dictionary = {}
 
 const Rider = preload("res://scripts/visual/rider_view.gd")
 const Model = preload("res://scripts/core/joust_match.gd")
@@ -459,6 +464,20 @@ func _landing_response() -> void:
 	grounded = true
 	landed.emit(Vector2(position.x,ground_y),strength)
 
+func _ground_feedback117() -> void:
+	if ground_feedback_pending117.is_empty() or ground_feedback_count117>=5:return
+	var contact:Dictionary=ground_feedback_pending117
+	var energy:float=float(contact.energy)
+	var speed:float=sqrt(2.0*energy/18.0)
+	if speed<85.0:return
+	var interval=age-ground_feedback_last_at117
+	# A hand may brush first, followed by a much heavier chest landing.
+	# Permit that later load, but suppress solver chatter and bound the burst.
+	if interval<.12 and energy<ground_feedback_last_energy117*1.8:return
+	ground_feedback_last_at117=age;ground_feedback_last_energy117=energy
+	ground_feedback_count117+=1
+	ground_struck117.emit(Vector2(contact.point.x,ground_y),clampf(speed/550.0,0.0,1.0),speed)
+
 func _process(delta: float) -> void:
 	advance(delta)
 
@@ -469,6 +488,7 @@ func advance(delta: float) -> void:
 
 func advance_measured099(delta: float) -> void:
 	surface_correction115=0.0
+	ground_feedback_pending117.clear()
 	if settled or not is_instance_valid(visual):
 		return
 	# Keep the fractional render-time tail for the next call. The same
@@ -494,6 +514,7 @@ func advance_measured099(delta: float) -> void:
 		body.rest_all = resting114>1.2
 		if shared115:_deliver_pending115(dt)
 		var solve_started115=Trace099.begin()
+		body.collect_ground_feedback117=true
 		body.step(dt)
 		Trace099.measure("fall_solve115",solve_started115)
 		var pose_started115=Trace099.begin()
@@ -525,6 +546,10 @@ func advance_measured099(delta: float) -> void:
 				contact_history113.append({"part":part,"age":age,"root_speed_y":velocity.y,"support_gap":support_gap()})
 		if not grounded and not body.contacts.is_empty():
 			_landing_response()
+		# Coalesce fixed-step contacts into the strongest cue for this display
+		# frame. Copy the tiny value record; the solver clears it next step.
+		if float(body.ground_feedback117.get("energy",0.0))>float(ground_feedback_pending117.get("energy",0.0)):
+			ground_feedback_pending117=body.ground_feedback117.duplicate()
 		if body.core_contact: trunk_supported113 = true
 		# Rest is judged by what is SEEN: the drawn joints and the trunk have
 		# moved no more than SETTLE_TRAVEL114 over the last .3 s. A solver's
@@ -548,6 +573,7 @@ func advance_measured099(delta: float) -> void:
 		if settled:
 			step_remainder = 0.0
 			break
+	_ground_feedback117()
 	far_leg.z_index = 0 if age>.23 else (-3 if ground_y>12 else -1)
 	# After leaving the saddle, a distant fallen rider must remain readable
 	# in front of the surviving rider's boots as well as the horse and rail.

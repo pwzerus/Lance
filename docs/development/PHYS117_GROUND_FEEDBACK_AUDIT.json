@@ -1,0 +1,1367 @@
+{
+  "scope": "Observed actual contact energy for sound and dust; no solver force or rest changes. Game-scale equivalent speed, not measured joules. No human audio acceptance.",
+  "reference_commit": "e3c29c4",
+  "regression": "336 missed the later heavy chest impact because a hard minimum interval suppressed it. Stronger contact exception retained, display-frame contacts coalesced; 346 asserts hard_drop strongest cue > 600.",
+  "evidence": [
+    {
+      "run": "docs\\development\\logs\\phys115-p117-hidden330",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-hidden330/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "94d40e369f655751a1a6cce773d81b210e8a0f320a70e913ceb1ce32a5b355ce",
+      "report_sha256": "8889bf7b53f51bece23ee4ce1940f12bf317a72c2e5491805a80c9284f0c2847"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-soak333",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-soak333/results/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "dc44dff0e4f6ea8a84f71a6aeebf62bab2758dc04ce2a22f47029e7dd4d3f857",
+      "report_sha256": "001de79a0a98c0d3fbf0f53a8c1524afe5184058126fee4fbc70f630c33b947d"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-ground338",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "passed": true,
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground338/report.json"
+          }
+        ]
+      },
+      "target_sha256": "be7a13fffc0faeb4e011082bc411b0bf4f70e8e1f5572db1f6a4ec7c73418cfb",
+      "report_sha256": "2f313c47fd4a512040501ea4911fec8a05d881b2a05f8b4b5d6740dd4eae5fad",
+      "callback_hz": 120,
+      "state_error_max": 0.0,
+      "cases": [
+        {
+          "fixture": "rest",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-15.2254, 12.0)",
+              "speed": 0.00473726075142622,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-11.23784, 12.0)",
+              "speed": 477.577728271484,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-14.9289, 12.0)",
+              "speed": 512.533935546875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 488197.352430266,
+                "mass": 3.15408890761319,
+                "part": "near_shin",
+                "point": "(-114.0382, 7.085852)",
+                "speed": 556.38542175293
+              },
+              "point": "(-114.0382, 12.0)",
+              "speed": 232.903736058548,
+              "strength": 0.423461338288268
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 4851221.67746081,
+                "mass": 31.7300204067136,
+                "part": "chest",
+                "point": "(38.0631, 8.113283)",
+                "speed": 552.974853515625
+              },
+              "point": "(38.0631, 12.0)",
+              "speed": 734.182968223167,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(259.1531, 12.0)",
+              "speed": 681.792175292969,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 487206.500804694,
+                "mass": 3.14669051281436,
+                "part": "near_shin",
+                "point": "(158.165, 7.090448)",
+                "speed": 556.473541259766
+              },
+              "point": "(158.165, 12.0)",
+              "speed": 232.667263801692,
+              "strength": 0.423031388730349
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 4960096.20165337,
+                "mass": 31.6631107514168,
+                "part": "chest",
+                "point": "(333.2259, 7.028368)",
+                "speed": 559.736022949219
+              },
+              "point": "(333.2259, 12.0)",
+              "speed": 742.375780978682,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(-15.03724, 12.0)",
+              "speed": 616.472961425781,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 415482.463370148,
+                "mass": 1.94152324599431,
+                "part": "near_shin",
+                "point": "(-121.6497, 7.257523)",
+                "speed": 654.214324951172
+              },
+              "point": "(-121.6497, 12.0)",
+              "speed": 214.859763921118,
+              "strength": 0.390654116220215
+            },
+            {
+              "age": 0.375,
+              "contact": {
+                "energy": 6449138.90655277,
+                "mass": 31.1767544255873,
+                "part": "chest",
+                "point": "(38.39196, 7.274889)",
+                "speed": 643.206481933594
+              },
+              "point": "(38.39196, 12.0)",
+              "speed": 846.505162191569,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "rest",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(15.95517, 12.0)",
+              "speed": 0.0605931095778942,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(11.9641, 12.0)",
+              "speed": 477.646331787109,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(15.13994, 12.0)",
+              "speed": 511.886047363281,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 498788.285058172,
+                "mass": 3.23848853619189,
+                "part": "near_shin",
+                "point": "(111.8342, 7.013414)",
+                "speed": 555.011444091797
+              },
+              "point": "(111.8342, 12.0)",
+              "speed": 235.416483199497,
+              "strength": 0.428029969453631
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 6212829.30456536,
+                "mass": 40.1424636121386,
+                "part": "chest",
+                "point": "(-25.0086, 7.541801)",
+                "speed": 556.3623046875
+              },
+              "point": "(-25.0086, 12.0)",
+              "speed": 830.851591545644,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-259.0088, 12.0)",
+              "speed": 682.10888671875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 498239.380882529,
+                "mass": 3.23453515090083,
+                "part": "near_shin",
+                "point": "(-160.4869, 7.02651)",
+                "speed": 555.044860839844
+              },
+              "point": "(-160.4869, 12.0)",
+              "speed": 235.286912532699,
+              "strength": 0.427794386423089
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 6285353.88924809,
+                "mass": 40.1257396150673,
+                "part": "chest",
+                "point": "(-320.3002, 7.702183)",
+                "speed": 559.716796875
+              },
+              "point": "(-320.3002, 12.0)",
+              "speed": 835.68693561698,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(15.386, 12.0)",
+              "speed": 617.0400390625,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 427897.41755281,
+                "mass": 2.00162524235163,
+                "part": "near_shin",
+                "point": "(119.3332, 7.39951)",
+                "speed": 653.873062133789
+              },
+              "point": "(119.3332, 12.0)",
+              "speed": 218.046227910202,
+              "strength": 0.396447687109458
+            },
+            {
+              "age": 0.375,
+              "contact": {
+                "energy": 8255554.73415423,
+                "mass": 40.1799370880996,
+                "part": "chest",
+                "point": "(-24.41392, 7.806992)",
+                "speed": 641.03759765625
+              },
+              "point": "(-24.41392, 12.0)",
+              "speed": 957.749371887275,
+              "strength": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-ground340",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground340/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "target_sha256": "35595c3499007f836b22bf760064c60ebadd55ad73c539aa1de34b26df373b5b",
+      "report_sha256": "49c768e9f827956e7228ee3799118370faaa55481803de24d78887f198cbb622",
+      "callback_hz": 60,
+      "state_error_max": 0.0,
+      "cases": [
+        {
+          "fixture": "rest",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-15.2254, 12.0)",
+              "speed": 0.00473726075142622,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-11.23784, 12.0)",
+              "speed": 477.577728271484,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-14.9289, 12.0)",
+              "speed": 512.533935546875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 488197.352430266,
+                "mass": 3.15408890761319,
+                "part": "near_shin",
+                "point": "(-114.0382, 7.085852)",
+                "speed": 556.38542175293
+              },
+              "point": "(-114.0382, 12.0)",
+              "speed": 232.903736058548,
+              "strength": 0.423461338288268
+            },
+            {
+              "age": 0.65,
+              "contact": {
+                "energy": 4851221.67746081,
+                "mass": 31.7300204067136,
+                "part": "chest",
+                "point": "(38.0631, 8.113283)",
+                "speed": 552.974853515625
+              },
+              "point": "(38.0631, 12.0)",
+              "speed": 734.182968223167,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(259.1531, 12.0)",
+              "speed": 681.792175292969,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 487206.500804694,
+                "mass": 3.14669051281436,
+                "part": "near_shin",
+                "point": "(158.165, 7.090448)",
+                "speed": 556.473541259766
+              },
+              "point": "(158.165, 12.0)",
+              "speed": 232.667263801692,
+              "strength": 0.423031388730349
+            },
+            {
+              "age": 0.65,
+              "contact": {
+                "energy": 4960096.20165337,
+                "mass": 31.6631107514168,
+                "part": "chest",
+                "point": "(333.2259, 7.028368)",
+                "speed": 559.736022949219
+              },
+              "point": "(333.2259, 12.0)",
+              "speed": 742.375780978682,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(-15.03724, 12.0)",
+              "speed": 616.472961425781,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 415482.463370148,
+                "mass": 1.94152324599431,
+                "part": "near_shin",
+                "point": "(-121.6497, 7.257523)",
+                "speed": 654.214324951172
+              },
+              "point": "(-121.6497, 12.0)",
+              "speed": 214.859763921118,
+              "strength": 0.390654116220215
+            },
+            {
+              "age": 0.383333333333334,
+              "contact": {
+                "energy": 6449138.90655277,
+                "mass": 31.1767544255873,
+                "part": "chest",
+                "point": "(38.39196, 7.274889)",
+                "speed": 643.206481933594
+              },
+              "point": "(38.39196, 12.0)",
+              "speed": 846.505162191569,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "rest",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(15.95517, 12.0)",
+              "speed": 0.0605931095778942,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(11.9641, 12.0)",
+              "speed": 477.646331787109,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(15.13994, 12.0)",
+              "speed": 511.886047363281,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 498788.285058172,
+                "mass": 3.23848853619189,
+                "part": "near_shin",
+                "point": "(111.8342, 7.013414)",
+                "speed": 555.011444091797
+              },
+              "point": "(111.8342, 12.0)",
+              "speed": 235.416483199497,
+              "strength": 0.428029969453631
+            },
+            {
+              "age": 0.65,
+              "contact": {
+                "energy": 6212829.30456536,
+                "mass": 40.1424636121386,
+                "part": "chest",
+                "point": "(-25.0086, 7.541801)",
+                "speed": 556.3623046875
+              },
+              "point": "(-25.0086, 12.0)",
+              "speed": 830.851591545644,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-259.0088, 12.0)",
+              "speed": 682.10888671875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 498239.380882529,
+                "mass": 3.23453515090083,
+                "part": "near_shin",
+                "point": "(-160.4869, 7.02651)",
+                "speed": 555.044860839844
+              },
+              "point": "(-160.4869, 12.0)",
+              "speed": 235.286912532699,
+              "strength": 0.427794386423089
+            },
+            {
+              "age": 0.65,
+              "contact": {
+                "energy": 6285353.88924809,
+                "mass": 40.1257396150673,
+                "part": "chest",
+                "point": "(-320.3002, 7.702183)",
+                "speed": 559.716796875
+              },
+              "point": "(-320.3002, 12.0)",
+              "speed": 835.68693561698,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(15.386, 12.0)",
+              "speed": 617.0400390625,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 427897.41755281,
+                "mass": 2.00162524235163,
+                "part": "near_shin",
+                "point": "(119.3332, 7.39951)",
+                "speed": 653.873062133789
+              },
+              "point": "(119.3332, 12.0)",
+              "speed": 218.046227910202,
+              "strength": 0.396447687109458
+            },
+            {
+              "age": 0.383333333333334,
+              "contact": {
+                "energy": 8255554.73415423,
+                "mass": 40.1799370880996,
+                "part": "chest",
+                "point": "(-24.41392, 7.806992)",
+                "speed": 641.03759765625
+              },
+              "point": "(-24.41392, 12.0)",
+              "speed": 957.749371887275,
+              "strength": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-ground341",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-ground341/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "target_sha256": "ebece7e8c9f0a2da94099155b5be769f3d021004e67d57be02bc672cef4d539d",
+      "report_sha256": "9db3999c75d712d89b6b588485c0fb83ace54bd9bdb083c0664081a4fecb3451",
+      "callback_hz": 30,
+      "state_error_max": 0.0,
+      "cases": [
+        {
+          "fixture": "rest",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-15.2254, 12.0)",
+              "speed": 0.00473726075142622,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-11.23784, 12.0)",
+              "speed": 477.577728271484,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-14.9289, 12.0)",
+              "speed": 512.533935546875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 488197.352430266,
+                "mass": 3.15408890761319,
+                "part": "near_shin",
+                "point": "(-114.0382, 7.085852)",
+                "speed": 556.38542175293
+              },
+              "point": "(-114.0382, 12.0)",
+              "speed": 232.903736058548,
+              "strength": 0.423461338288268
+            },
+            {
+              "age": 0.666666666666667,
+              "contact": {
+                "energy": 4851221.67746081,
+                "mass": 31.7300204067136,
+                "part": "chest",
+                "point": "(38.0631, 8.113283)",
+                "speed": 552.974853515625
+              },
+              "point": "(38.0631, 12.0)",
+              "speed": 734.182968223167,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(259.1531, 12.0)",
+              "speed": 681.792175292969,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 487206.500804694,
+                "mass": 3.14669051281436,
+                "part": "near_shin",
+                "point": "(158.165, 7.090448)",
+                "speed": 556.473541259766
+              },
+              "point": "(158.165, 12.0)",
+              "speed": 232.667263801692,
+              "strength": 0.423031388730349
+            },
+            {
+              "age": 0.666666666666667,
+              "contact": {
+                "energy": 4960096.20165337,
+                "mass": 31.6631107514168,
+                "part": "chest",
+                "point": "(333.2259, 7.028368)",
+                "speed": 559.736022949219
+              },
+              "point": "(333.2259, 12.0)",
+              "speed": 742.375780978682,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(-15.03724, 12.0)",
+              "speed": 616.472961425781,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.366666666666667,
+              "contact": {
+                "energy": 415482.463370148,
+                "mass": 1.94152324599431,
+                "part": "near_shin",
+                "point": "(-121.6497, 7.257523)",
+                "speed": 654.214324951172
+              },
+              "point": "(-121.6497, 12.0)",
+              "speed": 214.859763921118,
+              "strength": 0.390654116220215
+            },
+            {
+              "age": 0.4,
+              "contact": {
+                "energy": 6449138.90655277,
+                "mass": 31.1767544255873,
+                "part": "chest",
+                "point": "(38.39196, 7.274889)",
+                "speed": 643.206481933594
+              },
+              "point": "(38.39196, 12.0)",
+              "speed": 846.505162191569,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "rest",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(15.95517, 12.0)",
+              "speed": 0.0605931095778942,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(11.9641, 12.0)",
+              "speed": 477.646331787109,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(15.13994, 12.0)",
+              "speed": 511.886047363281,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 498788.285058172,
+                "mass": 3.23848853619189,
+                "part": "near_shin",
+                "point": "(111.8342, 7.013414)",
+                "speed": 555.011444091797
+              },
+              "point": "(111.8342, 12.0)",
+              "speed": 235.416483199497,
+              "strength": 0.428029969453631
+            },
+            {
+              "age": 0.666666666666667,
+              "contact": {
+                "energy": 6212829.30456536,
+                "mass": 40.1424636121386,
+                "part": "chest",
+                "point": "(-25.0086, 7.541801)",
+                "speed": 556.3623046875
+              },
+              "point": "(-25.0086, 12.0)",
+              "speed": 830.851591545644,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-259.0088, 12.0)",
+              "speed": 682.10888671875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.6,
+              "contact": {
+                "energy": 498239.380882529,
+                "mass": 3.23453515090083,
+                "part": "near_shin",
+                "point": "(-160.4869, 7.02651)",
+                "speed": 555.044860839844
+              },
+              "point": "(-160.4869, 12.0)",
+              "speed": 235.286912532699,
+              "strength": 0.427794386423089
+            },
+            {
+              "age": 0.666666666666667,
+              "contact": {
+                "energy": 6285353.88924809,
+                "mass": 40.1257396150673,
+                "part": "chest",
+                "point": "(-320.3002, 7.702183)",
+                "speed": 559.716796875
+              },
+              "point": "(-320.3002, 12.0)",
+              "speed": 835.68693561698,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(15.386, 12.0)",
+              "speed": 617.0400390625,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.366666666666667,
+              "contact": {
+                "energy": 427897.41755281,
+                "mass": 2.00162524235163,
+                "part": "near_shin",
+                "point": "(119.3332, 7.39951)",
+                "speed": 653.873062133789
+              },
+              "point": "(119.3332, 12.0)",
+              "speed": 218.046227910202,
+              "strength": 0.396447687109458
+            },
+            {
+              "age": 0.4,
+              "contact": {
+                "energy": 8255554.73415423,
+                "mass": 40.1799370880996,
+                "part": "chest",
+                "point": "(-24.41392, 7.806992)",
+                "speed": 641.03759765625
+              },
+              "point": "(-24.41392, 12.0)",
+              "speed": 957.749371887275,
+              "strength": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-live342",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-live342/results/report.json",
+            "passed": true,
+            "complete": null
+          }
+        ]
+      },
+      "target_sha256": "ac2c0215fd0bea1dc67b190c093a951bd01a34598a64c70908fc6a4a63621051",
+      "report_sha256": "a263f710c6e9d82898e74ee1ee2f227f06c6c6c125d7571e13d7f662b747b7d3"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-parse343",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "target_sha256": "29fb085f92fb0480e6df909237c71dbd46129f302c5c6fe11721df1e50e53ebb"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-live344",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "complete": null,
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-live344/results/report.json",
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "1db10f847b994b3650b13bcea433d6dbeb43451d8ffd26dc11c63a0ebaad9f8b",
+      "report_sha256": "a7b72fcd6c399585cc8f305ce667e91f88f67565cd5092e3f1447cfe498a5f61"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-parse345",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": []
+      },
+      "target_sha256": "2a79dd87310883df328d200ae74bb9baef17b9f9e24458a6b83a19d7f48c0dce"
+    },
+    {
+      "run": "docs\\development\\logs\\phys115-p117-groundfeedback346",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "reports": [
+          {
+            "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-p117-groundfeedback346/report.json",
+            "complete": null,
+            "passed": true
+          }
+        ]
+      },
+      "target_sha256": "12022746b97567ca923c431e385a61537d8b1f4da918af8f17e674f884082193",
+      "report_sha256": "f37f6cd0c2bc68a7922fa5d630d9affeede3403bb580b97480d423c036f9f555",
+      "callback_hz": 120,
+      "state_error_max": 0.0,
+      "cases": [
+        {
+          "fixture": "rest",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-15.2254, 12.0)",
+              "speed": 0.00473726075142622,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(-11.23784, 12.0)",
+              "speed": 477.577728271484,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-14.9289, 12.0)",
+              "speed": 512.533935546875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 488197.352430266,
+                "mass": 3.15408890761319,
+                "part": "near_shin",
+                "point": "(-114.0382, 7.085852)",
+                "speed": 556.38542175293
+              },
+              "point": "(-114.0382, 12.0)",
+              "speed": 232.903736058548,
+              "strength": 0.423461338288268
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 4851221.67746081,
+                "mass": 31.7300204067136,
+                "part": "pelvis",
+                "point": "(38.0631, 8.113283)",
+                "speed": 552.974853515625
+              },
+              "point": "(38.0631, 12.0)",
+              "speed": 734.182968223167,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(259.1531, 12.0)",
+              "speed": 681.792175292969,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 487206.500804694,
+                "mass": 3.14669051281436,
+                "part": "near_shin",
+                "point": "(158.165, 7.090448)",
+                "speed": 556.473541259766
+              },
+              "point": "(158.165, 12.0)",
+              "speed": 232.667263801692,
+              "strength": 0.423031388730349
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 4960096.20165337,
+                "mass": 31.6631107514168,
+                "part": "pelvis",
+                "point": "(333.2259, 7.028368)",
+                "speed": 559.736022949219
+              },
+              "point": "(333.2259, 12.0)",
+              "speed": 742.375780978682,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": 1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(-15.03724, 12.0)",
+              "speed": 616.472961425781,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 415482.463370148,
+                "mass": 1.94152324599431,
+                "part": "near_shin",
+                "point": "(-121.6497, 7.257523)",
+                "speed": 654.214324951172
+              },
+              "point": "(-121.6497, 12.0)",
+              "speed": 214.859763921118,
+              "strength": 0.390654116220215
+            },
+            {
+              "age": 0.375,
+              "contact": {
+                "energy": 6449138.90655277,
+                "mass": 31.1767544255873,
+                "part": "pelvis",
+                "point": "(38.39196, 7.274889)",
+                "speed": 643.206481933594
+              },
+              "point": "(38.39196, 12.0)",
+              "speed": 846.505162191569,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "rest",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(15.95517, 12.0)",
+              "speed": 0.0605931095778942,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "slide",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.00833333333333333,
+              "point": "(11.9641, 12.0)",
+              "speed": 477.646331787109,
+              "strength": 0.5
+            }
+          ],
+          "cues": []
+        },
+        {
+          "fixture": "drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(15.13994, 12.0)",
+              "speed": 511.886047363281,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 498788.285058172,
+                "mass": 3.23848853619189,
+                "part": "near_shin",
+                "point": "(111.8342, 7.013414)",
+                "speed": 555.011444091797
+              },
+              "point": "(111.8342, 12.0)",
+              "speed": 235.416483199497,
+              "strength": 0.428029969453631
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 6212829.30456536,
+                "mass": 40.1424636121386,
+                "part": "pelvis",
+                "point": "(-25.0086, 7.541801)",
+                "speed": 556.3623046875
+              },
+              "point": "(-25.0086, 12.0)",
+              "speed": 830.851591545644,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "moving_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.591666666666667,
+              "point": "(-259.0088, 12.0)",
+              "speed": 682.10888671875,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.591666666666667,
+              "contact": {
+                "energy": 498239.380882529,
+                "mass": 3.23453515090083,
+                "part": "near_shin",
+                "point": "(-160.4869, 7.02651)",
+                "speed": 555.044860839844
+              },
+              "point": "(-160.4869, 12.0)",
+              "speed": 235.286912532699,
+              "strength": 0.427794386423089
+            },
+            {
+              "age": 0.641666666666667,
+              "contact": {
+                "energy": 6285353.88924809,
+                "mass": 40.1257396150673,
+                "part": "pelvis",
+                "point": "(-320.3002, 7.702183)",
+                "speed": 559.716796875
+              },
+              "point": "(-320.3002, 12.0)",
+              "speed": 835.68693561698,
+              "strength": 1.0
+            }
+          ]
+        },
+        {
+          "fixture": "hard_drop",
+          "facing": -1,
+          "legacy": [
+            {
+              "age": 0.35,
+              "point": "(15.386, 12.0)",
+              "speed": 617.0400390625,
+              "strength": 0.5
+            }
+          ],
+          "cues": [
+            {
+              "age": 0.35,
+              "contact": {
+                "energy": 427897.41755281,
+                "mass": 2.00162524235163,
+                "part": "near_shin",
+                "point": "(119.3332, 7.39951)",
+                "speed": 653.873062133789
+              },
+              "point": "(119.3332, 12.0)",
+              "speed": 218.046227910202,
+              "strength": 0.396447687109458
+            },
+            {
+              "age": 0.375,
+              "contact": {
+                "energy": 8255554.73415423,
+                "mass": 40.1799370880996,
+                "part": "pelvis",
+                "point": "(-24.41392, 7.806992)",
+                "speed": 641.03759765625
+              },
+              "point": "(-24.41392, 12.0)",
+              "speed": 957.749371887275,
+              "strength": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -141,6 +141,8 @@ var brace_direction: Vector2 = Vector2(-.45,1.0)
 var grounded_age: float = -1.0
 # Contact bookkeeping (per completed step).
 var contacts: Dictionary = {}
+var collect_ground_feedback117 = false
+var ground_feedback117: Dictionary = {}
 var core_contact: bool = false
 var torso_contact: bool = false
 var chest_contact115: bool = false
@@ -845,6 +847,16 @@ func _solve_bone(bone: Bone115) -> void:
 func _record(part: String) -> void:
 	if not contacts.has(part): contacts[part] = age
 
+func _ground_feedback117(part: String, point: Vector2, before: Vector2, effective_mass: float) -> void:
+	# Observation only: this never changes a contact, velocity or rest test.
+	# Normal approach excludes fast horizontal sliding. Effective mass comes
+	# from the same contact Jacobian; energy is a game-scale audio/VFX proxy.
+	var speed=maxf(0.0,(point.y-before.y)/maxf(motor_step115,.000001))
+	if speed<90.0:return
+	var energy=.5*maxf(0.0,effective_mass)*speed*speed
+	if not is_finite(energy) or energy<=float(ground_feedback117.get("energy",0.0)):return
+	ground_feedback117={"energy":energy,"speed":speed,"mass":effective_mass,"part":part,"point":point}
+
 func system_centre() -> Vector2:
 	var total: float = mass+pelvis_mass
 	var sum: Vector2 = x*mass+pelvis_x*pelvis_mass
@@ -890,6 +902,7 @@ func _solve_torso_contacts() -> void:
 		var before: Vector2 = x_prev+local.rotated(theta_prev)+Vector2(0,lift)
 		var n: Vector2 = Vector2.UP
 		var normal: float = depth/_rigid_weight(r,n)
+		if collect_ground_feedback117:_ground_feedback117(("chest" if local.y<-40.0 else "pelvis") if index<corners.size() else SHOULDER_PARTS115[index-corners.size()],point,before,normal/depth)
 		_rigid_push(r,n*normal)
 		var w_t: float = _rigid_weight(r,Vector2.RIGHT)
 		var tangent: float = clampf(-(point.x-before.x)/w_t,-FRICTION*normal,FRICTION*normal)
@@ -918,6 +931,7 @@ func _solve_pelvis_contacts115() -> void:
 		if depth<=0.0: continue
 		var before: Vector2 =pelvis_prev+local.rotated(pelvis_theta_prev)+Vector2(0,lift)
 		var normal: float =depth/(1.0/pelvis_mass+r.x*r.x/pelvis_inertia)
+		if collect_ground_feedback117:_ground_feedback117("pelvis",point,before,normal/depth)
 		_root_impulse115(true,Vector2.UP,r.cross(Vector2.UP),normal,false)
 		var tangent: float =clampf(-(point.x-before.x)/(1.0/pelvis_mass+r.y*r.y/pelvis_inertia),-FRICTION*normal,FRICTION*normal)
 		_root_impulse115(true,Vector2.RIGHT,r.cross(Vector2.RIGHT),tangent,false)
@@ -931,6 +945,7 @@ func _point_contact(index: int, lift: float, part: String) -> void:
 	var q: Vector2 = p[index]
 	var depth: float = q.y+lift-ground
 	if depth<=0.0: return
+	if collect_ground_feedback117:_ground_feedback117(part,q+Vector2(0,lift),prev[index]+Vector2(0,lift),1.0/inv_mass[index])
 	q.y -= depth
 	q.x -= clampf(q.x-prev[index].x,-FRICTION*depth,FRICTION*depth)
 	p[index] = q
@@ -1022,11 +1037,13 @@ func _extension_contact(key: String, part: String) -> void:
 	# nor does a shield rim place the elbow on the floor. Extra rest damping
 	# belongs only to actual joint-disc/chest/pelvis contact.
 	# Friction acts on the actual contact point's travel this substep.
-	var travel: float = point.x-_extension_point(data,true,chosen).x
+	var previous_point: Vector2 = _extension_point(data,true,chosen)
+	var travel: float = point.x-previous_point.x
 	# A rim sits OFF the forearm/shin line. Its contact Jacobian must include
 	# that rotational lever; barycentric weights along the line alone gave
 	# the shield an incorrect impulse and flung the arm at first contact.
 	var normal_impulse: float = _push_extension115(data,point,Vector2.UP,deepest,INF,chosen_weight)
+	if collect_ground_feedback117:_ground_feedback117(part,point,previous_point,normal_impulse/deepest)
 	var grip: float = SHIELD_FRICTION if key=="shield" else FRICTION
 	_push_extension115(data,point,Vector2.RIGHT,-travel,grip*normal_impulse,chosen_weight)
 	if rolling and support_right116>support_left116:
@@ -1106,6 +1123,7 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 		p[data.a]=knee;touching[data.a]=1
 		return
 	var impulse=_push_extension115(data,point,Vector2.UP,minf(depth,EXTENSION_PUSH),INF,0.0,foot_lever)
+	if collect_ground_feedback117:_ground_feedback117(part,point,old_point,impulse/minf(depth,EXTENSION_PUSH))
 	var tangent_travel:float=old_point.x-point.x
 	# A leather boot already sliding on the surface has lower traction than
 	# a planted sole. Keep static support and a normal-load-limited impulse;
@@ -1330,6 +1348,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			joint.strength115=float(targets.get(joint.name+"_tone",1.0))*tone
 	support_contacts115.clear()
 	contacts.clear()
+	ground_feedback117.clear()
 	core_contact = false
 	torso_contact = false
 	chest_contact115=false

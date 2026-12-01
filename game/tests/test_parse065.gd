@@ -2,6 +2,10 @@ extends SceneTree
 ## HORSE-065 compile gate: every script touched this round must load and
 ## compile headless before any render pass. Prints one line per script.
 const PATHS = [
+	"res://tests/test_ground_feedback117.gd",
+	"res://tests/test_hidden117.gd",
+	"res://tests/test_cloth117.gd",
+	"res://tests/test_occlusion117.gd",
 	"res://tests/test_live117.gd",
 	"res://tests/test_cache117.gd",
 	"res://tests/test_dissipation117.gd",

@@ -284,8 +284,9 @@ func break_cue(event: Dictionary) -> Dictionary:
 	return {"cue":"lance_break_%d" % variant,"db":lerpf(-11.0,-7.0,strength),"pitch":[1.0,.975,1.025][variant],"variant":variant}
 
 func landing_cue(impact_speed: float) -> Dictionary:
-	# An actual ground-contact signal may call this once. Reuse the soft
-	# cloth/low-pressure body at a lower pitch; never borrow a hoof sound.
+	# Qualified contact energy supplies an equivalent normal speed. A later
+	# chest/rolling impact may sound after an initial hand brush; upstream
+	# thresholds/cooldowns suppress sliding and resting-contact chatter.
 	var speed = _finite_number(impact_speed,-1.0)
 	if speed<0.0:
 		return {}

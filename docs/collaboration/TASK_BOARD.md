@@ -20,6 +20,10 @@ PHYS-117补充认领：game/scripts/main.gd与game/scripts/ui/equipment_comparis
 
 坐骑画面验证补充：game/tests/test_horse_ui117.gd，在隔离QA档打开实际军械库、遍历十马并记录卡片/详情，不修改正式收藏，不宣称真实鼠标操作。
 
+PHYS-117补充：game/tests/test_dissipation117.gd及UID，检查后弯与髋末端局部耗能的动量/能量；test_horse117.gd增加小批量切片，保持原接近和连续性检查，避免长矩阵超时。
+
+PHYS-117补充诊断认领：game/tests/test_physical_fuzz115.gd，仅补盾/脚踝/逐帧静止测量数据，不改64例输入或验收门。用于定位52号真实身体新回归。
+
 ## PHYS-116：原六例修复并交出c4，稳定60FPS未达（2026-11-25，占用已释放）
 
 基线：codex/v0.5，bb0369741efb5d3c4bc22658a41463516d813b7f / c3；远程追踪同SHA，实际远程另核对。未见新的Claude源码，旧三份差异及所有旧包/证据保留。

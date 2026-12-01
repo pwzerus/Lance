@@ -67,7 +67,7 @@ func run() -> void:
 				if tick%30==0:
 					var values={}
 					for name in ["near_hip","far_hip","near_knee","far_knee","left_upper","right_upper","left_elbow","right_elbow"]:values[name]=actor.body.flex(name)
-					trace.append({"age":actor.age,"angle":actor.rotation,"spine":actor.body.spine_flex(),"pelvis_angle":actor.body.pelvis_theta,"gap":actor.support_gap(),"flex":values,"chest_contact":actor.body.chest_contact115,"pelvis_contact":actor.body.pelvis_contact115,"rest":actor.body.rest,"points":Array(actor.body.p),"velocities":Array(actor.body.vel),"contacts":actor.body.contacts.keys()})
+					trace.append({"age":actor.age,"angle":actor.rotation,"spine":actor.body.spine_flex(),"pelvis_angle":actor.body.pelvis_theta,"gap":actor.support_gap(),"flex":values,"chest_contact":actor.body.chest_contact115,"pelvis_contact":actor.body.pelvis_contact115,"rest":actor.body.rest,"points":Array(actor.body.p),"velocities":Array(actor.body.vel),"contacts":actor.body.contacts.keys(),"shield_omega":actor.body.shield_omega115,"shield_angle":actor.body.shield_theta115,"shield_mass":actor.body.shield_mass115,"shield_inertia":actor.body.shield_inertia115,"shield_com_delta":actor.body._extension_point(actor.body.extensions.shield,false,actor.body.shield_centre115)-actor.body.p[Body.HAND_L] if actor.body.extensions.has("shield") else Vector2.ZERO,"shield_strap":actor.body.wrap_angle(actor.body.shield_theta115-(actor.body.p[Body.HAND_L]-actor.body.p[Body.ELBOW_L]).angle()+float(actor.body.extensions.shield.angle0)) if actor.body.extensions.has("shield") else 0.0,"feet":actor.body.feet115.duplicate(true),"body_x":actor.body.x,"body_v":actor.body.v,"max_rest_travel":rest_travel117(actor.settle_samples114)})
 				for bone in actor.body.bones:bone_error=maxf(bone_error,absf(actor.body.end_position(bone[0]).distance_to(actor.body.p[bone[1]])-float(bone[2])))
 				if actor.settled:
 					settled_at=actor.age;gap=actor.support_gap();break
@@ -87,3 +87,12 @@ func run() -> void:
 	if releases==0:failures.append("Fixture produced no actual releases")
 	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"cases":rows,"releases":releases,"scope":"Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance."},"\t"))
 	quit(0 if failures.is_empty() else 1)
+
+func rest_travel117(samples:Array) -> Dictionary:
+	var worst=0.0;var part=-1
+	for a in range(samples.size()):
+		for b in range(a+1,samples.size()):
+			for index in range(mini(samples[a].size(),samples[b].size())):
+				var travel:float=samples[a][index].distance_to(samples[b][index])
+				if travel>worst:worst=travel;part=index
+	return {"travel":worst,"point":part}

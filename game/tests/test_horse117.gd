@@ -10,12 +10,14 @@ var items:Array=[]
 func _initialize() -> void:call_deferred("run")
 
 func run() -> void:
-	var path="";var all_horses=false;var measured_only=false;var series=false
+	var path="";var all_horses=false;var measured_only=false;var series=false;var first=0;var count=1000;var ordinal=0
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--report="):path=arg.trim_prefix("--report=")
 		if arg=="--all":all_horses=true
 		if arg=="--measure-only":measured_only=true
 		if arg=="--series":series=true
+		if arg.begins_with("--first="):first=maxi(0,int(arg.trim_prefix("--first=")))
+		if arg.begins_with("--count="):count=clampi(int(arg.trim_prefix("--count=")),1,120)
 	if path.is_empty() or FileAccess.file_exists(path) or OS.get_environment("GALUMU_MEMORY_BOUND")=="" or not "--test-profile" in OS.get_cmdline_user_args():quit(2);return
 	items=Catalogue.load_items()
 	var profiles=[];var runs=[]
@@ -29,15 +31,19 @@ func run() -> void:
 				"rest":Condition.rest_rate(stats),"fresh_top_speed":Model.GALLOP_SPEED*float(stats.speed)*Condition.load_speed_factor(stats)})
 			if not all_horses and (str(item.id) not in ["horse_bay","horse_courser","horse_steady"] or tier==3):continue
 			for policy in (["sustain","late","pulse"] if series else ["sustain","early_coast","late","cruise"]):
+				var case_id=ordinal;ordinal+=1
+				if case_id<first or case_id>=first+count:continue
 				var row=multiple_passes(str(item.id),tier,stats,policy) if series else approach(str(item.id),tier,stats,policy)
+				row.case_id=case_id
 				runs.append(row)
 				if row.unseated:failures.append("Calm approach lost support: "+str([item.id,tier,policy]))
 				if not row.reached:failures.append("Approach did not reach contact distance: "+str([item.id,tier,policy]))
 				if row.max_speed_step>7:failures.append("Speed discontinuity: "+str([item.id,tier,policy]))
 				FileAccess.open(path+".partial",FileAccess.WRITE).store_string(JSON.stringify({"profiles":profiles,"runs":runs,"failures":failures},"\t"))
+	if runs.is_empty():failures.append("Requested range contains no cases")
 	# Keep tuning targets out of the baseline. Mechanical continuity and
 	# valid approaches remain hard failures even when only measuring balance.
-	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"measure_only":measured_only,"profiles":profiles,"runs":runs,"failures":failures,
+	FileAccess.open(path,FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"measure_only":measured_only,"range_first":first,"range_count":count,"total_available":ordinal,"profiles":profiles,"runs":runs,"failures":failures,
 		"scope":"Protected headless production match stepping; identical riders and deterministic policy, no contact/AI or player-feel claim."},"\t"))
 	print("HORSE117 cases=",runs.size()," failures=",failures)
 	quit(0 if failures.is_empty() else 1)

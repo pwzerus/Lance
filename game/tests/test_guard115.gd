@@ -6,10 +6,11 @@ var failures=[]
 func _initialize() -> void:call_deferred("run")
 
 func run() -> void:
-	var path="";var folder=""
+	var path="";var folder="";var solver=""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--report="):path=arg.trim_prefix("--report=")
 		if arg.begins_with("--folder="):folder=arg.trim_prefix("--folder=")
+		if arg.begins_with("--solver="):solver=arg.trim_prefix("--solver=")
 	if path.is_empty() or FileAccess.file_exists(path) or not "--test-profile" in OS.get_cmdline_user_args():quit(2);return
 	if not folder.is_empty() and (DirAccess.dir_exists_absolute(folder) or DisplayServer.get_name()=="headless"):quit(2);return
 	if not folder.is_empty():
@@ -25,6 +26,7 @@ func run() -> void:
 				var f:Dictionary=model.fighters[0]
 				f.x=0.0;f.direction=facing;f.speed=speed;f.gait_moving=speed>0;f.lane_y=0.0;f.guard=.5
 				model._ensure_body115(0)
+				if not solver.is_empty():model.bodies115[0].body=load("res://tests/test_solver_pair115.gd").clone_body115(model.bodies115[0].body,load(solver))
 				var max_step=0.0;var angle=Model.shield_angle(f)
 				for tick in range(360):
 					model.set_controls(0,-.08,0.0,false,1.0/120.0,guard)
@@ -45,7 +47,11 @@ func run() -> void:
 					var centre=Model.head_position(f) if zone=="head" else Model.body_position(f) if zone=="body" else Model.flank_position(f)
 					coverage[zone]=Model.Shield.segment_fraction(centre+Vector2(160*facing,0),centre,outline)>=0
 				var row={"speed":speed,"facing":facing,"guard":guard,"position_error":error,"angle_error":angle_error,"max_angle_step":max_step,
-					"shield_angle":angle,"coverage":coverage,"unseated":f.unseated,"shield":[frame.origin.x,frame.origin.y]}
+					"shield_angle":angle,"coverage":coverage,"unseated":f.unseated,"shield":[frame.origin.x,frame.origin.y],
+					"left_elbow":model.bodies115[0].body.flex("left_elbow"),"left_upper":model.bodies115[0].body.flex("left_upper")}
+				var physical_body=model.bodies115[0].body
+				row.shield_target=physical_body.targets.get("shield_relative",0.0)
+				row.shield_relative=wrapf(physical_body.shield_theta115-(physical_body.p[1]-physical_body.p[0]).angle()+float(physical_body.extensions.shield.angle0),-PI,PI)
 				rows.append(row)
 				if f.unseated:failures.append("Calm guard change ejects rider: "+str(row))
 				if max_step>.15:failures.append("Shield snaps during ordinary guard control: "+str(row))

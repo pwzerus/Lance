@@ -114,7 +114,7 @@ func _refresh_card(side:int)->void:
 	var event:Dictionary=choices[side][selected[side]]
 	diagrams[side].show_event(event)
 	explanations[side].text=Feedback.explanation(event)
-	actions[side].text=Feedback.next_attempt(event) if side==0 else "防守建议：看对手的实际枪尖高度，提前移盾；盾挡住伤害，也会向身体传递冲力。"
+	actions[side].text=Feedback.next_attempt(event) if side==0 else "观察对手枪尖，提前移盾并前倾稳坐。盾挡住来枪，冲力仍会传给身体。"
 	var weapon="这杆枪已断裂" if event.get("broke",false) else "这杆枪尚未断裂"
 	var shield=""
 	if event.get("zone","")=="shield":

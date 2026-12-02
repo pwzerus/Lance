@@ -25,8 +25,8 @@ static func explanation(event:Dictionary)->String:
 	if zone=="shield":
 		if event.get("glanced",false):
 			if float(event.get("position_factor",1))<float(event.get("angle_factor",1)):
-				return "枪先碰到盾缘，沿边滑开；没有击中盾后的身体。" if event.get("shield_region","rim")=="rim" else "枪偏离盾心，沿盾面滑开；没有击中盾后的身体。"
-			return "枪先碰到倾斜的盾面，被带向一旁；没有击中盾后的身体。"
+				return "枪尖沿盾缘滑开，未击中盾后的身体。" if event.get("shield_region","rim")=="rim" else "枪偏离盾心，沿盾面滑开，未击中身体。"
+			return "枪先被倾斜的盾面带偏，没有击中盾后的身体。"
 		return "来枪先被盾牌截住。盾承受损坏，冲力仍会传给持盾的骑手。"
 	if zone=="head" and event.get("glanced",false):return "枪尖擦过头盔外缘，未正对头部压入；碰到轮廓不等于正中。"
 	if zone in ["body","flank","head"]:

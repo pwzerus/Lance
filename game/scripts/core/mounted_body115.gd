@@ -13,6 +13,7 @@ var snapshot: Dictionary={}
 var previous_snapshot: Dictionary={}
 var current_snapshot: Dictionary={}
 var shaft_aim=0.0
+var wrist_compensation120=0.0
 var previous_targets: Dictionary={}
 var simulated_targets: Dictionary={}
 var seat_points=PackedVector2Array([Vector2(-11,10),Vector2(11,10)])
@@ -45,6 +46,7 @@ func initialize(value: Dictionary, targets: Dictionary) -> void:
 	simulated_targets=targets
 	snapshot=Rig.body_pose(body,captured,targets)
 	shaft_aim=float(value.get("aim",0.0))
+	wrist_compensation120=0.0
 	snapshot.lance_aim=shaft_aim
 	previous_snapshot=snapshot
 	current_snapshot=snapshot
@@ -211,7 +213,19 @@ func _advance_lance115(value: Dictionary, desired: Dictionary, dt: float) -> voi
 	var actual:Dictionary=current_snapshot.pose.right
 	var target:Dictionary=desired.pose.right
 	var turn=wrapf(_af(Vector2(actual.hand)-Vector2(actual.elbow))-_af(Vector2(target.hand)-Vector2(target.elbow)),-PI,PI)
-	var wanted=float(desired.get("aim",value.get("aim",0.0)))+turn*.8
+	# The forearm is not the lance's rigid angular parent: a conscious rider
+	# can flex the wrist to hold the selected line. Previously ordinary gait
+	# and joint constraints left a permanent 3-9 degree aiming bias. Use a
+	# bounded, finite motor shared by both riders, never snap to the target.
+	# A fresh hit temporarily defeats that voluntary correction, preserving
+	# the actual arm's recoil and the continuous same-body fall handoff.
+	var awake=body.conscious and not detached and not bool(value.get("unconscious",false)) and not bool(value.get("dead",false))
+	if awake and impact_age>.16:
+		var strength=clampf(float(value.get("arm",100.0))/100.0,.25,1.0)
+		var target_compensation=clampf(-turn*.8,-.30,.30)
+		var change=(target_compensation-wrist_compensation120)*(1.0-exp(-18.0*strength*dt))
+		wrist_compensation120+=clampf(change,-1.6*strength*dt,1.6*strength*dt)
+	var wanted=float(desired.get("aim",value.get("aim",0.0)))+turn*.8+wrist_compensation120
 	shaft_aim+=clampf(wrapf(wanted-shaft_aim,-PI,PI),-6.0*dt,6.0*dt)
 
 func _break_shield115(value: Dictionary) -> void:

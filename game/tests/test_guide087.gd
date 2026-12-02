@@ -14,6 +14,7 @@ var forward_down = false
 var mouse_only = false
 var compact = false
 var elite = false
+var partial120 = false
 var resume_test = false
 var resumed = false
 var paused_once = false
@@ -63,7 +64,10 @@ func aim_angle(angle: float) -> void:
 	var fighter:Dictionary=battle.match_model.fighters[0]
 	var target=Model.hand_position(fighter)+Vector2(150,sin(angle)*Model.lance_length(fighter))
 	var point=battle.world.get_global_transform_with_canvas()*target
-	check(battle.combat_safe_rect().has_point(point),"Guide bot aim fell under HUD; input not a valid player action")
+	# Only height controls the lance. Keep the scripted pointer inside the
+	# battlefield when its hand-relative X goes offscreen during close-ups.
+	point.x=clampf(point.x,100,1340)
+	check(battle.combat_safe_rect().has_point(point),"Guide bot aim fell under HUD at step %d: %s" % [guide.step,str(point)])
 	var event=InputEventMouseMotion.new()
 	event.position=point;event.relative=Vector2(0,5)
 	root.push_input(event,true)
@@ -89,6 +93,7 @@ func run() -> void:
 		if arg=="--mouse-only":mouse_only=true
 		if arg=="--compact":compact=true
 		if arg=="--elite":elite=true
+		if arg=="--partial":partial120=true
 		if arg=="--resume-test":resume_test=true
 	state=root.get_node("GameState")
 	if folder.is_empty() or DirAccess.dir_exists_absolute(folder) or not "qa_" in str(state.save_path) or OS.get_environment("GALUMU_MEMORY_BOUND")!="1024" or DisplayServer.get_name()=="headless":quit(2);return
@@ -114,8 +119,24 @@ func run() -> void:
 	main.show_practice_setup()
 	for _i in range(4):await process_frame
 	await capture("00_practice_choice")
-	guide=Guide.new()
-	main._start_match("arena",true,guide)
+	if partial120:
+		check(state.save_profile(),"Could not establish isolated pre-lesson save")
+		# Exercise the real review CTA; its empty record list changes no rules.
+		main._show_contact_review120([])
+		await process_frame
+		var review=main.screen.get_node("ContactReview120")
+		var practice_button:Button=null
+		for child in review.get_children():
+			if child is Button and child.text=="专项练习：实击与格挡":practice_button=child
+		check(practice_button!=null,"Review practice action missing")
+		if practice_button==null:quit(1);return
+		practice_button.pressed.emit()
+		await process_frame
+		guide=main.active_guide
+		check(guide!=null and guide.step==5 and guide.first_step==5,"Review did not start three-step practice")
+	else:
+		guide=Guide.new()
+		main._start_match("arena",true,guide)
 	prepare_battle()
 	var start=Time.get_ticks_msec()/1000.0
 	var done_at=-1.0
@@ -158,7 +179,7 @@ func run() -> void:
 			timeline.append({"step":guide.step,"seconds":now-start,"match":match_count,"pass":battle.match_model.pass_number,"phase":battle.match_model.phase,"speed":fighter.speed,"aim":fighter.aim,"guard":fighter.guard,"lean":fighter.lean,"text":guide.instruction(mouse_only)})
 			last_stage=guide.step;entered_stage=now;first_aim_sent=false
 			await capture("step_%02d" % guide.step)
-		if guide.step<6:
+		if not guide.coach_attacks():
 			check(not battle.exchange_log.any(func(event):return int(event.attacker)==1),"Coach attacked before the defensive lesson")
 		if guide.complete():
 			if done_at<0:done_at=now
@@ -190,22 +211,23 @@ func run() -> void:
 					aim_angle(.30);first_aim_sent=true
 			3:guard_slot(0)
 			4:forward(not guide.leaned)
-			5:
+			5,6:
 				forward(false)
 				urge(true)
 				if now-last_pointer_time>.20:
 					aim_body();last_pointer_time=now
-			6:
-				urge(false);guard_slot(1)
+			7:
+				urge(false);guard_slot(1);forward(true)
 				if not first_aim_sent:aim_angle(-.60);first_aim_sent=true
 	urge(false);forward(false)
 	check(guide.complete(),"Guided practice did not complete within 180 real seconds")
-	check(bool(state.profile.settings.get("guided_practice_v087",false)),"Completed lesson was not saved")
+	check(bool(state.profile.settings.get("guided_practice_v087",false))==(not partial120),"Partial practice incorrectly changed full tutorial completion")
 	var saved=state._read_save(state.save_path)
-	check(not saved.is_empty() and saved.settings.get("guided_practice_v087",false),"Lesson completion flag missing from actual saved file")
+	check(not saved.is_empty() and bool(saved.settings.get("guided_practice_v087",false))==(not partial120),"Saved tutorial completion does not match the completed scope")
 	check(state.profile.coins==520 and state.profile.matches==0,"Practice incorrectly awarded money or counted a match")
 	check(not guide.last_contact.is_empty() and not guide.last_block.is_empty(),"Completion lacked actual outgoing contact or shield interception")
-	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"resumed":resumed,"pause_test":paused_once,"last_contact":guide.last_contact,"last_block":guide.last_block,"scope":"Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes."}
+	check(not guide.last_solid.is_empty() and not guide.last_solid.get("glanced",true),"Eight-step lesson lacked an actual clean hit")
+	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"last_contact":guide.last_contact,"last_block":guide.last_block,"scope":"Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes."}
 	var report=FileAccess.open(folder+"/report.json",FileAccess.WRITE);report.store_string(JSON.stringify(result,"\t"));report.close()
 	main.sounds.set_enabled(false);main._close_battle();main.queue_free()
 	await create_timer(.15,true,false,true).timeout

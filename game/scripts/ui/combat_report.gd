@@ -118,6 +118,25 @@ static func _terminal_cause(hit: Dictionary) -> String:
 	if cause=="health": return who+"累积伤势过重，失去支撑后落马。"
 	return who+"落马出局。"
 
+static func review_cause120(events:Array,mode:String="arena")->String:
+	# Both riders can fall from the same exchange. Keep each recorded cause
+	# instead of losing it in the short "both unhorsed" result heading.
+	var last_fall={}
+	for event in events:
+		if event.get("type","")=="unseat" and int(event.get("defender",-1)) in [0,1]:last_fall[int(event.defender)]=event
+	if last_fall.is_empty():
+		if not events.any(func(event):return event.get("dead",false) or event.get("ko",false)):
+			return "三轮仍在马上：竞技场先比较得分，同分再比较伤势。" if mode=="arena" else "三轮后双方仍能战斗：实战比较双方累积伤势。"
+		return summarize(events,mode)
+	var lines=PackedStringArray()
+	for side in range(2):
+		if not last_fall.has(side):continue
+		var event:Dictionary=last_fall[side]
+		var line=_terminal_cause(event)
+		if float(event.get("defender_hp_after",0))>=60:line+=" 血量尚多，但鞍座支撑已经失去。"
+		lines.append(line)
+	return "\n".join(lines)
+
 static func next_action(events: Array, mouse_only: bool = false, result: Dictionary = {}) -> String:
 	# Explain resolved contacts across the match. The final contact need not
 	# account for most of the injury, and a shield contact is not a flesh hit.
@@ -125,6 +144,8 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 	var shield_load = 0.0
 	var unstable_fall = false
 	var lost_seat_without_hit = false
+	var weapon_recoil_fall = false
+	var healthy_fall = false
 	var outgoing = 0
 	var shields = 0
 	var glances = 0
@@ -134,6 +155,9 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 		var zone = str(event.get("zone",""))
 		if int(event.get("attacker",-1))==1 and zone=="shield" and event.get("broke",false) and not event.get("glanced",false): opponent_breaks+=1
 		if int(event.get("defender",-1))==0:
+			if event.get("type","")=="unseat":
+				weapon_recoil_fall=weapon_recoil_fall or zone=="lance"
+				healthy_fall=healthy_fall or float(event.get("defender_hp_after",0))>=60
 			if event.get("ko_reason","")=="seat": lost_seat_without_hit=true
 			if injury.has(zone): injury[zone]+=maxf(0,float(event.get("damage",0)))
 			if zone=="shield": shield_load+=maxf(0,float(event.get("impulse",0)))
@@ -152,6 +176,8 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 		return "持续失衡：减少大幅急摆，出现失稳提示时及时回正身体。"
 	if unstable_fall:
 		return "受击时重心不稳：提前调好枪盾，"+("滚轮向上前倾支撑。" if mouse_only else "按住 W 前倾支撑。")
+	if weapon_recoil_fall:return "持枪反冲后离鞍：提前回正并稍前倾支撑，接触时避免大幅挥枪。"
+	if healthy_fall:return "血量尚多也会失去鞍座支撑。提前前倾支撑，接触前减少急摆枪盾。"
 	var most = "head"
 	for zone in ["body","flank"]:
 		if injury[zone]>injury[most]: most=zone

@@ -156,6 +156,7 @@ func run() -> void:
 		for frame in range(20): await process_frame
 	var report = {"passed":failures.is_empty(),"failures":failures,"games":games,
 		"scope":"Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play."}
+	if has_method("control_scope120"):report.scope=call("control_scope120")
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print("GAMES114_DONE failures=",failures)
 	# Keep AudioServer and the tree alive for the game's asynchronous cleanup.

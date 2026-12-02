@@ -17,3 +17,31 @@ static func shield_text(event: Dictionary) -> String:
 	if float(event.get("balance_left",100))<35 and float(event.get("impulse",0))>=30:return part+"失衡"
 	if float(event.get("impulse",0))>=40:return part+"重击"
 	return part+"挡住"
+
+static func explanation(event:Dictionary)->String:
+	var zone=str(event.get("zone",""))
+	if event.get("type","")=="unseat":
+		return "伤势与坐稳是两件事：血量尚多，也可能因冲击失去鞍座支撑。" if float(event.get("defender_hp_after",0))>=60 else "骑手失去支撑后落马；落马并不要求血量先归零。"
+	if zone=="shield":
+		if event.get("glanced",false):
+			if float(event.get("position_factor",1))<float(event.get("angle_factor",1)):
+				return "枪先碰到盾缘，沿边滑开；没有击中盾后的身体。" if event.get("shield_region","rim")=="rim" else "枪偏离盾心，沿盾面滑开；没有击中盾后的身体。"
+			return "枪先碰到倾斜的盾面，被带向一旁；没有击中盾后的身体。"
+		return "来枪先被盾牌截住。盾承受损坏，冲力仍会传给持盾的骑手。"
+	if zone=="head" and event.get("glanced",false):return "枪尖擦过头盔外缘，未正对头部压入；碰到轮廓不等于正中。"
+	if zone in ["body","flank","head"]:
+		if event.get("attacker_lance_broken_before",false):return "残枪已接触骑手，但长度和力量均减弱。"
+		if float(event.get("support",1))<.70:return "确实击中骑手，但调枪尚未稳定，冲力没有充分传递。"
+		if float(event.get("damage",0))<17:return "确实击中骑手；护具和此次冲速限制了损伤，不是擦过。"
+		return "枪尖实际接触骑手，按冲速、入射方向和防护结算损伤。"
+	return "以第一次实际接触为准，每杆枪每轮只结算一次命中。"
+
+static func next_attempt(event:Dictionary)->String:
+	if event.get("zone","")=="shield":return "下次观察盾位，提前把枪线移向露出的胸腹；枪盾移动都需要时间。"
+	if float(event.get("support",1))<.70:return "提前完成大幅调枪，接近时只作小幅修正。"
+	if event.get("zone","")=="head" and event.get("glanced",false):
+		var geometry:Dictionary=event.get("contact_geometry",{})
+		if geometry.has("point") and geometry.has("head"):
+			return ("枪线偏高：稍压低枪尖。" if Vector2(geometry.point).y<Vector2(geometry.head).y else "枪线偏低：稍抬高枪尖。")+"先稳住再接触，也可改攻更大的胸腹区域。"
+		return "将枪线移向头盔中部，也可先练习更大的胸腹目标。"
+	return "保留这次有效枪线，同时提前把盾移到对手来枪的位置。"

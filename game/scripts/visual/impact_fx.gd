@@ -57,8 +57,9 @@ func hit(point: Vector2, direction: int, damage: float, shield: bool, broke: boo
 
 func break_lance(event: Dictionary, mode: String, equipment: Dictionary = {}) -> void:
 	var ray = Vector2(cos(float(event.break_angle))*int(event.break_direction),sin(float(event.break_angle)))
-	var start = Vector2(event.break_hand)+ray*66
-	var remaining = maxf(10,float(event.break_reach)-66)
+	var stub=float(event.get("break_stub_reach",66.0))
+	var start = Vector2(event.break_hand)+ray*stub
+	var remaining = maxf(10,float(event.break_reach)-stub)
 	var direction = int(event.break_direction)
 	var carry = Vector2(event.get("break_hand_velocity",Vector2(direction*float(event.get("attacker_speed",190.0)),0)))
 	if not carry.is_finite(): carry = Vector2.ZERO
@@ -81,7 +82,7 @@ func break_lance(event: Dictionary, mode: String, equipment: Dictionary = {}) ->
 		body.collision_mask = 32 if int(event.break_direction)==1 else 16
 		body.gravity_scale = 1.0
 		body.z_index = -8 if int(event.break_direction)==1 else -10
-		var center_offset = 66.0+cursor+length*.5
+		var center_offset = stub+cursor+length*.5
 		var tangential = Vector2(-ray.y,ray.x)*shaft_spin*center_offset
 		body.linear_velocity = ((carry+tangential)*retention+Vector2(direction*(-18.0 if i==0 else 18.0),-lerpf(32.0,100.0,load)-i*12.0)).limit_length(1250.0)
 		body.angular_velocity = clampf(shaft_spin+direction*lerpf(1.2,4.8,load)*(-.8 if i==0 else 1.0),-12.0,12.0)
@@ -95,7 +96,7 @@ func break_lance(event: Dictionary, mode: String, equipment: Dictionary = {}) ->
 		sprite.pointed = i==1
 		sprite.war_tip = mode=="war"
 		sprite.equipment = equipment.duplicate(true)
-		sprite.source_start = 66.0+cursor
+		sprite.source_start = stub+cursor
 		sprite.full_length = float(event.break_reach)
 		body.add_child(sprite)
 		add_child(body)

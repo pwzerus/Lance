@@ -9,6 +9,7 @@ var enabled = true
 var reading: Dictionary = {"zone":"miss","point":Vector2.ZERO}
 
 static func contact_name(event: Dictionary) -> String:
+	if event.zone=="head" and event.get("glanced",false):return "头盔擦过"
 	if event.zone=="head" and event.has("head_outcome"):
 		var outcome = str(event.head_outcome)
 		if outcome=="fatal": return "头部 · 致命重击"
@@ -38,6 +39,8 @@ static func project(model: JoustMatch, attacker_index: int = 0) -> Dictionary:
 	if (float(defender.x)-float(attacker.x))*direction<0:
 		return result
 	result.active = true
+	result.head_height=Model.head_position(defender).y
+	result.flank_height=Model.flank_position(defender).y
 	var nearest = INF
 	for zone in ["head","body","flank","shield"]:
 		if zone=="shield" and float(defender.shield)<=0:
@@ -50,6 +53,7 @@ static func project(model: JoustMatch, attacker_index: int = 0) -> Dictionary:
 				nearest = fraction*20000
 				result.zone = zone
 				result.point = center
+				result.entry=tip+Vector2(direction*20000,0)*fraction
 			continue
 		var radius = {"head":24.0,"body":30.0,"flank":22.0,"shield":38.0}[zone]
 		var dy = tip.y-center.y
@@ -64,7 +68,21 @@ static func project(model: JoustMatch, attacker_index: int = 0) -> Dictionary:
 			nearest = entry
 			result.zone = zone
 			result.point = center
+			result.entry=tip+Vector2(direction*entry,0)
+			result.height_offset=dy
+			result.incidence=sqrt(maxf(0.0,1.0-dy*dy/(radius*radius)))
 	return result
+
+static func line_text(reading:Dictionary)->String:
+	if not reading.get("active",false):return ""
+	if reading.zone=="head":
+		if float(reading.get("incidence",0))<.60:return "当前枪线 · 头盔外缘，容易擦过"
+		return "当前枪线 · 头盔中部"
+	if reading.zone=="shield":return "当前枪线 · 先遇盾牌"
+	if reading.zone=="miss" and reading.has("head_height"):
+		if Vector2(reading.tip).y<float(reading.head_height)-24:return "枪线过高 · 稍压低枪尖"
+		if Vector2(reading.tip).y>float(reading.flank_height)+22:return "枪线过低 · 稍抬高枪尖"
+	return "当前枪线 · "+NAMES.get(str(reading.zone),"偏离骑手")
 
 func _process(_delta: float) -> void:
 	# A finished battle keeps processing behind its result panel. Hidden
@@ -86,10 +104,9 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([tip+Vector2(0,-9),tip+Vector2(9,0),tip+Vector2(0,9),tip+Vector2(-9,0),tip+Vector2(0,-9)]),color,2)
 	if reading.zone=="miss":
 		return
-	var point = Vector2(reading.point)
-	var size = 29.0 if reading.zone=="head" else 35.0
-	for x in [-1,1]:
-		for y in [-1,1]:
-			var corner = point+Vector2(x,y)*size
-			draw_line(corner,corner-Vector2(x*10,0),Color(color,.8),2)
-			draw_line(corner,corner-Vector2(0,y*10),Color(color,.8),2)
+	# Mark the projected entry height, not a centred head bracket which
+	# falsely makes an edge-height graze look like a clean centre strike.
+	var point = Vector2(reading.get("entry",reading.point))
+	if reading.zone=="head" and float(reading.get("incidence",1))<.60:color=Color("8fc3d1")
+	draw_line(point+Vector2(-8,-5),point+Vector2(-8,5),Color(color,.85),2)
+	draw_line(point+Vector2(-8,0),point+Vector2(8,0),Color(color,.85),2)

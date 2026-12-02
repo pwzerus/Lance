@@ -16,6 +16,7 @@ const Exchange = preload("res://scripts/visual/exchange_director.gd")
 const UI = preload("res://scripts/ui/ui_factory.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Guide = preload("res://scripts/core/practice_guide.gd")
+const FreeDuel120 = preload("res://scripts/core/free_duel120.gd")
 const BACKGROUND = preload("res://assets/art/pixel_v03/tournament_field.png")
 const WAR_BACKGROUND = preload("res://assets/art/pixel_v03/campaign_field.png")
 
@@ -79,6 +80,8 @@ var touch_lean = 0.0
 var touch_aim = Vector2.ZERO
 var aim_pointer = Vector2(1150,400)
 var pointer_aim = -.08
+var pointer_height120=0.0
+var pointer_height_valid120=false
 var touch_roles: Dictionary = {}
 var touch_origin: Dictionary = {}
 var ai_controller = preload("res://scripts/core/opponent_ai.gd").new()
@@ -145,7 +148,8 @@ func _ready() -> void:
 	if demo_seed:
 		ai_rng.seed = demo_seed+431
 	var player_stats = GameState.player_stats()
-	var enemy_stats = Catalogue.opponent_stats(GameState.items,Catalogue.era_for_renown(int(GameState.profile.renown)))
+	var enemy_stats = FreeDuel120.opponent_stats(GameState.items,GameState.profile,practice)
+	if level.is_empty() and not practice: ai_controller.configure(FreeDuel120.ai_profile(GameState.profile))
 	if not level.is_empty():
 		enemy_stats = Catalogue.stats(GameState.items,level.equipment)
 		if level.has("appearance"):
@@ -343,7 +347,7 @@ func _build_hud_top() -> void:
 	# rectangle belongs to the riders, including raised shields and hooves.
 	var top = UI.panel(hud,Rect2(0,0,1440,58),Color(.045,.08,.065,.96))
 	hud_brand113=UI.label(top,"LANCE & LAUREL",Vector2(20,12),22,UI.GOLD)
-	var title = "跟教练练习" if practice_guide else ("练习场" if practice else (("竞技场" if mode=="arena" else "实战")+" · "+ai_controller.NAMES[int(GameState.profile.settings.difficulty)]))
+	var title = "跟教练练习" if practice_guide else ("练习场" if practice else (("竞技场" if mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)]))
 	if not level.is_empty():
 		title = str(level.opponent)+"  "+str(level.archetype_name)
 	hud_context113=UI.label(top,title,Vector2(290,17),17,UI.INK,740)
@@ -474,9 +478,13 @@ func _physics_measured106(delta: float) -> void:
 		return
 	var fighter = match_model.fighters[0]
 	var hand = Model.hand_position(fighter)
-	# Keep a committed angle while the pointer is still. A cinematic zoom
-	# must not redirect the lance when the player has not moved the mouse.
+	# Store the chosen WORLD height on pointer motion only. Compensating the
+	# rider's own moving hand is the same finite-control task used by the AI;
+	# neither a cinematic zoom nor a moving opponent changes this target.
 	var aim = pointer_aim
+	if pointer_height_valid120:
+		aim=asin(clampf((pointer_height120-hand.y)/Model.lance_length(fighter),-.629,.548))
+		pointer_aim=aim
 	var lean = 0.0
 	if GameState.profile.settings.mouse_only:
 		lean = wheel_lean
@@ -617,12 +625,12 @@ func _on_armor_motion(strength: float, rider_index: int) -> void:
 	if not cue.is_empty(): sound.play(cue.cue,cue.db,cue.pitch)
 
 func _update_ai(delta: float) -> void:
-	if practice_guide and practice_guide.step<6:
+	if practice_guide and not practice_guide.coach_attacks():
 		# An explicit non-attacking coach in guided practice only. The real
 		# lance rises with its ordinary motor; competitive stats stay unchanged.
-		match_model.set_controls(ai_fighter_index,-.68,0.0,practice_guide.step==5,delta,.43)
+		match_model.set_controls(ai_fighter_index,-.68,0.0,false,delta,1.0 if practice_guide.step==6 else .43)
 		match_model.fighters[ai_fighter_index].acted = true
-		ai_guard = .43
+		ai_guard = 1.0 if practice_guide.step==6 else .43
 		return
 	var difficulty = 0 if practice else int(GameState.profile.settings.difficulty)
 	var decision = ai_controller.update(match_model,ai_fighter_index,difficulty,delta,ai_rng,practice)
@@ -1031,7 +1039,7 @@ func _update_hud() -> void:
 	var projection = Cues.project(match_model)
 	var notice = _combat_notice()
 	var show_aim = bool(GameState.profile.settings.get("aim_cues",true))
-	aim_label.text = notice if not notice.is_empty() else ("枪线指向 "+Cues.NAMES[projection.zone] if projection.active else _exchange_hint())
+	aim_label.text = notice if not notice.is_empty() else (Cues.line_text(projection) if projection.active else _exchange_hint())
 	aim_label.add_theme_color_override("font_color",UI.GOLD if not notice.is_empty() else Cues.COLORS[projection.zone])
 	# Aim assistance is optional; weapon failure and an exhausted arm are
 	# essential state feedback. They must not live only in hidden diagnostics.
@@ -1108,8 +1116,8 @@ func _update_hud() -> void:
 		hint.text = "练习 · 催马%s　调枪%s　防盾%s　俯仰%s" % ["✓" if learned.boost else "·","✓" if learned.aim else "·","✓" if learned.guard else "·","✓" if learned.posture else "·"]
 	if practice_guide:
 		tactics_label.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only))
-		hint.text = "教练收枪 · 先专心练动作" if practice_guide.step<6 else "教练开始出枪 · 留意实际格挡回报"
-		if practice_guide.complete(): hint.text = "七项完成 · 可查看小结或继续对冲"
+		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
+		if practice_guide.complete(): hint.text = "八项完成 · 可查看小结或继续对冲"
 		lesson_result_button.visible = practice_guide.complete() and not is_finished
 		pass_label.visible = not lesson_result_button.visible
 	var hud_now = pause_started if paused else Time.get_ticks_msec()
@@ -1136,12 +1144,16 @@ func _update_hud() -> void:
 		callout.modulate.a = 1
 		subcallout.text = "整装 · %d" % maxi(1,ceili(match_model.phase_time))
 		intermission.text = "每轮换新枪" if mode=="arena" else ("骑枪已断 · 残柄作战" if match_model.fighters[0].broken else "实战 · 留意防护")
+		if not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)==0:
+			intermission.text="入门 · 前两轮对手只防守，末轮瞄胸出枪"
 	elif phase == "charge":
 		callout.text = ""
 		var gap = float(match_model.fighters[1].x)-float(f.x)
 		subcallout.text = "对手在前方 · 按住催马，松手减速" if gap>2000 else ""
 		if practice_guide and not practice_guide.complete():
-			subcallout.text = "教练收枪 · 先按上方提示练动作" if practice_guide.step<6 else "教练瞄准胸口 · 提前把盾移到护胸"
+			subcallout.text = "教练收枪 · 先按上方提示练动作" if not practice_guide.coach_attacks() else "教练瞄准胸口 · 提前把盾移到护胸"
+		elif not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)==0 and gap>1200:
+			subcallout.text="对手收枪防守 · 练习瞄准露出的胸腹" if match_model.pass_number<3 else "末轮来枪 · 提前护胸，稳住身体"
 	elif phase == "turn":
 		callout.text = "回身重整"
 		subcallout.text = "下一次对冲即将开始"
@@ -1185,7 +1197,14 @@ func _update_hud() -> void:
 			aim_label.get_parent().visible=true
 		else:
 			hint.visible=false
-			aim_label.text=notice.get_slice(" · ",0) if not notice.is_empty() else (("枪线 · "+Cues.NAMES[projection.zone]) if show_aim and projection.active else "")
+			aim_label.text=notice.get_slice(" · ",0) if not notice.is_empty() else (Cues.line_text(projection) if show_aim and projection.active else "")
+			if notice.is_empty() and not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)<=1:
+				var beginner_gap=absf(float(match_model.fighters[1].x)-float(f.x))
+				if phase=="ready" or (phase=="charge" and beginner_gap>1200):
+					var free_tier=FreeDuel120.difficulty(GameState.profile)
+					var attacks=match_model.pass_number in FreeDuel120.PROFILES[free_tier].attack_passes
+					if not attacks:aim_label.text="对手收枪护头 · 试攻露出的胸腹"
+					else:aim_label.text="末轮对手瞄胸 · 提前护胸稳住身体" if free_tier==0 else "对手开始出枪 · 看枪尖高度提前移盾"
 			if notice.begins_with("鞍座失稳"):aim_label.text="失稳 · 回正身体"
 			aim_label.get_parent().visible=not aim_label.text.is_empty()
 		# If the notice is absent, the weapon gauges remain readable without
@@ -1438,6 +1457,8 @@ func _set_pointer_aim(point: Vector2) -> void:
 	# In a fixed lane duel the readable choice is tip HEIGHT, not how far
 	# horizontally the cursor happens to be from the approaching rider.
 	pointer_aim = asin(clampf(difference.y/Model.lance_length(match_model.fighters[0]),-.629,.548))
+	pointer_height120=mouse.y
+	pointer_height_valid120=true
 	if absf(pointer_aim-previous)>.025:
 		learned.aim = true
 		aim_revision += 1

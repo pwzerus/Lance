@@ -44,7 +44,7 @@ func refresh(current: Array, contacts: Array, pass_index: int) -> void:
 	for f in fighters:
 		values.append(bool(f.get("broken",false)))
 		for key in ["ko","dead","unseated","unconscious"]:values.append(bool(f.get(key,false)))
-		for key in ["hp","balance","shield","score","stamina","speed","lance_stability","injury"]:
+		for key in ["hp","balance","shield","durability","score","stamina","speed","lance_stability","injury"]:
 			values.append(roundi(float(f.get(key,0))* (100 if key=="lance_stability" else 1)))
 	var signature=str(values)
 	if signature!=_signature:
@@ -72,6 +72,12 @@ func pips(origin: Vector2, count: int, reverse: bool=false) -> void:
 		draw_circle(at,3.3,Color("e2bd66") if i<count else Color("34483d"))
 
 static func contact_text(hit: Dictionary) -> String:
+	var result=_contact_text120(hit)
+	if hit.get("broke",false):
+		result+=" · "+({0:"你断枪",1:"对手断枪"}.get(int(hit.get("attacker",-1)),"断枪"))
+	return result
+
+static func _contact_text120(hit:Dictionary)->String:
 	if hit.get("zone","")=="lance" and hit.get("unseated",false):return "持枪承压落马"
 	if hit.get("zone","")=="seat":
 		if hit.get("dead",false):return "阵亡后滑脱"
@@ -160,6 +166,10 @@ func _draw_minimal113() -> void:
 		var x=24.0 if i==0 else 1066.0
 		var condition=rider_state113(f)
 		text(("你" if i==0 else "对手")+(" · "+condition if not condition.is_empty() else ""),Vector2(x,77),INK,15)
+		var shield_fraction=float(f.shield)/maxf(1.0,float(f.stats.get("shield_capacity",95)))
+		var shield_state="盾已碎" if shield_fraction<=0 else ("盾将破" if shield_fraction<.35 else ("盾受损" if shield_fraction<.85 else "盾完好"))
+		var weapon="断枪" if f.broken else ("枪受损" if float(f.durability)<float(f.stats.get("durability",100))*.5 else "枪完好")
+		text(weapon+" · "+shield_state,Vector2(x+130,77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
 		bar(Rect2(x,86,350,10),float(f.hp)/100,Color("b85d4c"),i==1)
 		if contact_active113:
 			var latest:Dictionary={}
@@ -178,7 +188,9 @@ func _draw_history() -> void:
 			draw_rect(Rect2(at,Vector2(226,72)),Color("182b23"))
 			var hit: Dictionary={}
 			for event in events:
-				if int(event.attacker)==attacker and int(event.get("pass",1))==pass_index: hit=event
+				# A later physical exit has zero points and broke=false. It cannot
+				# replace the strike and erase its score, glance or lance fracture.
+				if event.get("type","hit")=="hit" and int(event.attacker)==attacker and int(event.get("pass",1))==pass_index: hit=event
 			figure(at+Vector2(36,31),hit,.72)
 			text(("你出枪" if attacker==0 else "对手出枪")+"  "+["首轮","次轮","末轮"][pass_index-1],at+Vector2(67,18),MUTED,14)
 			var description = ("未进行" if pass_index>pass_number else "未命中") if hit.is_empty() else contact_text(hit)

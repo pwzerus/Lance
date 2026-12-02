@@ -304,7 +304,7 @@ func _draw_measured099() -> void:
 	if fighter.is_empty():
 		return
 	if lance_only:
-		_draw_lance(Vector2.ZERO,0.0,Model.lance_length(fighter),bool(fighter.broken))
+		_draw_lance(Vector2.ZERO,0.0,Model.lance_render_length(fighter),bool(fighter.broken))
 		return
 	var tier = int(fighter.stats.get("armor_tier",0))
 	var head_tier = int(fighter.stats.get("helmet_tier",0))
@@ -421,7 +421,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var hand_local: Vector2 = (pose.right.hand-origin)*Vector2(facing,1)
 	if detached_lance_visible:
 		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
-		_draw_lance(hand_local,Model.lance_angle(fighter),Model.lance_length(fighter),bool(fighter.broken),Lance.Layer.REAR)
+		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.REAR)
 	draw_set_transform_matrix(torso_transform)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_collar115=Trace099.begin()
@@ -446,7 +446,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	_draw_seated_leg(seated.near,Color.WHITE,true)
 	Trace099.measure("draw_leg115",draw_leg115)
 	if detached_lance_visible:
-		_draw_lance(hand_local,Model.lance_angle(fighter),Model.lance_length(fighter),bool(fighter.broken),Lance.Layer.FRONT)
+		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.FRONT)
 	draw_set_transform_matrix(torso_transform)
 	_draw_grip("right",right_arm,Color.WHITE if facing==1 else Color(.83,.85,.88))
 	# Left hand grips the rear handle. The shield face then occludes fingers

@@ -1,5 +1,6 @@
 extends Node2D
 
+const FreeDuel120 = preload("res://scripts/core/free_duel120.gd")
 const Trace099 = preload("res://scripts/core/frame_trace099.gd")
 const UI = preload("res://scripts/ui/ui_factory.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
@@ -496,19 +497,19 @@ func show_match_setup() -> void:
 			if selected==2: show_practice_setup()
 			else: _begin_match("war" if selected==1 else "arena"),i==0)
 	UI.label(screen,"对手难度",Vector2(64,494),22,UI.GOLD)
-	var ai_names = preload("res://scripts/core/opponent_ai.gd").NAMES
-	var ai_notes = ["反应较慢，压枪更早，留出观察时间。","会判断来枪与暴露部位，有反应延迟。","更晚收招，会变招与记住上一轮的来枪。"]
-	for i in range(3):
+	var ai_names = FreeDuel120.NAMES
+	var ai_notes = FreeDuel120.NOTES
+	for i in range(4):
 		var difficulty = i
-		var button = UI.button(screen,ai_names[i],Rect2(60+i*449,539,430,49),func():
-			GameState.set_setting("difficulty",difficulty)
+		var button = UI.button(screen,ai_names[i],Rect2(60+i*337,539,318,49),func():
+			GameState.set_setting("free_difficulty",difficulty)
 			show_match_setup())
 		button.toggle_mode = true
-		button.button_pressed = int(GameState.profile.settings.difficulty)==i
+		button.button_pressed = FreeDuel120.difficulty(GameState.profile)==i
 		button.add_theme_stylebox_override("pressed",UI.box(Color("b69a60"),Color("f0d08c"),5))
 		button.add_theme_color_override("font_pressed_color",Color("15221e"))
-		UI.label(screen,ai_notes[i],Vector2(64+i*449,604),16,UI.MUTED,421)
-	UI.label(screen,"难度改变反应与决策，不增加对手生命或伤害。练习场使用固定教学节奏。",Vector2(64,659),17,UI.MUTED,1200)
+		UI.label(screen,ai_notes[i],Vector2(64+i*337,604),16,UI.MUTED,306)
+	UI.label(screen,FreeDuel120.description(GameState.items,GameState.profile),Vector2(64,659),17,UI.MUTED,1200)
 	UI.label(screen,"地区线",Vector2(64,722),18,UI.GOLD)
 	var region = OptionButton.new()
 	region.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -538,9 +539,9 @@ func show_practice_setup() -> void:
 	UI.button(screen,"返回营地",Rect2(1208,105,175,48),show_home)
 	var guided = UI.panel(screen,Rect2(60,220,648,326))
 	UI.label(guided,"分步上马练习",Vector2(28,24),31,UI.GOLD)
-	UI.label(guided,"催马、收速、稳枪、防盾与姿态，逐步完成。\n教练先收枪，最后一项瞄胸出枪，让你实际练习格挡。",Vector2(28,88),21,UI.INK,592)
+	UI.label(guided,"先练动作，再辨认擦过、盾挡和实击。\n教练先收枪，最后瞄胸出枪，让你练习格挡。",Vector2(28,88),21,UI.INK,592)
 	var continuing = active_guide!=null and active_guide.step>0 and not active_guide.complete()
-	var guide_caption = "继续练习 · 已完成 %d / 7" % active_guide.step if continuing else ("重温分步练习" if GameState.profile.settings.get("guided_practice_v087",false) else "第一次上马 · 开始引导")
+	var guide_caption = ("继续专项练习" if active_guide.first_step>0 else "继续练习 · 已完成 %d / 8" % active_guide.step) if continuing else ("重温分步练习" if GameState.profile.settings.get("guided_practice_v087",false) else "第一次上马 · 开始引导")
 	UI.button(guided,guide_caption,Rect2(28,234,592,62),func():
 		var lesson = active_guide if continuing else PracticeGuide.new()
 		_start_match("arena",true,lesson),true)
@@ -558,7 +559,7 @@ func _queue_opponent_assets(level_opponent: Dictionary = {}) -> void:
 	# Prepare only the next opponent using the existing bounded queue slices.
 	# No worker threads, extra persistent texture cache, quality loss or input
 	# delay. Page deletion cancels jobs that have not started; hidden pages stop.
-	var opponent = level_opponent if not level_opponent.is_empty() else Catalogue.opponent_stats(GameState.items,Catalogue.era_for_renown(int(GameState.profile.renown)))
+	var opponent = level_opponent if not level_opponent.is_empty() else FreeDuel120.opponent_stats(GameState.items,GameState.profile,page=="practice_setup")
 	var preparation = preload("res://scripts/ui/build_queue.gd").new()
 	preparation.name = "OpponentArtPreparation"
 	screen.add_child(preparation)
@@ -814,6 +815,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	Trace099.end("start_match",trace_started)
 
 func _on_lesson_completed() -> void:
+	if active_guide!=null and active_guide.first_step>0:return
 	if GameState.profile.settings.get("guided_practice_v087",false): return
 	GameState.profile.settings.combat_brief_v044 = true
 	GameState.set_setting("guided_practice_v087",true)
@@ -877,7 +879,7 @@ func show_result() -> void:
 	# At the default 1280/1440 stretch, nearest filtering drops thin CJK
 	# strokes. Filter only this text/flat-UI panel, not the pixel-art world.
 	panel.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var heading = "练习结束，不计奖励" if practice_match else (("竞技场" if current_mode=="arena" else "实战")+" · "+preload("res://scripts/core/opponent_ai.gd").NAMES[int(GameState.profile.settings.difficulty)])
+	var heading = "练习结束，不计奖励" if practice_match else (("竞技场" if current_mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)])
 	if not current_level.is_empty():
 		heading = "第 %d 关 · %s · %s · %s" % [int(current_level.number),"竞技场" if current_mode=="arena" else "实战",str(current_level.opponent),str(current_level.archetype_name)]
 	UI.label(panel,heading,Vector2(35,22),16,UI.GOLD,520)
@@ -930,7 +932,8 @@ func show_result() -> void:
 	result_details.name = "ContactSummary"
 	result_debug = false
 	result_detail_scroll.visible = false
-	UI.label(panel,"H 查看数据",Vector2(620,24),14,UI.MUTED,125)
+	UI.button(panel,"看这一枪",Rect2(608,18,133,36),func():_show_contact_review120(contacts))
+	UI.label(panel,"H 查看数据",Vector2(608,550),13,UI.MUTED,125)
 	var reward_text = "银币 +%d · 声望 +%d" % [int(reward.get("coins",0)),int(reward.get("renown",0))]
 	if practice_match:
 		reward_text = "练习不计奖励"
@@ -982,24 +985,43 @@ func show_result() -> void:
 		show_home())
 	Trace099.end("show_result",trace_started)
 
+func _show_contact_review120(contacts:Array)->void:
+	if screen.has_node("ContactReview120"):return
+	var review=preload("res://scripts/ui/contact_review120.gd").new()
+	review.contacts=contacts.duplicate(true)
+	review.mode=current_mode
+	var previous_focus=get_viewport().gui_get_focus_owner()
+	review.closed.connect(func():
+		review.queue_free()
+		if is_instance_valid(previous_focus):previous_focus.grab_focus())
+	review.practice_requested.connect(func():
+		_close_battle()
+		current_level={}
+		var lesson=PracticeGuide.new()
+		lesson.step=5
+		lesson.first_step=5
+		_start_match("arena",true,lesson))
+	screen.add_child(review)
+
 func _show_lesson_result() -> void:
 	var lesson = active_guide
 	var panel = UI.panel(screen,Rect2(270,110,900,590),Color(.045,.085,.065,.99))
-	UI.label(panel,"七项练习已完成" if lesson.complete() else "练习小结 · 一步一步来",Vector2(30,25),34,UI.GOLD)
-	UI.label(panel,"已完成 %d / 7 · 这次对冲不计胜负与奖励" % mini(lesson.step,7),Vector2(30,81),20,UI.INK,840)
-	for i in range(PracticeGuide.TITLES.size()):
+	UI.label(panel,("专项练习已完成" if lesson.first_step>0 else "八项练习已完成") if lesson.complete() else "练习小结 · 一步一步来",Vector2(30,25),34,UI.GOLD)
+	UI.label(panel,"已完成 %d / %d · 这次对冲不计胜负与奖励" % [mini(lesson.step,8)-lesson.first_step,8-lesson.first_step],Vector2(30,81),20,UI.INK,840)
+	for i in range(lesson.first_step,PracticeGuide.TITLES.size()):
 		var done = i<lesson.step
-		UI.label(panel,("完成 · " if done else "待练 · ")+PracticeGuide.TITLES[i],Vector2(30+(i%2)*430,135+(i/2)*52),21,UI.GOLD if done else UI.MUTED,410)
+		var cell=i-lesson.first_step
+		UI.label(panel,("完成 · " if done else "待练 · ")+PracticeGuide.TITLES[i],Vector2(30+(cell%2)*430,135+(cell/2)*52),21,UI.GOLD if done else UI.MUTED,410)
 	var contact_text = "完成接触后，这里会显示实际碰到的部位。"
 	var names = preload("res://scripts/visual/combat_cues.gd")
 	if not lesson.last_contact.is_empty():
-		contact_text = "你的一枪："+names.contact_name(lesson.last_contact)+(" · 擦过" if lesson.last_contact.get("glanced",false) else " · 已接触")
+		contact_text = "你的一枪："+names.contact_name(lesson.last_contact)+"\n"+preload("res://scripts/core/contact_feedback.gd").explanation(lesson.last_contact)
 	if not lesson.last_block.is_empty(): contact_text += "\n你的格挡："+names.contact_name(lesson.last_block)+" · 盾牌实际承受了来枪"
-	UI.label(panel,contact_text,Vector2(30,352),19,UI.INK,840)
+	UI.label(panel,contact_text,Vector2(30,342),17,UI.INK,840)
 	var reminder = "下一步可进入竞技场：真实对手会选择空当并反击。" if lesson.complete() else "继续练习会保留已完成步骤；枪盾动作与命中仍按正常规则。"
-	UI.label(panel,reminder,Vector2(30,416),17,UI.MUTED,840)
+	UI.label(panel,reminder,Vector2(30,433),15,UI.MUTED,840)
 	if GameState.profile_save_pending:
-		UI.label(panel,"进度尚未保存，请返回营地后到存档页重试。",Vector2(30,447),16,Color("efb566"),840)
+		UI.label(panel,"进度尚未保存，请返回营地后到存档页重试。",Vector2(30,459),14,Color("efb566"),840)
 	UI.button(panel,"进入竞技场" if lesson.complete() else "继续本次练习",Rect2(30,486,540,60),func():
 		if lesson.complete(): _begin_match("arena")
 		else: _start_match("arena",true,lesson),true)
@@ -1391,10 +1413,10 @@ func show_settings() -> void:
 	difficulty.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	difficulty.position = Vector2(183,398)
 	difficulty.size = Vector2(280,45)
-	for value in preload("res://scripts/core/opponent_ai.gd").NAMES:
+	for value in FreeDuel120.NAMES:
 		difficulty.add_item(value)
-	difficulty.selected = int(GameState.profile.settings.difficulty)
-	difficulty.item_selected.connect(func(value):_change_setting("difficulty",value))
+	difficulty.selected = FreeDuel120.difficulty(GameState.profile)
+	difficulty.item_selected.connect(func(value):_change_setting("free_difficulty",value))
 	panel.add_child(difficulty)
 	UI.check(panel,"垂直同步 · 撕裂时开启",bool(GameState.profile.settings.get("vsync",false)),Vector2(28,452),func(value):_change_setting("vsync",value))
 	UI.label(panel,"关闭可减少显示等待；游戏仍限制为最高 60 帧。",Vector2(28,499),15,UI.MUTED,620)
@@ -1553,6 +1575,10 @@ func _draw() -> void:
 	draw_rect(Rect2(0,786,1440,24),Color(.03,.055,.04,.7))
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(screen) and screen.has_node("ContactReview120"):
+		if event is InputEventKey and event.pressed and not event.echo and KEY_ESCAPE in [event.keycode,event.physical_keycode]:screen.get_node("ContactReview120").queue_free()
+		get_viewport().set_input_as_handled()
+		return
 	if result_visible and is_instance_valid(result_details) and event is InputEventKey and event.pressed and not event.echo and KEY_H in [event.keycode,event.physical_keycode]:
 		result_debug = not result_debug
 		if result_debug and result_details.text.is_empty(): result_details.text=result_detail_text

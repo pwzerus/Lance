@@ -188,8 +188,8 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 				observed_attack_count += 1
 			# FEEL-095: a steady rider who has decided to sit back for this pass
 			# stays back instead of flipping with every read.
-			lean_back = (lean_back and steady_read>.5) or (awareness>=1.75 and nearest==0 and distance<1100)
-			lean = -.65 if lean_back else .18
+			lean_back = (lean_back and steady_read>.5) or (bool(profile.get("head_evade",true)) and awareness>=1.75 and nearest==0 and distance<1100)
+			lean = -.65 if lean_back else clampf(float(profile.get("braced_lean",.18)),0.0,.6)
 	# Opening opponents show a repeatable shield line instead of mirroring
 	# the player's attack. The actual shield still moves through set_controls.
 	if training>=.8:
@@ -232,6 +232,12 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 		boost=boost and pace_ease<.99 and float(ai.speed)<pace+(35.0 if bool(ai.boost) else -35.0)
 	if practice:
 		boost = distance>1200
+	# Explicit entry-tier lesson: show an open torso and carry the lance high
+	# during the announced defensive passes. Other profiles always attack.
+	# This changes the opponent's action, not HP, contact or break rules.
+	if profile.has("attack_passes") and pass_id not in profile.attack_passes:
+		aim=-.68
+		zone="withheld"
 	model.set_controls(index,aim,lean,boost,delta,guard)
 	return {"zone":zone,"guard":guard,"lean":lean,"target_y":target_y,"committed":committed,"decisions":decision_count,"observation_age":elapsed-last_observation_time}
 

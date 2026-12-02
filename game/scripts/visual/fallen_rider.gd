@@ -91,7 +91,7 @@ func setup(value: Dictionary, event: Dictionary, mounted: RiderView = null, shar
 	direction = int(event.get("direction",-int(fighter.direction)))
 	zone = str(event.get("zone","body"))
 	strength = clampf(float(event.get("impulse",70.0))/110.0,.15,1.0)
-	initial_aim = float(fighter.get("aim",0.0))
+	initial_aim = Model.lance_render_angle(value)
 	initial_pose = Rider.arm_pose(fighter).duplicate(true)
 	# Capture the mounted neck/gaze registration before the detached head
 	# gains its own hinge. Zero hinge angle must preserve the exact old pose.
@@ -143,6 +143,11 @@ func setup(value: Dictionary, event: Dictionary, mounted: RiderView = null, shar
 		# actual outward seat velocity instead of inventing a recoil or lift.
 		velocity=Vector2(own+float(fighter.get("seat_velocity",0.0))*int(fighter.direction),float(fighter.get("mount_velocity_y",0.0)))
 		angular_velocity=float(direction)*.65
+	# Freeze the visible shaft at capture, just as the shared-body path does.
+	# Detached aim is already a rendered angle and must not be projected twice.
+	fighter.lance_render_length120=Model.lance_render_length(value)
+	fighter.erase("_body_pose115")
+	fighter.aim=initial_aim
 	conscious114 = not bool(fighter.get("unconscious",false)) and not bool(fighter.get("dead",false)) and float(fighter.get("consciousness",100.0))>15.0
 	_make_body(lift)
 	_sync_joints(0.0)
@@ -185,10 +190,12 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	pending115=shared.get("pending",[])
 	fighter=value.duplicate(true)
 	fighter.erase("_body_pose115")
+	fighter.lance_render_length120=Model.lance_render_length(value)
 	var original:Dictionary=shared.captured
 	capture115=original
-	render_previous115=shared.get("previous_snapshot",shared.snapshot)
-	render_current115=shared.get("current_snapshot",shared.snapshot)
+	render_previous115=shared.get("previous_snapshot",shared.snapshot).duplicate()
+	render_current115=shared.get("current_snapshot",shared.snapshot).duplicate()
+	for frame in [render_previous115,render_current115]:frame.lance_aim=Model.lance_projected_vector120(value,float(frame.get("lance_aim",value.aim))).angle()
 	step_remainder=float(shared.get("accumulator",0.0))
 	capture_origin115=original.origin
 	initial_pose=original.pose.duplicate(true)
@@ -217,7 +224,7 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	direction=int(event.get("direction",-int(fighter.direction)))
 	zone=str(event.get("zone","body"))
 	strength=clampf(float(event.get("impulse",50.0))/110.0,.15,1.0)
-	initial_aim=Model.lance_angle(value)-rotation*int(fighter.direction)
+	initial_aim=Model.lance_render_angle(value)-rotation*int(fighter.direction)
 	held_aim114=initial_aim
 	conscious114=not bool(fighter.get("unconscious",false)) and not bool(fighter.get("dead",false))
 	own_speed114=float(fighter.speed)*int(fighter.direction)
@@ -774,7 +781,7 @@ func _release_lance() -> void:
 	var facing = int(fighter.direction)
 	var ray = Vector2(cos(float(fighter.aim))*facing,sin(float(fighter.aim))).rotated(rotation)
 	var grip = position+Vector2(visual.detached_pose.right.hand).rotated(rotation)
-	var length = Model.lance_length(fighter)
+	var length = Model.lance_render_length(fighter)
 	var center_from_grip = (length-67.0)*.5
 	# Carry the velocity of the HELD centre: the real hand velocity of the
 	# body plus the shaft's own turn (torso spin and the wrist response).

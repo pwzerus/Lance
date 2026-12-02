@@ -420,18 +420,38 @@ static func lance_length(fighter: Dictionary) -> float:
 static func lance_angle(fighter: Dictionary) -> float:
 	return float(fighter._body_pose115.get("lance_aim",fighter.aim)) if fighter.has("_body_pose115") else float(fighter.aim)
 
-static func tip_position(fighter: Dictionary) -> Vector2:
+static func lance_projected_vector120(fighter:Dictionary, angle:float)->Vector2:
+	# The lanes are drawing depth, not different elevations. A near rider
+	# must not lose horizontal reach merely by pointing into the far lane.
+	# The depth offset scales along the shaft, so a broken stub is collinear.
+	var length=lance_length(fighter)
+	var depth=-2.0*float(fighter.get("lane_y",0.0))/maxf(1.0,float(fighter.stats.get("reach",247.0)))
+	# Inverse the fixed oblique projection for the commanded height, then
+	# let the physical wrist rotate continuously in that plane. Taking a
+	# positive square root of reach would flip a recoiling shaft at vertical.
+	var commanded=float(fighter.get("aim",angle))
+	var physical=asin(clampf(sin(commanded)/sqrt(1.0+depth*depth),-1.0,1.0))-atan(depth)+(angle-commanded)
+	return Vector2(cos(physical),sin(physical)+depth*cos(physical))*length
+
+static func lance_render_angle(fighter:Dictionary)->float:
 	var angle=lance_angle(fighter)
-	return hand_position(fighter) + Vector2(cos(angle) * int(fighter.direction), sin(angle)) * lance_length(fighter)
+	return angle if fighter.has("lance_render_length120") else lance_projected_vector120(fighter,angle).angle()
+
+static func lance_render_length(fighter:Dictionary)->float:
+	return float(fighter.lance_render_length120) if fighter.has("lance_render_length120") else lance_projected_vector120(fighter,lance_angle(fighter)).length()
+
+static func tip_position(fighter: Dictionary) -> Vector2:
+	var vector=Vector2.from_angle(lance_angle(fighter))*float(fighter.lance_render_length120) if fighter.has("lance_render_length120") else lance_projected_vector120(fighter,lance_angle(fighter))
+	return hand_position(fighter)+vector*Vector2(int(fighter.direction),1)
 
 func _cache_pose(fighter: Dictionary) -> void:
 	fighter.prev_x = fighter.x
 	fighter.prev_hand = hand_position(fighter)
 	# Same immutable sampling instant: reuse the hand/body already evaluated.
 	# No cross-tick cache and no reduced physics rate or sweep resolution.
-	fighter.prev_aim = lance_angle(fighter)
-	fighter.prev_tip = fighter.prev_hand + Vector2(cos(float(fighter.prev_aim))*int(fighter.direction),sin(float(fighter.prev_aim)))*lance_length(fighter)
-	fighter.prev_length = lance_length(fighter)
+	fighter.prev_aim = lance_render_angle(fighter)
+	fighter.prev_length = lance_render_length(fighter)
+	fighter.prev_tip = fighter.prev_hand + Vector2(cos(float(fighter.prev_aim))*int(fighter.direction),sin(float(fighter.prev_aim)))*float(fighter.prev_length)
 	fighter.prev_body = body_position(fighter)
 	fighter.prev_head = head_position(fighter)
 	fighter.prev_shield = shield_position(fighter)
@@ -684,6 +704,8 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	if (float(defender.x) - float(attacker.x)) * int(attacker.direction) < -115.0:
 		return {}
 	var current_hand = hand_position(attacker)
+	var rendered_angle=lance_render_angle(attacker)
+	var rendered_length=lance_render_length(attacker)
 	var current_shield_angle = shield_angle(defender)
 	var targets = [
 		{"zone": "head", "center": head_position(defender), "old": defender.prev_head, "radius": 24.0},
@@ -696,9 +718,9 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	var found: Dictionary = {}
 	var sweep: Dictionary = {}
 	for target in targets:
-		var candidate = swept_lance(attacker.prev_hand,current_hand,attacker.prev_aim,lance_angle(attacker),attacker.prev_length,lance_length(attacker),int(attacker.direction),target.old,target.center,target.radius,delta)
+		var candidate = swept_lance(attacker.prev_hand,current_hand,attacker.prev_aim,rendered_angle,attacker.prev_length,rendered_length,int(attacker.direction),target.old,target.center,target.radius,delta)
 		if target.zone=="shield" and not candidate.is_empty():
-			candidate = Shield.sweep(attacker.prev_hand,current_hand,attacker.prev_aim,lance_angle(attacker),attacker.prev_length,lance_length(attacker),int(attacker.direction),target.old,target.center,float(defender.get("prev_shield_angle",current_shield_angle)),current_shield_angle,int(defender.direction),str(defender.stats.get("shield_shape","kite")),delta,float(defender.stats.get("shield_scale",1.0)))
+			candidate = Shield.sweep(attacker.prev_hand,current_hand,attacker.prev_aim,rendered_angle,attacker.prev_length,rendered_length,int(attacker.direction),target.old,target.center,float(defender.get("prev_shield_angle",current_shield_angle)),current_shield_angle,int(defender.direction),str(defender.stats.get("shield_shape","kite")),delta,float(defender.stats.get("shield_scale",1.0)))
 		if not candidate.is_empty() and float(candidate.fraction) < earliest:
 			earliest = candidate.fraction
 			found = target
@@ -710,9 +732,9 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	# lane_y is drawing depth, not a hill the near rider must climb. Remove
 	# that projected lane offset from elevation for axial force only. Keep
 	# the visible shaft/sweep/contact point untouched, so aiming stays exact.
-	var reach = maxf(1.0,lerpf(float(attacker.prev_length),lance_length(attacker),float(sweep.fraction)))
-	var visual_angle = lerpf(float(attacker.prev_aim),lance_angle(attacker),float(sweep.fraction))
-	var elevation = asin(clampf((sin(visual_angle)*reach-float(defender.get("lane_y",0.0))+float(attacker.get("lane_y",0.0)))/reach,-1.0,1.0))
+	var visual_angle = lerpf(float(attacker.prev_aim),rendered_angle,float(sweep.fraction))
+	var depth_slope=-2.0*float(attacker.get("lane_y",0.0))/maxf(1.0,float(attacker.stats.get("reach",247.0)))
+	var elevation=atan2(sin(visual_angle)-depth_slope*cos(visual_angle),cos(visual_angle))
 	var shaft = Vector2(cos(elevation)*int(attacker.direction),sin(elevation))
 	# Rotation contributes to the swept hit and incidence below. Its velocity
 	# is perpendicular to the real shaft, so it cannot create axial thrust.
@@ -723,7 +745,14 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 		# Presentation-only pre-impact motion. Capture before either simultaneous
 		# contact changes a rider; fracture pieces must not use a fixed toss.
 		"break_hand_velocity":hand_velocity,
-		"break_angular_velocity":angle_difference(float(attacker.prev_aim),lance_angle(attacker))*int(attacker.direction)/maxf(delta,.0001)}
+		"break_angular_velocity":angle_difference(float(attacker.prev_aim),rendered_angle)*int(attacker.direction)/maxf(delta,.0001)}
+	# Bounded, presentation-only evidence captured at the real sweep fraction.
+	# A review must show the FIRST contact, not a later spear/sprite overlap.
+	var at=float(sweep.fraction)
+	event.contact_geometry={"point":Vector2(sweep.point),"head":Vector2(defender.prev_head).lerp(head_position(defender),at),
+		"body":Vector2(defender.prev_body).lerp(body_position(defender),at),"flank":Vector2(defender.prev_flank).lerp(flank_position(defender),at),
+		"tip_before":Vector2(attacker.prev_tip),"tip_after":tip_position(attacker),"incoming":tip_velocity-target_velocity,
+		"attacker_direction":int(attacker.direction),"shield":Shield.world_polygon(Vector2(defender.prev_shield).lerp(shield_position(defender),at),lerpf(float(defender.get("prev_shield_angle",current_shield_angle)),current_shield_angle,at),int(defender.direction),str(defender.stats.get("shield_shape","kite")),float(defender.stats.get("shield_scale",1.0))) if float(defender.shield)>0.0 else PackedVector2Array()}
 	if found.zone=="shield":
 		event.contact_local = sweep.contact_local
 		event.merge(Shield.contact_region(sweep.contact_local,sweep.local_incoming,str(defender.stats.get("shield_shape","kite")),float(defender.stats.get("shield_scale",1.0))))
@@ -741,6 +770,10 @@ func _apply_contact(contact: Dictionary) -> void:
 	_ensure_body115(int(contact.defender))
 	var attacker = fighters[int(contact.attacker)]
 	var defender = fighters[int(contact.defender)]
+	contact["defender_hp_before"]=float(defender.hp)
+	contact["shield_before"]=float(defender.shield)
+	contact["lance_durability_before"]=float(attacker.durability)
+	contact["attacker_lance_broken_before"]=bool(attacker.broken)
 	attacker.acted = true
 	var speed = float(contact.speed)
 	var support = lerpf(.38,1.0,float(attacker.get("lance_stability",1.0)))
@@ -866,9 +899,11 @@ func _apply_contact(contact: Dictionary) -> void:
 	var broke_now = not attacker.broken and (float(attacker.durability) <= 0.0 or rng.randf() < break_probability)
 	var old_tip = tip_position(attacker)
 	var old_hand = hand_position(attacker)
-	var old_reach = lance_length(attacker)
+	var old_reach = lance_render_length(attacker)
+	var stub_reach=old_reach*66.0/maxf(66.0,lance_length(attacker))
 	if broke_now:
 		attacker.broken = true
+	contact.merge({"defender_hp_after":float(defender.hp),"shield_after":float(defender.shield),"lance_durability_after":float(attacker.durability),"break_probability":break_probability})
 	# EQUIP-067 tournament score (arena), after historical score cheques:
 	# a clean shield strike 1, body/flank 2, helm 3, +1 for breaking the
 	# lance on the strike; a glancing blow scores nothing. Unhorsing still ends
@@ -893,7 +928,7 @@ func _apply_contact(contact: Dictionary) -> void:
 	attacker.surge = 0.20
 	defender.surge = 0.20
 	contact.merge({"damage": damage, "impulse": impulse, "glanced": glanced, "broke": broke_now, "points": points, "attaint": attaint, "dead": defender.dead, "ko": defender.ko,"ko_reason":ko_reason,"support":support,"balance_left":defender.balance,"shield_broke":shield_before>0 and float(defender.shield)<=0,
-		"break_tip":old_tip,"break_hand":old_hand,"break_reach":old_reach,"break_angle":lance_angle(attacker),"break_direction":attacker.direction,
+		"break_tip":old_tip,"break_hand":old_hand,"break_reach":old_reach,"break_stub_reach":stub_reach,"break_angle":lance_render_angle(attacker),"break_direction":attacker.direction,
 		# FEEL-097: ground speeds for the presentation of momentum (camera kick,
 		# fall trajectory, horse jolt). Read only by visuals; no rule uses them.
 		"attacker_speed":float(attacker.speed),"defender_speed":float(defender.speed),
@@ -1046,7 +1081,8 @@ func _consume_seat_exits113() -> void:
 		events.append({"type":"unseat","zone":last_hit.get("zone","seat"),"attacker":last_hit.get("attacker",-1),"defender":index,"position":rider_origin(f),"speed":f.speed,
 			"damage":0.0,"impulse":last_hit.get("impulse",0.0),"points":0,"broke":false,"attaint":false,"ko":true,"dead":f.dead,"unseated":true,
 			"ko_reason":reason,"defender_speed":f.speed,"attacker_speed":0.0,"direction":direction,"balance_left":f.balance,
-			"unconscious":f.unconscious,"shield_broke":last_hit.get("shield_broke",false),"source":last_hit.get("source","contact")})
+			"unconscious":f.unconscious,"shield_broke":last_hit.get("shield_broke",false),"source":last_hit.get("source","contact"),
+			"defender_hp_after":float(f.hp),"seat_support":float(f.seat_support),"unsteady":float(f.get("unsteady",0.0))})
 		if not result.is_empty(): result["player_unseated" if index==0 else "enemy_unseated"]=true
 	if not result.is_empty() and str(result.get("reason",""))=="terminal":
 		# The same committed exchange can remove the second rider's physical

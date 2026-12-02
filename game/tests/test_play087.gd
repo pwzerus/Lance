@@ -19,12 +19,13 @@ func prepare(battle,seed_value:int)->void:
 	battle.ai_rng.seed=seed_value+431
 	if root.focus_exited.is_connected(battle._on_focus_lost):root.focus_exited.disconnect(battle._on_focus_lost)
 func run()->void:
-	var folder="";var seconds=420.0;var mode="arena";var difficulty=1;var kit="starter";var blood=false
+	var folder="";var seconds=420.0;var mode="arena";var difficulty=1;var free_tier=0;var kit="starter";var blood=false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--folder="):folder=a.trim_prefix("--folder=")
 		if a.begins_with("--seconds="):seconds=clampf(float(a.trim_prefix("--seconds=")),60,480)
 		if a.begins_with("--mode="):mode=a.trim_prefix("--mode=")
 		if a.begins_with("--difficulty="):difficulty=clampi(int(a.trim_prefix("--difficulty=")),0,2)
+		if a.begins_with("--free-tier="):free_tier=clampi(int(a.trim_prefix("--free-tier=")),0,3)
 		if a.begins_with("--kit="):kit=a.trim_prefix("--kit=")
 		if a=="--blood":blood=true
 	var state=root.get_node("GameState")
@@ -32,6 +33,8 @@ func run()->void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	state.save_path=folder+"/qa_profile.json";state.backup_path=folder+"/qa_backup.json";state.load_profile()
 	state.profile.settings.sound=true;state.profile.settings.blood=blood;state.profile.settings.difficulty=difficulty
+	# FEEL-120: the legacy campaign column is not the free-duel selection.
+	state.profile.settings.free_difficulty=free_tier
 	state.profile.settings.slow_motion=not "--no-slow" in OS.get_cmdline_user_args()
 	state.profile.settings.shake=not "--no-shake" in OS.get_cmdline_user_args()
 	AudioServer.set_bus_mute(0,true)
@@ -100,7 +103,7 @@ func run()->void:
 	check(rows.size()>0,"No complete result was reached")
 	var saved=state._read_save(state.save_path)
 	check(not saved.is_empty() and saved.matches==state.profile.matches and saved.coins==state.profile.coins,"Actual disk progress differs from current rewards")
-	var output={"passed":failures.is_empty(),"failures":failures,"mode":mode,"difficulty":difficulty,"kit":kit,"blood":blood,"wall_seconds":(Time.get_ticks_usec()-start)/1000000.0,"version":ProjectSettings.get_setting("application/config/version"),"executable":OS.get_executable_path(),"equipped":equipped,"matches":rows,"samples":samples,"all_frames":stats(frame_ms),"phases":summaries,"scope":"Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."}
+	var output={"passed":failures.is_empty(),"failures":failures,"mode":mode,"difficulty":difficulty,"free_difficulty":free_tier,"kit":kit,"blood":blood,"wall_seconds":(Time.get_ticks_usec()-start)/1000000.0,"version":ProjectSettings.get_setting("application/config/version"),"executable":OS.get_executable_path(),"equipped":equipped,"matches":rows,"samples":samples,"all_frames":stats(frame_ms),"phases":summaries,"scope":"Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."}
 	output.settings=state.profile.settings.duplicate(true)
 	# ViewportTexture.get_size includes the canvas stretch transform in 4.5.1;
 	# it is not the pixel size returned by a rendered image readback. Keep both

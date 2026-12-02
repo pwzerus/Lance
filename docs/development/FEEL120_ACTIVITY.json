@@ -1,0 +1,26 @@
+{
+  "task": "FEEL-120",
+  "baseline": "63a1c248fe735aa9e3f91b73314946938e975332",
+  "segments": [
+    {
+      "start_utc": "2026-12-01T23:20:54Z",
+      "end_utc": "2026-12-02T02:21:13Z",
+      "activity": "自由对战判定、难度与学习反馈诊断开发"
+    },
+    {
+      "start_utc": "2026-12-02T02:21:13Z",
+      "end_utc": "2026-12-02T03:21:33.385718Z",
+      "activity": "独立发布包验收、连续运行、审查与修复"
+    }
+  ],
+  "development_seconds": 10800,
+  "qa_seconds": 3600,
+  "planned_development_end_utc": "2026-12-02T02:20:54Z",
+  "planned_total_end_utc": "2026-12-02T03:20:54Z",
+  "scope": "实际工作分段记录，中断不计工作。用户授权必要桌面操作；默认后台保护QA，不以规则模拟冒充真人。",
+  "actual_development_seconds": 10819,
+  "qa_minimum_end_utc": "2026-12-02T03:21:13Z",
+  "actual_qa_seconds": 3620,
+  "actual_total_seconds": 14439,
+  "status": "development_and_qa_complete"
+}

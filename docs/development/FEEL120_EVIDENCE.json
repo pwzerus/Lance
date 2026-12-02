@@ -1,0 +1,4758 @@
+{
+  "task": "FEEL-120",
+  "status": "validated_ready_for_delivery_commit",
+  "generated_utc": "2026-12-02T03:14:53.820695+00:00",
+  "baseline": "63a1c248fe735aa9e3f91b73314946938e975332",
+  "warning": "Zero exit alone is not acceptance. Experimental, failed and superseded evidence is retained. Acceptance requires explicit named reports; no OS input, audio listening or human play. c7 broad checks are not relabelled as c8 checks.",
+  "package": {
+    "version": "0.5.0-c8",
+    "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+    "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+    "manifest_sha256": "bf45b1d87dd23a71702778b0c65d39f01b76973193268b63a6096a95a582bf72",
+    "manifest_file_bytes": 135346467
+  },
+  "accepted_runs": [
+    "phys115-feel120-fuzz103",
+    "phys115-feel120-angle104",
+    "phys115-feel120-rules105",
+    "phys115-feel120-energy106",
+    "phys115-feel120-motion107",
+    "phys115-feel120-parse108",
+    "phys115-feel120-package-input112",
+    "phys115-feel120-package-guide113",
+    "phys115-feel120-package-partial114",
+    "phys115-feel120-package-games115",
+    "phys115-feel120-package-soak116",
+    "phys115-feel120-package-material117",
+    "phys115-feel120-package-shields118b",
+    "phys115-feel120-package-campaign119",
+    "phys115-feel120-package-heavy120",
+    "phys115-feel120-c8-rules122",
+    "phys115-feel120-c8-review126",
+    "phys115-feel120-c8-portable124",
+    "phys115-feel120-c8-outer125",
+    "phys115-feel120-c8-shield127",
+    "phys115-feel120-c8-fuzz129",
+    "phys115-feel120-c8-angle130",
+    "phys115-feel120-c8-breakreview131",
+    "phys115-feel120-c8-guide132",
+    "phys115-feel120-c8-partial133",
+    "phys115-feel120-c8-slowhead134",
+    "phys115-feel120-c8-slowopening135"
+  ],
+  "superseded_visuals": {
+    "c8-review123": "Gallery selection did not synchronize dropdown; replaced by126.",
+    "c8-breakreview128": "Mirrored probe actor1 ownership was not normalized for actor0 UI; corrected test and replacement131 passed. Runtime UI unchanged."
+  },
+  "runs": [
+    {
+      "run": "phys115-feel120-abdlate68",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 135.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-abdlate68/report.json",
+          "sha256": "abdbd8347b728bf157a8de992106f8dd7bb4ad518ea9c006695d66ac3bae15c7",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "94a6831f268b7e5dd52d8e1543408a4d7eb9d5505ea3aed9b3da4aeaed67b1f6",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/abdomen_later.gd"
+      },
+      "receipt.json_sha256": "d7e03467a22271b2376cb3ef1543a6e056e2598d771c16edef0b7c59a02501a6",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-abdomen66",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 140.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-abdomen66/report.json",
+          "sha256": "214c4272c5ca584f49c2625a570b65411381c313b30e94dca195aa620ff67b21",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "ae011ce8a1298979e06de54176b613c7f889e321c6c28b448e335b0dab9f4be8",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/abdomen.gd"
+      },
+      "receipt.json_sha256": "de62683b93bf84a8bb1592194c6c4fae04b79417654f98a4282bc4054d153c83",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-ai64",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [],
+      "target.json_sha256": "e5b849da9734e28c31b05d91694a9b39e80fac31b76625dc8dc60e2d5f632275",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-angle100",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 172.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-angle100/report.json",
+          "sha256": "cb399662cc311612e82dc0fae0181e843e62c010665b3284c4955169682aea8c",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second physical rest 35"
+          ],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 72
+          }
+        }
+      ],
+      "target.json_sha256": "fea04d4434d6bfb6e2c91ce89fdfa7e9e3ab6289bf70a31dc03f2686f693146b",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--angles --count=72 --enforce-rest --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp1.gd"
+      },
+      "receipt.json_sha256": "16b4e4c25c55ba9e9a152c7f5b3fac13ca37a1ed11dec38373f5de7c2ea47cd8",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-angle101-forward-damped",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 143.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-angle101-forward-damped/report.json",
+          "sha256": "e6c7b3dc0b26858e0a62a330743bac50927f09f240a38cda1d54ff337992ad99",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "25f544d9b9a53d1c4bcc04f2e4af75202f5fec8c1b36d3ca5927a05d0d6ba41a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--angles --ids=35 --enforce-rest --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/forward_damped.gd"
+      },
+      "receipt.json_sha256": "8c0bd9fb55a84404e7da4955c3a4c99f95c82aa793f32906e8749dd1738c96ed",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-angle101-reference",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 141.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-angle101-reference/report.json",
+          "sha256": "e6c7b3dc0b26858e0a62a330743bac50927f09f240a38cda1d54ff337992ad99",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "aa67a9e45c61c69bb02b7ef9da9945b7bde407f0adcc80552d6ef3686222ada3",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--angles --ids=35 --enforce-rest --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/reference.gd"
+      },
+      "receipt.json_sha256": "731f5b888e337f917ec9d35a56df102ed0d89c3af3ede84865dbfd566666f4c3",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-angle101-supported-damp0",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 143.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-angle101-supported-damp0/report.json",
+          "sha256": "ed4d57aecad2ac6208b5761090ebdfba4040cf10698edcece629172435ce97b1",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second physical rest 35"
+          ],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "1bd36956e24615825bc3f4aa59266d39f181e11b5d6d5d6c7e4c90a849c4c16b",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--angles --ids=35 --enforce-rest --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp0.gd"
+      },
+      "receipt.json_sha256": "42a87ea8587d12aa67a87ab7f12c5f0515b4148fc2c782ed2bb21aa1c54ab261",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-angle104",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 152.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-angle104/report.json",
+          "sha256": "c72ad1796a9657a29fc01d8460ff936e423f25e8611aba0fbdb896079098ac75",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 72
+          }
+        }
+      ],
+      "target.json_sha256": "7a2f3a71693f04c64162c4c5cf1dce5797cf133882bedac340ad09a55e87118a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--angles --count=72 --enforce-rest"
+      },
+      "receipt.json_sha256": "5e6eb53e7e8c422c9477d96a57fac510eeb9ef22b7859eef8abb69faa303be1e",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-baseline01",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 114.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-baseline01/report.json",
+          "sha256": "447bef2738e4e3e881ac2be9233f51fa14bd9d55476c458104077e64fa3e42c3",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 12
+          }
+        }
+      ],
+      "target.json_sha256": "cc939e2636956c423e78bb87df958c7c79cafb98bdb0ef27e97e9609422e195a",
+      "target": {
+        "target": "bundle",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "small",
+        "extra": "--cases=2 --strategy=head"
+      },
+      "receipt.json_sha256": "ee15b1f62f5b1cc41703e70594bc673226240e7f9099cd772d683f8dd381101f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-brace21",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-brace21/report.json",
+          "sha256": "238d234f4329331ee310cd4596da4cab6090a9d7cff9e1d29110412a216eadd9",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "910be14106b05c5429a3bc65428c982ea068cc55eabf268afccc85bcfe34aba4",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --seed-base=12002 --strategy=body --kit=reported --difficulties=0 --height-carry --free-tiers --lean=0.55 --guard=0.43"
+      },
+      "receipt.json_sha256": "b101d389ef74943e0bda2f83f3ed176ab415bc813fca264e3318e170a4468706",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-brace52",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-brace52/report.json",
+          "sha256": "6c80178dcae289be27af20578924d23fd2d24b4cc899763d221e51e0d55500c2",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "3822f0a569f7ab7ce1f89c7cd23772ebbdec547bb59dfc4d95c4fc8c61a36b1f",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --strategy=opening --kit=reported --difficulties=1 --height-carry --free-tiers --lean=0.55"
+      },
+      "receipt.json_sha256": "a55e1da83daa4c8f5d1633a5558d3074e6f73ecf3829ea00adb91546495e224e",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-angle130",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 128.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-angle130/report.json",
+          "sha256": "c72ad1796a9657a29fc01d8460ff936e423f25e8611aba0fbdb896079098ac75",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Fixed-point production damage/impulse/support then same-body free fall; no sweep accuracy, AI balance, real input or human-feel claim.",
+          "counts": {
+            "cases": 72
+          }
+        }
+      ],
+      "target.json_sha256": "e4e8279f7e8831086ce03f3fe9aa5b1b4915490489d1ea668308a102eee47543",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "normal",
+        "extra": "--angles --count=72 --enforce-rest"
+      },
+      "receipt.json_sha256": "5b66752d40cf3f45832fc723adf82922ab073cd7f4208281e5304712088516e2",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-breakreview128",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 356.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-breakreview128/results/report.json",
+          "sha256": "e9ba20d26ae1421b63b1d543af6d3b846110b4cc3c1d423fdd3aa0d865f88c3e",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance.",
+          "counts": {
+            "captures": 18
+          }
+        }
+      ],
+      "target.json_sha256": "6928955e431c8c51bb006b2162c33cb3551ce37f09f6f5fe545fb1f296818374",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-c8-shield127/report.json.var --input=E:/GALUMU/docs/development/logs/phys115-feel120-brace52/report.json.var"
+      },
+      "receipt.json_sha256": "fd16863ebad79438cb43ef44d0f9ba303bebdd323071ad7d0b02cf8e0bb22118",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-breakreview131",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 356.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-breakreview131/results/report.json",
+          "sha256": "f68f15d04f6552b89c6d23ae6b94a168964cddef0421bb1ccf5781924d5d0b64",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance.",
+          "counts": {
+            "captures": 18
+          }
+        }
+      ],
+      "target.json_sha256": "3726d4cd789f8946a7eb170a2824de4a706661bfcd0ed0085584e46b60254dce",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-c8-shield127/report.json.var --input=E:/GALUMU/docs/development/logs/phys115-feel120-brace52/report.json.var"
+      },
+      "receipt.json_sha256": "b87e9288d0374daf1668ca14b91a37ed511fd2e36838daaad2720be50a56d310",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-fuzz129",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 142.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-fuzz129/report.json",
+          "sha256": "78c5165bbeb2825265cb3cd6e07ce5dd7a9c63f2b3bd51878ee727544c21eaa5",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "b6589b77bdab163ef736e8b2981d2d1d8f0c149cd432a5ef12b1bacb87793039",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "normal",
+        "extra": "--count=128"
+      },
+      "receipt.json_sha256": "9f23133f08f751460d0a382fd339a38ddd241768c125c333095aee37bf8ff491",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-guide132",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 653.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-guide132/results/report.json",
+          "sha256": "7b8e096648ca6d6ab25e8c9b4f683131954c4b0facf70701c9758f095cb67ce8",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "f48d934ace7d4907372483f9af2d17420f83485f2eb9fc586322b32f5cd29a2d",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--mouse-only --resume-test"
+      },
+      "receipt.json_sha256": "677b04fc4fff1a10d6dd13d138e0b9b83cf6ebe6b70b5a8fabbbebed9d20d409",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-outer125",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 654.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-outer125/results/report.json",
+          "sha256": "de7db3dfa1385d8417b11e8ebf76db7f9f9a99643df251f14a7634ef4f473a07",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle, finite mouse motion every .30 game seconds plus engine left/right/wheel events, against the actual selected free-duel AI. QA save, isolated GPU, master audio muted. No OS input or human play.",
+          "counts": {
+            "games": 2
+          }
+        }
+      ],
+      "receipt.json_sha256": "2779f23876a94c94f5f05c99e376728c8eeeaeedb19e3675ef483ef3c9ef0a7f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": null,
+        "unexpected_engine_errors": []
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-partial133",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 657.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-partial133/results/report.json",
+          "sha256": "ca3d64c7aa141e98c1e60f8f8ca2ad1c4654e8407d6857868481c63ab0151425",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "36f9542b4dbf5390d0c3c586c89b1bad390e804f27ae198c2fe04abbe6dd9987",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--mouse-only --partial --compact"
+      },
+      "receipt.json_sha256": "ed21cfe0a85e087f2f5ea7a46fa1f27e816e1829e53f93fed9a24c6c9e1cadee",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-portable124",
+      "guardian_exit_zero": null,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-portable124/results.json",
+          "sha256": "c8565d3e16072c286ae6e22de0be8c249da278c5ec83439d163af4bd076f0e51",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run": "phys115-feel120-c8-review123",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 352.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-review123/results/report.json",
+          "sha256": "d52b826f0aee6c6765cdadd245945af27fc4262f1b8d8d83a8d3a4d3dc23e973",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance.",
+          "counts": {
+            "captures": 16
+          }
+        }
+      ],
+      "target.json_sha256": "f3d81186151f0d292861d98a67a6996913bd03899f1c349713eb1b901af51aea",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-brace52/report.json.var"
+      },
+      "receipt.json_sha256": "985a077c976ebf6b8768a054851f797270015c646f88265b75ad4299971965c0",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-review126",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 352.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-review126/results/report.json",
+          "sha256": "d52b826f0aee6c6765cdadd245945af27fc4262f1b8d8d83a8d3a4d3dc23e973",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance.",
+          "counts": {
+            "captures": 16
+          }
+        }
+      ],
+      "target.json_sha256": "bfca6d6abe50de715e49da8a29e0ee11074872094860c093387f7b0880e16ca0",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-brace52/report.json.var"
+      },
+      "receipt.json_sha256": "419161ae5063be69b386ed9e356c73e5a3a4a8f022777f7b12ae77db38052b47",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-rules122",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-rules122/report.json",
+          "sha256": "758772c70ddc4b0e1e2e0ab3c8fcf774a3638566c8ee7250d83203a6223b708d",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "099862e324a32d9c96eeda70dd4eae1603a21a31e68e485ff1d9944204f0e135",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "309ab4aa776865918ad4b013cf2ac0f3fef869a645ce83e63586ab852c60911c",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-shield127",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 116.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-shield127/report.json",
+          "sha256": "73c0a6f57911addc5d227f12e209c7eebb2024697a7ec49dfb0166e944855975",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "cfc1edab322ba073291617d5a372600fd0e1f5df8b90c4e9b131b5b9c2812180",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "small",
+        "extra": "--cases=4 --strategy=shield --kit=reported --height-carry --free-tiers --difficulties=1 --lean=.55"
+      },
+      "receipt.json_sha256": "f802035a4fb35fcb207d17892fc5be702ad78eb61c7fa5f5171146fe29996bdf",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-slowhead134",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 116.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-slowhead134/report.json",
+          "sha256": "7e3f6145264924e038afcae2b1b43cce4fd59b9e69046fcb307b4139f09ea17c",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "a13e4328aaad6ed335f59984ccd0bf9817170ca721b1e8454c9cd79e9861ddc3",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "small",
+        "extra": "--cases=2 --strategy=head --kit=reported --height-carry --free-tiers --difficulties=0,1 --lean=.55 --cadence=.60 --delay=.40"
+      },
+      "receipt.json_sha256": "b1c645f3470310c50c6cd8ca59df73a94011f984f6ceac24d4dc209c8844f62b",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-c8-slowopening135",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 116.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-c8-slowopening135/report.json",
+          "sha256": "f5d105e53302aaec57fdf41a54e4a4f0b55901641c2d5220a8c3a5e46bc802e3",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "bd9954fea48bed9bc2ae8c44d5e62de6c518ae1b9a7deaeeffad82527ba7bbe3",
+      "target": {
+        "target": "bundle",
+        "source_revision": "2c345ebdf413630fdb1c47744b2ab340ddc60cad",
+        "pck_sha256": "1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9",
+        "budget": "small",
+        "extra": "--cases=2 --strategy=opening --kit=reported --height-carry --free-tiers --difficulties=0,1 --lean=.55 --cadence=.60 --delay=.40"
+      },
+      "receipt.json_sha256": "dedd22bc5ce53ea7a7dd6ebb37716223127d2d3707203af7cfb6cf921371c865",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-candidates",
+      "guardian_exit_zero": null,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": []
+    },
+    {
+      "run": "phys115-feel120-center67",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 146.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-center67/report.json",
+          "sha256": "b7ecc5a75d0ad62cc4fb80fe8619748ba0bc44f22959904c71b2ace338780da1",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "48738b30550070a893ecfc4fbc0b689df2a70f1ee6e4792d90c7ff49092a1176",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --recenter"
+      },
+      "receipt.json_sha256": "cce37800fad5eddbbdf1a64c337e10e18313360868431f548a0588f63fb568f3",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-common62",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-common62/report.json",
+          "sha256": "e94797ba52bcc2e0352c9a9e2f6009a5213d45a5270cebdeeed7bca12c1ad348",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Direct resolved damage plus actual physical advance; no probability, sweep or player-difficulty claim.",
+          "counts": {
+            "cases": 32
+          }
+        }
+      ],
+      "target.json_sha256": "f77938e3bd29b09a44cfcf0a2cfe21b1826dc6b0ffb90ed8c34022438d2d8d28",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "ee355bd0b918f27060255521980924bca7f6e1b69555422e4d05c4279534c76c",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-current04",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 114.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-current04/report.json",
+          "sha256": "3a96f318240f593537ba23da7b3cd3d362c6c11f5ce918a5fd9412d9c1e73bd2",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 18
+          }
+        }
+      ],
+      "target.json_sha256": "bb88a15e58b9ad95fb507c55c634f882ab1f48ef0038d7376ffbcaccbe011cdf",
+      "target": {
+        "target": "bundle",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "small",
+        "extra": "--cases=3 --strategy=head --kit=reported --era=4 --difficulties=0,1,2"
+      },
+      "receipt.json_sha256": "db5fb74f4d882230f0c08fdc3c820b19166b725850ba64b7581be91595577ac3",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-damping97-0",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-damping97-0/report.json",
+          "sha256": "0a009b9037bc009b46d7630c2ffefa94c713bb79f01b87046129d8e9aaaf2be7",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "12b10757b456819c13087da894b097131bc774f60d326664be3bd32ae5144835",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp0.gd"
+      },
+      "receipt.json_sha256": "3177e9f56e3547a3264d00c0d41f26105f459083137597241f2a3ecbd163269b",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-damping97-1",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-damping97-1/report.json",
+          "sha256": "cb25757f0720901b4accb31260be7c667734ae0a243563fbcf0aa44a102bf5de",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "7e53593e4b4aa1acc39b9eeaae222db13565b39e2f5fba83634593ff27df0bee",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp1.gd"
+      },
+      "receipt.json_sha256": "a282c357600cd4348f7b8e2ebc474c6f90c5116ab7cc0722f465aa5bff0dd745",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-damping97-2",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-damping97-2/report.json",
+          "sha256": "03f1125008a11bc215af99270587dc17cb67de71b312f5658070f416781227d2",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second synthetic pose rest: 17"
+          ],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "0ec5446cfd64e9eea8069a1457a57989caa140593eca2bd62f0a8adc586bcf69",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp2.gd"
+      },
+      "receipt.json_sha256": "27b4232bea7203cd505d6666a46ba770c3faf54f26a10f34edd52bb552442b6a",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-damping97-3",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-damping97-3/report.json",
+          "sha256": "c94a82736856c52f3bc7c9e4b462b485d1af366d68fe67f261a3c41b06956723",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second synthetic pose rest: 17"
+          ],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "4095b1ad39fe7d46436878c89aa108bd563f43a2e76e8a0e0c673d595467c3fc",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp3.gd"
+      },
+      "receipt.json_sha256": "ae2623b83a6ae35677a84adb6683ff7032e2f7f7dda3756b332a96582ca5d777",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-drag70",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 137.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-drag70/report.json",
+          "sha256": "d4971a838b56ff6eb48c1464c3d5042ae9fd9bb155e476b9997979a72a6025ce",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "131bc97e2c59fa5162b62af10a3655d601ac0b31d46e4a88a7da766a56a6683c",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/no_arm_drag.gd"
+      },
+      "receipt.json_sha256": "b330757c70956603fea5920009732a7b22ac248ebac322d5ebdd67d4676977b1",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-elbow72",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 137.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-elbow72/report.json",
+          "sha256": "5a9c0ac810482884e49d405b4eef8c0bd00fdafa36ab3e85feca59065d90402e",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "4f259ee59b4dc8def9ec67c811f4e3e9f506c180d08f6e04d49809b2227141d4",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/elbow_soft.gd"
+      },
+      "receipt.json_sha256": "487cc593799d6dd8f049fb31f8d12fdd1febae320debef4340b9be39bee57aec",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-energy106",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-energy106/report.json",
+          "sha256": "eb0c0f3b9e9cdfe2b8b58cb60c65ba940f813c6c4656c74816741558827385ab",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "914b66e86b05d7c1ff008f3ce0bbec3368719e5255d80563dd5d53ae1d0cf3cc",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "07435846a44126877a48d3a59fd687b03c98cecc7a86ffddb01406b81cf45ba8",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-export111",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 619.5,
+      "reports": []
+    },
+    {
+      "run": "phys115-feel120-export121",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 608.7,
+      "reports": []
+    },
+    {
+      "run": "phys115-feel120-fall77",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 695.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fall77/results/report.json",
+          "sha256": "61150e3a237374927a4bb0aa322b2cc5424ea18ff21a43ca95c51e3aaf877e78",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle, finite mouse motion every .30 game seconds plus engine left/right/wheel events, against the actual selected free-duel AI. QA save, isolated GPU, master audio muted. No OS input or human play.",
+          "counts": {
+            "games": 1
+          }
+        }
+      ],
+      "target.json_sha256": "b87ca51072a27ee582aef09ca62d23e52e1c6ebe3be14d74dd90e92f07ca0f9e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--first=1 --count=1 --tier=1 --strategy=opening --brace --review --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine4_damped.gd"
+      },
+      "receipt.json_sha256": "9337ed9630b4455ad1159c8036ac399c9691a0bb6082542f4405dd4bb808baae",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-friction71",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 139.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-friction71/report.json",
+          "sha256": "6697eb05188e8cacea875e65eba814081c983ff6959881ea0ebc2b0a15ee7bd4",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "3503b287b16943cbf5dce4130da512302286e289d7b4290afd016e4e75d0b841",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/friction_zero.gd"
+      },
+      "receipt.json_sha256": "7416291b1e631c3a9684a9092f89266d5a31e88848277e570d58dd389201d342",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-full98",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 691.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-full98/results/report.json",
+          "sha256": "bf470378bb3431a6bbf3a80b498109790a78f2fdc5124ba541d1d34fb09a3397",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle, finite mouse motion every .30 game seconds plus engine left/right/wheel events, against the actual selected free-duel AI. QA save, isolated GPU, master audio muted. No OS input or human play.",
+          "counts": {
+            "games": 1
+          }
+        }
+      ],
+      "target.json_sha256": "9bbd6ab7e9cdeb0235b19439c702d154ddb477015dbed3da6034e2fe96457800",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--first=1 --count=1 --tier=1 --strategy=opening --brace --review --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp1.gd"
+      },
+      "receipt.json_sha256": "bce3f048918bcb42e2c20e375c572ef6639d98c59997b6f68c6d471e13a3ac7b",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-fuzz103",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fuzz103/report.json",
+          "sha256": "78c5165bbeb2825265cb3cd6e07ce5dd7a9c63f2b3bd51878ee727544c21eaa5",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "966467515ecaf16c13c4a7ea8ab7998803d6590dab035a3d4242fa42837b776a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--count=128"
+      },
+      "receipt.json_sha256": "7df254111fcd729ae37f3a79db2208c563367f8f307e4e75a7d4a9269561c5b8",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-fuzz78",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fuzz78/report.json",
+          "sha256": "1b4890c7ee44b324f30e754b5778b8deac0b9efcf8ab27e677b65bc855719031",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second synthetic pose rest: 77",
+            "Synthetic pose torso support: 110",
+            "Four-second synthetic pose rest: 121"
+          ],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "10e3b621788f87354b8c40ad7bb72fce8f3d826dd8179fed50a0a89f30f2b8cc",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--count=128 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine4_damped.gd"
+      },
+      "receipt.json_sha256": "ab469f9840778d33cd0810ca938da9f0a0f5067941a1baca5075a5f7d4bb4cba",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-fuzz86",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fuzz86/report.json",
+          "sha256": "0a25de2c3b5e72293d40fa5c394559b46fbfee764bc441c86c13a5e5bc02f0fe",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second synthetic pose rest: 17"
+          ],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "3f00c7d52497ca060f4499cd05bf49ee301498c41f80277b2d7470bd316f4390",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--count=128 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_spine.gd"
+      },
+      "receipt.json_sha256": "9f794df05e7968219447bcee434e49550ce255ae6c406432ae5959d616938857",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-fuzz92",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fuzz92/report.json",
+          "sha256": "68430a59ecab301ac348dabfe2a80b5488380ae7babc636c48e40f973122d3ce",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "9f2f52290b8165ae34b098830f840b0158ab1d95945ed4d156cbbfb9ddaa8bb2",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--count=128 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/compressed_spine.gd"
+      },
+      "receipt.json_sha256": "40813cb10a9fe8807e949c1961aac2d6f1082d89232690769a5c5c68a35eabd7",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-fuzz99",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 172.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-fuzz99/report.json",
+          "sha256": "945d095b3b9146a1ac2fc25b649f069b8639ad8d522061a34c1824cd30898b72",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 128
+          }
+        }
+      ],
+      "target.json_sha256": "5e4179c67756a0519911ebe8a12f131d4a75cd50ca95b4eb48c5f5630900a254",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--count=128 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damp1.gd"
+      },
+      "receipt.json_sha256": "6ea5cca605214529379b7d5b10ea925c78258da0d98d58bf5ec883a6d693ba7f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-geometry09",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-geometry09/report.json",
+          "sha256": "c2f9ddaba232b0f99cadde937db55fe4e35f331e84259c2dd513586f8781dddb",
+          "passed": true,
+          "complete": null,
+          "failures": null,
+          "scope": "Diagnostic only: identical gear, same symmetric target control, explicit no-shield fixture; no human or difficulty claim. No assertions on fairness yet.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "b84a80216e159c67629feb3305a68790e2aab3a0375013c54279af8aff788705",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "047f1e61ce326de39abcd7eca523533209f0f760a692a199460740364bd2efc9",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-geometry10",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 128.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-geometry10/report.json",
+          "sha256": "fff519653f2f5496aed620fb1bd9b625728a6b66ddf70ab32727dfba1ab25ee0",
+          "passed": true,
+          "complete": null,
+          "failures": null,
+          "scope": "Diagnostic only: identical gear, same symmetric target control, explicit no-shield fixture; no human or difficulty claim. No assertions on fairness yet.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "b0815b70fd797512e0b3982085d3a0575706966f92e1191f4f296d261519bcfd",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "210c5c2c56c6d0611a139bfff080541246f1c2d0a07146a51d885f65ce046fcf",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-geometry12",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 129.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-geometry12/report.json",
+          "sha256": "af33a784bdf115150da2c46fab92380a6c707fa95110afe0ca8a072c9a7fb089",
+          "passed": true,
+          "complete": null,
+          "failures": null,
+          "scope": "Diagnostic only: identical gear, same symmetric target control, explicit no-shield fixture; no human or difficulty claim. No assertions on fairness yet.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "711eb64af0658ea3f6f8fba48790713854b9aa2c05f3970351cd42bc5787a2c0",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "109dffca15dd173df34c995af02d0990ea8b2f2609e528ffd407a38a7c95702d",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-geometry13",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 129.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-geometry13/report.json",
+          "sha256": "c0f010ac1fb721c09c9062f3d362332f9f44124513eb79cf6cc9617e4e9c7dd6",
+          "passed": true,
+          "complete": null,
+          "failures": null,
+          "scope": "Diagnostic only: identical gear, same symmetric target control, explicit no-shield fixture; no human or difficulty claim. No assertions on fairness yet.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "6a48100561f9e7a96e08202eb313e13c9c8fb50f4f2f0b5145612a0835137a5c",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "6f5c23061af543637b3c56c0a2231dbe917c4883df3764d8707f22c0cf46ce33",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-geometry36",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 129.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-geometry36/report.json",
+          "sha256": "42069d7f7edae7812f4d9c0423ee4631ed819b4ff674f3491ff4a522d4432e65",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Identical gear, symmetric finite target control, explicit no-shield fixture. Both head lances must reach within .05s; no human or difficulty claim.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "2be26620a8667f82e2911435ff581a18b7e74cd54b44f23146bddc4133574446",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "7df44dc55f6490e00647276c56febff350484dabef8299f53daf8c42f158e008",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-guard56",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 129.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-guard56/report.json",
+          "sha256": "61c7ac1d2e8a3fb49caf4f06f119c3c4ed381ee08317b143130db1e8739a638d",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Natural identical-kit shield-centre strikes, neutral/braced, cruise/spur, both sides with equal gait phase. Diagnostic of support, not human win rates.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "7995ed4d13c5277677e33409130e2aa0377981946064a5c26359564074740eeb",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "552770a9ccff460d1157fe599c68c8a1ea6b18f979112833fd3eb8bdf1f9316f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-guide34",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 666.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-guide34/results/report.json",
+          "sha256": "a99a120f4c6222eb54e7687b44cb5bfe19a77dc0ffea1da5a07e639e88ffc638",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Guide bot aim fell under HUD; input not a valid player action"
+          ],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "6980d5775fa0f1ed369f1391dd2c840d30d68ba30bcf001c9171f6938d034b66",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --resume-test"
+      },
+      "receipt.json_sha256": "e06d43d20ce21729a264c5cbbe3aa511b84b457a0308b3a2571efc3ce635bb35",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-guide37",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 667.8,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-guide37/results/report.json",
+          "sha256": "331ce1c82a3017b225fe90cf6c0cf095ce74c6d0bcd422daae8120481c84151b",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "90f95da03779688f4df6edaca3b599a7ee5fc3dddc74404767dc7dd632eb046b",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --resume-test"
+      },
+      "receipt.json_sha256": "11196da7ca0b39ca5bb8515d3e38a3c6fea456108665e22a27dfe3751db4ffaa",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-guide53",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 676.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-guide53/results/report.json",
+          "sha256": "b0c24f48c6c74c915c165164e8d811777f48e095d0520b968003371d72ff2d01",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "09b60bc654f9fd6a7133e780f7937e945f556bd9481b87e34c836c9ebe9e1ca0",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --resume-test"
+      },
+      "receipt.json_sha256": "4667fac2d5d5f859d35ca1734871ba544554d02c4060f55012b4aa38d751d165",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-handoff46",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 149.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-handoff46/report.json",
+          "sha256": "6bc4d25293949cd5a3c580d9c1ebc1b1c83119a8da91e829aef9431cf2afe2da",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Natural physical support loss, same-body handoff and release geometry; both lanes/directions, intact and broken. No OS input, visual quality or human play claim.",
+          "counts": {
+            "cases": 12
+          }
+        }
+      ],
+      "target.json_sha256": "2e634481a5f9dfb8bc920035535837aac36882f0a023f80fd41197c0a5956828",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": ""
+      },
+      "receipt.json_sha256": "590e115f671e835c6c796a75c5c3f03fbb3d11bf28bf97a67d2bd4a70aab6dff",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-head38",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-head38/report.json",
+          "sha256": "a11736cf6d297bbc828a19c48c15888de6147fb450849ddc8bb0f2554e4b93d5",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 24
+          }
+        }
+      ],
+      "target.json_sha256": "0e3bea4f2cb51ab59b983e308755164dfe760c98a65a43cb655be0c5283f43d0",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --strategy=head --kit=reported --difficulties=0,1,2,3 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "a7a39b0928d1a653ce3ba36717d069e68eb1213a05b1c8713442219d83b598fc",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-head47",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-head47/report.json",
+          "sha256": "87a216e7d7b984830784e47a83ad0fbab6ba3f3bf00da37d167d9cb96b74da81",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {
+            "rows": 24
+          }
+        }
+      ],
+      "target.json_sha256": "4674d1782e05302bf2914a8164ff861d73ec63cffe536a95cc8e51d7ed5d79b7",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "124a0b196e69a3060dd22b825b62cc8717b2bdb611f73d97c1b094ba60c826ce",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-height07",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 114.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-height07/report.json",
+          "sha256": "9fb20791b4fb3d268ac828d0cd1d7fe869215b3908c4e2344d1fa7d1f6d92724",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 18
+          }
+        }
+      ],
+      "target.json_sha256": "0e552b3af3a806fd35d799d24b00041e9da50ad1c0faafc3769e7bf88f48f92e",
+      "target": {
+        "target": "bundle",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "small",
+        "extra": "--cases=3 --strategy=head --kit=reported --era=4 --difficulties=0,1,2 --height-carry"
+      },
+      "receipt.json_sha256": "9de6bdf7c40eb3a18b58132b963b3ff8546c46d8164cacda9155fae92e653972",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-hip65",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 138.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-hip65/report.json",
+          "sha256": "1c2bde47403884b3232bf39be4e479cc8a0e931cff7b6a5a778c99cd177dee41",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "add7207fe6f4a677db7fe3972b013ee254ea74c9fb815ab7f990a53f2415bd07",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/hip_extension.gd"
+      },
+      "receipt.json_sha256": "38644b7a2d429946e954c501dd71c1b67f63150f7fcea80c1517660c6bdf1d74",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-import109",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 744.5,
+      "reports": []
+    },
+    {
+      "run": "phys115-feel120-import110",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 760.7,
+      "reports": []
+    },
+    {
+      "run": "phys115-feel120-input23",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 544.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-input23/results/report.json",
+          "sha256": "e3fef66e0b9a8a16ad46d3a60689a40baff264076bef488c70395e03830b0fa7",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Input fixture selected a HUD-covered point",
+            "Real pointer event did not select height",
+            "Canvas inverse selected wrong world height",
+            "Own hand movement was not compensated"
+          ],
+          "scope": "Real UI signals + Input.parse_input_event on isolated GPU; finite held-world-height aiming, camera, pause and QA save. Not OS/human input.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "819cc60e1323fcac79bb6ed6a026f3d6bad25528474d24b5b928ea885e77ae1d",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "5b33ea90ca788d129cc0015134f8d99d70e18eb39534d18c493d5530102b723d",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-input26",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 678.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-input26/results/report.json",
+          "sha256": "85b2fb28c2da409fc4ca81f75e02ea534e7c7717cb5fdc784f8b5a9d60b5edac",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Real pointer event did not select height",
+            "Canvas inverse selected wrong world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Camera or own motion changed selected world height",
+            "Automatic height carry manufactured pointer movement",
+            "Held-height carry bypassed finite lance movement",
+            "Chosen height follows the opponent automatically",
+            "Paused pointer changed the chosen height"
+          ],
+          "scope": "Real UI signals + Input.parse_input_event on isolated GPU; finite held-world-height aiming, camera, pause and QA save. Not OS/human input.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "f35387e60d9960b6f2668675fb03923111b0ac6621a0fcf1249d20d28711759e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "4a267f58af2b36e084b8a740c09cb307e3b5f45c60c6f5eeefca87548c894600",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-input29",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 667.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-input29/results/report.json",
+          "sha256": "50c9499f30fd933e2cecb9f675f787ef6a49a5623a39ca83203a34caa9ee161e",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Canvas inverse selected wrong world height"
+          ],
+          "scope": "Real UI signals + Input.parse_input_event on isolated GPU; finite held-world-height aiming, camera, pause and QA save. Not OS/human input.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "24fe844e36bd49094eabb7d688da991b0a5b20eb4715aa21bbd60064712e5836",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "b9bc6f2a78650832f4e785b811130e3f1266609ce765aa1c4bc77b11b978adcb",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-input32",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 666.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-input32/results/report.json",
+          "sha256": "6245e69101f705e97c6c8de750f9eedbebe6cb745f59ff87862fdc7e5ae22f45",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real UI signals + Input.parse_input_event on isolated GPU; finite held-world-height aiming, camera, pause and QA save. Not OS/human input.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "d2f65f0e156f657f74b48f140f9ede09e6218cdc882a91804e99c06cc2d64039",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "d8b6867075b4e911c939f907988deb2273964a751e1085f618e58c2b27bd6ac5",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-medium44",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 690.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-medium44/results/report.json",
+          "sha256": "ddfb432a719547d1f3f4cedacf110d2333ebff692e6dec937cdd8b82da8e4bb4",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play.",
+          "counts": {
+            "games": 2
+          }
+        }
+      ],
+      "target.json_sha256": "24cf2a1097b49d1a1509e4b0fccf5cdd669dbb62b0f00c519ece02223f88c8e9",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--count=2 --first=2 --tier=2 --strategy=opening --review"
+      },
+      "receipt.json_sha256": "38c914eb56174cd495ab8fd349c77176584ae9f27652c52c17fc2873a78991de",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-motion107",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 127.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-motion107/report.json",
+          "sha256": "938c2c0360389ab5ff51315aad4716f543c685a6216691587ffa857c46a23000",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {
+            "cases": 6
+          }
+        }
+      ],
+      "target.json_sha256": "afcfb9515bd9c078d02cf5b112d2431ea0277621fd1967280c3289d9ae050082",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "ab97ec2ea7d96905b7838784d9f50951b976ea5bdad81d3299a872b7f8f0491b",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-mouse57",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 685.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-mouse57/results/report.json",
+          "sha256": "c0f9583e749db3a8145a0ac19fb2e628851e885b9a229e8047c6a36b146c0977",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Fall 0 has an unsupported raised leg",
+            "Fall 0 did not settle within 4.5 game seconds"
+          ],
+          "scope": "Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play.",
+          "counts": {
+            "games": 5
+          }
+        }
+      ],
+      "target.json_sha256": "3f3caddb71207284fbe69e872586c7d6ee954a934fcf9ad87f89e93684cc2c43",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--games=2 --tier=1 --strategy=opening --brace --review"
+      },
+      "receipt.json_sha256": "821c069970563e3b1f04b0aa5101f3d22ccc0f4d5112f20743eef72a5f9eb724",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-noabd69",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 143.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-noabd69/report.json",
+          "sha256": "5bbe2555ec3db11f74b7a7fa4e0de76136bf6aa73e3a270a990728c85e96358b",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "fd3c8b79a983e64580b7322dd1b9c3baa5182cb992c07ddc4f74735bd7ce079e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/no_abdomen.gd"
+      },
+      "receipt.json_sha256": "96fa897d400236a7369a5f4af6a409687ceb4d5207ce7121b361c29a1871250d",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-norecoil19",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-norecoil19/report.json",
+          "sha256": "bf2c9157f4d534b47c93e0b73eea2223070fac86006819ec078a716d052e6f7b",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "000a8c362bb8838dc8d3594ccfb7a0b02f677087281b6f574c65d5863b0e617a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --seed-base=12002 --strategy=opening --kit=reported --difficulties=0 --height-carry --free-tiers --no-recoil"
+      },
+      "receipt.json_sha256": "0e1fdf77814db9b86158ad1e974bd567ccf6497c56b7dcd5c38aec454db09d6e",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-novice16",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 130.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-novice16/report.json",
+          "sha256": "8dda724b57ae55613cc79a8a885c01eb1194f73bc3b06f4a09c81b5454f35d46",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "919611ba6d9015e49dfd90826f3efe96dccf8ac147d3f331d7613c7d440bc029",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=4 --strategy=opening --kit=reported --difficulties=0 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "d2fe01c20998dc6e98161da1de48ff9c3bf9304f150f2d4bf830268bbb2b7025",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-opening41",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-opening41/report.json",
+          "sha256": "16d8c3fe09dcb4042fd409a128df10fab1e71479978cd5d8a64fdf6c06b1dcf0",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 24
+          }
+        }
+      ],
+      "target.json_sha256": "19de2a66076e7093fb0db2827979a32aa85fc6715b0dc90610960c765305681e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --strategy=opening --kit=reported --difficulties=0,1,2,3 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "d04669c082558bfcbe14faf285a51a444555e3caf4753593f944a7ac69c3d622",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-campaign119",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 674.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-campaign119/results/report.json",
+          "sha256": "7c7be14d6f6a842a37984d3daac3d3a9777a4f1373f51a35ecdbab8f70b31551",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle, ten horse IDs across three equipment tiers/four regions; deterministic RNG and real level AI. QA-owned equipment is a counterfactual matrix, not earned progression. Battle autoplay always spurs and aims at the head. Isolated GPU, Master muted, no OS input or human acceptance. Inherited fall/terminal gates unchanged; PNG capture intervals excluded from frame durations.",
+          "counts": {
+            "games": 3
+          }
+        }
+      ],
+      "target.json_sha256": "18ca47cc3cce18e72c395b69b85e5a195c4759fad9165ec1accbf326065d8ca1",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--first=20 --count=3"
+      },
+      "receipt.json_sha256": "e5efd06a292806c1da3698e9abee151491c029bdafce579bd703b59d82951766",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-games115",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 660.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-games115/results/report.json",
+          "sha256": "78be2037ff0db2ac20448bd1a72bcde7cb0f238c9ae40d77f185742975a7b38b",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle, finite mouse motion every .30 game seconds plus engine left/right/wheel events, against the actual selected free-duel AI. QA save, isolated GPU, master audio muted. No OS input or human play.",
+          "counts": {
+            "games": 5
+          }
+        }
+      ],
+      "target.json_sha256": "5f4869a9e9aae129bf8bddae107ed3d64d0cbdc5a617b86c099ccfebc2f12e4c",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--count=5 --tier=1 --strategy=opening --brace --review"
+      },
+      "receipt.json_sha256": "cbe294a9ca8b2feab8f9b3759fe88cb49aa89419a98f90ff6e07d1c653f37c86",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-guide113",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 652.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-guide113/results/report.json",
+          "sha256": "e9191178d5d7b34349c71ff427e0026bba23a465a48a8eff5e1d7e5560fa0af4",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "06fd1b03e92fb45836a5b14c3ebfc402f48d46f458d1b0818b7cf86079b042b3",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--mouse-only --resume-test"
+      },
+      "receipt.json_sha256": "e4955463cd606bd7118817c7652fbad3bcfdbfdba567706649de48b28bfcbfb9",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-heavy120",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 658.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-heavy120/results/report.json",
+          "sha256": "5e541e49a60dcda6e62cbbbeae3458c542807750c4434e5f9cd34ea6464f4c13",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates.",
+          "counts": {
+            "matches": 23
+          }
+        }
+      ],
+      "target.json_sha256": "063da1bd3da5380b07482ea7bbdc3a777a553ffd46cdca8eed470452dfba378c",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--seconds=360 --mode=war --kit=heavy --free-tier=2 --blood"
+      },
+      "receipt.json_sha256": "1468d7baed9e7b4105b6e6c00c3ea0c1dba1f4386aabec27d36acfcb26763412",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-input112",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 659.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-input112/results/report.json",
+          "sha256": "64c32b37745cbb2e920861d670a083d1c9dfe427b40792bc7c52e1c2ac9fddd3",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real UI signals + Input.parse_input_event on isolated GPU; finite held-world-height aiming, camera, pause and QA save. Not OS/human input.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "422d88ddbdea8884540a9eedddcfaf8b5650a90409f755ccd073702c65ac95ee",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "ec378b57214d567c2ff3e5f85d51fa056126c9e0dad0b64b9aaa9ca12ff6b108",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-material117",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 116.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-material117/results/report.json",
+          "sha256": "c32023e33a8cea34be8c93a4166e7b86cf109ed7dca078f5b53ec6c43d6d4cc3",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "144 fixed-contact material sequences. Rider restored between blows; not actual rounds, AI win rate or player acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "2674fd9ef29abeb426dbbd1900c4c151a3eac5b62957b4aba6fe8b143a6fd9d8",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "5452ccd910b5973ca2c3f74cfc51eabd73be4522697bc5e733f4786ce225049d",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-partial114",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 655.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-partial114/results/report.json",
+          "sha256": "d79c279fb566141a5e2277477970e659497ef0ab551bd290e738aa477e5a9bd0",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "938d870a4e4a373b77c41a3cc086d69e9c2731acd3a8fc42a5693fc07f5c3a99",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--mouse-only --partial --compact"
+      },
+      "receipt.json_sha256": "d63c88e86d0091a9b8892c0618b089468b51c40627894dd66647f43ec7dce803",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-shields118",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 117.7,
+      "reports": [],
+      "target.json_sha256": "82701a3fbf7d906e6199500fe5d4fb6a12d9eb8082762f0077ce04b92a8269ab",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "f91673313562197d058b21ae0bdd49580e9cf8bb045e9da792660cccaee96efd",
+      "receipt": {
+        "exit_code": 2,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-shields118b",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 652.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-shields118b/report.json",
+          "sha256": "1f52c79d7ca286a80e840e1b669bbdd49fde427eac706275ea682efd2aaa9471",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "e3c0730668ef488eea9d7ed807259428cfe8f086f59b7d666cd277ed22533b04",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": "--part=battle --captures=E:/GALUMU/docs/development/logs/phys115-feel120-package-shields118b/images"
+      },
+      "receipt.json_sha256": "9995e805a537750ac9f03697d2fce51658bb78ddbab65385375ae0e953b4da55",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-package-soak116",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 699.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-package-soak116/results/report.json",
+          "sha256": "7b7fbc74d5a8c4303ca7fd30fdeaa695b6e96a0036cfaed676a5846de043e3cb",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time source or packaged Main, actual GPU, audio mixing muted at Master, three 75-second hidden intervals including pending armoury jobs and charge. Engine window-mode and menu calls on isolated desktop, no OS user input. Private memory/exit authority is external guard log.",
+          "counts": {
+            "rows": 387
+          }
+        }
+      ],
+      "target.json_sha256": "5c5e7f485e67520923a5aaa4c09538baefdb8e42903939ebe2e3d4877fbb2285",
+      "target": {
+        "target": "bundle",
+        "source_revision": "d6397e0c96e73ff72fa8fd9b6a588e28e84d3cd1",
+        "pck_sha256": "ABE8BEA4CA1AA0A7BF09775817D8392F74EE82F95C14E856519D32CEFD6CB73E",
+        "budget": "gpu",
+        "extra": ""
+      },
+      "receipt.json_sha256": "60b8a2e8fa9710bffe6fbeb654ac0529b334561c724d2cabc3f578cf243a90ef",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-parse06",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 231.5,
+      "reports": [],
+      "target.json_sha256": "c88cd1a0fa01cdb2845be3cd871b96127dd04f74acdbfcae0fc1ebc23149c2e9",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-parse08",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 181.2,
+      "reports": [],
+      "target.json_sha256": "e09059d29d8683a8dc61445510b09b02e70318cdf3af4c4bd916e3bc0885e84c",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-parse108",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 180.2,
+      "reports": [],
+      "target.json_sha256": "cba5cbc5e69da4651835afad15331ae780b7a33f096d50ac268b4188d1c62b5a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      },
+      "compile_evidence": {
+        "path": "docs/development/logs/phys115-feel120-parse108/engine.log",
+        "sha256": "db914dac003b52b93797972c0bf32b68f430433316bb36d0508e56e5f4221169",
+        "success_marker": "PARSE065_RESULT failed=0",
+        "scope": "Compile/load log, no JSON report is emitted by this driver."
+      }
+    },
+    {
+      "run": "phys115-feel120-parse11",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 179.8,
+      "reports": [],
+      "target.json_sha256": "52d8e7593a6c18cda41095eb97d300e0bc01e1b3189183127e23fcbd649da954",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-parse22",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 180.9,
+      "reports": [],
+      "target.json_sha256": "8bf4f3e136ed125c208ba44493bfed4be62d7e5a65b1fe4b39c28bc936e77424",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "bc8995976f8ae005293158b0e6aa9ce3392558448138e6dabbd80e187f401d6f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-partial39",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 672.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-partial39/results/report.json",
+          "sha256": "f58396eb3bd424f6d690e428ab8d3564d28d9496ae11ec8a577224ff56d82657",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Saved tutorial completion does not match the completed scope"
+          ],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "a3073d2c2a621a513327097a84da8c0f23093cdeb9cc000e453e9dc856e8d8ad",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --partial --compact"
+      },
+      "receipt.json_sha256": "aafe4d1d7e598dc0b1f1755f8e32db959e910e138fb703f2a099855a1b855665",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-partial40",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 667.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-partial40/results/report.json",
+          "sha256": "46aedda486e2b378871000e9db2a62a53813dc5768f0fffd02ab689962234217",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "78c68866da9461828aa926a738ee545a5680d54f5182ca386374ad1ea7412319",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --partial --compact"
+      },
+      "receipt.json_sha256": "32c95f9da06aa70f07213f67e28f852efa3429b9d87e9a359be4f4646a189cf0",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-partial54",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 668.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-partial54/results/report.json",
+          "sha256": "40894ce31b7c83a9a0b31351503b119ec923d37b4271f44b2b3b374e4b8d1a67",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "19f5fc77a9f436ac01d42d85d186c7f190f4cf5a734ebe90a4c308e63a00e785",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--mouse-only --partial --compact"
+      },
+      "receipt.json_sha256": "21d9574d06a2180cbc7e6e8202caf73ab688b34a9ba26a0a9ddacff08aa3f6f5",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-play05",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 681.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-play05/results/report.json",
+          "sha256": "e66ad4ea7f0489dde6335f685239ef5d006430148be3491e2a6b0534056219d1",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play.",
+          "counts": {
+            "games": 2
+          }
+        }
+      ],
+      "target.json_sha256": "dfb4840c78b77039f056bd267ebfd27b92d40779013a5adab92a0fc3355280e8",
+      "target": {
+        "target": "bundle",
+        "source_revision": "c4c5f61d3c87cc36558dcd35d80a25f7683ea531",
+        "pck_sha256": "48FD804A574186A06CFC7C65967BEF3B8D885B3583E8E1F2E0C8B0175CFF1692",
+        "budget": "gpu",
+        "extra": "--count=2"
+      },
+      "receipt.json_sha256": "7cc59c52a757832978feb46182d5d30bae115de590bbd671da2cb4deb42deafd",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-play20",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 685.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-play20/results/report.json",
+          "sha256": "d481b8c4a38abcc4a4c553953808e154e6e218fba9123c66529632845ef3a0a3",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play.",
+          "counts": {
+            "games": 2
+          }
+        }
+      ],
+      "target.json_sha256": "677ff02a8da12c3d4db7f956b4e575e32ca13185fd06559944497e237ded5fd2",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--count=2 --strategy=opening --tier=0 --review"
+      },
+      "receipt.json_sha256": "14f55a52b96589d834ec3be68389d67f37b5a91539a93e03ea3dd955a9bab247",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-play33",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 676.1,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-play33/results/report.json",
+          "sha256": "da55d5f3810cee6435d968d9a7534142d82132dc453c0988a0a9b55b565bbbeb",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Real Main matches, random seeds, player driven by Battle.autoplay (aims at the head, always spurs) against the real level-free AI; arena/war alternate, renown 0 then 40. GPU isolated desktop, audio muted at Master. Not OS input or human play.",
+          "counts": {
+            "games": 2
+          }
+        }
+      ],
+      "target.json_sha256": "339773ab613634bfebd5aa8b71dccee27f2b7f68be41ad9c142d21a3d4a68430",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--count=2 --strategy=opening --tier=0 --review"
+      },
+      "receipt.json_sha256": "9381a6f63ff749388d54c39e7e14a423c10ab7c9c9f62c81c5a2114600445cc2",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-pulse18",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-pulse18/report.json",
+          "sha256": "33c67bf916ddae8dc3c62b5cacda3d20378318ef3f9a819fd01caaac38afa44b",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "aa7f28c6dc74f004823364648daabbede04f35e9a48889ae450a8428124f88f8",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --seed-base=12002 --strategy=opening --kit=reported --difficulties=0 --height-carry --free-tiers --pulse=0.14"
+      },
+      "receipt.json_sha256": "3720ad91290af112a98881ef013fe08ea22ce9d6eedd60e25b1a51f895346b3a",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-release49",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 159.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-release49/report.json",
+          "sha256": "29cd08b98bee0123f8b6e101c11cb59b9fa1c354d1edc35f82daaf8538f571ed",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "72 real articulated releases, intact and broken weapons; finite-difference carried centre/ray versus free-body initial velocity, allowing one 120Hz derivative step. No collision or human quality verdict.",
+          "counts": {
+            "rows": 72
+          }
+        }
+      ],
+      "target.json_sha256": "046c3a5b85b96a207e10c6f556921d4243c2b29d19f3fffad0bbe93d081dece0",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": ""
+      },
+      "receipt.json_sha256": "4ddf204744126b1e5fe44459616e8594c928379258a55d25156e67d412344eff",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-replay59",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 146.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-replay59/report.json",
+          "sha256": "6dfceee6ff25e3570ef19ab2a437a509830d967bc47ca282839b250e3156ede3",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "9f9fb41e06d4e8fe97ff74c1e1790c128a20f1ada20ccbda999bffdcddd90b58",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var"
+      },
+      "receipt.json_sha256": "bd9e5cab5a90c260c8710492873c6392a70b019fae0b7390478000cd723e6475",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-replay91",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 301.0,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-replay91/report.json",
+          "sha256": "9f2107fbc8c839415b35a0bfd2d95636921b4d65198eb40373c283cddc1b0cf6",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "75fac5f996f5f29d469bc59175e0a83d82cd68217a0a724515d1609a83a114f2",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/compressed_spine.gd"
+      },
+      "receipt.json_sha256": "952698a6f6b41700e2be84b586dcd8132ae4f99d95e814a249c69d89cfbc9e75",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-review58",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "peak_private_mib": 366.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-review58/results/report.json",
+          "sha256": "d52b826f0aee6c6765cdadd245945af27fc4262f1b8d8d83a8d3a4d3dc23e973",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance.",
+          "counts": {
+            "captures": 16
+          }
+        }
+      ],
+      "target.json_sha256": "1c75ca0e4931628f0f872b00f8b7160a31a6f1f4036c8d065c314ddb84023cf2",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "gpu",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-brace52/report.json.var"
+      },
+      "receipt.json_sha256": "b558bf5562d9272869b6c514590c02faa5b77dd3019527d2485b912b8a9e6354",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": true,
+        "cache_warning_count": 1,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rig48",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rig48/report.json",
+          "sha256": "0ca3e06ffa08f63b295942bc3434c0dfe83fa2ba67d0efdb43db1cb16b258e0b",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "fa0f0d84d002a9fc5679f09e3dc5014d0df3ffa6fe9bf4da24cc80609c59937e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": ""
+      },
+      "receipt.json_sha256": "49a5f9e59a47b97bcf84d960787fca7b7b2d2382736296f3537136cf04f80716",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules105",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules105/report.json",
+          "sha256": "758772c70ddc4b0e1e2e0ab3c8fcf774a3638566c8ee7250d83203a6223b708d",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "847231af61e1b1202303a8e44b5aae4514f62d6aa28bd51c0825633a5b4662bc",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "ec47856f954acba76d99977a80030640115a9922564b79f7680cb1074233ec92",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules14",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules14/report.json",
+          "sha256": "946d2a8c36255c52fc40e12cb3ea1116784a9f4b1ad318e7b3ae366f9e773a3a",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "3e8a2e6c3ea6a7f8092a36355593234380d82e88c040802d95d577091eacf390",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "7f37131e403ab9eb8c7fdefabd107bbb0536753684e1a00b2e88f5d38bcc0873",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules35",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules35/report.json",
+          "sha256": "57e779f62ace4de278c9fe41a4ff40cb442f3cf45e8f666fb1fda2170d6e8da0",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "5d1f2eedde9b2e7d39d3d19f2350aed2d9829f070c9fee8c5d59765fdef4dc10",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "95566bb4f943cea2da1afde16acecddb06a017a3e1e029350ac98bba98bcb1f3",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules42",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules42/report.json",
+          "sha256": "2dfcb17d68bc655db50e0ad0b52131a3b6c781aa152a47c32464a1f1e9cfe3a2",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "4b76e8b5072f7e6198e482198c1ff94ca82f40e07ffc0ae3cde71da664c28527",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "59edccbfc35c05222c308da296ae0c40e416ea628396fc3a3e0d9ed88c99fdc6",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules45",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules45/report.json",
+          "sha256": "159878cd7f5aa60884ffdd54bc7182e073b46f70b2f88a2e8a67c6097a3d3e7b",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "5fcd6c005d28a77d7b9e3dc9c0ce1016b00736e609948471fe0e55f46bb1b174",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "5f5b5ea4153d703edbaf4d8117d3e6f82eb723c7147ae335417d47c6f3d8273b",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-rules55",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-rules55/report.json",
+          "sha256": "ee01928c6b868eb46cd617e09984130374f3868251f4c6f327ae7ef050fa9af7",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected headless contracts and explicit contact fixtures; not natural AI wins, rendering or human acceptance.",
+          "counts": {}
+        }
+      ],
+      "target.json_sha256": "f3352b76727e0079ab8d0d82fd5f46f52388f0f6a14324af1b2f8df461c9ac6d",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "603eb46a551536bc49c9df103e1e97e1bb314028ecba235b32f9cd302786c094",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-simple43",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-simple43/report.json",
+          "sha256": "1633dd30abd78c8c3f55520fa6f93ed44668f1754feb58d70232221e456aab1a",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 12
+          }
+        }
+      ],
+      "target.json_sha256": "7fa55353354c2b39d483d31124c5f2533b2e81c86b1f8d4b2428ca6884f302fa",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --strategy=opening --kit=reported --difficulties=0,1 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "fe5c3b12effd32fae4c63027816d69cf21103f9ba1ccf7cebb204973289323a9",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-simple50",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-simple50/report.json",
+          "sha256": "aeaeb3aa429968d58a9878f0f75d826aa9b21347c2ecc3f52541a5bfa6d5d13e",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 6
+          }
+        }
+      ],
+      "target.json_sha256": "91dbbcfa3100e8acb39a5439903440a2f656562262ef50edd49c66d24e83e4cd",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=3 --strategy=opening --kit=reported --difficulties=1 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "f8f09110c0c127d6e3525ef98b8681a32dd5cf9957eff00cdd3ebd3b83aebbaf",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-spine73",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 140.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-spine73/report.json",
+          "sha256": "067fb57124563bfbfaff50084f68a86efbe56554626244b5163d26728e4de7ff",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "df29b0deecaee00038eb352f25a7e3b279909e8d6eefe11f8a6c93cefc07c95e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine_soft.gd"
+      },
+      "receipt.json_sha256": "bdb07e8590711da3cff8126807059284c41861b1344d712463e799969008b5f1",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-spine74",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 136.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-spine74/report.json",
+          "sha256": "de0de2f954c2575179545c76e63516b281c007811141f2e1de71c25f455244f4",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "3a7cc5a2284bfd004ba5bb12e185452a5a804a728026e3e137e13f6a3262cc5e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine2_damped.gd"
+      },
+      "receipt.json_sha256": "e2988da00d0b5f1a86f5512f53718cbe8ff83dabe8873e910f16fcdf4a7e0a18",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-spine75",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 140.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-spine75/report.json",
+          "sha256": "123aa99bd3b3369fb017601ae5ad5da89acb8652a9cccdb908e1e97b9a5f4404",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "509c5024e81ec779d3998abb327e470158a5bca3953ee6dc7af7e366a5a6d7ae",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine4_damped.gd"
+      },
+      "receipt.json_sha256": "1b84d8fd98541f3f34f7c1bdb639868ad369a55acbc4a1e409da90b4803b97df",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-spine80",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 135.9,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-spine80/report.json",
+          "sha256": "55fc82591c03b1c0f1319f774a102c4f26b5f29e93b3ce166921d2fb0b49bf6f",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "08b81e716fb6e48b0c6b50926a452c23e96fae3cf136eb9e45023c6fe179d034",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine3_damped.gd"
+      },
+      "receipt.json_sha256": "90e477cf4b95fb73d4a26d21a9aaeb1f2e2dc82015df1f8893f519f1eddc634c",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-stable02",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": null,
+      "reports": [],
+      "target.json_sha256": "55744b67f1d5a929a5e6bd45e8a7ec23490dd8fb51e1d0a6b707b53db46013ad",
+      "target": {
+        "target": "bundle",
+        "source_revision": "4da1e075a125bc92a37663f09f1835eb0f7d5c61",
+        "pck_sha256": "CBCA07BFC1C495C5F1C409B8B43565931426B9EEB249838F0131B918557E6DB6",
+        "budget": "small",
+        "extra": "--cases=3 --strategy=head --kit=reported --era=4 --difficulties=0,1,2"
+      },
+      "receipt.json_sha256": "a0ec1962c3a4880fe88ee63dbc55fe5751d24c8379fa87a811b79486e327df6c",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-stable03",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 54.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-stable03/report.json",
+          "sha256": "653192008be15f1706b0c2d9ff465ef60c009fee568df9e54e224bc9a8920fe6",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 18
+          }
+        }
+      ],
+      "target.json_sha256": "d34771618a418dbe90a0ffed60f7060789007a21ed6fa80a6fb66be3038b1f78",
+      "target": {
+        "target": "bundle",
+        "source_revision": "4da1e075a125bc92a37663f09f1835eb0f7d5c61",
+        "pck_sha256": "CBCA07BFC1C495C5F1C409B8B43565931426B9EEB249838F0131B918557E6DB6",
+        "budget": "small",
+        "extra": "--cases=3 --strategy=head --kit=reported --era=4 --difficulties=0,1,2"
+      },
+      "receipt.json_sha256": "659551382e8374d0735761074b674fbdc2ee91c1fb17fa9f8b123b6c713dcddc",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-starter51",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-starter51/report.json",
+          "sha256": "2522e673d2ac6236079a1c58116528706b33803b62d3bee5b7c482d7065cdc0c",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 8
+          }
+        }
+      ],
+      "target.json_sha256": "40ff7727329555bd1ad7e0e2bf27003ec2d7ae1d083f2f6e01849a9496d14c2f",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=2 --strategy=opening --kit=starter --difficulties=0,1 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "03534ad802986546e28e018e258b11aabf32abde8616e642e51602ba6587edbb",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-support17",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 132.2,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-support17/report.json",
+          "sha256": "aa8236e7f7c3bb7b5bc1c66a1253d556778867456ce4a746f4b04e35f400666a",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Controlled shield pulse with conserved integrated impulse; no damage, AI, natural-sweep or difficulty acceptance.",
+          "counts": {
+            "rows": 48
+          }
+        }
+      ],
+      "target.json_sha256": "59669cb4b5e5509029c8f89d57000aadc8ff08d1fa82a9fb2b4a375d81feb952",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "61053849c88b40f83e496429e3488bdd8840d399745994c874200f7692960162",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-supported84",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 139.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-supported84/report.json",
+          "sha256": "6a96e0b1d100331328f734ce452376dd025375ca3544519cbeb11e49e8a1b344",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "333bd83bf0ceeb23fac1fcd83c50786e71928af98e9dae5e1794bf2d71c4f522",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_spine.gd"
+      },
+      "receipt.json_sha256": "c179734b4bf9e74027d2a3ca01c7b580e3ea5c1c8c290f957242a7ed1b55d22c",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-supported85",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.4,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-supported85/report.json",
+          "sha256": "cdc8ab7b3131537e4e208ad3f9e42be2139b0c8b44da670028247ec6ff4e31e1",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Original test constructors, extended eight seconds. at_four preserves original gate result; no forced rest or relaxed thresholds.",
+          "counts": {
+            "rows": 2
+          }
+        }
+      ],
+      "target.json_sha256": "27c6bb49bca2792727634d38a1ee99b5ddfc5442a3e29661a8b6b71c35e05c47",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--ids=77,110 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_spine.gd"
+      },
+      "receipt.json_sha256": "3aff373a877d05745adaf34883c59430352bbb2724574a64985fdb207fb62b75",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail102",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail102/report.json",
+          "sha256": "cb25757f0720901b4accb31260be7c667734ae0a243563fbcf0aa44a102bf5de",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "477985abf4c92ad1684f82752fbd4e8b996b39e183a11111c4bbe3a929b4f1cd",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/forward_damped.gd"
+      },
+      "receipt.json_sha256": "fd4293b2f9a785a1bff0aed019dbebeb3422eedb887db71661ffb81387a8461d",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail81",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail81/report.json",
+          "sha256": "f73eb7b224c3002346492c9ed1182a348d8480c1f575ce72e013116f94e8f333",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second original input: 77",
+            "Supported rest: 110"
+          ],
+          "scope": "Original test constructors, extended eight seconds. at_four preserves original gate result; no forced rest or relaxed thresholds.",
+          "counts": {
+            "rows": 2
+          }
+        }
+      ],
+      "target.json_sha256": "3eb79f219b3793c74b7c9fc92fa44846c2a8162b60cfb979cd65333218c813f2",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--ids=77,110 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine3_damped.gd"
+      },
+      "receipt.json_sha256": "8f4345fa964fe824da7f1dff4ef6a8e6c5e3646b20895739e470108cad7c1662",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail82",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail82/report.json",
+          "sha256": "0272467c69d55343801f97dc67c52cd23fc09e64cb1531e460ceb3c3e6ab20e9",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Original test constructors, extended eight seconds. at_four preserves original gate result; no forced rest or relaxed thresholds.",
+          "counts": {
+            "rows": 2
+          }
+        }
+      ],
+      "target.json_sha256": "d29bd828052ac1064699017a04a1fc5c52d792706b2032e2c50948e5c055bc00",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--ids=77,110"
+      },
+      "receipt.json_sha256": "05525dd265278bd87da8ccde6cbcf30b3148a0a9111f25199f19f35398585d51",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail83",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 164.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail83/report.json",
+          "sha256": "72feea4d9ae0de675120974eb015f8dfbef5c59064ed5e9f56af7ec736d1f1f4",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second original input: 77",
+            "Supported rest: 110"
+          ],
+          "scope": "Original test constructors, extended eight seconds. at_four preserves original gate result; no forced rest or relaxed thresholds.",
+          "counts": {
+            "rows": 2
+          }
+        }
+      ],
+      "target.json_sha256": "4a8ff9ead824fc525aedf492d9adcaf3fc072618809cb4dc9fb618d646c54915",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--ids=77,110 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/spine_soft.gd"
+      },
+      "receipt.json_sha256": "37310906bc0e802fe2a2088a53e56cdd1dd7dc92adc4cc0d72527f17ec5c74b4",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail89",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail89/report.json",
+          "sha256": "5645ff869a9f25ada0badd5b348442dcff5d05ece95f587c958615cd82f0d7f4",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "202e16c0b031492e50eb329a9166e8cb46e2605e238d278958ea1a130e51aaab",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/reference.gd"
+      },
+      "receipt.json_sha256": "15ed49320ff271ab54cf10d168d880ba2f9c1d6cf3835b8f10b12ab1a0bae4c7",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail90",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail90/report.json",
+          "sha256": "16321a213df0edb343d13bda25be36fd2d32b8a57086bff1055dc399978f5d04",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "b5dbd6c3673510abd67e32b53053c5e9f6f294206bf04c79ba728de8ccc0914d",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/compressed_spine.gd"
+      },
+      "receipt.json_sha256": "589f0801b4e197ba2f2af1201470f2c4eab2d746cc35f78b5b9ed78a2869c40e",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tail93",
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 163.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tail93/report.json",
+          "sha256": "45609fcfaaf4cf5e894ba92fd5b2cf3308a923aec1d230126883b2cd11e02047",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second synthetic pose rest: 17"
+          ],
+          "scope": "Deterministic synthetic captured poses: campaign gear, varied lean/guard/aim/hoof phase/unsteady, impact and speed ratios; production fall integration and constraints. Optional isolated GPU captures. Not human gameplay or probability evidence.",
+          "counts": {
+            "cases": 1
+          }
+        }
+      ],
+      "target.json_sha256": "93ab63171306b71c597698fbb3b64ebecccdcc40358afff2b5f36c9e849e3a35",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "normal",
+        "extra": "--first=17 --count=1 --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/supported_damped.gd"
+      },
+      "receipt.json_sha256": "27588bb5dcfb4431f846871105421e5fde65f5a884783eb82a5ba27ab2711324",
+      "receipt": {
+        "exit_code": 1,
+        "guardian_exit_zero": false,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": true,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-terminal63",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 132.6,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-terminal63/report.json",
+          "sha256": "2620efea0a5b73fd6ae441ad2f1b24ee590632cc9f962fb1fd785957bb49b18b",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "counts": {
+            "cases": 2
+          }
+        }
+      ],
+      "target.json_sha256": "0362196f1133e9e9a72f597560c4184bdd8c438ccfd0caf280be983de56c1739",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": ""
+      },
+      "receipt.json_sha256": "65f1d0e001e18bc3307f72024bf60941d61601da3c820d11b50957872215132f",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tiers15",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 130.3,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tiers15/report.json",
+          "sha256": "7ebc380c83902b794ab96f2a277d68093df43701363d0c0cc60af11a7ed65e43",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 48
+          }
+        }
+      ],
+      "target.json_sha256": "9ddf861b160b2f13160690559af1e390c94a77529607497674c0306538153b3e",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=6 --strategy=opening --kit=reported --difficulties=0,1,2,3 --height-carry --free-tiers"
+      },
+      "receipt.json_sha256": "0f59d8744970557f994f19a98bad18646f405465b9aae3f748c0dd4e7cf5e94c",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-tissue61",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 139.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-tissue61/report.json",
+          "sha256": "41708e3f87c717a07df875688792397c18680e04b11b2a6e323396a12e8e3f90",
+          "passed": null,
+          "complete": null,
+          "failures": null,
+          "scope": null,
+          "counts": {
+            "rows": 25
+          }
+        }
+      ],
+      "target.json_sha256": "25f48e18181c29b9c1322303cac051abc96302e6faa0d2ea9655a04e7308826a",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--input=E:/GALUMU/docs/development/logs/phys115-feel120-mouse57/results/body00.var --solver=E:/GALUMU/docs/development/logs/phys115-feel120-candidates/posterior120.gd"
+      },
+      "receipt.json_sha256": "959e72af93351ac75f1cf13bc26fb4f67348c1a321b57c0a1f46a247749a8349",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-veteran76",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.5,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-veteran76/report.json",
+          "sha256": "765dd557ae8c0efeff70a8880704d8a33e2b0e755f4b2509b93e8bd8ea0cefa1",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 4
+          }
+        }
+      ],
+      "target.json_sha256": "109a6599fe715885414463120bc8891e024d746809ce0f55fdaed9c22053e019",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=2 --seed-base=12201 --kit=reported --difficulties=3 --strategy=head --mode=war --height-carry --free-tiers --lean=.66"
+      },
+      "receipt.json_sha256": "dd12c25b8225db1d7f159679897907822f6809fcf92c97ac93a86ebc6d1731e5",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    },
+    {
+      "run": "phys115-feel120-war60",
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": null,
+      "peak_private_mib": 131.7,
+      "reports": [
+        {
+          "path": "docs/development/logs/phys115-feel120-war60/report.json",
+          "sha256": "424d63bad801e38fdc488cf5e97a95af3dfe08fda40f576c0a8a78a732cef491",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Natural arena/war sweeps at 120Hz, delayed fixed-cadence input proxy; BOTH sides. No injected contacts, no human play or visual evidence.",
+          "counts": {
+            "rows": 16
+          }
+        }
+      ],
+      "target.json_sha256": "8c9709a0f365d707e38a9a0a64c6e964dd4ff3d58b85b707d824da2e9af34b13",
+      "target": {
+        "target": "source",
+        "source_revision": "63a1c248fe735aa9e3f91b73314946938e975332",
+        "pck_sha256": null,
+        "budget": "small",
+        "extra": "--cases=2 --seed-base=12201 --kit=reported --difficulties=0,1,2,3 --strategy=head --mode=war --height-carry --free-tiers --lean=.66"
+      },
+      "receipt.json_sha256": "679c18968bbcc516152f6d97344dd19e59083d4f52c2c693b393bf8e9e872a02",
+      "receipt": {
+        "exit_code": 0,
+        "guardian_exit_zero": true,
+        "isolated_desktop_closed": false,
+        "cache_warning_count": 0,
+        "unexpected_engine_error": false,
+        "unexpected_engine_errors": null
+      }
+    }
+  ],
+  "final_delivery_receipt": "docs/development/logs/phys115-feel120-delivery136/remote.json (written after final commit/push; not a self-referential commit SHA)",
+  "qa_completed_utc": "2026-12-02T03:21:33.385718+00:00",
+  "actual_qa_seconds": 3620
+}

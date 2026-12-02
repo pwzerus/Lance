@@ -1,8 +1,8 @@
 @echo off
 setlocal
-set "GALUMU_LAUNCH=%~dp0builds\LanceAndLaurel-v0.5.0-c6\LanceAndLaurel.exe"
+set "GALUMU_LAUNCH=%~dp0builds\LanceAndLaurel-v0.5.0-c8\LanceAndLaurel.exe"
 if not exist "%GALUMU_LAUNCH%" (
- echo The physics preview package is missing. Restore the complete v0.5.0-c6 folder in builds.
+ echo The physics preview package is missing. Restore the complete v0.5.0-c8 folder in builds.
  pause
  exit /b 2
 )

@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-12-02T03:17:38.2091287Z",
+  "path": "C:/Users/yifei/AppData/Roaming/Godot/app_userdata/骑枪与桂冠 · Lance & Laurel/profile_v1.json",
+  "baseline_sha256": "55B9F5CDB9D025F736978156F7FCEE5FFC9CF0078B9761D21539B4A40EA10060",
+  "actual_sha256": "55B9F5CDB9D025F736978156F7FCEE5FFC9CF0078B9761D21539B4A40EA10060",
+  "unchanged": true,
+  "previous_check_utc": "2026-12-02T03:02:48.3470797Z",
+  "scope": "Read-only final check after all protected QA ended; no formal save writes."
+}

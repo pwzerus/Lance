@@ -1,5 +1,37 @@
 # 任务、审查建议与文件认领
 
+## FEEL-120：自由对战命中、公平性与学习反馈（交出，占用已释放）
+
+本轮于2026-12-02 03:21:33 UTC完成至少一小时发布QA并释放全部文件占用。下列认领为历史记录；实际验收、限制、源码和包散列见本轮交接及FEEL120_EVIDENCE。正式存档与三份他人差异保留。
+
+02:53 UTC QA补充：test_feel120_review.gd示例选择同步真实下拉框，避免截图标题仍停留在最后一轮而内容显示指定接触。只修测试驱动，不改发布包规则。
+
+02:43 UTC最终封装补充：launcher/RELEASE-NOTES-v0.5.0-c8.txt。c7为首轮验证包，QA查出复盘长句断行后只精简展示文案；最终独立导出c8，保留c7。
+
+02:26 UTC QA补充认领：game/tests/test_play087.gd。连续对局驱动增加独立--free-tier及报告字段，避免旧--difficulty被误读为新的自由四档；不改游戏运行代码。
+
+补充测试记录范围：game/tests/test_games114.gd，仅允许派生测试提供真实输入方式说明，避免新鼠标事件驱动沿用旧autoplay报告说明。
+
+01:15 UTC补充诊断范围：game/scripts/visual/rider_body114.gd；mouse57实际对局暴露头击落马后近腿悬空，先在日志内显式求解器副本诊断，复验原收势门，不强制摆姿或放宽断言。生产修改前保存原基线。
+
+交付文案补充认领：launcher/PLAYER-GUIDE.txt、launcher/RELEASE-NOTES-v0.5.0-c7.txt；保持既有包不覆盖。
+
+验收补充认领：game/tests/test_guide087.gd（实际教程已从7项扩为8项，保留原真实输入/暂停/重开检查并增加实击）；新test_feel120_support.gd、test_feel120_input.gd。不沿用旧“鼠标不动则角度绝对不动”作为新控制契约；新契约为鼠标选定世界高度、镜头不改变目标，持枪仍有限速。当前仅诊断盾击脉冲宽度，尚未修改mounted_body115力学参数。
+
+后续mounted_body115只新增有限手腕持枪补偿，不改冲量、脉冲宽度、鞍座或离鞍阈值；战斗判定与近满血离鞍仍按共同物理。game/scripts/ui/help_pages.gd补充实际判定及复盘入口说明；交付时Play-Latest.cmd和Play-Physics-Preview.cmd一起指向独立验收包，旧包保留。
+
+具体文件补充认领：game/scripts/core/free_duel120.gd、practice_guide.gd、contact_feedback.gd；game/scripts/ui/combat_report.gd、combat_status098.gd、contact_review120.gd；game/scripts/visual/combat_cues.gd及新文件UID。教程沿用既有引导；复盘只读实际接触记录。free_duel120隔离自由对战档位，保留关卡AI三列与旧存档difficulty字段。
+
+投影修复补充：game/scripts/visual/rider_view.gd、fallen_rider.gd、impact_fx.gd，仅使同一枪尖投影、扫掠、断枪和离手显示保持一致；game/tests/test_feel120_geometry.gd与后续projection诊断。geometry10同装无盾且同瞄头时，近侧两档均未出有效枪，远侧先中；此前力轴已去跑道深度，横向射程尚未去除。
+
+Codex于2026-12-01 23:20:54 UTC接手，基线codex/v0.5 / 63a1c248fe735aa9e3f91b73314946938e975332。三小时诊断开发，随后一小时专项测试修复；中断不计工作。保留V051两份审查、rules_v045_results.json及既有未跟踪材料。当前仅根代理实施；子代理审查被自动审批拒绝，不重试。
+
+| 负责人 | 当前文件占用 |
+| --- | --- |
+| Codex | game/scripts/core/joust_match.gd、opponent_ai.gd、game_state.gd、mounted_body115.gd；game/scripts/main.gd、battle.gd；game/scripts/ui/内与命中说明及教程相关文件（修改前补确切文件）；game/tests/test_feel120*.gd及UID；docs/development/FEEL120_*；HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/TASK_BOARD.md、WORK_LOG.md、PROJECT_STATE.md及本轮handoff；交付时game/project.godot、export_presets.cfg、Play-Latest.cmd、Play-Physics-Preview.cmd |
+
+先比较当前c6与用户刚恢复的v0.4.60-c5：自然扫掠中为何擦过、近满血落马触发、AI与玩家装备损坏是否对称。以真实接触事件解释失败；自由对战提供可学习的难度，保留有限枪盾运动和双方公共物理规则，不暗保玩家获胜。新增教程／复盘须能说明实际命中、盾挡、擦边、伤情与失去支撑的区别。完成源代码和独立Windows包保护复验，更新交接、提交推送并核对远程SHA。用户允许必要接管但默认隔离后台；不关闭既有资源保护，不碰正式档。
+
 ## PHYS-117：冲量、地面接触与马匹疲劳平衡（2026-12-01交出，占用已释放）
 
 实际工作累计8小时31秒，c6预览已导出复验；运行源码c4c5f61、诊断5ba9589、验包c967d87已推送。全程后台保护；稳定60和策略收益见R1/R2，不能视为商业验收。全部本轮文件占用于2026-12-01 22:08 UTC释放，以下认领文字为历史范围。

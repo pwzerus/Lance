@@ -1,5 +1,11 @@
 # GALUMU 开发交接入口
 
+## MARKET-121：开发阶段与 Apple 市场对标（2026-12-02）
+
+已完成11页中文评估报告、2023至2025美国iPhone付费下载年榜数据及5款竞品快照。报告入口：output/pdf/Lance_Market_Review_2026-12-02.pdf；可编辑正文与CSV在docs/research/MARKET121_*。结论为内容系统成形的Alpha、尚未达到付费发布候选；建议优先解决首次接触可读性、新人难度与公平、连续动作/听感、帧时间，再验收完整成长与跨机交付。建议门槛不是Apple规定，市场排名/评分不等于收入。
+
+本轮只读当前实现及既有证据，未运行游戏、未接管屏幕、未改源码/入口/存档/保护器。游戏仍为v0.5.0-c8，审查基线f2cba65。报告经两项独立只读审查及PDF逐页渲染检查；不能将本轮文档审查当作新的游戏试玩或发布验收。交接详见docs/collaboration/handoffs/2026-12-02-MARKET-121-Codex.md。文件占用已释放。
+
 ## FEEL-120：自由对战与命中教学（2026-12-01，c8交出）
 
 最新Windows包为builds/LanceAndLaurel-v0.5.0-c8；两启动入口已指向其内存保护外壳。运行源码2c345ebdf413630fdb1c47744b2ab340ddc60cad，PCK 1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9。基线63a1c24；功能/修复分项提交52cb7c4、f5eb7d0、d6397e0、cd3adb5、2c345eb、dd33b38已推送，最终文档交付提交及ls-remote核对见docs/development/logs/phys115-feel120-delivery136/remote.json。

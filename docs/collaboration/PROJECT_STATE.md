@@ -1,5 +1,11 @@
 # 当前实现与接手地图
 
+## MARKET-121：产品阶段评估（2026-12-02，仅文档）
+
+游戏实现与发布包仍为FEEL-120的v0.5.0-c8；本轮未改游戏。报告output/pdf/Lance_Market_Review_2026-12-02.pdf与docs/research/MARKET121_REPORT.md以f2cba65为基线，判断为内容系统成形的Alpha，体验/性能与发布证据尚未闭环。80关旧版全流程、c7性能与c8近期验证分别标注；四国24头盔/24胸甲/72骑枪为系列条目，非兼容旧藏后的总目录计数，十马并非十套马皮。
+
+下一步建议为无提示新人观察及现有P0问题闭环，不表示已有新真人测试或用户确认了商业模式。完整数据、来源、项目建议门槛和证据边界均在报告。没有新增运行验收、平台支持或发布版本。
+
 ## FEEL-120：自由对战与命中教学（2026-12-01，c8交出）
 
 最新Windows包为builds/LanceAndLaurel-v0.5.0-c8；两启动入口已指向其内存保护外壳。运行源码2c345ebdf413630fdb1c47744b2ab340ddc60cad，PCK 1AB9035B16EA0768D948815ACC5131D1E1B93D5FFB31CEE079015E6B45A888F9。基线63a1c24；功能/修复分项提交52cb7c4、f5eb7d0、d6397e0、cd3adb5、2c345eb、dd33b38已推送，最终文档交付提交及ls-remote核对见docs/development/logs/phys115-feel120-delivery136/remote.json。

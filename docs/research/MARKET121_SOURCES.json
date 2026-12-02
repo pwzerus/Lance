@@ -1,0 +1,108 @@
+{
+  "access_date": "2026-12-02",
+  "baseline": "f2cba65b83b12712b51cab837ffbe22633115ec5",
+  "version": "v0.5.0-c8",
+  "external": {
+    "S01": [
+      "Apple 美国 2023 年游戏榜单",
+      "https://apps.apple.com/us/story/id1719170084"
+    ],
+    "S02": [
+      "Apple 美国 2024 年 iPhone 游戏榜单",
+      "https://apps.apple.com/us/iphone/story/id1778540703"
+    ],
+    "S03": [
+      "Apple 美国 2025 年 iPhone 付费游戏榜单",
+      "https://apps.apple.com/us/iphone/room/6756363168"
+    ],
+    "S04": [
+      "Apple：2024 年度下载榜口径说明，2024-12-16",
+      "https://www.apple.com/newsroom/2024/12/apple-reveals-2024s-most-downloaded-apps-and-games-on-the-app-store/"
+    ],
+    "S05": [
+      "Bloody Bastards，美国 App Store",
+      "https://apps.apple.com/us/app/bloody-bastards/id1593430099"
+    ],
+    "S06": [
+      "Knight Lancer，美国 App Store",
+      "https://apps.apple.com/us/app/knight-lancer/id6476990318"
+    ],
+    "S07": [
+      "Joust Legend，美国 App Store",
+      "https://apps.apple.com/us/app/joust-legend/id680539008"
+    ],
+    "S08": [
+      "Soul Knight，美国 App Store",
+      "https://apps.apple.com/us/app/soul-knight/id1184159988"
+    ],
+    "S09": [
+      "Dead Cells，美国 App Store",
+      "https://apps.apple.com/us/app/dead-cells/id1389752090"
+    ],
+    "S10": [
+      "Geometry Dash，美国 App Store",
+      "https://apps.apple.com/us/app/geometry-dash/id625334537"
+    ],
+    "S11": [
+      "Balatro，美国 App Store",
+      "https://apps.apple.com/us/app/balatro/id6502453075"
+    ],
+    "S12": [
+      "Apple 2025 年设计奖，2025-06-03",
+      "https://www.apple.com/newsroom/2025/06/apple-unveils-winners-and-finalists-of-the-2025-apple-design-awards/"
+    ]
+  },
+  "local": {
+    "L01": [
+      "最新交接与证据范围",
+      "docs/collaboration/handoffs/2026-12-01-FEEL-120-Codex.md"
+    ],
+    "L02": [
+      "最新体验修复审查与性能记录",
+      "docs/development/FEEL120_REVIEW.md"
+    ],
+    "L03": [
+      "人体物理、内存与策略风险审查",
+      "docs/development/PHYS117_REVIEW.md"
+    ],
+    "L04": [
+      "旧版 80 关完整成长验证",
+      "docs/collaboration/handoffs/2026-11-20-QA-111-Codex.md"
+    ],
+    "L05": [
+      "四国装备扩展数据",
+      "game/data/equipment_expansion.json"
+    ],
+    "L06": [
+      "装备合并与旧藏兼容",
+      "game/scripts/core/catalogue.gd"
+    ],
+    "L07": [
+      "战役章节与关卡",
+      "game/scripts/core/campaign.gd"
+    ],
+    "L08": [
+      "马步实现",
+      "game/scripts/visual/horse_gait.gd"
+    ],
+    "L09": [
+      "Windows 产品计划",
+      "docs/requirements/WINDOWS_PRODUCT_PLAN.md"
+    ],
+    "L10": [
+      "既有玩家反馈研究，2026-10-24",
+      "docs/PLAYER_FEEDBACK_RESEARCH.md"
+    ],
+    "L11": [
+      "平台与触控验证边界",
+      "docs/development/VALIDATION.md"
+    ]
+  },
+  "limits": [
+    "No new game play or launch",
+    "US ratings are not downloads",
+    "Annual paid download charts are not offline-only or revenue charts",
+    "Selected case studies are not a representative market sample",
+    "Recommended gates are project proposals, not Apple requirements"
+  ]
+}

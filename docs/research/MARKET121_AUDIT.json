@@ -1,0 +1,22 @@
+{
+  "task": "MARKET-121",
+  "date": "2026-12-02",
+  "baseline": "f2cba65b83b12712b51cab837ffbe22633115ec5",
+  "pages": 11,
+  "pdf_bytes": 723626,
+  "pdf_sha256": "13702dff88cc49262a4218687aebe38a726c86fbce153e76d0bf0c821791ddd6",
+  "external_source_links_verified": 12,
+  "local_source_paths_verified": 11,
+  "chart_rows": 18,
+  "app_rows": 5,
+  "visual_review": "All 11 pages inspected; Chinese glyphs, tables, footers and figure legible; amended pages reinspected",
+  "peer_review": [
+    "market121_charts: rank and source checks; three wording corrections applied",
+    "market121_stage: stage/count checks; existing-content wording and full eight-step tutorial gate corrected"
+  ],
+  "figure_origin": "E:\\GALUMU\\docs\\development\\logs\\phys115-feel120-c8-outer125\\results\\g00_review.png",
+  "figure_copied_without_editing": true,
+  "game_launch": false,
+  "desktop_takeover": false,
+  "game_code_changed": false
+}

@@ -45,6 +45,10 @@ func run()->void:
 					var match_category=str(hit.zone)+("_glance" if hit.get("glanced",false) else "_solid")
 					if match_category==category or (category=="lance_broken" and hit.get("broke",false)) or (category=="shield_broken" and hit.get("shield_broke",false)):
 						modal.selected[side]=i;modal._refresh_card(side)
+						for picker in modal.round_pickers:
+							if picker.get_parent()==modal.cards[side]:
+								picker.select(i)
+								check(picker.get_item_text(picker.selected).ends_with(modal.Cues.contact_name(hit)),"Selected heading differs from displayed contact")
 			for frame in range(5):await process_frame
 			for label in modal.explanations:check(label.position.y+label.get_minimum_size().y<225,"Explanation collides with advice: "+category)
 			for label in modal.actions:check(label.position.y+label.get_minimum_size().y<355,"Advice collides with weapon outcome: "+category)

@@ -795,7 +795,11 @@ func _spine_constraint115(h: float, previous: float, motor_h: float) -> void:
 		var strength: float =tone*float(targets.get("spine_tone",1.0))
 		_spine_angle115(clampf((wanted-flexion)*(1.0-exp(-MUSCLE_RATE*strength*motor_h)),-SPINE_RATE115*motor_h,SPINE_RATE115*motor_h),float(motor_torque115.get("spine",INF))*h*motor_h*strength)
 	var compressed: float =maxf(0.0,spine_flex()-.68)
-	if compressed>0.0:_spine_angle115(-compressed,minf(300000.0,3000000.0*compressed*compressed)*h*motor_h)
+	# FEEL-120: a grounded pelvis loads the folded trunk. Finite reciprocal
+	# resistance keeps the torso from propping a leg against the hard stop.
+	# Free-flight response, joint ranges and the rest criteria stay unchanged.
+	var supported_gain120=4.0 if pelvis_contact115 else 1.0
+	if compressed>0.0:_spine_angle115(-compressed,minf(300000.0,3000000.0*compressed*compressed)*supported_gain120*h*motor_h)
 	# The front of the trunk resists terminal extension too. The previous
 	# one-sided tissue could rock repeatedly against the backward hard stop,
 	# with the pelvis and elbows grounded. Keep a finite coupled torque;
@@ -1285,9 +1289,11 @@ func _damp_joints(h: float) -> void:
 			_project_angle115(joint,0.0,0.0,1500.0*h)
 	# Match the two terminal tissue springs with relative, equal/opposite
 	# damping. Inside the soft range only the established passive drag acts.
-	var spine_strain:float=maxf(0.0,spine_flex()-.68)+maxf(0.0,-.32-spine_flex())
 	var spine_weight:float=1.0/inertia+1.0/pelvis_inertia
-	var spine_keep:float=minf(keep,exp(-2.0*sqrt(6000000.0*spine_strain*spine_weight)*h))
+	# Only the loaded forward-fold response changes. Reducing extension
+	# damping too made an angled shield fall oscillate longer (angle100/35).
+	# This damps relative angular velocity; it never chooses a resting pose.
+	var spine_keep:float=minf(keep,exp(-(1.8 if pelvis_contact115 and spine_flex()>.68 else 2.0)*sqrt(6000000.0*(maxf(0.0,spine_flex()-.68)*(4.0 if pelvis_contact115 else 1.0)+maxf(0.0,-.32-spine_flex()))*spine_weight)*h))
 	var impulse: float =-(omega-pelvis_omega)*(1.0-spine_keep)/spine_weight
 	omega+=impulse/inertia
 	pelvis_omega-=impulse/pelvis_inertia

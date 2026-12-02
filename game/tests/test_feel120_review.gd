@@ -21,7 +21,14 @@ func run()->void:
 		if not source is Dictionary or not source.get("complete",false):check(false,"Incomplete contact evidence");continue
 		for row in source.rows:
 			var contacts=row.get("hits",[]).duplicate(true)
-			for event in contacts:event["pass"]=event.get("pass_id",1)
+			for event in contacts:
+				event["pass"]=event.get("pass_id",1)
+				# Natural mirrored probes can control actor 1. The production
+				# modal always calls actor 0 "you"; normalize ownership only,
+				# retaining all physical geometry, damage and break records.
+				if int(row.side)==1:
+					for role in ["attacker","defender"]:
+						if int(event.get(role,-1)) in [0,1]:event[role]=1-int(event[role])
 			var record={"contacts":contacts,"mode":source.get("mode","arena"),"source":path,"side":row.side,"seed":row.seed,"difficulty":row.difficulty}
 			for event in contacts:
 				if event.get("type","")=="hit":
@@ -57,7 +64,7 @@ func run()->void:
 			await RenderingServer.frame_post_draw
 			var name=category+("_compact" if compact else "_normal")
 			root.get_texture().get_image().save_png(folder+"/"+name+".png")
-			captures.append({"image":name+".png","source":record.source,"seed":record.seed,"side":record.side,"difficulty":record.difficulty})
+			captures.append({"image":name+".png","source":record.source,"seed":record.seed,"side":record.side,"difficulty":record.difficulty,"display_actor_zero":"controlled rider (side 1 input records remapped)"})
 			modal.queue_free();await process_frame;await process_frame
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"categories":examples.keys(),"captures":captures,"scope":"Actual natural-probe records replayed read-only on isolated GPU at two window sizes. UI callback/layout only; no OS input or human acceptance."},"\t"))
 	quit(0 if failures.is_empty() else 1)

@@ -21,3 +21,22 @@ game/tests/test_games114.gd -text !eol whitespace=blank-at-eol,blank-at-eof,spac
 game/tests/test_games115.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 game/tests/test_live084.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 game/tests/test_play087.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve source fingerprints for resumed EXPERIENCE122 physics diagnostics.
+game/tests/test_experience122_support_trace.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_force_trace.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_capture_support.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_capture_candidate.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_render_support.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_hip_target.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_spine_pd.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_joint_pd.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_support_friction.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_physical_fuzz.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_torso_sensing.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/summarize_experience122_support.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_lane_body.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_fall_force.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_floor_friction.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_fall_force.gd.uid -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_experience122_floor_friction.gd.uid -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

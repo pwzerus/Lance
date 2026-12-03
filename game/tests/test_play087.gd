@@ -18,16 +18,61 @@ func prepare(battle,seed_value:int)->void:
 	battle.match_model.rng.seed=seed_value
 	battle.ai_rng.seed=seed_value+431
 	if root.focus_exited.is_connected(battle._on_focus_lost):root.focus_exited.disconnect(battle._on_focus_lost)
+func progress_state122(enabled:bool,start:int,battle)->Dictionary:
+	return {"enforced":enabled,"no_progress_limit_seconds":20.0,"no_result_limit_seconds":180.0,
+		"started_usec":start,"last_progress_usec":start,"last_result_usec":start,
+		"battle_id":battle.get_instance_id(),"model_time":battle.match_model.time_elapsed,
+		"phase":str(battle.match_model.phase),"pass":battle.match_model.pass_number,"result_visible":false,"last_result_battle":-1,
+		"maximum_no_progress_seconds":0.0,"maximum_no_result_seconds":0.0,"result_intervals_seconds":[],
+		"no_progress_seconds":0.0,"no_result_seconds":0.0,"stop_reason":"","heartbeat_count":0,"heartbeat_write_usec":0}
+func observe_progress122(progress:Dictionary,battle,result_visible:bool,now:int)->void:
+	var model=battle.match_model
+	var battle_id=battle.get_instance_id()
+	var idle=(now-int(progress.last_progress_usec))/1000000.0
+	var without_result=(now-int(progress.last_result_usec))/1000000.0
+	progress.maximum_no_progress_seconds=maxf(float(progress.maximum_no_progress_seconds),idle)
+	progress.maximum_no_result_seconds=maxf(float(progress.maximum_no_result_seconds),without_result)
+	# Judge the elapsed gap before a newly arrived frame can reset its clock.
+	# A long stalled frame is still a stall even when that frame resumes motion.
+	if bool(progress.enforced) and idle>=20.0:progress.stop_reason="No model/phase/pass/Battle/result progress for at least 20 wall seconds"
+	elif bool(progress.enforced) and without_result>=180.0:progress.stop_reason="No new actual result for at least 180 wall seconds"
+	var advanced=battle_id!=int(progress.battle_id) or float(model.time_elapsed)>float(progress.model_time)+.000001 or str(model.phase)!=str(progress.phase) or int(model.pass_number)!=int(progress["pass"]) or result_visible!=bool(progress.result_visible)
+	if advanced:progress.last_progress_usec=now
+	if result_visible and battle_id!=int(progress.last_result_battle):
+		progress.result_intervals_seconds.append(without_result) # First entry starts at the measured run's beginning.
+		progress.last_result_usec=now;progress.last_result_battle=battle_id
+	progress.battle_id=battle_id;progress.model_time=model.time_elapsed
+	progress.phase=str(model.phase);progress["pass"]=model.pass_number;progress.result_visible=result_visible
+	progress.no_progress_seconds=(now-int(progress.last_progress_usec))/1000000.0
+	progress.no_result_seconds=(now-int(progress.last_result_usec))/1000000.0
+func write_heartbeat122(folder:String,progress:Dictionary,elapsed:float)->bool:
+	var began=Time.get_ticks_usec()
+	var heartbeat={"partial":true,"long_qa_completed":false,"engine_pid":OS.get_process_id(),"elapsed_wall_seconds":elapsed,
+		"results_observed":progress.result_intervals_seconds.size(),"progress":progress.duplicate(true),"failures":failures.duplicate()}
+	var file=FileAccess.open(folder+"/heartbeat.json",FileAccess.WRITE)
+	if file==null:return false
+	file.store_string(JSON.stringify(heartbeat,"\t"));var error=file.get_error();file.close()
+	progress.heartbeat_count+=1;progress.heartbeat_write_usec+=Time.get_ticks_usec()-began
+	return error==OK
 func run()->void:
 	var folder="";var seconds=420.0;var mode="arena";var difficulty=1;var free_tier=0;var kit="starter";var blood=false
-	for a in OS.get_cmdline_user_args():
+	var arguments=OS.get_cmdline_user_args()
+	var long_qa122="--long-qa122" in arguments
+	var duration_arguments:Array[String]=[]
+	for a in arguments:
 		if a.begins_with("--folder="):folder=a.trim_prefix("--folder=")
-		if a.begins_with("--seconds="):seconds=clampf(float(a.trim_prefix("--seconds=")),60,480)
+		if a=="--seconds" or a.begins_with("--seconds="):duration_arguments.append(a)
+		if a.begins_with("--seconds="):seconds=clampf(float(a.trim_prefix("--seconds=")),60,1800 if long_qa122 else 480)
 		if a.begins_with("--mode="):mode=a.trim_prefix("--mode=")
 		if a.begins_with("--difficulty="):difficulty=clampi(int(a.trim_prefix("--difficulty=")),0,2)
 		if a.begins_with("--free-tier="):free_tier=clampi(int(a.trim_prefix("--free-tier=")),0,3)
 		if a.begins_with("--kit="):kit=a.trim_prefix("--kit=")
 		if a=="--blood":blood=true
+	if long_qa122:
+		if OS.get_environment("GALUMU_LONG_QA122")!="1" or arguments.count("--long-qa122")!=1 or arguments.count("--test-profile")!=1 or duration_arguments!=["--seconds=1800"]:
+			quit(2);return
+	elif OS.get_environment("GALUMU_LONG_QA122")=="1":
+		quit(2);return
 	var state=root.get_node("GameState")
 	if folder.is_empty() or DirAccess.dir_exists_absolute(folder) or not state.save_path.contains("qa_") or OS.get_environment("GALUMU_MEMORY_BOUND")!="1024" or DisplayServer.get_name()=="headless" or mode not in ["arena","war"] or kit not in ["starter","heavy","steady","french_light","italian_plate","english_late"]:quit(2);return
 	DirAccess.make_dir_recursive_absolute(folder)
@@ -67,11 +112,21 @@ func run()->void:
 	var equipped=state.profile.equipped.duplicate(true)
 	var start=Time.get_ticks_usec();var previous=start;var next_sample=0.0;var last_result=-1;var result_at=-1.0
 	var frame_ms:Array[float]=[];var by_phase={};var rows=[];var samples=[]
+	var progress122=progress_state122(long_qa122,start,main.battle)
+	var next_heartbeat122=60.0
 	while (Time.get_ticks_usec()-start)/1000000.0<seconds:
 		await process_frame
 		var now=Time.get_ticks_usec();var elapsed=(now-start)/1000000.0;var ms=(now-previous)/1000.0;previous=now
 		frame_ms.append(ms)
 		var b=main.battle
+		observe_progress122(progress122,b,main.result_visible,now)
+		if long_qa122 and elapsed>=next_heartbeat122:
+			if not write_heartbeat122(folder,progress122,elapsed):
+				progress122.stop_reason="Could not write the long-QA heartbeat"
+			next_heartbeat122=elapsed+60.0
+		if long_qa122 and not str(progress122.stop_reason).is_empty():
+			check(false,str(progress122.stop_reason))
+			break
 		var phase="result" if main.result_visible else str(b.match_model.phase)
 		if b.exchange_state.get("impact_active",false) and not main.result_visible:phase="contact"
 		if not by_phase.has(phase):by_phase[phase]=[]
@@ -98,23 +153,42 @@ func run()->void:
 		if elapsed>=next_sample:
 			next_sample+=1
 			samples.append({"seconds":elapsed,"phase":phase,"resources":Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),"nodes":Performance.get_monitor(Performance.OBJECT_NODE_COUNT),"fps":Engine.get_frames_per_second(),"matches":state.profile.matches})
+	var measured_seconds122=(Time.get_ticks_usec()-start)/1000000.0
 	var summaries={}
 	for phase in by_phase:summaries[phase]=stats(by_phase[phase])
 	check(rows.size()>0,"No complete result was reached")
 	var saved=state._read_save(state.save_path)
 	check(not saved.is_empty() and saved.matches==state.profile.matches and saved.coins==state.profile.coins,"Actual disk progress differs from current rewards")
-	var output={"passed":failures.is_empty(),"failures":failures,"mode":mode,"difficulty":difficulty,"free_difficulty":free_tier,"kit":kit,"blood":blood,"wall_seconds":(Time.get_ticks_usec()-start)/1000000.0,"version":ProjectSettings.get_setting("application/config/version"),"executable":OS.get_executable_path(),"equipped":equipped,"matches":rows,"samples":samples,"all_frames":stats(frame_ms),"phases":summaries,"scope":"Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."}
+	if long_qa122:check(measured_seconds122>=1800.0,"Long QA did not complete 1800 seconds in this process")
+	if long_qa122:
+		check(write_heartbeat122(folder,progress122,measured_seconds122),"Could not write the final long-QA heartbeat")
+	var output={"passed":failures.is_empty(),"failures":failures,"mode":mode,"difficulty":difficulty,"free_difficulty":free_tier,"kit":kit,"blood":blood,"wall_seconds":measured_seconds122,"requested_seconds":seconds,"long_qa122":long_qa122,"engine_pid":OS.get_process_id(),"version":ProjectSettings.get_setting("application/config/version"),"executable":OS.get_executable_path(),"equipped":equipped,"matches":rows,"samples":samples,"all_frames":stats(frame_ms),"phases":summaries,"scope":"Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."}
+	output.progress_monitor=progress122.duplicate(true)
+	output.progress_monitor.interval_note="First result interval starts at run start; later intervals are between distinct Battle results. Thresholds only enforce the explicit long path. A fully blocked engine thread cannot write a heartbeat or self-check; the external protected timeout still applies."
 	output.settings=state.profile.settings.duplicate(true)
 	# ViewportTexture.get_size includes the canvas stretch transform in 4.5.1;
 	# it is not the pixel size returned by a rendered image readback. Keep both
 	# meanings distinct, and perform optional capture only AFTER frame timing.
 	output.window={"mode":DisplayServer.window_get_mode(),"size":str(DisplayServer.window_get_size()),"texture_reported_size":str(root.get_texture().get_size())}
-	if "--capture-render" in OS.get_cmdline_user_args():
+	if "--capture-render" in OS.get_cmdline_user_args() and str(progress122.stop_reason).is_empty():
 		await RenderingServer.frame_post_draw
 		var final_picture=root.get_texture().get_image()
 		output.window.image_size=str(final_picture.get_size())
 		check(final_picture.save_png(folder+"/after_timing.png")==OK,"Could not save post-timing render evidence")
 		output.passed=failures.is_empty()
+	output.long_qa_completed=long_qa122 and measured_seconds122>=1800.0 and failures.is_empty()
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify(output,"\t"))
 	print("PLAY087 results=",rows.size()," failures=",failures)
-	main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	if long_qa122 and not str(progress122.stop_reason).is_empty():
+		# This is QA cleanup, not a fabricated game outcome or an OS kill.
+		# Avoid a save-confirmation modal keeping an already failed run alive.
+		main.set_meta("qa_shutdown_started",true)
+		if main.sounds:
+			main.sounds.set_enabled(false);main.sounds.stop_all()
+		main._close_battle()
+		await process_frame
+		await process_frame
+		main.queue_free()
+		await process_frame
+		quit(1)
+	else:main.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)

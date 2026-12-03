@@ -7,9 +7,11 @@ param(
     [switch]$FolderOutput,
     [switch]$ReportOnly,
     [string]$Extra='',
-    [ValidateRange(1,600)][int]$TimeoutSeconds=600
+    [ValidateRange(1,2100)][int]$TimeoutSeconds=600,
+    [switch]$LongQa122
 )
 $ErrorActionPreference='Stop'
+if(($LongQa122 -or $TimeoutSeconds -gt 600) -and (!$LongQa122 -or $Budget -ne 'gpu' -or $Script -cne 'test_play087.gd' -or $ReportOnly -or $TimeoutSeconds -lt 1860)){throw 'Long QA requires the protected GPU play driver, folder report, and a 1860-2100s timeout.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $run=Join-Path $repo ('docs/development/logs/'+$Name)
 if(Test-Path -LiteralPath $run){throw "Preserve earlier evidence: $run"}
@@ -39,7 +41,7 @@ for($depth=0;$depth -lt 16 -and (Test-Path -LiteralPath $testPath);$depth++){
     if(!$extends.Success -or $extends.Groups[1].Value.StartsWith('res://')){break}
     $testPath=Join-Path (Split-Path -Parent $testPath) $extends.Groups[1].Value
 }
-$meta=[ordered]@{target=$Target;executable=$exe;source_revision=$revision;pck_sha256=$packHash;budget=$Budget;extra=$Extra;external_driver_chain=$chain;scope='Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.'}
+$meta=[ordered]@{target=$Target;executable=$exe;source_revision=$revision;pck_sha256=$packHash;budget=$Budget;extra=$Extra;long_qa122=[bool]$LongQa122;timeout_seconds=$TimeoutSeconds;required_run_seconds=$(if($LongQa122){1800}else{0});external_driver_chain=$chain;scope='Protected background QA; GPU on an isolated desktop. No real mouse/keyboard or human play claim.'}
 $meta.external_inputs=@()
 foreach($match in [regex]::Matches($Extra,'--(?:solver|reference|candidate|input|audit)=([^ ]+)')){
     $inputPath=$match.Groups[1].Value
@@ -61,6 +63,7 @@ $parameters=@{Executable=$exe;Arguments="$headless $mount --audio-driver Dummy -
 if($Budget -eq 'gpu'){$parameters.IsolatedDesktop=$true}
 elseif($Budget -eq 'small'){$parameters.HeadlessDiagnostics=$true}
 elseif($Budget -eq 'geometry'){$parameters.GeometryDiagnostics=$true}
+if($LongQa122){$parameters.LongQa122=$true}
 & "$repo/Start-MemoryBound.ps1" @parameters | Out-Null
 $exitCode=$LASTEXITCODE
 $memory=Get-Content -LiteralPath "$run/memory.log" -Raw
@@ -70,13 +73,31 @@ $engine=Get-Content -LiteralPath "$run/engine.log" -Raw -Encoding utf8
 $cacheWarning="ERROR: Can't create shader cache folder, no shader caching will happen: user://"
 $unexpected=$engine.Replace($cacheWarning,'KNOWN ISOLATED CACHE WARNING')
 $receipt=[ordered]@{exit_code=$exitCode;guardian_exit_zero=($memory -match 'EXIT code=0 ');isolated_desktop_closed=($memory -match 'QA_DESKTOP_CLOSED=True');cache_warning_count=[regex]::Matches($engine,[regex]::Escape($cacheWarning)).Count;unexpected_engine_error=($unexpected -match 'SCRIPT ERROR|ERROR:');reports=@()}
+$starts122=[regex]::Matches($memory,'(?m)^START [^\r\n]*\bpid=(\d+) ')
+$exits122=[regex]::Matches($memory,'(?m)^EXIT code=0 seconds=([0-9.]+)')
+$receipt.long_qa122=[bool]$LongQa122
+$receipt.timeout_seconds=$TimeoutSeconds
+$receipt.engine_pid=$(if($starts122.Count -eq 1){[int]$starts122[0].Groups[1].Value}else{$null})
+$receipt.guardian_seconds=$(if($exits122.Count -eq 1){[double]::Parse($exits122[0].Groups[1].Value,[Globalization.CultureInfo]::InvariantCulture)}else{$null})
+$receipt.long_qa_completed=$false
 foreach($path in @("$run/report.json","$run/results/report.json")){
     if(Test-Path -LiteralPath $path){
         $report=Get-Content -LiteralPath $path -Raw -Encoding utf8 | ConvertFrom-Json
         $receipt.reports+=@{path=$path;passed=$report.passed;complete=$report.completed_requested_segment}
         if(($report.PSObject.Properties.Name -contains 'passed' -and !$report.passed) -or ($report.PSObject.Properties.Name -contains 'completed_requested_segment' -and !$report.completed_requested_segment)){$receipt.unexpected_engine_error=$true}
+        if($LongQa122 -and $path -eq "$run/results/report.json"){
+            $receipt.long_qa_completed=($starts122.Count -eq 1 -and $exits122.Count -eq 1 -and
+                $exitCode -eq 0 -and $report.passed -is [bool] -and $report.passed -eq $true -and
+                $report.long_qa122 -is [bool] -and $report.long_qa122 -eq $true -and
+                $report.long_qa_completed -is [bool] -and $report.long_qa_completed -eq $true -and $report.requested_seconds -eq 1800 -and
+                $report.wall_seconds -ge 1800 -and $report.engine_pid -eq $receipt.engine_pid -and
+                $receipt.guardian_seconds -ge $report.wall_seconds -and
+                $memory -match ('timeoutSeconds='+$TimeoutSeconds+' longQa122=True requestedRunSeconds=1800'))
+            $receipt.measured_run_seconds=$report.wall_seconds
+        }
     }
 }
+if($LongQa122 -and !$receipt.long_qa_completed){$receipt.unexpected_engine_error=$true}
 [IO.File]::WriteAllText("$run/receipt.json",($receipt | ConvertTo-Json -Depth 6),[Text.UTF8Encoding]::new($false))
 if(!$receipt.guardian_exit_zero -or $receipt.unexpected_engine_error -or ($Budget -eq 'gpu' -and !$receipt.isolated_desktop_closed)){throw "Protected QA requires review: $run"}
 Write-Output "Verified protected $Target execution: $Name (cache warnings: $($receipt.cache_warning_count))."

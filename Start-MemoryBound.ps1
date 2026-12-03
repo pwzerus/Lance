@@ -1,16 +1,73 @@
 param(
     [Parameter(Mandatory)][string]$Executable,
     [string]$Arguments = '',
-    [ValidateRange(0,600)][int]$TimeoutSeconds = 60,
+    [ValidateRange(0,2100)][int]$TimeoutSeconds = 60,
     [string]$MemoryLog = '',
     [switch]$InspectOnly,
     [switch]$MemoryMap,
     [switch]$HeadlessDiagnostics,
     [switch]$GeometryDiagnostics,
     [switch]$RenderDiagnostics,
-    [switch]$IsolatedDesktop
+    [switch]$IsolatedDesktop,
+    [switch]$LongQa122
 )
 $ErrorActionPreference = 'Stop'
+function Assert-LongQa122Arguments {
+    param([string]$CommandArguments,[string]$ExpectedScript)
+    if (!('QaCommandLine122' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+public static class QaCommandLine122 {
+    [DllImport("shell32.dll", SetLastError=true, CharSet=CharSet.Unicode)]
+    static extern IntPtr CommandLineToArgvW(string command, out int count);
+    [DllImport("kernel32.dll")] static extern IntPtr LocalFree(IntPtr memory);
+    public static string[] Parse(string arguments) {
+        int count;
+        IntPtr argv = CommandLineToArgvW("qa.exe " + arguments, out count);
+        if (argv == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
+        try {
+            string[] tokens = new string[Math.Max(0, count-1)];
+            for (int i=1; i<count; i++) tokens[i-1] = Marshal.PtrToStringUni(Marshal.ReadIntPtr(argv, i*IntPtr.Size));
+            return tokens;
+        } finally { LocalFree(argv); }
+    }
+}
+'@
+    }
+    # Parse values only; never execute an argument as PowerShell source.
+    $tokens = [QaCommandLine122]::Parse($CommandArguments)
+    $separator = [Array]::IndexOf($tokens,'--')
+    if ($separator -lt 2) { throw 'Long QA requires distinct engine and user argument sections.' }
+    $engineTokens = @($tokens[0..($separator-1)])
+    $userTokens = @($tokens | Select-Object -Skip ($separator+1))
+    $scriptPositions = @(for ($i=0; $i -lt $engineTokens.Count; $i++) {
+        if ($engineTokens[$i] -ceq '--script' -or $engineTokens[$i] -ceq '-s' -or $engineTokens[$i].StartsWith('--script=')) { $i }
+    })
+    if ($scriptPositions.Count -ne 1 -or $engineTokens[$scriptPositions[0]] -cne '--script' -or $scriptPositions[0]+1 -ge $separator) {
+        throw 'Long QA requires exactly one engine --script argument.'
+    }
+    $actualScript = [IO.Path]::GetFullPath($engineTokens[$scriptPositions[0]+1]).Replace('\','/')
+    if ($actualScript -ine [IO.Path]::GetFullPath($ExpectedScript).Replace('\','/')) { throw 'Long QA driver must be test_play087.gd in this workspace.' }
+    foreach ($token in $engineTokens) {
+        if ($token -cin @('--headless','--editor','-e','--project-manager','-p') -or $token -cmatch '^--(?:headless|editor|export|disable-render-loop|fixed-fps|write-movie|time-scale)(?:$|[=-])') {
+            throw 'Long QA requires ordinary real-time rendering, without headless, editor, export, movie or clock overrides.'
+        }
+    }
+    foreach ($marker in @('--test-profile','--long-qa122')) {
+        if (@($userTokens | Where-Object { $_ -ceq $marker }).Count -ne 1) { throw "Long QA requires one user argument $marker." }
+    }
+    $durationTokens = @($userTokens | Where-Object { $_ -cmatch '^--seconds(?:=|$)' })
+    if ($durationTokens.Count -ne 1 -or $durationTokens[0] -cne '--seconds=1800') { throw 'Long QA requires exactly --seconds=1800.' }
+}
+if ($LongQa122 -or $TimeoutSeconds -gt 600) {
+    # 60 seconds of bounded startup/report headroom; runtime guards are unchanged.
+    if (!$LongQa122 -or !$IsolatedDesktop -or $HeadlessDiagnostics -or $GeometryDiagnostics -or $RenderDiagnostics -or $TimeoutSeconds -lt 1860) {
+        throw 'Long QA requires isolated rendering and a 1860-2100s timeout; ordinary timeout remains <=600s.'
+    }
+    Assert-LongQa122Arguments $Arguments (Join-Path $PSScriptRoot 'game/tests/test_play087.gd')
+}
 $target = (Resolve-Path -LiteralPath $Executable).Path
 if (!$InspectOnly -and [string]::IsNullOrEmpty($MemoryLog)) {
     $diagnosticFolder = Join-Path $PSScriptRoot 'logs/runtime'
@@ -122,10 +179,12 @@ public static class MemoryBound {
     public static string InspectSelfMap() {
         using (var current = System.Diagnostics.Process.GetCurrentProcess()) { return Map(current.Handle); }
     }
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics) {
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122) {
         if ((headlessDiagnostics ? 1 : 0) + (geometryDiagnostics ? 1 : 0) + (renderDiagnostics ? 1 : 0) > 1)
             throw new ArgumentException("Choose only one diagnostic memory profile.");
-        if (isolatedDesktop && (seconds <= 0 || !System.Text.RegularExpressions.Regex.IsMatch(arguments, @"(^|\s)--test-profile(\s|$)")))
+        // The long path already validated exact Windows tokens, including
+        // quoted markers; preserve the ordinary caller's existing check.
+        if (isolatedDesktop && (seconds <= 0 || (!longQa122 && !System.Text.RegularExpressions.Regex.IsMatch(arguments, @"(^|\s)--test-profile(\s|$)"))))
             throw new ArgumentException("Isolated desktop is for finite QA runs with --test-profile only.");
         if (renderDiagnostics && (!isolatedDesktop || seconds <= 0 || !arguments.Contains("--script ") || arguments.Contains("--editor") || arguments.Contains("--export")))
             throw new ArgumentException("512 MiB render diagnostics require finite isolated-desktop script QA, not import/export or gameplay.");
@@ -180,16 +239,21 @@ public static class MemoryBound {
                 Log(log, "QA_DESKTOP " + name + " (not switched to input desktop)");
             }
             string previous = Environment.GetEnvironmentVariable("GALUMU_MEMORY_BOUND");
+            string previousLongQa122 = Environment.GetEnvironmentVariable("GALUMU_LONG_QA122");
             try {
                 Environment.SetEnvironmentVariable("GALUMU_MEMORY_BOUND", "1024");
+                Environment.SetEnvironmentVariable("GALUMU_LONG_QA122", longQa122 ? "1" : null);
                 Check(CreateProcess(app, new StringBuilder("\"" + app + "\" " + arguments),
                     IntPtr.Zero, IntPtr.Zero, false, 0x08004004, IntPtr.Zero,
                     System.IO.Path.GetDirectoryName(app), ref startup, out child));
-            } finally { Environment.SetEnvironmentVariable("GALUMU_MEMORY_BOUND", previous); }
+            } finally {
+                Environment.SetEnvironmentVariable("GALUMU_MEMORY_BOUND", previous);
+                Environment.SetEnvironmentVariable("GALUMU_LONG_QA122", previousLongQa122);
+            }
             Check(AssignProcessToJobObject(job, child.Process));
             assigned = true;
             Check(ResumeThread(child.Thread) != uint.MaxValue);
-            Log(log, String.Format("START utc={0:o} pid={1} jobMiB={2} executable={3} reserveMiB={4} startupMiB={5}", DateTime.UtcNow, child.ProcessId, childMiB, app, systemReserveMiB, startupReserve/mib));
+            Log(log, String.Format("START utc={0:o} pid={1} jobMiB={2} executable={3} reserveMiB={4} startupMiB={5} timeoutSeconds={6} longQa122={7} requestedRunSeconds={8}", DateTime.UtcNow, child.ProcessId, childMiB, app, systemReserveMiB, startupReserve/mib, seconds, longQa122, longQa122 ? 1800 : 0));
             uint wait = 258;
             var clock = System.Diagnostics.Stopwatch.StartNew();
             double nextMap = 5;
@@ -255,4 +319,4 @@ if ($InspectOnly) {
     if ($MemoryMap) { [MemoryBound]::InspectSelfMap() }
     exit 0
 }
-exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics)
+exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122)

@@ -744,15 +744,15 @@ static func head_transform(pose: Dictionary, value: Dictionary) -> Transform2D:
 
 static func neck_geometry(pose: Dictionary, value: Dictionary) -> Dictionary:
 	# A short continuous bridge: jaw end follows the head, root stays buried
-	# inside the original breastplate collar. Coordinates remain torso-local.
+	# inside the reflected breastplate collar. Coordinates remain torso-local.
 	var fit = HeadFit.layout(value.stats)
 	var facing = int(value.direction)
-	var base = Vector2(float(fit.collar.center[0]),float(fit.collar.center[1])+2.0)
+	var base = Vector2(float(fit.collar.center[0])*facing,float(fit.collar.center[1])+2.0)
 	var face: Rect2 = fit.face
-	var top = Vector2((face.position.x+face.size.x*.515-3.0)*facing+float(fit.head_offset),face.position.y+face.size.y*.69)
+	var top = Vector2((face.position.x+face.size.x*.515-3.0)*facing+float(fit.head_offset)*facing,face.position.y+face.size.y*.69)
 	var neck_half = face.size.x*.14
 	if not bool(fit.open):
-		top = Vector2(float(fit.neck_x)*facing+float(fit.head_offset),-101)
+		top = Vector2(float(fit.neck_x)*facing+float(fit.head_offset)*facing,-101)
 		neck_half = 8.0
 	top.y = minf(top.y,base.y-6.0)
 	var hinge = _head_hinge(pose,value)
@@ -884,6 +884,9 @@ static func torso_surface115(point: Vector2, pose: Dictionary) -> Vector2:
 	return point.lerp(lower*point,smoothstep(-45.0,-8.0,point.y))
 
 func _torso_surface_point(point: Vector2) -> Vector2:
+	# Reflect source armour/UV coordinates once. Solved body and hit-marker
+	# points already have their facing and must not pass through this mapping.
+	point.x*=int(fighter.direction)
 	# Shared Model reaction now carries the rider/head/arms and colliders.
 	# Only a restrained cloth/plate flex remains; a bending chest bitmap is
 	# no longer the entire impact response or a substitute for moving joints.
@@ -933,14 +936,17 @@ func _draw_armor_detail() -> void:
 	for point in [Vector2(-25,-65),Vector2(16,-64),Vector2(25,-22),Vector2(-22,-19)]:
 		cloth.append(_torso_surface_point(point))
 	draw_colored_polygon(cloth,color.darkened(.15))
-	draw_line(Vector2(-21,-61),Vector2(-18,-23),color.lightened(.25),3)
+	draw_line(_torso_detail_point122(Vector2(-21,-61)),_torso_detail_point122(Vector2(-18,-23)),color.lightened(.25),3)
 	if quality>=1:
-		draw_line(Vector2(-20,-24),Vector2(20,-26),Color("c4ad70"),3)
+		draw_line(_torso_detail_point122(Vector2(-20,-24)),_torso_detail_point122(Vector2(20,-26)),Color("c4ad70"),3)
 	if quality>=2:
 		for i in range(quality+1):
-			draw_rect(Rect2(-17+i*6,-61,2,2),Color("d2c5a2"))
+			draw_rect(Rect2(_torso_detail_point122(Vector2(-17+i*6,-61)),Vector2(2*int(fighter.direction),2)).abs(),Color("d2c5a2"))
 	if quality>=3:
-		draw_polyline(PackedVector2Array([Vector2(-17,-53),Vector2(0,-40),Vector2(14,-54)]),Color("d1ba7e"),3)
+		draw_polyline(PackedVector2Array([_torso_detail_point122(Vector2(-17,-53)),_torso_detail_point122(Vector2(0,-40)),_torso_detail_point122(Vector2(14,-54))]),Color("d1ba7e"),3)
 	if quality==5:
 		for x in [-14,0,14]:
-			draw_line(Vector2(x,-36),Vector2(x+3,-30),Color("ecddaa"),2)
+			draw_line(_torso_detail_point122(Vector2(x,-36)),_torso_detail_point122(Vector2(x+3,-30)),Color("ecddaa"),2)
+
+func _torso_detail_point122(point: Vector2) -> Vector2:
+	return point*Vector2(int(fighter.direction),1)

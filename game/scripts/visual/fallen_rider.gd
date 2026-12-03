@@ -270,7 +270,7 @@ func _make_body(lift: float) -> void:
 	var thigh = 9.5+armor_kg*.08
 	var shin = 4.6+armor_kg*.06
 	var fit = Rider.HeadFit.layout(stats)
-	var neck_local = torso*Vector2(float(fit.collar.center[0]),float(fit.collar.center[1])+2.0)
+	var neck_local = torso*Vector2(float(fit.collar.center[0])*facing,float(fit.collar.center[1])+2.0)
 	var head_frame = Rider.head_transform(initial_pose,fighter)
 	var helmet: Rect2 = fit.helmet
 	var corners = []

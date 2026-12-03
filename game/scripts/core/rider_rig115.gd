@@ -107,17 +107,12 @@ static func arms(value: Dictionary, transform: Transform2D, hand_right: Vector2,
 	var left_hand: Vector2 = inverse*hand_left
 	var result = {"torso_transform":transform,"shield_center":shield_center,"shield_grip":transform*left_hand}
 	for side in ["right","left"]:
-		var shoulder = LANCE_SHOULDER if side=="right" else SHIELD_SHOULDER
+		var shoulder = (LANCE_SHOULDER if side=="right" else SHIELD_SHOULDER)*Vector2(facing,1)
 		var hand = right_hand if side=="right" else left_hand
-		# The distant arm points partly into depth. Keeping both of its bones
-		# at full frontal length made the left-facing lance elbow hang at the
-		# belt. Project those bones, preserving both real hand/collision anchors.
-		# Both anatomical arms need depth projection when distant. A full-
-		# length far shield arm folded past its natural elbow range near the
-		# upper chest, then left a strapped shield propping up the fallen body.
-		# The new shield-aware ground solver preserves this captured geometry.
-		var distant = (side=="right" and facing<0) or (side=="left" and facing>0)
-		var projection = clampf((shoulder.distance_to(hand)+1.0)/(ARM_UPPER+ARM_LOWER),.64,1.0) if distant else 1.0
+		# Both facings retain the same anatomical lengths and force levers.
+		# Depth belongs to arm draw order, not a shortened physical skeleton.
+		# Mirroring the shoulder with the hand avoids the old belt-level elbow.
+		var projection = 1.0
 		var elbow = arm_elbow(shoulder,hand,ARM_UPPER*projection,ARM_LOWER*projection)
 		result[side] = {"shoulder":transform*shoulder,"elbow":transform*elbow,"hand":transform*hand,"projection":projection}
 	return result
@@ -206,7 +201,7 @@ static func head_hinge(pose: Dictionary, value: Dictionary, gait_pitch: float = 
 	# reaction pose. The default is precisely the previous head registration.
 	var angle = clampf(float(pose.get("head_rotation",0.0)),-DETACHED_NECK_LIMIT113,DETACHED_NECK_LIMIT113)
 	var fit = HeadFit.layout(value.stats)
-	var pivot = Vector2(float(fit.collar.center[0]),float(fit.collar.center[1])+2.0)
+	var pivot = Vector2(float(fit.collar.center[0])*int(value.direction),float(fit.collar.center[1])+2.0)
 	var hinge = Transform2D(angle,Vector2.ZERO)
 	hinge.origin = pivot-hinge.basis_xform(pivot)
 	if pose.has("head_base_transform"):
@@ -236,7 +231,7 @@ static func head_hinge(pose: Dictionary, value: Dictionary, gait_pitch: float = 
 static func head_transform(pose: Dictionary, value: Dictionary, gait_pitch: float = 0.0) -> Transform2D:
 	var torso: Transform2D = pose.torso_transform
 	var fit = HeadFit.layout(value.stats)
-	var local = Transform2D(Vector2(float(value.direction),0),Vector2.DOWN,Vector2(float(fit.head_offset),0))
+	var local = Transform2D(Vector2(float(value.direction),0),Vector2.DOWN,Vector2(float(fit.head_offset)*int(value.direction),0))
 	return torso*head_hinge(pose,value,gait_pitch)*local
 
 static func shield_pose_transform(pose: Dictionary, value: Dictionary) -> Transform2D:
@@ -321,7 +316,7 @@ static func capture_data(value: Dictionary, pose: Dictionary, legs: Dictionary, 
 	var thigh=9.5+armor_kg*.08
 	var shin=4.6+armor_kg*.06
 	var fit=HeadFit.layout(stats)
-	var neck=torso*Vector2(float(fit.collar.center[0]),float(fit.collar.center[1])+2.0)
+	var neck=torso*Vector2(float(fit.collar.center[0])*facing,float(fit.collar.center[1])+2.0)
 	var head_frame=head_transform(pose,value,gait_pitch)
 	var helmet: Rect2=fit.helmet
 	var corners=PackedVector2Array()

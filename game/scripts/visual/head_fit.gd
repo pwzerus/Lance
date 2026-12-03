@@ -79,16 +79,16 @@ static func layout(stats: Dictionary) -> Dictionary:
 
 static func draw_neck(canvas: CanvasItem, fit: Dictionary, appearance: Dictionary, facing: int) -> void:
 	# Draw in TORSO space. The top turns with the head, while the root stays
-	# inside the chest's asymmetric collar socket on both rider facings.
+	# inside the reflected chest collar socket on both rider facings.
 	var collar: Dictionary = fit.collar
 	var center: Array = collar.center
-	var base = Vector2(float(center[0]),float(center[1])+2.0)
+	var base = Vector2(float(center[0])*facing,float(center[1])+2.0)
 	var half_width = float(collar.width)*.5
 	var face: Rect2 = fit.face
-	var top = Vector2((face.position.x+face.size.x*.515-3.0)*facing+float(fit.head_offset),face.position.y+face.size.y*.69)
+	var top = Vector2((face.position.x+face.size.x*.515-3.0)*facing+float(fit.head_offset)*facing,face.position.y+face.size.y*.69)
 	var neck_half = face.size.x*.14
 	if not bool(fit.open):
-		top = Vector2(float(fit.neck_x)*facing+float(fit.head_offset),-101)
+		top = Vector2(float(fit.neck_x)*facing+float(fit.head_offset)*facing,-101)
 		neck_half = 8.0
 	# A low face aperture must not invert the small neck polygon on high collars.
 	top.y = minf(top.y,base.y-6.0)

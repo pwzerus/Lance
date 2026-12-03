@@ -420,13 +420,24 @@ static func lance_length(fighter: Dictionary) -> float:
 static func lance_input_length122(fighter: Dictionary) -> float:
 	return maxf(1.0,float(fighter.stats.get("reach",247.0)))
 
+# EXPERIENCE-123 candidate: anatomical limits are physical elevation, not lane-dependent screen angle.
+# Both input gates share the pure forward projection; no hand/tip/body sampling here.
+static func aim_height_limits123(fighter: Dictionary) -> Vector2:
+	var depth=-2.0*float(fighter.get("lane_y",0.0))/lance_input_length122(fighter)
+	return Vector2(clampf(sin(-.68)+depth*cos(-.68),-1.0,1.0),clampf(sin(.58)+depth*cos(.58),-1.0,1.0))
+
+static func aim_command_limits123(fighter: Dictionary) -> Vector2:
+	var limits=aim_height_limits123(fighter)
+	return Vector2(asin(limits.x),asin(limits.y))
+
 static func aim_for_height122(fighter: Dictionary, height: float) -> float:
 	# Cursor height describes a chosen line, not a request to extend a broken
 	# stub to the enemy. Keep input sensitivity across a fracture; changing
 	# reach from the full shaft to 66 made a stationary cursor abruptly demand
 	# a large arm movement. Collision and drawing still use lance_length.
 	var reference_length=lance_input_length122(fighter)
-	return asin(clampf((height-hand_position(fighter).y)/reference_length,-.629,.548))
+	var limits=aim_height_limits123(fighter)
+	return asin(clampf((height-hand_position(fighter).y)/reference_length,limits.x,limits.y))
 
 static func lance_angle(fighter: Dictionary) -> float:
 	return float(fighter._body_pose115.get("lance_aim",fighter.aim)) if fighter.has("_body_pose115") else float(fighter.aim)
@@ -492,7 +503,8 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	# EQUIP-068 (user request): the lance and shield ease in and out like the
 	# lean, instead of starting and stopping at full speed in one frame.
 	var aim_max = (.95 if committed else 2.2)*lerpf(1.0,.75,pace_load)*float(fighter.stats.get("lance_handling",1.0))*agility*arm_factor
-	var aim_motion = eased(previous_aim,clampf(aim,-.68,.58),float(fighter.get("aim_rate",0.0)),aim_max,delta)
+	var limits=aim_command_limits123(fighter)
+	var aim_motion = eased(previous_aim,clampf(aim,limits.x,limits.y),float(fighter.get("aim_rate",0.0)),aim_max,delta)
 	fighter.aim = aim_motion.x
 	fighter.aim_rate = aim_motion.y
 	fighter.aim_velocity = absf(float(fighter.aim)-previous_aim)/maxf(delta,.00001)

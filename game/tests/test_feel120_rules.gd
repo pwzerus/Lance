@@ -124,7 +124,9 @@ func run()->void:
 	check(not lesson.complete(),"An unbraced block skipped the support lesson")
 	fighter.lean=.55
 	lesson.observe(fighter,"ended",.01,{},[{"type":"hit","attacker":1,"zone":"shield"}])
-	check(lesson.complete(),"Terminal shield contact with a braced rider did not complete the lesson")
+	check(not lesson.complete() and lesson.block_pending,"A braced contact passed before its body response")
+	lesson.finish_attempt(fighter)
+	check(lesson.complete() and lesson.support_verified,"Resolved terminal shield block did not complete the lesson")
 	check("不是擦过" in Feedback.explanation({"zone":"body","damage":10}),"Protected direct body hit labelled as glance")
 	check("盾缘" in Feedback.explanation({"zone":"shield","glanced":true,"position_factor":.3,"angle_factor":1}),"Rim glance explanation ignores resolved geometry")
 	check("盾面" in Feedback.explanation({"zone":"shield","glanced":true,"shield_region":"face","position_factor":.6,"angle_factor":.8}),"An offset shield-face strike is incorrectly called a rim strike")

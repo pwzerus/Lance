@@ -173,6 +173,11 @@ func _create_renderers115(mounted: RiderView) -> void:
 			renderer.impact_velocity = mounted.impact_velocity
 			renderer.lance_velocity = mounted.lance_velocity
 			renderer.shield_velocity = mounted.shield_velocity
+			# Surface-local evidence belongs to this same body, not its horse.
+			# Keep the remaining lifetime; do not restart a flash on every handoff
+			# or copy it to the far-leg renderer and draw it twice.
+			if not far_only:
+				renderer.contact_mark = mounted.contact_mark.duplicate(true)
 		add_child(renderer)
 		if far_only:
 			far_leg = renderer

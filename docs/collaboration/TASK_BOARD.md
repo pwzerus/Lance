@@ -1,5 +1,29 @@
 # 任务、审查建议与文件认领
 
+## EXPERIENCE-122：体验闭环、攻防反制与完整成长（2026-12-02，进行中）
+
+- 负责人：Codex。基线codex/v0.5 / 692dbfbc58e8d4eab0ccbb825563411ba848261b，游戏c8。三份既有他人差异与旧未跟踪证据保留。
+- 授权范围：MARKET121第06节优先问题、第07节可执行的技术验收，以及第08节1体验段、2攻防反制、3完整成长审查。暂不推进第08节4 Windows发布候选及5 iOS，不以自动测试声称已完成人类受试者验收。
+- 运行负责人唯一为root：所有Godot经Start-MemoryBound，隔离GPU与QA档，一次一个引擎，保护设置不变，不接管桌面。
+- 当前root文件占用：docs/development/EXPERIENCE122_*；docs/requirements/EXPERIENCE122_*；docs/collaboration/handoffs/2026-12-02-EXPERIENCE-122-Codex.md；HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md；新game/tests/test_experience122_*、game/tests/profile_experience122_*。生产文件待诊断后追加具体认领。
+- 独立只读审查：experience122_learning审查学习流程；experience122_combat审查接触反馈与策略；experience122_growth审查成长与旧测试。不运行引擎、不修改Git或共享文件；实施前由root分配文件。
+- 诊断后实施认领：learning唯一负责game/scripts/core/practice_guide.gd、game/scripts/core/game_state.gd、game/scripts/main.gd的课程修订/入口、game/tests/test_learning122.gd及UID、game/tests/test_feel120_rules.gd对应过时断言；不改battle。combat唯一负责game/scripts/visual/rider_view.gd实际盾心/缘标记、game/tests/test_contact122.gd及UID；不改核心枪线或身体求解。growth唯一负责game/tests/test_journey110.gd可覆盖钩子、新test_journey122.gd及UID、docs/development/EXPERIENCE122_GROWTH_REVIEW.md。三位实施期间不运行引擎、不提交；root统一验收。
+- root生产范围：game/scripts/core/joust_match.gd、game/scripts/core/mounted_body115.gd、game/scripts/battle.gd（接触恢复与集成），以及game/tests/test_experience122_*、profile_experience122_*；性能修改在实际剖析后另列具体文件。未分配文件不得并行改写。
+- combat补充独占game/scripts/visual/fallen_rider.gd，仅处理实际接触标记在离鞍时的连续传递与局部坐标；root暂不编辑此文件。
+- combat完成标记实施后独占新增game/tests/test_strategy122.gd及UID，制作可分批的50种子配对策略筛查（同装、延迟、双方位置和步相交换）；仍由root唯一执行。
+- learning补充独占game/tests/test_guide087.gd，仅把真实课程驱动验收扩展到support_verified与guided_combat_v122落盘、保留暂停/重开/鼠标路径，仍由root运行。
+- 性能剖析后growth独占game/scripts/visual/rider_body114.gd，仅优化靴筒提前分流和骨端重复读取；新增game/tests/test_experience122_solver.gd及UID，严格逐步比较冻结参考，不减采样/迭代。learning独占docs/development/EXPERIENCE122_PLAYER_OBSERVATION.md，制作未填写的真人观察材料；其余生产文件改为只读复核。
+- learning追加独占game/tests/test_experience122_contact_play.gd及UID，实际对局未断枪的接触后关键帧验证。combat继续独占标记文件，修复身体标记透盾的绘制层序，并扩展test_contact122；strategy122增加显式固定盾位及接触后保持姿态对照。root统一串行运行。
+- 断枪后输入比例诊断：root追加game/scripts/core/opponent_ai.gd；共同高度转角由joust_match提供，battle和AI同时使用装备原枪长作输入比例，实体残枪仍保持66。learning独占新game/tests/test_experience122_broken_aim.gd及UID做不跳角/实体长度/玩家与AI接入回归；combat仅同步strategy122调用同一生产转换。
+- 成长文案复核：main.gd课程入口实施完成后释放给root；root仅另修军械库把防护属性误写为减伤百分比的文案。combat新增test_experience122_guard.gd及UID，先复现从低盾初始化时的远盾绑带限位，不在复现前改变生产范围。
+- guard32已复现低盾初始化的远侧高盾误差1.190rad，中盾初始化仅0.008rad。combat独占game/scripts/core/rider_rig115.gd与game/scripts/visual/rider_body114.gd及guard122夹具，最小修复盾带解剖参考零位；不得扩大角限、锁世界角或改力/伤害。旧捕获缺字段默认零，root统一复验。growth此前body微优化已完成并释放。
+- learning独占game/tests/test_experience122_ui.gd与UID，检查真实军械库详情与旧教程完成档的两个复训入口；production只读复核。growth独占EXPERIENCE122_GROWTH_REVIEW.md更新成长审查，不运行引擎。
+- root收回practice_guide.gd课程编号文案，修旧档三项补练仍显示6/8及battle完成提示误称八项；不改步骤与完成条件。
+- 长跑验收：root认领Start-MemoryBound.ps1、game/tests/run_phys115.ps1及test_play087.gd，仅增加显式隔离QA长跑开关（最长35分钟、默认仍10分钟），用于第07节30分钟同进程记录；内存/CPU/余量/单实例及其他限制不改。普通执行不得使用扩展时限。
+- 长QA审查发现全参数串标记可能误匹配，实施临时转交growth独占上述三个文件：用真实Windows参数分区及唯一引擎script核对，长跑要求明确1800s报告与回执，普通契约保持；root不并行改写。
+- growth长QA实现完成释放；另独占新logs/experience122-damping-reference与-candidate、test_experience122_damping.gd/UID及test_experience122_solver.gd，为两次阻尼复用不变几何的逐tick等价候选，生产body不改。combat仅在logs/experience122-guard-candidates和guard122夹具诊断鞍座PD，不与生产文件并行改写。
+- 验收：保留c8基线，逐项复现→修复→后台画面/规则复验；完整成长必须在新源码上重新跑，旧80关成绩不代替；记录正常速度动作、声效触发与材质差异、轻重甲长帧及资源趋势；真人手感/听音/8至12人无提示观察保留为真实待验收项。
+
 ## MARKET-121：产品阶段与 Apple 游戏市场对标（2026-12-02，交出，占用已释放）
 
 - 负责人：Codex；基线：codex/v0.5，f2cba65b83b12712b51cab837ffbe22633115ec5；当前游戏包 v0.5.0-c8。

@@ -253,39 +253,80 @@ func receive_lance_contact(strength: float) -> void:
 func receive_contact(event: Dictionary) -> void:
 	var zone = str(event.zone)
 	var pose = arm_pose(fighter)
-	var surface: Transform2D = Model.shield_transform(fighter) if zone=="shield" else (head_transform(pose,fighter) if zone=="head" else pose.torso_transform)
+	var surface = contact_surface122(pose,fighter,zone)
 	contact_mark = {"zone":zone,"age":0.0,"local":Vector2(event.get("contact_local",Vector2.ZERO)) if zone=="shield" else surface.affine_inverse()*Vector2(event.position),
-		"color":ContactCues.contact_color(event),"rim":event.get("shield_region","")=="rim"}
+		"color":ContactCues.contact_color(event),"region":str(event.get("shield_region","face")),"glanced":bool(event.get("glanced",false))}
+
+static func contact_surface122(pose: Dictionary, value: Dictionary, zone: String) -> Transform2D:
+	# The same frames draw the actual shield, helmet and torso, including the
+	# articulated detached pose. Model.shield_transform(value) is mounted/world
+	# geometry and is stale once a FallenRider owns the body.
+	return shield_pose_transform(pose,value) if zone=="shield" else (head_transform(pose,value) if zone=="head" else Transform2D(pose.torso_transform))
+
+func contact_trace122(pose: Dictionary, origin: Vector2 = Vector2.ZERO) -> Dictionary:
+	if contact_mark.is_empty() or detached_far_only: return {}
+	var zone = str(contact_mark.zone)
+	# Fragments already carry the break cue. Do not keep a glowing outline on
+	# a full shield that no longer exists, either mounted or after detachment.
+	if zone=="shield" and float(fighter.get("shield",0.0))<=0.0: return {}
+	var age = float(contact_mark.age)
+	if age>=.62: return {}
+	var surface = contact_surface122(pose,fighter,zone)
+	surface.origin -= origin
+	var point: Vector2 = contact_mark.local
+	var alpha = 1.0-smoothstep(.24,.62,age)
+	var color = Color(contact_mark.color,alpha)
+	var strokes: Array[PackedVector2Array] = []
+	var style = "body"
+	if zone=="shield":
+		style = str(contact_mark.get("region","face"))
+		if style=="rim":
+			var outline = Shield.polygon(str(fighter.stats.get("shield_shape","kite")),float(fighter.stats.get("shield_scale",1.0)))
+			var nearest = 0
+			var distance = INF
+			for i in range(outline.size()):
+				var candidate = Geometry2D.get_closest_point_to_segment(point,outline[i],outline[(i+1)%outline.size()]).distance_squared_to(point)
+				if candidate<distance:
+					distance = candidate
+					nearest = i
+			var a = outline[nearest]
+			var b = outline[(nearest+1)%outline.size()]
+			var along = (b-a).normalized()
+			var spot = Geometry2D.get_closest_point_to_segment(point,a,b)
+			strokes.append(PackedVector2Array([spot-along*minf(13,spot.distance_to(a)),spot+along*minf(13,spot.distance_to(b))]))
+			var outward = spot.normalized()
+			for offset in [-4.0,4.0]:
+				strokes.append(PackedVector2Array([spot+along*offset+outward*3,spot+along*offset+outward*9]))
+		elif style=="center" and not bool(contact_mark.get("glanced",false)):
+			# A compact, broken pressure ring distinguishes a square shield-heart
+			# strike without falsely lighting its nearest edge as before.
+			for quadrant in range(4):
+				var arc = PackedVector2Array()
+				for sample in range(4):
+					arc.append(point+Vector2.from_angle(quadrant*PI*.5+.16+sample*.40)*10)
+				strokes.append(arc)
+		else:
+			style = "glance" if bool(contact_mark.get("glanced",false)) else "face"
+			for offset in [-4.0,4.0]:
+				strokes.append(PackedVector2Array([point+Vector2(-7,offset+4),point+Vector2(7,offset-4)]))
+	else:
+		if bool(contact_mark.get("glanced",false)):
+			style = "glance"
+			strokes.append(PackedVector2Array([point+Vector2(-8,5),point+Vector2(8,-5)]))
+		else:
+			for direction in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
+				strokes.append(PackedVector2Array([point+direction*4,point+direction*10]))
+	return {"zone":zone,"style":style,"point":point,"surface":surface,"color":color,"alpha":alpha,"strokes":strokes}
 
 func _draw_contact_trace(pose: Dictionary, origin: Vector2) -> void:
 	# A confirmed surface mark, never a prediction. Follow the struck part
-	# through its continuous recoil instead of leaving the cue on the track.
-	if contact_mark.is_empty() or not detached_pose.is_empty(): return
-	var zone = str(contact_mark.zone)
-	var surface: Transform2D = Model.shield_transform(fighter) if zone=="shield" else (head_transform(pose,fighter) if zone=="head" else pose.torso_transform)
-	surface.origin -= origin
-	draw_set_transform_matrix(surface)
-	var point: Vector2 = contact_mark.local
-	var alpha = 1.0-smoothstep(.24,.62,float(contact_mark.age))
-	var color = Color(contact_mark.color,alpha)
-	# Four short broken strokes leave the actual contact visible.
-	for direction in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
-		draw_line(point+direction*4,point+direction*10,Color(.08,.10,.09,alpha),5)
-		draw_line(point+direction*4,point+direction*10,color,2.5)
-	if zone=="shield":
-		var outline = Shield.polygon(str(fighter.stats.get("shield_shape","kite")),float(fighter.stats.get("shield_scale",1.0)))
-		var nearest = 0
-		var distance = INF
-		for i in range(outline.size()):
-			var candidate = Geometry2D.get_closest_point_to_segment(point,outline[i],outline[(i+1)%outline.size()]).distance_squared_to(point)
-			if candidate<distance:
-				distance = candidate
-				nearest = i
-		var a = outline[nearest]
-		var b = outline[(nearest+1)%outline.size()]
-		var along = (b-a).normalized()
-		var spot = Geometry2D.get_closest_point_to_segment(point,a,b)
-		draw_line(spot-along*minf(12,spot.distance_to(a)),spot+along*minf(12,spot.distance_to(b)),color,3)
+	# through recoil AND the same-body fall instead of losing the strongest hit.
+	var trace = contact_trace122(pose,origin)
+	if trace.is_empty(): return
+	draw_set_transform_matrix(trace.surface)
+	for stroke in trace.strokes:
+		draw_polyline(stroke,Color(.08,.10,.09,float(trace.alpha)),5)
+		draw_polyline(stroke,trace.color,2.5)
 
 func draw_part(part: String, destination: Rect2, color: Color = Color.WHITE) -> void:
 	draw_texture_rect_region(ATLAS,destination,PARTS[part],color)
@@ -409,6 +450,10 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var draw_armor115=Trace099.begin()
 	_draw_armor_detail()
 	Trace099.measure("draw_armor115",draw_armor115)
+	# A body contact belongs on the armour, behind hands, weapon and shield.
+	# Drawing it as a final overlay made a later raised shield appear struck.
+	var mark_zone = str(contact_mark.get("zone",""))
+	if mark_zone in ["body","flank"]: _draw_contact_trace(pose,origin)
 	_draw_anatomical_arm(near_side,near_arm,Color.WHITE,true,true)
 	# Shoulder caps overlap the rotating upper sleeves, closing the socket.
 	_draw_shoulder_seal(right_arm,Color.WHITE if facing==1 else Color(.76,.79,.82))
@@ -441,6 +486,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 		draw_texture_rect(head_texture,head_box,false)
 		if fighter.stats.has("helmet_color"):
 			draw_line(Vector2(-20,-109),Vector2(20,-109),Color(str(fighter.stats.helmet_color)),3)
+	if mark_zone=="head": _draw_contact_trace(pose,origin)
 	draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
 	var draw_leg115=Trace099.begin()
 	_draw_seated_leg(seated.near,Color.WHITE,true)
@@ -458,13 +504,6 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	draw_line(brace-brace_side*8,brace+brace_side*8,Color("533925"),5)
 	draw_line(brace-brace_side*7,brace+brace_side*7,Color("b08a4b"),2)
 	_draw_grip("left",left_arm,Color(.86,.88,.90) if facing==1 else Color.WHITE)
-	var shield_transform = shield_pose_transform(pose,fighter)
-	shield_transform.origin -= origin
-	draw_set_transform_matrix(shield_transform)
-	var draw_shield115=Trace099.begin()
-	_draw_shield(Vector2.ZERO,design)
-	Trace099.measure("draw_shield115",draw_shield115)
-	draw_set_transform_matrix(torso_transform)
 	for wound in fighter.get("wounds",[]):
 		var mark = Vector2(-18,-125) if wound.zone=="head" else Vector2(-25,-50)
 		draw_line(mark,mark+Vector2(10,12),Color("35352f"),2)
@@ -472,7 +511,15 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 			var stain = Vector2(0,-106 if head_tier==0 else -84) if wound.zone=="head" else Vector2(-8,-48)
 			for offset in [Vector2.ZERO,Vector2(7,7),Vector2(-4,13)]:
 				draw_circle(stain+offset,2.5,Color("69251e"))
-	_draw_contact_trace(pose,origin)
+	var shield_transform = shield_pose_transform(pose,fighter)
+	shield_transform.origin -= origin
+	draw_set_transform_matrix(shield_transform)
+	var draw_shield115=Trace099.begin()
+	_draw_shield(Vector2.ZERO,design)
+	Trace099.measure("draw_shield115",draw_shield115)
+	# Shield contact marks alone are drawn on top of the shield face. The
+	# far-only renderer exits before _draw_rider, so no second mark is drawn.
+	if mark_zone=="shield": _draw_contact_trace(pose,origin)
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_flexible_horse_part(part: String, rectangle: Rect2, bend: float, tint: Color, head: bool) -> void:

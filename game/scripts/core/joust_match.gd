@@ -417,6 +417,14 @@ static func flank_position(fighter: Dictionary) -> Vector2:
 static func lance_length(fighter: Dictionary) -> float:
 	return 66.0 if fighter.broken else float(fighter.stats.get("reach", 247.0))
 
+static func aim_for_height122(fighter: Dictionary, height: float) -> float:
+	# Cursor height describes a chosen line, not a request to extend a broken
+	# stub to the enemy. Keep input sensitivity across a fracture; changing
+	# reach from the full shaft to 66 made a stationary cursor abruptly demand
+	# a large arm movement. Collision and drawing still use lance_length.
+	var reference_length=maxf(1.0,float(fighter.stats.get("reach",247.0)))
+	return asin(clampf((height-hand_position(fighter).y)/reference_length,-.629,.548))
+
 static func lance_angle(fighter: Dictionary) -> float:
 	return float(fighter._body_pose115.get("lance_aim",fighter.aim)) if fighter.has("_body_pose115") else float(fighter.aim)
 
@@ -429,7 +437,7 @@ static func lance_projected_vector120(fighter:Dictionary, angle:float)->Vector2:
 	# Inverse the fixed oblique projection for the commanded height, then
 	# let the physical wrist rotate continuously in that plane. Taking a
 	# positive square root of reach would flip a recoiling shaft at vertical.
-	var commanded=float(fighter.get("aim",angle))
+	var commanded=float(fighter.get("_body_pose115",{}).get("lance_projection_aim122",fighter.get("aim",angle)))
 	var physical=asin(clampf(sin(commanded)/sqrt(1.0+depth*depth),-1.0,1.0))-atan(depth)+(angle-commanded)
 	return Vector2(cos(physical),sin(physical)+depth*cos(physical))*length
 
@@ -947,6 +955,11 @@ func _apply_contact(contact: Dictionary) -> void:
 		# riders must not both receive the old fixed upward presentation kick.
 		var reaction_hit={"zone":"lance","position":hand_position(attacker),"impulse":impulse*.32,"direction":int(defender.direction),"impulse_axis115":-force_axis115,"source":"weapon_reaction"}
 		bodies115[int(contact.attacker)].queue_hit(reaction_hit)
+		# Preserve the first-hit shaft pose for the break event above, then
+		# carry an intact spent point clear through the same physical angle.
+		var clearance=contact.duplicate(false)
+		clearance.clearance_height122=Vector2(contact.position).y-shield_position(defender).y
+		bodies115[int(contact.attacker)].begin_lance_clearance122(clearance,float(attacker.aim))
 	else:
 		var angular_kick = -11.2 if zone=="head" else (9.0 if zone=="flank" else (-8.4 if zone=="shield" else -10.0))
 		defender.reaction_angular_velocity = clampf(float(defender.get("reaction_angular_velocity",0.0))+angular_kick*loading,-12.0 if zone=="body" else -10.0,9.0 if zone=="flank" else 5.5)

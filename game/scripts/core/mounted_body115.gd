@@ -14,6 +14,10 @@ var previous_snapshot: Dictionary={}
 var current_snapshot: Dictionary={}
 var shaft_aim=0.0
 var wrist_compensation120=0.0
+var lance_clearance122=false
+var clearance_target122=0.0
+var clearance_velocity122=0.0
+var clearance_projection_aim122=0.0
 var previous_targets: Dictionary={}
 var simulated_targets: Dictionary={}
 var seat_points=PackedVector2Array([Vector2(-11,10),Vector2(11,10)])
@@ -47,6 +51,10 @@ func initialize(value: Dictionary, targets: Dictionary) -> void:
 	snapshot=Rig.body_pose(body,captured,targets)
 	shaft_aim=float(value.get("aim",0.0))
 	wrist_compensation120=0.0
+	lance_clearance122=false
+	clearance_target122=shaft_aim
+	clearance_velocity122=0.0
+	clearance_projection_aim122=shaft_aim
 	snapshot.lance_aim=shaft_aim
 	previous_snapshot=snapshot
 	current_snapshot=snapshot
@@ -197,6 +205,7 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 		Trace115.measure("mounted_pose115",pose_started115)
 		_advance_lance115(value,current,h)
 		current_snapshot.lance_aim=shaft_aim
+		if lance_clearance122:current_snapshot.lance_projection_aim122=clearance_projection_aim122
 	previous_targets=targets
 	var interpolate_started115=Trace115.begin()
 	snapshot=Rig.interpolate115(previous_snapshot,current_snapshot,accumulator/STEP,value).duplicate(true)
@@ -209,7 +218,27 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 	for side in ["near","far"]:
 		for key in ["bar","stirrup"]:snapshot.legs[side][key]=targets.legs[side][key]
 
+func begin_lance_clearance122(contact: Dictionary, command_aim: float) -> void:
+	# The spent, intact lance is carried clear after the first real contact.
+	# This changes the shared shaft angle, not a separate painted tip. The
+	# hand, recoil impulse, damage and fracture geometry remain continuous.
+	if bool(contact.get("broke",false)) or detached or not body.conscious:return
+	lance_clearance122=true
+	# The oblique lane projection depends on the command as well as the
+	# wrist. Keep its reference at contact so later cursor movement cannot
+	# drag an already spent shaft independently of the finite recovery motor.
+	clearance_projection_aim122=command_aim
+	for frame in [snapshot,previous_snapshot,current_snapshot]:
+		frame.lance_projection_aim122=clearance_projection_aim122
+	# A lower shield-edge deflection continues below its contact; otherwise
+	# the rider lifts the spent point above the opponent during the pass.
+	var lower_edge=contact.get("zone","")=="shield" and bool(contact.get("glanced",false)) and float(contact.get("clearance_height122",0.0))>6.0
+	clearance_target122=maxf(.48,shaft_aim+.30) if lower_edge else minf(-.52,shaft_aim-.30)
+	clearance_target122=clampf(clearance_target122,-.90,.80)
+	clearance_velocity122=0.0
+
 func _advance_lance115(value: Dictionary, desired: Dictionary, dt: float) -> void:
+	if dt<=0.0:return
 	var actual:Dictionary=current_snapshot.pose.right
 	var target:Dictionary=desired.pose.right
 	var turn=wrapf(_af(Vector2(actual.hand)-Vector2(actual.elbow))-_af(Vector2(target.hand)-Vector2(target.elbow)),-PI,PI)
@@ -220,6 +249,14 @@ func _advance_lance115(value: Dictionary, desired: Dictionary, dt: float) -> voi
 	# A fresh hit temporarily defeats that voluntary correction, preserving
 	# the actual arm's recoil and the continuous same-body fall handoff.
 	var awake=body.conscious and not detached and not bool(value.get("unconscious",false)) and not bool(value.get("dead",false))
+	if lance_clearance122 and awake and impact_age>.16 and not bool(value.get("broken",false)):
+		# Finite acceleration and angular speed: no end-of-hit teleport, even
+		# when the player keeps aiming through the opponent after the strike.
+		var difference=wrapf(clearance_target122-shaft_aim,-PI,PI)
+		var desired_rate=clampf(difference*8.0,-1.65,1.65)
+		clearance_velocity122=move_toward(clearance_velocity122,desired_rate,dt*8.0)
+		shaft_aim+=clampf(clearance_velocity122*dt,-absf(difference),absf(difference))
+		return
 	if awake and impact_age>.16:
 		var strength=clampf(float(value.get("arm",100.0))/100.0,.25,1.0)
 		var target_compensation=clampf(-turn*.8,-.30,.30)

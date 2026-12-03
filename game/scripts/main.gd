@@ -268,7 +268,7 @@ func show_home() -> void:
 	UI.button(screen,"军械库",Rect2(78,458,266,72),show_armory)
 	UI.button(screen,"练习场",Rect2(364,458,266,72),show_practice_setup)
 	UI.label(screen,"换上你的纹章与装备",Vector2(94,543),16,UI.MUTED)
-	UI.label(screen,"分步上手与自由对冲",Vector2(380,543),16,UI.MUTED)
+	UI.label(screen,"补练实击与格挡" if _needs_combat_refresher122() else "分步上手与自由对冲",Vector2(380,543),16,UI.MUTED)
 	UI.button(screen,"存档 / 继续进度",Rect2(78,600,552,52),show_saves)
 	UI.button(screen,"历史手记",Rect2(78,672,172,46),show_history)
 	UI.button(screen,"设置",Rect2(268,672,172,46),show_settings)
@@ -530,6 +530,16 @@ func show_match_setup() -> void:
 	_queue_opponent_assets()
 	queue_redraw()
 
+func _needs_combat_refresher122() -> bool:
+	return bool(GameState.profile.settings.get("guided_practice_v087",false)) and not bool(GameState.profile.settings.get("guided_combat_v122",false))
+
+func _new_practice_guide122(force_full: bool = false) -> PracticeGuide:
+	var lesson = PracticeGuide.new()
+	if not force_full and _needs_combat_refresher122():
+		lesson.step=5
+		lesson.first_step=5
+	return lesson
+
 func show_practice_setup() -> void:
 	page = "practice_setup"
 	current_level = {}
@@ -539,12 +549,16 @@ func show_practice_setup() -> void:
 	UI.button(screen,"返回营地",Rect2(1208,105,175,48),show_home)
 	var guided = UI.panel(screen,Rect2(60,220,648,326))
 	UI.label(guided,"分步上马练习",Vector2(28,24),31,UI.GOLD)
-	UI.label(guided,"先练动作，再辨认擦过、盾挡和实击。\n教练先收枪，最后瞄胸出枪，让你练习格挡。",Vector2(28,88),21,UI.INK,592)
+	var refresher = _needs_combat_refresher122()
+	var description = "旧练习记录已保留。补练实击，并在格挡后保持骑乘。\n也可从头重练八项，不影响收藏与关卡。" if refresher else "先练动作，再辨认擦过、盾挡和实击。\n教练先收枪，最后瞄胸出枪，让你练习格挡。"
+	UI.label(guided,description,Vector2(28,88),21,UI.INK,592)
 	var continuing = active_guide!=null and active_guide.step>0 and not active_guide.complete()
-	var guide_caption = ("继续专项练习" if active_guide.first_step>0 else "继续练习 · 已完成 %d / 8" % active_guide.step) if continuing else ("重温分步练习" if GameState.profile.settings.get("guided_practice_v087",false) else "第一次上马 · 开始引导")
+	var guide_caption = ("继续专项练习" if active_guide.first_step>0 else "继续练习 · 已完成 %d / 8" % active_guide.step) if continuing else ("补练实击与格挡" if refresher else ("重温分步练习" if GameState.profile.settings.get("guided_practice_v087",false) else "第一次上马 · 开始引导"))
 	UI.button(guided,guide_caption,Rect2(28,234,592,62),func():
-		var lesson = active_guide if continuing else PracticeGuide.new()
+		var lesson = active_guide if continuing else _new_practice_guide122()
 		_start_match("arena",true,lesson),true)
+	if refresher:
+		UI.button(guided,"从头重练八项",Rect2(28,176,250,40),func():_start_match("arena",true,_new_practice_guide122(true)))
 	var free = UI.panel(screen,Rect2(730,220,648,326))
 	UI.label(free,"自由对冲练习",Vector2(28,24),31,UI.GOLD)
 	UI.label(free,"完整的三轮对冲，对手会出枪并按轮次换盾。\n适合比较不同装备，练习提前瞄准和最后防守。",Vector2(28,88),21,UI.INK,592)
@@ -815,10 +829,18 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	Trace099.end("start_match",trace_started)
 
 func _on_lesson_completed() -> void:
-	if active_guide!=null and active_guide.first_step>0:return
-	if GameState.profile.settings.get("guided_practice_v087",false): return
-	GameState.profile.settings.combat_brief_v044 = true
-	GameState.set_setting("guided_practice_v087",true)
+	if active_guide==null or not active_guide.combat_verified(): return
+	# A refresher proves the attack/block lesson, not the earlier input steps.
+	# Preserve legacy completion and write all changed flags in one save.
+	var changed = not bool(GameState.profile.settings.get("guided_combat_v122",false))
+	GameState.profile.settings.guided_combat_v122 = true
+	if active_guide.first_step==0:
+		changed = changed or not bool(GameState.profile.settings.get("guided_practice_v087",false)) or not bool(GameState.profile.settings.get("combat_brief_v044",false))
+		GameState.profile.settings.guided_practice_v087 = true
+		GameState.profile.settings.combat_brief_v044 = true
+	if changed:
+		GameState.save_profile()
+		GameState.profile_changed.emit()
 
 func _finish_lesson() -> void:
 	if active_guide==null or not active_guide.complete(): return
@@ -847,6 +869,9 @@ func _on_match_finished(result: Dictionary) -> void:
 	pending_result = result
 	var outcome = 0 if int(result.winner) == -1 else (1 if int(result.winner)==0 else -1)
 	if practice_match:
+		if active_guide!=null and is_instance_valid(battle) and battle.match_model:
+			active_guide.finish_attempt(battle.match_model.fighters[0])
+			if active_guide.complete(): _on_lesson_completed()
 		reward = {"coins":0,"renown":0}
 	elif not current_level.is_empty():
 		reward = GameState.award_level(session_id,int(current_level.number),outcome)
@@ -1016,7 +1041,7 @@ func _show_lesson_result() -> void:
 	var names = preload("res://scripts/visual/combat_cues.gd")
 	if not lesson.last_contact.is_empty():
 		contact_text = "你的一枪："+names.contact_name(lesson.last_contact)+"\n"+preload("res://scripts/core/contact_feedback.gd").explanation(lesson.last_contact)
-	if not lesson.last_block.is_empty(): contact_text += "\n你的格挡："+names.contact_name(lesson.last_block)+" · 盾牌实际承受了来枪"
+	if not lesson.last_block.is_empty(): contact_text += "\n你的格挡："+names.contact_name(lesson.last_block)+" · "+lesson.block_feedback()
 	UI.label(panel,contact_text,Vector2(30,342),17,UI.INK,840)
 	var reminder = "下一步可进入竞技场：真实对手会选择空当并反击。" if lesson.complete() else "继续练习会保留已完成步骤；枪盾动作与命中仍按正常规则。"
 	UI.label(panel,reminder,Vector2(30,433),15,UI.MUTED,840)
@@ -1292,11 +1317,11 @@ func _update_item_panel() -> void:
 	for key in item.stats:
 		var value = item.stats[key]
 		match str(key):
-			"armor": detail += "躯干防护  %d%%   " % roundi(float(value)*100)
-			"helmet": detail += "头部防护  %d%%   " % roundi(float(value)*100)
+			"armor": detail += "胸甲防护值  %d   " % roundi(float(value)*100)
+			"helmet": detail += "头盔防护值  %d   " % roundi(float(value)*100)
 			"helmet_vision":
 				# ART-090: closed helms protect more but see less.
-				detail += "视野  %d%%%s   " % [roundi(float(value)*100),"（开面）" if float(value)>=.85 else ("（窄眼缝）" if float(value)<.56 else "（面甲眼缝）")]
+				detail += "视野值  %d%s   " % [roundi(float(value)*100),"（开面）" if float(value)>=.85 else ("（窄眼缝）" if float(value)<.56 else "（面甲眼缝）")]
 			"power": detail += "冲击修正  ×%.2f   " % value
 			"reach": detail += "枪长  %d   " % value
 			"durability": detail += "耐久  %d   " % value
@@ -1306,7 +1331,7 @@ func _update_item_panel() -> void:
 			"lance_handling": detail += "调枪速度  ×%.2f   " % value
 			"shield_capacity": detail += "盾耐久  %d   " % value
 			"shield_handling": detail += "换盾速度  ×%.2f   " % float(item.stats.get("shield_speed",value))
-			"shield_protection": detail += "漏伤 %d%%   吸震 %d%%   " % [roundi(float(value.leak)*100),roundi(float(value.absorb)*100)]
+			"shield_protection": detail += "盾心漏伤系数 %d%%   额外吸震 %d%%   " % [roundi(float(value.leak)*100),roundi(float(value.absorb)*100)]
 			"armor_kg","helmet_kg","shield_kg","lance_kg","caparison_kg":
 				detail += "重量  %.1f kg   " % value
 			"caparison_renown":
@@ -1314,7 +1339,9 @@ func _update_item_panel() -> void:
 	if item.slot=="caparison":
 		detail += "不提供防护"
 	elif item.slot=="armor" or item.slot=="helmet":
-		detail += "重量影响马匹负担和操控；防护以本件属性为准"
+		detail += "防护值用于同类比较，不代表固定减伤百分比；重量影响续航与操控"
+	elif item.slot=="shield":
+		detail += "实际承压还受命中位置、枪线与速度影响"
 	var comparison = EquipmentComparison.summarize(GameState.items,GameState.profile.equipped,item)
 	var overview = ScrollContainer.new()
 	overview.name = "ComparisonScroll"

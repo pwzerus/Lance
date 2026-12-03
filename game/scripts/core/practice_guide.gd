@@ -2,7 +2,8 @@ extends RefCounted
 ## Observe production motion and resolved contacts, never manufacture a hit.
 const Model = preload("res://scripts/core/joust_match.gd")
 const Condition = preload("res://scripts/core/horse_condition.gd")
-const TITLES = ["催马提速","松手收速","调枪后稳住","举盾护头","前倾再回正","认准接触部位","完成一次实击","举盾并支撑身体"]
+const TITLES = ["催马提速","松手收速","调枪后稳住","举盾护头","前倾再回正","完成一次接触","完成一次实击","格挡后保持骑乘"]
+const SUPPORT_REQUIRED122 = .55
 var step = 0
 var first_step = 0
 var hold = 0.0
@@ -16,9 +17,14 @@ var leaned = false
 var last_contact: Dictionary = {}
 var last_block: Dictionary = {}
 var last_solid: Dictionary = {}
+var block_pending = false
+var support_verified = false
+var block_failure = ""
 
 func complete() -> bool: return step >= TITLES.size()
 func coach_attacks() -> bool: return step>=7
+func combat_verified() -> bool:
+	return complete() and support_verified and not last_solid.is_empty() and not last_block.is_empty()
 
 func begin_attempt(fighter: Dictionary = {}) -> void:
 	initialized = false
@@ -26,6 +32,8 @@ func begin_attempt(fighter: Dictionary = {}) -> void:
 	moved_aim = false
 	leaned = false
 	peak_speed = 0.0
+	# A new match cannot inherit an unresolved block from the previous body.
+	block_pending = false
 	if not fighter.is_empty(): _prime(fighter,{})
 
 func _prime(fighter: Dictionary, controls: Dictionary) -> void:
@@ -41,7 +49,7 @@ func _advance(fighter: Dictionary, controls: Dictionary) -> void:
 	_prime(fighter,controls)
 
 func observe(fighter: Dictionary, phase: String, delta: float, controls: Dictionary, events: Array) -> void:
-	if complete(): return
+	if complete() or delta<=0.0: return
 	# A contact can end a match on this tick; examine it before phase gating.
 	if step in [5,6,7]:
 		for event in events:
@@ -55,9 +63,22 @@ func observe(fighter: Dictionary, phase: String, delta: float, controls: Diction
 					return
 			if step==7 and int(event.attacker)==1 and event.get("zone","")=="shield":
 				last_block = event.duplicate(true)
-				if float(fighter.get("lean",0))>=.25:
-					_advance(fighter,controls)
-				return
+				block_failure = "unbraced" if float(fighter.get("lean",0))<.25 else ""
+				block_pending = block_failure.is_empty()
+				# Interception is not proof of a supported rider. The body's
+				# response develops on later physics ticks, after the hit event.
+	if step==7:
+		if _cannot_continue(fighter):
+			if block_pending or not last_block.is_empty(): block_failure = "unseated"
+			block_pending = false
+		elif block_pending and phase=="turn" and _supported(fighter):
+			_confirm_block(fighter,controls)
+			return
+		elif block_pending and phase=="ready":
+			# Reracking creates fresh support. It must not retroactively pass
+			# a previous exchange that never recovered its seated support.
+			block_pending = false
+			block_failure = "unsupported"
 	if phase!="charge" or bool(fighter.ko):
 		hold = 0.0
 		if step==1: peak_speed=0.0
@@ -86,6 +107,35 @@ func observe(fighter: Dictionary, phase: String, delta: float, controls: Diction
 			hold = hold+delta if leaned and absf(float(fighter.lean))<.12 and absf(float(controls.get("lean",0.0)))<.1 else 0.0
 			if hold>=.25: _advance(fighter,controls)
 
+func _cannot_continue(fighter: Dictionary) -> bool:
+	return bool(fighter.get("ko",false)) or bool(fighter.get("unseated",false)) or bool(fighter.get("dead",false)) or bool(fighter.get("unconscious",false))
+
+func _supported(fighter: Dictionary) -> bool:
+	return not _cannot_continue(fighter) and float(fighter.get("seat_support",1.0))>=SUPPORT_REQUIRED122
+
+func _confirm_block(fighter: Dictionary, controls: Dictionary) -> void:
+	support_verified = true
+	block_failure = ""
+	_advance(fighter,controls)
+
+func finish_attempt(fighter: Dictionary) -> void:
+	# Called by Main only after Battle's terminal physics presentation ends.
+	# The last pass has no "turn" phase, so use its actual surviving body.
+	if step!=7 or not block_pending: return
+	if _supported(fighter):
+		_confirm_block(fighter,{})
+	else:
+		block_pending = false
+		block_failure = "unseated" if _cannot_continue(fighter) else "unsupported"
+
+func block_feedback() -> String:
+	if support_verified: return "盾接住来枪，交错后仍保持骑乘。"
+	if block_pending: return "盾已接住；保持前倾，等本轮交错结束。"
+	if block_failure=="unseated": return "盾接住了，但身体未稳住；下次提前前倾，减少急摆。"
+	if block_failure=="unsupported": return "盾接住了，支撑仍未恢复；下次提前前倾稳坐。"
+	if block_failure=="unbraced": return "盾接住了，但未提前前倾；下一轮练习支撑。"
+	return ""
+
 func instruction(mouse_only: bool = false) -> String:
 	if complete(): return "练习完成 · 已完成攻防练习，可返回营地挑战竞技场。"
 	var text = [
@@ -99,6 +149,10 @@ func instruction(mouse_only: bool = false) -> String:
 		"教练瞄胸：点击「护胸」，滚轮向上前倾支撑，挡住来枪。" if mouse_only else "教练瞄胸：按 2 护胸，同时按住 W 前倾支撑，挡住来枪。"
 	][step]
 	if step==1 and peak_speed<cruise+55.0: text = "先再次催马提速，再松手感受收速。"
-	if step==7 and not last_block.is_empty():text="盾已挡住，但身体也要稳住：下一轮护胸并前倾，练习承受冲击。"
-	if step==6 and last_contact.get("glanced",false):text="上一枪擦过。教练护头：改瞄胸腹，稳住枪尖后再接触。"
-	return "练习 %d/%d · %s" % [step+1,TITLES.size(),text]
+	if step==7 and not block_feedback().is_empty(): text=block_feedback()
+	if step==6 and not last_contact.is_empty():
+		if last_contact.get("glanced",false):text="上一枪擦过：改瞄露出的胸腹，提前稳住枪尖。"
+		elif last_contact.get("zone","")=="shield":text="上一枪先碰到盾：改瞄露出的胸腹，提前稳枪。"
+		elif float(last_contact.get("support",1))<.70:text="上一枪未稳住：提前调枪，接近时只作小幅修正。"
+		elif float(last_contact.get("damage",0))<Model.ATTAINT_DAMAGE:text="上一枪是轻触：提前催马并稳枪，争取有效实击。"
+	return "%s %d/%d · %s" % ["专项" if first_step>0 else "练习",step-first_step+1,TITLES.size()-first_step,text]

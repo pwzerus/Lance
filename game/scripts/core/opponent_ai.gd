@@ -210,8 +210,7 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 		aim_point += aim_point_velocity*dt
 		remaining -= dt
 	var aimed_y = lerpf(target_y,aim_point,steady_aim)
-	var hand = Model.hand_position(ai)
-	var aim = asin(clampf((aimed_y-hand.y)/Model.lance_length(ai),-.629,.548))
+	var aim = Model.aim_for_height122(ai,aimed_y)
 	# Reserve a finishing effort with the same stamina rules as the player.
 	# Hysteresis prevents per-frame spur toggling at the exhaustion boundary.
 	var effort_floor = curve(EFFORT_FLOOR,skill) if bool(ai.boost) else 55.0

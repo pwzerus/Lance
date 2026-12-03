@@ -477,13 +477,12 @@ func _physics_measured106(delta: float) -> void:
 		_update_views()
 		return
 	var fighter = match_model.fighters[0]
-	var hand = Model.hand_position(fighter)
 	# Store the chosen WORLD height on pointer motion only. Compensating the
 	# rider's own moving hand is the same finite-control task used by the AI;
 	# neither a cinematic zoom nor a moving opponent changes this target.
 	var aim = pointer_aim
 	if pointer_height_valid120:
-		aim=asin(clampf((pointer_height120-hand.y)/Model.lance_length(fighter),-.629,.548))
+		aim=Model.aim_for_height122(fighter,pointer_height120)
 		pointer_aim=aim
 	var lean = 0.0
 	if GameState.profile.settings.mouse_only:
@@ -498,7 +497,7 @@ func _physics_measured106(delta: float) -> void:
 	if boost: learned.boost = true
 	if autoplay:
 		var target = Model.head_position(match_model.fighters[1])
-		aim = asin(clampf((target.y-hand.y)/Model.lance_length(fighter),-.629,.548))
+		aim = Model.aim_for_height122(fighter,target.y)
 		boost = true
 		lean = 0.15
 	match_model.set_controls(0,aim,lean,boost,delta,GUARD_VALUES[guard_slot])
@@ -1117,7 +1116,7 @@ func _update_hud() -> void:
 	if practice_guide:
 		tactics_label.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only))
 		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
-		if practice_guide.complete(): hint.text = "八项完成 · 可查看小结或继续对冲"
+		if practice_guide.complete(): hint.text = ("专项完成" if practice_guide.first_step>0 else "八项完成")+" · 可查看小结或继续对冲"
 		lesson_result_button.visible = practice_guide.complete() and not is_finished
 		pass_label.visible = not lesson_result_button.visible
 	var hud_now = pause_started if paused else Time.get_ticks_msec()
@@ -1452,11 +1451,10 @@ func _set_pointer_aim(point: Vector2) -> void:
 	if not match_model or not world:
 		return
 	var mouse = get_canvas_transform().affine_inverse()*point-world.position
-	var difference = mouse-Model.hand_position(match_model.fighters[0])
 	var previous = pointer_aim
 	# In a fixed lane duel the readable choice is tip HEIGHT, not how far
 	# horizontally the cursor happens to be from the approaching rider.
-	pointer_aim = asin(clampf(difference.y/Model.lance_length(match_model.fighters[0]),-.629,.548))
+	pointer_aim = Model.aim_for_height122(match_model.fighters[0],mouse.y)
 	pointer_height120=mouse.y
 	pointer_height_valid120=true
 	if absf(pointer_aim-previous)>.025:

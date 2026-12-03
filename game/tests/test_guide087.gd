@@ -181,6 +181,8 @@ func run() -> void:
 			await capture("step_%02d" % guide.step)
 		if not guide.coach_attacks():
 			check(not battle.exchange_log.any(func(event):return int(event.attacker)==1),"Coach attacked before the defensive lesson")
+		if not guide.complete():
+			check(not bool(state.profile.settings.get("guided_combat_v122",false)),"Revised combat completion was saved before the supported exchange finished")
 		if guide.complete():
 			if done_at<0:done_at=now
 			urge(false);forward(false)
@@ -221,13 +223,16 @@ func run() -> void:
 				if not first_aim_sent:aim_angle(-.60);first_aim_sent=true
 	urge(false);forward(false)
 	check(guide.complete(),"Guided practice did not complete within 180 real seconds")
+	check(guide.support_verified and guide.combat_verified(),"Course completed without surviving a supported shield exchange")
 	check(bool(state.profile.settings.get("guided_practice_v087",false))==(not partial120),"Partial practice incorrectly changed full tutorial completion")
+	check(bool(state.profile.settings.get("guided_combat_v122",false)),"Completed full or partial combat course did not record revised completion")
 	var saved=state._read_save(state.save_path)
 	check(not saved.is_empty() and bool(saved.settings.get("guided_practice_v087",false))==(not partial120),"Saved tutorial completion does not match the completed scope")
+	check(not saved.is_empty() and bool(saved.settings.get("guided_combat_v122",false)),"Revised combat completion did not survive reading the QA save")
 	check(state.profile.coins==520 and state.profile.matches==0,"Practice incorrectly awarded money or counted a match")
 	check(not guide.last_contact.is_empty() and not guide.last_block.is_empty(),"Completion lacked actual outgoing contact or shield interception")
 	check(not guide.last_solid.is_empty() and not guide.last_solid.get("glanced",true),"Eight-step lesson lacked an actual clean hit")
-	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"last_contact":guide.last_contact,"last_block":guide.last_block,"scope":"Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes."}
+	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"last_contact":guide.last_contact,"last_solid":guide.last_solid,"last_block":guide.last_block,"support_verified":guide.support_verified,"combat_completion_saved":bool(saved.get("settings",{}).get("guided_combat_v122",false)),"scope":"Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes."}
 	var report=FileAccess.open(folder+"/report.json",FileAccess.WRITE);report.store_string(JSON.stringify(result,"\t"));report.close()
 	main.sounds.set_enabled(false);main._close_battle();main.queue_free()
 	await create_timer(.15,true,false,true).timeout

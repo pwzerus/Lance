@@ -10,3 +10,14 @@
 *.png binary
 *.ttf binary
 *.docx binary
+
+# Preserve byte-frozen EXPERIENCE122 QA inputs across checkouts. Text diffs stay enabled.
+Start-MemoryBound.ps1 -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/run_phys115.ps1 -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/run_experience122_formal.ps1 -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/run_experience122_video.ps1 -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_feel120_play.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_games114.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_games115.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_live084.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+game/tests/test_play087.gd -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

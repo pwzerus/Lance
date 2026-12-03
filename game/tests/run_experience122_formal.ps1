@@ -1,14 +1,43 @@
 param(
     [ValidateRange(1,64)][int]$FirstTask=1,
-    [ValidateRange(1,64)][int]$LastTask=64
+    [ValidateRange(1,64)][int]$LastTask=64,
+    [string]$Plan='docs/development/logs/experience122-formal-plan.json'
 )
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$planPath=Join-Path $repo 'docs/development/logs/experience122-formal-plan.json'
-$plan=Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json
+function Resolve-FormalPlan122([string]$Relative) {
+    $relativePath=$Relative.Replace('\','/')
+    if($relativePath -cnotmatch '^docs/development/logs/experience122-formal-[a-z0-9][a-z0-9-]*\.json$'){throw 'Plan must be a relative experience122-formal-*.json file in this repository logs directory.'}
+    return [IO.Path]::GetFullPath((Join-Path $repo $relativePath))
+}
+function Assert-FormalPlan122($Manifest) {
+    if($Manifest.protocol -cne 'experience122_formal_plan_v1' -or $Manifest.tasks.Count -ne 64){throw 'Unexpected formal protocol or task count.'}
+    $label=$null
+    $totalRows=0
+    $throttleRows=0
+    for($i=0;$i -lt $Manifest.tasks.Count;$i++) {
+        $task=$Manifest.tasks[$i]
+        if($task.name -cnotmatch '^phys115-experience122-formal-(throttle|counter)-([a-z][a-z0-9]*)-([0-9]{2})$'){throw 'Unsafe formal task name.'}
+        $family=$Matches[1]; $batchLabel=$Matches[2]; $number=[int]$Matches[3]
+        if($null -eq $label){$label=$batchLabel}
+        $isThrottle=$i -lt 25
+        $expectedFamily=if($isThrottle){'throttle'}else{'counter'}
+        $expectedScript=if($isThrottle){'test_strategy122.gd'}else{'test_counterplay122.gd'}
+        $expectedNumber=if($isThrottle){$i+1}else{$i-24}
+        if($batchLabel -cne $label -or $family -cne $expectedFamily -or $number -ne $expectedNumber -or $task.script -cne $expectedScript -or $task.target -cne 'source' -or $task.budget -cne 'small' -or $task.timeout_seconds -ne 600 -or $task.report_only -ne $true -or $task.expected_row_count -lt 1 -or $task.expected_row_count -gt 16 -or $task.expected_rows.Count -ne $task.expected_row_count){throw 'Unexpected formal task contract.'}
+        $totalRows+=$task.expected_row_count
+        if($isThrottle){$throttleRows+=$task.expected_row_count}
+    }
+    if($totalRows -ne 1000 -or $throttleRows -ne 400){throw 'Formal plan must retain 400 throttle and 600 counterplay rows.'}
+}
+$planPath=Resolve-FormalPlan122 $Plan
+$manifest=Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json
+Assert-FormalPlan122 $manifest
 $planHash=(Get-FileHash -LiteralPath $planPath -Algorithm SHA256).Hash
-$ledger=Join-Path $repo ('docs/development/logs/experience122-formal-execution-{0:D2}-{1:D2}.jsonl' -f $FirstTask,$LastTask)
-if($LastTask -lt $FirstTask -or $plan.tasks.Count -ne 64 -or (Test-Path -LiteralPath $ledger)){throw 'Invalid range or existing evidence ledger.'}
+$planStem=[IO.Path]::GetFileNameWithoutExtension($planPath)
+$ledgerStem=if($planStem -ceq 'experience122-formal-plan'){'experience122-formal'}else{$planStem}
+$ledger=Join-Path $repo ('docs/development/logs/{0}-execution-{1:D2}-{2:D2}.jsonl' -f $ledgerStem,$FirstTask,$LastTask)
+if($LastTask -lt $FirstTask -or (Test-Path -LiteralPath $ledger)){throw 'Invalid range or existing evidence ledger.'}
 function Assert-Hash122([string]$Relative,[string]$Hash) {
     $path=[IO.Path]::GetFullPath((Join-Path $repo $Relative))
     if(!$path.StartsWith($repo+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Manifest path escapes workspace.'}
@@ -17,14 +46,13 @@ function Assert-Hash122([string]$Relative,[string]$Hash) {
 function Write-Ledger122($Entry) {
     Add-Content -LiteralPath $ledger -Encoding utf8 -Value ($Entry | ConvertTo-Json -Depth 6 -Compress)
 }
-Write-Ledger122 ([ordered]@{event='begin';utc=[DateTime]::UtcNow.ToString('o');plan_sha256=$planHash;first=$FirstTask;last=$LastTask})
+Write-Ledger122 ([ordered]@{event='begin';utc=[DateTime]::UtcNow.ToString('o');plan_file=$Plan;plan_sha256=$planHash;first=$FirstTask;last=$LastTask})
 for($index=$FirstTask-1;$index -lt $LastTask;$index++) {
-    $task=$plan.tasks[$index]
-    if($task.name -notmatch '^phys115-experience122-formal-(throttle|counter)-a0-[0-9]{2}$' -or $task.script -notin @('test_strategy122.gd','test_counterplay122.gd') -or $task.target -cne 'source' -or $task.budget -cne 'small' -or $task.timeout_seconds -ne 600 -or $task.report_only -ne $true -or $task.expected_row_count -lt 1 -or $task.expected_row_count -gt 16){throw 'Unexpected formal task contract.'}
+    $task=$manifest.tasks[$index]
     if((Get-FileHash -LiteralPath $planPath -Algorithm SHA256).Hash -cne $planHash){throw 'Manifest changed during execution.'}
-    foreach($entry in $plan.source_fingerprints){Assert-Hash122 $entry.path $entry.sha256}
-    foreach($entry in $plan.driver_sha256.PSObject.Properties){Assert-Hash122 $entry.Name $entry.Value}
-    Assert-Hash122 'game/project.godot' $plan.project_settings_sha256
+    foreach($entry in $manifest.source_fingerprints){Assert-Hash122 $entry.path $entry.sha256}
+    foreach($entry in $manifest.driver_sha256.PSObject.Properties){Assert-Hash122 $entry.Name $entry.Value}
+    Assert-Hash122 'game/project.godot' $manifest.project_settings_sha256
     $run=Join-Path $repo ('docs/development/logs/'+$task.name)
     if(Test-Path -LiteralPath $run){throw "Preserve existing formal run: $run"}
     Write-Ledger122 ([ordered]@{event='start';utc=[DateTime]::UtcNow.ToString('o');index=$index+1;name=$task.name})

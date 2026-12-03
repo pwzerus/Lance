@@ -20,6 +20,8 @@ import random
 import re
 import sys
 
+import prepare_experience122_formal as plan_lock
+
 PROTOCOL = "counterplay122_v2"
 CONFIGS = tuple(a + "_" + g for g in ("chest", "head", "adaptive") for a in ("head", "flank"))
 SEEDS = tuple(range(122000, 122050))
@@ -132,6 +134,7 @@ def fingerprint_list(entries):
 
 def signature(target, report):
     ensure(target.get("target") == "source", "Expected protected source target")
+    ensure(re.fullmatch(r"[0-9a-fA-F]{40}", str(target.get("source_revision"))), "Missing complete source revision")
     ensure(target.get("budget") in ("small", "gpu"), "Unknown protected rules-test budget")
     ensure(report.get("protocol") == PROTOCOL, "Not counterplay122_v2; legacy/default-shield matrices are excluded")
     production = fingerprint_list(target.get("source_fingerprints"))
@@ -146,7 +149,7 @@ def signature(target, report):
             ensure(production.get("game/" + path) == sources[key], "Report/target source mismatch: " + path)
     main = [v for k, v in drivers.items() if k.endswith("/game/tests/test_counterplay122.gd")]
     ensure(main == [sources["res://tests/test_counterplay122.gd"]], "Counterplay driver fingerprint mismatch")
-    return {"production": production, "drivers": drivers, "report_sources": sources,
+    return {"source_revision": target["source_revision"], "production": production, "drivers": drivers, "report_sources": sources,
             "project_settings": hash_value(target.get("project_settings_sha256")),
             "kits": report["kits"], "fixed_controls": {k: report.get(k) for k in FIXED},
             "aim_error_contract": report["aim_error_pixels"], "command_clock_contract": report["command_clock"]}
@@ -430,17 +433,57 @@ def aggregate(rows):
 
 
 class Auditor:
-    def __init__(self, baseline, replicates=2000):
+    def __init__(self, baseline, replicates=2000, plan_path=None):
         self.baseline = Path(baseline).resolve()
         self.replicates = replicates
         self.blockers = []
         self.batches = []
         self.rows = {}
         self.signature = None
+        self.plan_path = Path(plan_path).resolve() if plan_path else None
+        self.plan, self.plan_hash, self.tasks = None, None, None
+        if self.plan_path:
+            self.plan, self.plan_hash = read_file(self.plan_path, True)
+            all_tasks = plan_lock.validate_plan(self.plan)
+            plan_lock.verify_audit_tools(self.plan)
+            self.tasks = {name: task for name, task in all_tasks.items() if task["kind"] == "counterplay"}
+            ensure(len(self.tasks) == 39, "Explicit plan must include 39 counterplay batches")
+
+    def check_planned_batch(self, directory, target, report):
+        if self.tasks is None:
+            return
+        ensure(directory.name in self.tasks, "Directory is not in the explicit frozen plan")
+        task = self.tasks[directory.name]
+        ensure(target.get("source_revision") == self.plan["source_revision"]
+               and target.get("budget") == "small" and target.get("long_qa122") is False,
+               "Target/protection/revision differs from explicit plan")
+        ensure(target.get("extra") == task["extra"], "Arguments differ from explicit task")
+        ensure(same(fingerprint_list(target["source_fingerprints"]), fingerprint_list(self.plan["source_fingerprints"])),
+               "Production fingerprints differ from explicit plan")
+        ensure(hash_value(target["project_settings_sha256"]) == hash_value(self.plan["project_settings_sha256"]),
+               "Project settings differ from explicit plan")
+        drivers = fingerprint_list(target["external_driver_chain"])
+        ensure(len(drivers) == 1 and next(iter(drivers)).endswith("/game/tests/test_counterplay122.gd")
+               and next(iter(drivers.values())) == hash_value(self.plan["driver_sha256"]["game/tests/test_counterplay122.gd"]),
+               "Counterplay driver differs from explicit plan")
+        ensure(hash_value(report["source_sha256"]["res://tests/test_strategy122.gd"])
+               == hash_value(self.plan["driver_sha256"]["game/tests/test_strategy122.gd"]),
+               "Inherited strategy driver differs from explicit plan")
+        ensure(len(report["rows"]) == task["expected_row_count"]
+               and len(report["same_policy_checks"]) == task["expected_identity_checks"], "Planned row/identity count changed")
+        expected = {(r["configuration"], r["seed"], r["side"]): r for r in task["expected_rows"]}
+        seen = set()
+        for row in report["rows"]:
+            key = (row["configuration"], row["seed"], row["side"])
+            ensure(key in expected and key not in seen, "Duplicate/unplanned explicit row")
+            ensure(all(k in row and same(row[k], v) for k, v in expected[key].items()), "Explicit expected row changed")
+            seen.add(key)
+        ensure(seen == set(expected), "Missing explicit paired rows")
 
     def load_baseline(self):
         target, _ = read_file(self.baseline / "target.json", True)
         report, _ = read_file(self.baseline / "report.json", True)
+        self.check_planned_batch(self.baseline, target, report)
         self.signature = signature(target, report)
 
     def add(self, directory):
@@ -452,6 +495,7 @@ class Auditor:
             for name in ("target.json", "receipt.json", "report.json", "engine.log", "memory.log"):
                 items[name], batch["artifact_sha256"][name] = read_file(directory / name, name.endswith(".json"))
             target, receipt, report = (items[k] for k in ("target.json", "receipt.json", "report.json"))
+            self.check_planned_batch(directory, target, report)
             ensure(same(signature(target, report), self.signature), "Mixed production/driver/control/equipment baseline")
             for key, value in FIXED.items():
                 ensure(same(report.get(key), value), "Formal protocol control mismatch: " + key)
@@ -500,6 +544,10 @@ class Auditor:
         self.blockers.extend(str(directory) + ": " + b for b in batch["blockers"])
 
     def finish(self):
+        if self.tasks is not None:
+            directories = [Path(b["directory"]).name for b in self.batches]
+            if len(directories) != 39 or set(directories) != set(self.tasks):
+                self.blockers.append("Missing/duplicate/unplanned explicit counterplay batch")
         expected = {(c, s, side) for c in CONFIGS for s in SEEDS for side in (0, 1)}
         missing = sorted(expected - self.rows.keys())
         if missing:
@@ -559,6 +607,7 @@ class Auditor:
                 "auditor_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest().upper(),
                 "passed": not self.blockers, "status": "evidence_complete" if not self.blockers else "blocked",
                 "baseline_directory": str(self.baseline), "baseline_signature": self.signature,
+                "plan": str(self.plan_path) if self.plan_path else None, "plan_sha256": self.plan_hash,
                 "fixed_design": {"configurations": CONFIGS, "seeds": [SEEDS[0], SEEDS[-1]], "paired_seeds_per_configuration": 50,
                                  "shield_seeds_per_configuration": {"light": 25, "heavy": 25}, "physical_sides": [0, 1], "trials": 600, "controls": FIXED},
                 "blockers": self.blockers, "batches": self.batches, "included_trials": len(serial_rows),
@@ -576,6 +625,7 @@ class Auditor:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True, type=Path)
+    parser.add_argument("--plan", type=Path, help="Optional explicit 64-task refreeze; required for the e1 formal comparison")
     parser.add_argument("--output", required=True, type=Path, help="New JSON audit path; never overwrites evidence")
     parser.add_argument("--bootstrap", type=int, default=2000, help="Deterministic seed-cluster draws (100..10000)")
     parser.add_argument("directories", nargs="+", type=Path, help="Explicit final-protocol batches; no discovery")
@@ -584,10 +634,15 @@ def main(argv=None):
         parser.error("--bootstrap must be 100..10000")
     if args.output.exists():
         parser.error("--output already exists; choose a new audit filename")
-    auditor = Auditor(args.baseline, args.bootstrap)
+    try:
+        auditor = Auditor(args.baseline, args.bootstrap, args.plan)
+    except (EvidenceError, KeyError, TypeError, ValueError, OSError, UnicodeError) as exc:
+        parser.error("Invalid explicit plan: " + str(exc))
     paths = [p.resolve() for p in args.directories]
     if len(set(paths)) != len(paths):
         auditor.blockers.append("Duplicate explicit batch directory")
+    if auditor.tasks is not None and (len(paths) != 39 or {p.name for p in paths} != set(auditor.tasks)):
+        auditor.blockers.append("Provide exactly the 39 directories registered in the explicit plan")
     if args.baseline.resolve() not in paths:
         auditor.blockers.append("Explicit baseline must also be an input batch; no detached favorable baseline")
     try:

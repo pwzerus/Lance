@@ -21,6 +21,7 @@ import re
 import sys
 
 import summarize_experience122_counterplay as common
+import prepare_experience122_formal as plan_lock
 
 EvidenceError = common.EvidenceError
 ensure, same, number, integer, boolean = (common.ensure, common.same, common.number,
@@ -59,6 +60,7 @@ def validate_revision(value):
 
 
 def validate_manifest(plan):
+    plan_lock.validate_plan(plan)
     ensure(plan.get("protocol") == "experience122_formal_plan_v1", "Unknown explicit plan")
     # The final display-only patch is committed before formal runs begin.
     # Refreezing its revision must not alter any policy/seed/expected row.
@@ -73,8 +75,8 @@ def validate_manifest(plan):
     ensure(len(tasks) == 25, "Expected exactly 25 throttle batches")
     all_keys, names = set(), set()
     for index, task in enumerate(tasks):
-        name = "phys115-experience122-formal-throttle-a0-" + str(index + 1).zfill(2)
-        ensure(task["name"] == name and name not in names, "Changed/duplicate planned batch name")
+        name = task["name"]  # Full 64-task label/order/protocol checked above.
+        ensure(name not in names, "Duplicate planned batch name")
         names.add(name)
         ensure(task["script"] == "test_strategy122.gd" and task["target"] == "source"
                and task["budget"] == "small" and task["report_only"] is True
@@ -280,6 +282,7 @@ class Auditor:
         self.plan_path, self.replicates = Path(plan_path).resolve(), replicates
         self.plan, self.plan_hash = read_file(self.plan_path, True)
         self.tasks = validate_manifest(self.plan)
+        plan_lock.verify_audit_tools(self.plan)
         self.production = common.fingerprint_list(self.plan["source_fingerprints"])
         self.driver_hash = hash_value(self.plan["driver_sha256"]["game/tests/test_strategy122.gd"])
         self.blockers, self.batches, self.rows, self.kits = [], [], {}, None

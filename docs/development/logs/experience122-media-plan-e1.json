@@ -1,0 +1,492 @@
+{
+  "schema": "experience122_media_plan_v1",
+  "label": "e1",
+  "source_revision": "2ff0178565f90654f00b02df77e913bbd467f060",
+  "declared_utc": "2026-12-03T06:12:37.060779+00:00",
+  "source_fingerprints": [
+    {
+      "path": "game/data/caparisons_v066.json",
+      "sha256": "28bebefca0dbd8c4303c39c21336daebbe220a0973b6852036954d2ea4211ed5"
+    },
+    {
+      "path": "game/data/crests_v093.json",
+      "sha256": "2ffefc6465ffff5a5d0af35d85afb3f25a1976fa9f6c449315d5eda3945df06d"
+    },
+    {
+      "path": "game/data/equipment.json",
+      "sha256": "44b0184e734937ec20db60501d5045953229ada8fcb3f1bb7913880694bf21f2"
+    },
+    {
+      "path": "game/data/equipment_art_v051.json",
+      "sha256": "79067f8f786b2b6c4d705f7100b316d66c8cc0190cc52f477b65da0c3d5d9d97"
+    },
+    {
+      "path": "game/data/equipment_expansion.json",
+      "sha256": "8e8535a64ae905c5e2bbc7d63e7a4b9d0dd421751c95bf498eeeecdd0b2d2d23"
+    },
+    {
+      "path": "game/data/equipment_fit_v052.json",
+      "sha256": "d50a5a923facb9159d7822b011ff6c3d4efecf2020d1f93104c6a9984aceb352"
+    },
+    {
+      "path": "game/data/equipment_weights_v066.json",
+      "sha256": "893c28d737d2d1814b5d033a93b6ee25baa92b3798d90b853cf7cacd30f7bdf3"
+    },
+    {
+      "path": "game/data/head_contacts_v115.json",
+      "sha256": "3319b113150fce63f8f63db37a0b9d35d63330e022781d80d66c21ed1edbc9c0"
+    },
+    {
+      "path": "game/data/helmet_vision_v090.json",
+      "sha256": "97a3c17ebd44f3f88d2be97c5715322311fbd7baac5e297662539157a8a3d47d"
+    },
+    {
+      "path": "game/data/history_v051_de_it.json",
+      "sha256": "4385aff6a0825bf5e0118d954bb40a845b24b37232cbab5a64a2785b1203ba40"
+    },
+    {
+      "path": "game/data/history_v051_en_fr.json",
+      "sha256": "1c9c22199b4ad2473599ccb33fd44cf179a977219faab97aef20b98b8cb37bec"
+    },
+    {
+      "path": "game/scripts/battle.gd",
+      "sha256": "0d8dd6a75e783d977e963a02f590f49dfe6411801c1c02ffd66ffbe119ce7cc5"
+    },
+    {
+      "path": "game/scripts/core/audio_mix.gd",
+      "sha256": "61a97e829fcadccad7aa64ae7c9e42e5f4b065b623b0b35cc9166db3009b44ad"
+    },
+    {
+      "path": "game/scripts/core/campaign.gd",
+      "sha256": "da6f78ebeee326b556e13d9bcf87467eeeeb8bbdb1c9b4b64a09f7f08fd827e7"
+    },
+    {
+      "path": "game/scripts/core/campaign_honors122.gd",
+      "sha256": "3b2f7c5d284e5c80f246b270ee3abf0790346834c28b2448987dc9090993c223"
+    },
+    {
+      "path": "game/scripts/core/catalogue.gd",
+      "sha256": "0c6413ca45df0c20441e54a32ea60b5690fbabc300d5000a3d5d32b003f169d2"
+    },
+    {
+      "path": "game/scripts/core/character_appearance.gd",
+      "sha256": "7c56a07f239dcfa01b64440ea482c7fb7d50eacc7b3f0c6e4335048fddae1506"
+    },
+    {
+      "path": "game/scripts/core/contact_feedback.gd",
+      "sha256": "85705deb31a7b944f3a23418194642de92dc0805dc3e3369aa63f5e22a2cc237"
+    },
+    {
+      "path": "game/scripts/core/desktop_input_audit.gd",
+      "sha256": "b6d2f81caad4fa5093f7076e2249af81449ac4ea1ed6e1a4af20f5a5d54d8c97"
+    },
+    {
+      "path": "game/scripts/core/frame_trace099.gd",
+      "sha256": "fbb00dcf845d49762def702328381ef784042cf1f2f03451d18c1dfb71ac7d0c"
+    },
+    {
+      "path": "game/scripts/core/free_duel120.gd",
+      "sha256": "98bf82ababb6833cd087023c933c7923367bbb9762becc7eb2308e2ba213c03b"
+    },
+    {
+      "path": "game/scripts/core/game_state.gd",
+      "sha256": "c46462c681ebcd6319db6ba9716ec6bf40f116afe00d3feb5d51fdc30a164b5d"
+    },
+    {
+      "path": "game/scripts/core/horse_condition.gd",
+      "sha256": "81be52a8d472685c8391d09e1bfc468d8501b7068e15129c8bc2f7fbf4d6c98f"
+    },
+    {
+      "path": "game/scripts/core/horse_surface.gd",
+      "sha256": "31fff02bb3e0d7126e8457954c3c60eda07cf9e00a6e84944f26afa9c789d89b"
+    },
+    {
+      "path": "game/scripts/core/joust_match.gd",
+      "sha256": "470fd42fd452596c3f3735df9f8ea4041e5e2235e1dc9ebfbea532b725fc5f5c"
+    },
+    {
+      "path": "game/scripts/core/mounted_body115.gd",
+      "sha256": "7b0b513486fc1b47886d115de5ffb510905eac04c59e8084f148cf6d1cf0e200"
+    },
+    {
+      "path": "game/scripts/core/opponent_ai.gd",
+      "sha256": "b32dc3a9d38db6b8b90ea29f7d757698bf90823f8c6ebb374d949d1ef504ccc8"
+    },
+    {
+      "path": "game/scripts/core/practice_guide.gd",
+      "sha256": "7116bf35223bcf15c879e0ced2b7020e1cbf0d9611c55bce173be9916d4d7817"
+    },
+    {
+      "path": "game/scripts/core/rider_condition.gd",
+      "sha256": "01adcf63671718c120e159ee64b71b898f9814f778503166c45707d8a8698590"
+    },
+    {
+      "path": "game/scripts/core/rider_rig115.gd",
+      "sha256": "dafadd84d5ec5067a93d9f368b59146ee1e4bbcce87c11a63045a34c41cad4e9"
+    },
+    {
+      "path": "game/scripts/core/shield_geometry.gd",
+      "sha256": "fe1d2bf018cd6a1814f29dfe799b34d48b327f38d1e312cfb280ceb7f530000c"
+    },
+    {
+      "path": "game/scripts/core/window_activity.gd",
+      "sha256": "c0956423c43de7971df8d1094afce6d9153339d6fe0cba5b6e2189f6adb6f4cc"
+    },
+    {
+      "path": "game/scripts/main.gd",
+      "sha256": "dd1ee61aefe4d809142e43ca3e66baa7e163a97baf95ea6c7ce1804106634a24"
+    },
+    {
+      "path": "game/scripts/ui/build_queue.gd",
+      "sha256": "bf0ea99f28446c8ff445d4f190a29346dc61d812eacf72303c0b0ab9f3424920"
+    },
+    {
+      "path": "game/scripts/ui/combat_report.gd",
+      "sha256": "0a39010ead2ef6985970e084c337de50e42c13aff7658e86dc52f0d5f361e3ee"
+    },
+    {
+      "path": "game/scripts/ui/combat_status098.gd",
+      "sha256": "4c49ce838b46af5fae5a988357b5bb2d73903b10a3f3c484ea162164fd4079b3"
+    },
+    {
+      "path": "game/scripts/ui/contact_review120.gd",
+      "sha256": "6633e5d51f3b4f442648d1ef3a7928129cdc093cb0ad5b1fbcc4002b2305ea6b"
+    },
+    {
+      "path": "game/scripts/ui/equipment_comparison.gd",
+      "sha256": "15322a68eef4670d80b5be3b2ddc074d835f2dd8b48aaef11174441d35d52486"
+    },
+    {
+      "path": "game/scripts/ui/equipment_icon.gd",
+      "sha256": "3bda9827232c8c31147b70467a41465075cd27c4b5fc2451a6426754c4c8c341"
+    },
+    {
+      "path": "game/scripts/ui/help_pages.gd",
+      "sha256": "8be5948266a2f23149edcd9665a518a00357532149063c114f6840c17448d9aa"
+    },
+    {
+      "path": "game/scripts/ui/home_camp.gd",
+      "sha256": "3ba8a0b9a1525f7c4d5cd0ef7a77600498941afae060bde5e28777b58523b86d"
+    },
+    {
+      "path": "game/scripts/ui/result_prewarm099.gd",
+      "sha256": "b61cbb6e90173999c7909b03730f30f56470c842f72e9abdfa731dccc1c7eeba"
+    },
+    {
+      "path": "game/scripts/ui/ui_factory.gd",
+      "sha256": "0b9d796b0e5a8a0d5609c8eb6faf18ec356152ba81684fe9802505a35f48a585"
+    },
+    {
+      "path": "game/scripts/visual/character_face.gd",
+      "sha256": "bfed6560cf309146fdae2aca9e346a4c71e8aa662ed9ac8d3f1a6d422c14e564"
+    },
+    {
+      "path": "game/scripts/visual/combat_cues.gd",
+      "sha256": "b828d65c64bf787f0926a24834fbb5e1d914ab47e0bd77c23f72fa54d94c3c12"
+    },
+    {
+      "path": "game/scripts/visual/equipment_art.gd",
+      "sha256": "9d2641f9bb4c26c7d6d8857db436ba5c740883429ece5b203b850219fb63d032"
+    },
+    {
+      "path": "game/scripts/visual/exchange_director.gd",
+      "sha256": "7e8d280cf23e0544e4693767d5ed1186c4cfd0f2591cbd49280b2e8ea5f0f4ef"
+    },
+    {
+      "path": "game/scripts/visual/fallen_rider.gd",
+      "sha256": "7014f187755c657c724c9ac5746e07537f091a4ba7b6a7274b56559da9d6a298"
+    },
+    {
+      "path": "game/scripts/visual/head_fit.gd",
+      "sha256": "1f985562e94830a940794e9af849c7e3bd0420f4f97a2aed27cd1a7b5a694e8b"
+    },
+    {
+      "path": "game/scripts/visual/helmet_view.gd",
+      "sha256": "e171dfac128c075cef3d39f09339512fffa57e9fee60c590d96dad0634e8aa10"
+    },
+    {
+      "path": "game/scripts/visual/heraldry.gd",
+      "sha256": "1e82693e80e9639d36afae7b41811c71d038f7487f752e6e3adc2eea0c7ef735"
+    },
+    {
+      "path": "game/scripts/visual/hit_zone_overlay.gd",
+      "sha256": "fee4c190b0222030c235fec827bb6fbe0e0d516476e581b489b93401378d65da"
+    },
+    {
+      "path": "game/scripts/visual/horse_art.gd",
+      "sha256": "7a49b62714ae821733a8569592dd093ca6592cb90bc082d4c44face8c0b09b48"
+    },
+    {
+      "path": "game/scripts/visual/horse_gait.gd",
+      "sha256": "10372943289492d97585f5573c61a74fdf4ee2240ddfc4cfcafef031daec1c16"
+    },
+    {
+      "path": "game/scripts/visual/horse_skin.gd",
+      "sha256": "48a2ef771834d086881d88fa547c568fdcb95f5ae728f543c29a3aecd3b4c743"
+    },
+    {
+      "path": "game/scripts/visual/impact_fx.gd",
+      "sha256": "4a552dbc52af6d74bcf320b05f95391ffcba701831dc4d1f6c16ec3f7d35b29b"
+    },
+    {
+      "path": "game/scripts/visual/lance_art.gd",
+      "sha256": "6cd36c3dbf5372b00ba89fbe05699ed01dbec80a4619c1dba06a6edd1b5dea2c"
+    },
+    {
+      "path": "game/scripts/visual/lance_shard.gd",
+      "sha256": "c642690fc35127e443918e1ff61f9c355473d7177a3357b592d08d9eaaaf4ba1"
+    },
+    {
+      "path": "game/scripts/visual/rider_arm_art.gd",
+      "sha256": "66dcab34f819471b6da1eaf431b8d7368d28cb4e56af71404d71b346b04d3852"
+    },
+    {
+      "path": "game/scripts/visual/rider_body114.gd",
+      "sha256": "64492a8dbdf8671ba3d95c74f3bd0bff1b69afdc360dc5461bb2fc328da54260"
+    },
+    {
+      "path": "game/scripts/visual/rider_view.gd",
+      "sha256": "ed83f60fc9c29f3d7d89414ffcfcd89a4856a7b09b871a8c93ff0862785f5c32"
+    },
+    {
+      "path": "game/scripts/visual/shield_arms098.gd",
+      "sha256": "94311b70fb2394df81a4b420bf9f90c6c629ac75a80e7a01285203e146fdeb6b"
+    },
+    {
+      "path": "game/scripts/visual/shield_art.gd",
+      "sha256": "d37a982bab6e3cfd1ed0c9420cc68da328dcc3aebbae47ae97d8f25ee2544dc6"
+    },
+    {
+      "path": "game/scripts/visual/sound_bank.gd",
+      "sha256": "5a14a9be47e56449d9fd26138d913715656634c5588b88e83ffc49159041ebcc"
+    }
+  ],
+  "project_settings_sha256": "b6b0008c9e5f5fa74a27b96225b5b6c457a1e31bbf789dd76c6c7ed7af56e353",
+  "motion_drivers": {
+    "test_experience122_video.gd": "c4495b38706e7a851cca7f4eacd37d7ade4b4d952694c5d2e19525bd546b92e5",
+    "test_feel120_play.gd": "eee65c871874aa9dffb0a1f6676159085ed0bd3167554005433e16ba3c4df558",
+    "test_games115.gd": "abae7219a82ec156668b34d3e75fadb599c9a7a4cf0de02cf239df30041555b0",
+    "test_games114.gd": "f5ef161af61b3f1bf37d7138aab184585b1dc4d74440ab254461526f50ca4ab6"
+  },
+  "longqa_drivers": {
+    "test_play087.gd": "a8527b3df812088c34d6da15f462493fee7a9cbe539456b5699dd9bd3eb30dc4",
+    "test_live084.gd": "c32e903841681581fc02261d1571834c0016460b32eb8b88f36bee95778d10d8"
+  },
+  "harnesses": {
+    "Start-MemoryBound.ps1": "e8d854f1989c659565edb01443d2d2ea6547d5e8bd62f3c4a15b518250fee2ca",
+    "game/tests/run_phys115.ps1": "7dba15eb1ed789c488e03f7cb0c8ff4456db027d2a02115a808af53bc504d4ed",
+    "game/tests/run_experience122_video.ps1": "1628d45febd842121735a364c4f78dd6cb7d7abc024abd0158bc9d6da7264a0e",
+    "game/tests/prepare_experience122_video.py": "537f46d2b217d30c7294f9db72edf5cd70063ab39ba063e600a836ce75844f6b"
+  },
+  "capture_contract": {
+    "seconds": 35,
+    "frames": 840,
+    "sample_hz": 24,
+    "width": 1280,
+    "height": 720,
+    "audio_track": false
+  },
+  "motion_tasks": [
+    {
+      "name": "phys115-experience122-video-e1-00",
+      "index": 0,
+      "tier": 0,
+      "target": "opening",
+      "pace": "held",
+      "kit": "starter",
+      "brace": true,
+      "mode": "arena",
+      "extra": "--first=0 --count=1 --tier=0 --strategy=opening --pace=held --kit=starter --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-01",
+      "index": 1,
+      "tier": 0,
+      "target": "opening",
+      "pace": "held",
+      "kit": "starter",
+      "brace": true,
+      "mode": "war",
+      "extra": "--first=1 --count=1 --tier=0 --strategy=opening --pace=held --kit=starter --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-02",
+      "index": 2,
+      "tier": 2,
+      "target": "body",
+      "pace": "cruise",
+      "kit": "balanced",
+      "brace": true,
+      "mode": "arena",
+      "extra": "--first=2 --count=1 --tier=2 --strategy=body --pace=cruise --kit=balanced --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-03",
+      "index": 3,
+      "tier": 2,
+      "target": "body",
+      "pace": "cruise",
+      "kit": "balanced",
+      "brace": true,
+      "mode": "war",
+      "extra": "--first=3 --count=1 --tier=2 --strategy=body --pace=cruise --kit=balanced --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-04",
+      "index": 4,
+      "tier": 2,
+      "target": "opening",
+      "pace": "late",
+      "kit": "fast",
+      "brace": true,
+      "mode": "arena",
+      "extra": "--first=4 --count=1 --tier=2 --strategy=opening --pace=late --kit=fast --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-05",
+      "index": 5,
+      "tier": 2,
+      "target": "opening",
+      "pace": "late",
+      "kit": "fast",
+      "brace": true,
+      "mode": "war",
+      "extra": "--first=5 --count=1 --tier=2 --strategy=opening --pace=late --kit=fast --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-06",
+      "index": 6,
+      "tier": 3,
+      "target": "body",
+      "pace": "release",
+      "kit": "heavy",
+      "brace": true,
+      "mode": "arena",
+      "extra": "--first=6 --count=1 --tier=3 --strategy=body --pace=release --kit=heavy --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-07",
+      "index": 7,
+      "tier": 3,
+      "target": "body",
+      "pace": "release",
+      "kit": "heavy",
+      "brace": false,
+      "mode": "war",
+      "extra": "--first=7 --count=1 --tier=3 --strategy=body --pace=release --kit=heavy",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-08",
+      "index": 8,
+      "tier": 3,
+      "target": "head",
+      "pace": "held",
+      "kit": "heavy",
+      "brace": false,
+      "mode": "arena",
+      "extra": "--first=8 --count=1 --tier=3 --strategy=head --pace=held --kit=heavy",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-video-e1-09",
+      "index": 9,
+      "tier": 3,
+      "target": "head",
+      "pace": "held",
+      "kit": "heavy",
+      "brace": true,
+      "mode": "war",
+      "extra": "--first=9 --count=1 --tier=3 --strategy=head --pace=held --kit=heavy --brace",
+      "script": "test_experience122_video.gd",
+      "timeout_seconds": 180,
+      "budget": "gpu",
+      "state_at_declaration": "not_started"
+    }
+  ],
+  "longqa_tasks": [
+    {
+      "name": "phys115-experience122-longqa-e1-tier0",
+      "tier": 0,
+      "kit": "starter",
+      "extra": "--seconds=1800 --long-qa122 --kit=starter --free-tier=0 --capture-render",
+      "script": "test_play087.gd",
+      "timeout_seconds": 1950,
+      "requested_seconds": 1800,
+      "budget": "gpu",
+      "long_qa122": true,
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-longqa-e1-tier1",
+      "tier": 1,
+      "kit": "starter",
+      "extra": "--seconds=1800 --long-qa122 --kit=starter --free-tier=1 --capture-render",
+      "script": "test_play087.gd",
+      "timeout_seconds": 1950,
+      "requested_seconds": 1800,
+      "budget": "gpu",
+      "long_qa122": true,
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-longqa-e1-tier2",
+      "tier": 2,
+      "kit": "heavy",
+      "extra": "--seconds=1800 --long-qa122 --kit=heavy --free-tier=2 --capture-render",
+      "script": "test_play087.gd",
+      "timeout_seconds": 1950,
+      "requested_seconds": 1800,
+      "budget": "gpu",
+      "long_qa122": true,
+      "state_at_declaration": "not_started"
+    },
+    {
+      "name": "phys115-experience122-longqa-e1-tier3",
+      "tier": 3,
+      "kit": "heavy",
+      "extra": "--seconds=1800 --long-qa122 --kit=heavy --free-tier=3 --capture-render",
+      "script": "test_play087.gd",
+      "timeout_seconds": 1950,
+      "requested_seconds": 1800,
+      "budget": "gpu",
+      "long_qa122": true,
+      "state_at_declaration": "not_started"
+    }
+  ],
+  "scope": "Predeclared technical evidence only. No old-source exceptions; no engine/media launch. Each long run is one process for 1800 seconds. Natural missing coverage remains missing; no human perception, listening, fun or release claim."
+}

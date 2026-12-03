@@ -2,7 +2,7 @@ extends RefCounted
 ## Observe production motion and resolved contacts, never manufacture a hit.
 const Model = preload("res://scripts/core/joust_match.gd")
 const Condition = preload("res://scripts/core/horse_condition.gd")
-const TITLES = ["催马提速","松手收速","调枪后稳住","举盾护头","前倾再回正","完成一次接触","完成一次实击","格挡后保持骑乘"]
+const TITLES = ["催马提速","松手收速","调枪后稳住","举盾护头","前倾再回正","完成一次接触","实击露出的胸腹","格挡后保持骑乘"]
 const SUPPORT_REQUIRED122 = .55
 var step = 0
 var first_step = 0
@@ -56,7 +56,9 @@ func observe(fighter: Dictionary, phase: String, delta: float, controls: Diction
 			if event.get("type","")!="hit": continue
 			if step in [5,6] and int(event.attacker)==0:
 				last_contact = event.duplicate(true)
-				var solid=not bool(event.get("glanced",false)) and (float(event.get("impulse",0))>=22 if event.get("zone","")=="shield" else float(event.get("damage",0))>=Model.ATTAINT_DAMAGE)
+				# This lesson teaches an opening around the raised shield. A
+				# scoring shield/head hit is still valid combat, but not this task.
+				var solid=event.get("zone","") in ["body","flank"] and not bool(event.get("glanced",false)) and float(event.get("damage",0))>=Model.ATTAINT_DAMAGE
 				if step==5 or solid:
 					if step==6:last_solid=event.duplicate(true)
 					_advance(fighter,controls)
@@ -136,7 +138,7 @@ func block_feedback() -> String:
 	if block_failure=="unbraced": return "盾接住了，但未提前前倾；下一轮练习支撑。"
 	return ""
 
-func instruction(mouse_only: bool = false) -> String:
+func instruction(mouse_only: bool = false, coach_waiting: bool = false) -> String:
 	if complete(): return "练习完成 · 已完成攻防练习，可返回营地挑战竞技场。"
 	var text = [
 		"按住左键或空格，等马匹逐步提速。",
@@ -149,10 +151,13 @@ func instruction(mouse_only: bool = false) -> String:
 		"教练瞄胸：点击「护胸」，滚轮向上前倾支撑，挡住来枪。" if mouse_only else "教练瞄胸：按 2 护胸，同时按住 W 前倾支撑，挡住来枪。"
 	][step]
 	if step==1 and peak_speed<cruise+55.0: text = "先再次催马提速，再松手感受收速。"
+	if step==7 and coach_waiting: text="本轮教练收枪；下一轮开始瞄胸出枪，提前护胸并前倾支撑。"
 	if step==7 and not block_feedback().is_empty(): text=block_feedback()
 	if step==6 and not last_contact.is_empty():
 		if last_contact.get("glanced",false):text="上一枪擦过：改瞄露出的胸腹，提前稳住枪尖。"
-		elif last_contact.get("zone","")=="shield":text="上一枪先碰到盾：改瞄露出的胸腹，提前稳枪。"
+		elif last_contact.get("zone","")=="shield":
+			text="这一枪有效命中盾牌；本项练习目标是露出的胸腹，下一轮压低枪线。" if float(last_contact.get("impulse",0))>=22 else "上一枪先碰到盾：改瞄露出的胸腹，提前稳枪。"
+		elif last_contact.get("zone","") not in ["body","flank"]:text="本项练习目标是露出的胸腹；下一轮压低枪线，提前稳枪。"
 		elif float(last_contact.get("support",1))<.70:text="上一枪未稳住：提前调枪，接近时只作小幅修正。"
 		elif float(last_contact.get("damage",0))<Model.ATTAINT_DAMAGE:text="上一枪是轻触：提前催马并稳枪，争取有效实击。"
 	return "%s %d/%d · %s" % ["专项" if first_step>0 else "练习",step-first_step+1,TITLES.size()-first_step,text]

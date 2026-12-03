@@ -111,6 +111,18 @@ func run() -> void:
 	check(lesson.step==6 and "未稳住" in lesson.instruction(),"Unstable contact lacked a control correction")
 	lesson.observe(fighter,"charge",.01,{},[{"type":"hit","attacker":0,"zone":"body","glanced":false,"damage":8.0,"support":.9}])
 	check(lesson.step==6 and "轻触" in lesson.instruction(),"Protected light contact was mislabeled or unexplained")
+	for zone in ["shield","head","leg"]:
+		var other_target=OUTGOING.duplicate(true);other_target.zone=zone
+		lesson.observe(fighter,"charge",.01,{},[other_target])
+		check(lesson.step==6 and lesson.last_solid.is_empty(),"A clean %s contact bypassed the exposed torso lesson" % zone)
+		check("胸腹" in lesson.instruction(),"Other valid targets did not explain the current lesson goal")
+		if zone=="shield":check("有效命中盾牌" in lesson.instruction(),"Valid shield impact was taught as invalid combat")
+	var flank=OUTGOING.duplicate(true);flank.zone="flank"
+	lesson.observe(fighter,"charge",.01,{},[flank])
+	check(lesson.step==7 and lesson.last_solid.zone=="flank","Exposed abdominal solid hit did not complete the torso lesson")
+	check("下一轮" in lesson.instruction(false,true) and "本轮教练收枪" in lesson.instruction(false,true),"Waiting coach instruction promises an attack this pass")
+	check("下一轮" not in lesson.instruction(false,false) and "按 2" in lesson.instruction(false,false),"A ready coach kept a stale wait message")
+	check("点击「护胸」" in lesson.instruction(true,false),"Mouse-only block instruction lost its real input")
 
 	var old=state.default_profile()
 	old.settings.guided_practice_v087=true
@@ -148,6 +160,17 @@ func run() -> void:
 
 	var battle=load("res://scripts/battle.gd").new()
 	battle.match_model=Model.new("arena",stats,stats,12202)
+	battle.practice_guide=lesson
+	battle.match_model.fighters[1].acted=true
+	check(battle._practice_coach_waits122(),"Battle did not identify a coach suppressed before lesson seven completed")
+	check(battle.match_model.fighters[1].acted,"Displaying the waiting hint reset the real attack gate")
+	battle.exchange_log.append({"type":"hit","attacker":1,"pass":battle.match_model.pass_number-1})
+	check(battle._practice_coach_waits122(),"An old pass contact hid the coach wait message")
+	battle.exchange_log.append({"type":"hit","attacker":1,"pass":battle.match_model.pass_number})
+	check(not battle._practice_coach_waits122(),"An actual block was relabeled as a suppressed coach attack")
+	battle.exchange_log.clear()
+	battle.match_model._reset_positions()
+	check(not battle._practice_coach_waits122(),"Natural reracking did not clear the coaching wait indication")
 	var terminal_fighter: Dictionary=battle.match_model.fighters[0]
 	terminal_fighter.lean=.55; terminal_fighter.seat_support=1.0
 	main.battle=battle; main.practice_match=true

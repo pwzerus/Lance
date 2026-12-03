@@ -623,6 +623,14 @@ func _on_armor_motion(strength: float, rider_index: int) -> void:
 	var cue = sound.movement_cue(fighter.stats,strength,rider_index!=0)
 	if not cue.is_empty(): sound.play(cue.cue,cue.db,cue.pitch)
 
+func _practice_coach_waits122() -> bool:
+	if practice_guide==null or practice_guide.step!=7 or not bool(match_model.fighters[ai_fighter_index].acted): return false
+	# Step seven may finish after this pass's coach attack was suppressed.
+	# Describe that state; never clear acted to invent a second attack.
+	for event in exchange_log:
+		if event.get("type","")=="hit" and int(event.get("attacker",-1))==ai_fighter_index and int(event.get("pass",0))==match_model.pass_number: return false
+	return true
+
 func _update_ai(delta: float) -> void:
 	if practice_guide and not practice_guide.coach_attacks():
 		# An explicit non-attacking coach in guided practice only. The real
@@ -1114,8 +1122,9 @@ func _update_hud() -> void:
 	if practice:
 		hint.text = "练习 · 催马%s　调枪%s　防盾%s　俯仰%s" % ["✓" if learned.boost else "·","✓" if learned.aim else "·","✓" if learned.guard else "·","✓" if learned.posture else "·"]
 	if practice_guide:
-		tactics_label.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only))
+		tactics_label.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
 		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
+		if _practice_coach_waits122(): hint.text="本轮教练收枪 · 下一轮开始练习格挡"
 		if practice_guide.complete(): hint.text = ("专项完成" if practice_guide.first_step>0 else "八项完成")+" · 可查看小结或继续对冲"
 		lesson_result_button.visible = practice_guide.complete() and not is_finished
 		pass_label.visible = not lesson_result_button.visible
@@ -1151,6 +1160,7 @@ func _update_hud() -> void:
 		subcallout.text = "对手在前方 · 按住催马，松手减速" if gap>2000 else ""
 		if practice_guide and not practice_guide.complete():
 			subcallout.text = "教练收枪 · 先按上方提示练动作" if not practice_guide.coach_attacks() else "教练瞄准胸口 · 提前把盾移到护胸"
+			if _practice_coach_waits122(): subcallout.text="下一轮教练瞄胸 · 提前护胸并前倾支撑"
 		elif not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)==0 and gap>1200:
 			subcallout.text="对手收枪防守 · 练习瞄准露出的胸腹" if match_model.pass_number<3 else "末轮来枪 · 提前护胸，稳住身体"
 	elif phase == "turn":
@@ -1191,10 +1201,7 @@ func _update_hud() -> void:
 		for label in [contact_label,enemy_contact_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fatigue_label.text = "马力"+(" · 力竭" if stamina<20 else (" · 疲惫" if tired else ""))
-		if practice_guide:
-			hint.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only))
-			aim_label.get_parent().visible=true
-		else:
+		if not practice_guide:
 			hint.visible=false
 			aim_label.text=notice.get_slice(" · ",0) if not notice.is_empty() else (Cues.line_text(projection) if show_aim and projection.active else "")
 			if notice.is_empty() and not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)<=1:
@@ -1218,6 +1225,12 @@ func _update_hud() -> void:
 		for label in [contact_label,enemy_contact_label]: label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		hud_guard_help113.visible=true
 		hud_speed_caption113.text="速度"
+	# Lesson instructions are essential in either HUD mode. Turning off aim
+	# assistance must not hide the course inside its shared aim-panel parent.
+	# The hint itself still follows the KO/ended visibility gate above.
+	if practice_guide:
+		hint.text=practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
+		aim_label.get_parent().visible=true
 	hud_brand113.visible=detailed
 	hud_context113.position.x=290 if detailed else 24
 	# Two CJK text lines are taller than the original one-line 40px band.

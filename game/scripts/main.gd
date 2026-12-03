@@ -24,6 +24,7 @@ var result_timeline: Control
 var result_debug = false
 var result_detail_text = ""
 const Campaign = preload("res://scripts/core/campaign.gd")
+const CampaignHonors122 = preload("res://scripts/core/campaign_honors122.gd")
 const BACKGROUND = preload("res://assets/art/pixel_v03/tournament_field.png")
 
 class CharacterFaceCanvas extends Node2D:
@@ -300,7 +301,10 @@ func show_home() -> void:
 	progress_fill.color=UI.GOLD
 	progress_fill.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	progress.add_child(progress_fill)
-	UI.label(champion,"赢得声望，开启新的时代与工坊。" if next_era<Catalogue.ERAS.size() else "每一件收藏，都有它的来处。",Vector2(22,66),14,UI.MUTED)
+	var honor122=CampaignHonors122.highest_title(GameState.profile)
+	var camp_caption122="荣誉 · "+honor122 if not honor122.is_empty() else ("赢得声望，开启新的时代与工坊。" if next_era<Catalogue.ERAS.size() else "每一件收藏，都有它的来处。")
+	var camp_note122=UI.label(champion,camp_caption122,Vector2(22,66),14,UI.GOLD if not honor122.is_empty() else UI.MUTED,562)
+	if not honor122.is_empty():camp_note122.name="HomeChapterHonor"
 	if GameState.profile_save_pending:
 		UI.label(screen,"进度未保存，请到存档页重试。",Vector2(80,775),13,Color("efb566"),650)
 	elif not GameState.load_notice.is_empty():
@@ -417,14 +421,18 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	if level_selected<1 or (level_selected-1)/Campaign.PER_CHAPTER!=level_chapter:
 		level_selected = clampi(frontier,level_chapter*Campaign.PER_CHAPTER+1,(level_chapter+1)*Campaign.PER_CHAPTER)
 	var cleared: Array = GameState.profile.get("campaign_cleared",[])
+	var completed122=CampaignHonors122.completed_chapters(GameState.profile)
 	_header("关卡挑战　已通过 %d / %d" % [cleared.size(),Campaign.COUNT])
-	UI.label(screen,"第 %d 章：%s" % [level_chapter+1,Campaign.CHAPTERS[level_chapter]],Vector2(60,100),34,UI.INK)
+	UI.label(screen,("第 %d 章：%s" % [level_chapter+1,Campaign.CHAPTERS[level_chapter]])+(" · 已完成" if level_chapter in completed122 else ""),Vector2(60,100),34,UI.INK).name="ChapterHeading"
 	UI.label(screen,Campaign.CHAPTER_NOTES[level_chapter],Vector2(64,148),17,UI.MUTED,1100)
 	UI.button(screen,"返回营地",Rect2(1208,100,175,48),show_home)
 	for c in range(Campaign.CHAPTERS.size()):
 		var target = c
 		var first = c*Campaign.PER_CHAPTER+1
-		var tab = UI.button(screen,"%d　%s" % [c+1,Campaign.CHAPTERS[c]],Rect2(60+c*166,180,160,40),func():show_levels(target),c==level_chapter)
+		var tab_caption122=("✓" if c in completed122 else str(c+1))+"　"+str(Campaign.CHAPTERS[c])
+		var tab = UI.button(screen,tab_caption122,Rect2(60+c*166,180,160,40),func():show_levels(target),c==level_chapter)
+		tab.name="ChapterTab%d" % (c+1)
+		if c in completed122:tab.tooltip_text=CampaignHonors122.title(c)
 		tab.add_theme_font_size_override("font_size",14)
 		tab.disabled = not GameState.campaign_unlocked(first)
 		if tab.disabled:
@@ -972,8 +980,11 @@ func show_result() -> void:
 	var next_era = Catalogue.era_for_renown(int(GameState.profile.renown)) + 1
 	var progress = "全部时期已开放；继续收集工坊与纹章。" if next_era >= Catalogue.ERAS.size() else "%s 将在声望达到 %d 时开放（目前 %d）。" % [Catalogue.ERAS[next_era],Catalogue.ERA_REQUIREMENTS[next_era],GameState.profile.renown]
 	var advice = "八章已完成，可重玩挑战或继续收集装备。" if campaign_complete else report.next_action(contacts,bool(GameState.profile.settings.get("mouse_only",false)),result)
+	var earned_honor122=CampaignHonors122.earned_title(GameState.profile,int(current_level.get("number",0)),reward,won and not practice_match)
+	if not earned_honor122.is_empty():advice="章节荣誉 · "+earned_honor122
 	result_progress = UI.label(panel,advice,Vector2(35,408),15,UI.MUTED,706)
 	result_progress.name="ResultAdvice"
+	result_progress.set_meta("chapter_honor",earned_honor122)
 	result_progress.set_meta("normal_text",advice)
 	result_progress.set_meta("debug_text",progress)
 	if GameState.profile_save_pending:

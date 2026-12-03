@@ -23,6 +23,12 @@ var last_pointer_time = 0.0
 var entered_stage = 0.0
 var first_aim_sent = false
 var match_count = 1
+var continue_clicks122 = 0
+var coach_wait_observed122 = false
+var continue_test122 = false
+var deferred_torso122 = false
+var button_attempts122: Array = []
+var middle_resets122 = 0
 
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, message: String) -> void:
@@ -41,7 +47,12 @@ func forward(value: bool) -> void:
 	if mouse_only:
 		if value:
 			for _i in range(3): mouse_button(MOUSE_BUTTON_WHEEL_UP,true)
-		else: mouse_button(MOUSE_BUTTON_MIDDLE,true)
+		else:
+			# A middle click is a press/release pair. Leaving it held grabs
+			# the GUI mouse focus at the reset point and steals later clicks.
+			mouse_button(MOUSE_BUTTON_MIDDLE,true)
+			mouse_button(MOUSE_BUTTON_MIDDLE,false)
+			middle_resets122+=1
 	else:
 		var event=InputEventKey.new()
 		event.keycode=KEY_W;event.physical_keycode=KEY_W;event.pressed=value
@@ -79,6 +90,25 @@ func aim_body() -> void:
 func capture(name_value: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(folder+"/"+name_value+".png")
+func find_button122(node: Node, caption: String) -> Button:
+	if node is Button and node.text==caption and node.is_visible_in_tree():return node
+	for child in node.get_children():
+		var found=find_button122(child,caption)
+		if found!=null:return found
+	return null
+func click_button122(caption: String) -> bool:
+	var button=find_button122(main.screen,caption)
+	check(button!=null and not button.disabled,"Missing enabled lesson button: "+caption)
+	if button==null or button.disabled:return false
+	var click=InputEventMouseButton.new()
+	click.button_index=MOUSE_BUTTON_LEFT;click.position=button.get_global_rect().get_center();click.pressed=true
+	var attempt={"caption":caption,"step":guide.step if guide!=null else 0,"middle_reset_clicks":middle_resets122,"pressed_signal":false,"point":str(click.position)}
+	button_attempts122.append(attempt)
+	button.pressed.connect(func():attempt.pressed_signal=true,CONNECT_ONE_SHOT)
+	root.push_input(click,true)
+	click=click.duplicate();click.pressed=false;root.push_input(click,true)
+	await process_frame
+	return true
 func prepare_battle() -> void:
 	var battle=main.battle
 	if root.focus_exited.is_connected(battle._on_focus_lost):root.focus_exited.disconnect(battle._on_focus_lost)
@@ -95,6 +125,7 @@ func run() -> void:
 		if arg=="--elite":elite=true
 		if arg=="--partial":partial120=true
 		if arg=="--resume-test":resume_test=true
+		if arg=="--continue-test":continue_test122=true
 	state=root.get_node("GameState")
 	if folder.is_empty() or DirAccess.dir_exists_absolute(folder) or not "qa_" in str(state.save_path) or OS.get_environment("GALUMU_MEMORY_BOUND")!="1024" or DisplayServer.get_name()=="headless":quit(2);return
 	DirAccess.make_dir_recursive_absolute(folder)
@@ -135,16 +166,20 @@ func run() -> void:
 		guide=main.active_guide
 		check(guide!=null and guide.step==5 and guide.first_step==5,"Review did not start three-step practice")
 	else:
-		guide=Guide.new()
-		main._start_match("arena",true,guide)
+		if not await click_button122("第一次上马 · 开始引导"):quit(1);return
+		guide=main.active_guide
+		check(guide!=null and guide.step==0 and guide.first_step==0,"New player's entry did not open the complete course")
+		if guide==null:quit(1);return
 	prepare_battle()
 	var start=Time.get_ticks_msec()/1000.0
 	var done_at=-1.0
+	var exit_reason122=""
 	while Time.get_ticks_msec()/1000.0-start<180.0:
 		await process_frame
 		var now=Time.get_ticks_msec()/1000.0
 		if main.page=="lesson_result":
 			await capture("08_lesson_result")
+			exit_reason122="lesson_result_page"
 			break
 		var battle=main.battle
 		# PERF-088: the preparation cover intentionally rejects viewport clicks.
@@ -176,11 +211,14 @@ func run() -> void:
 			entered_stage=Time.get_ticks_msec()/1000.0
 			continue
 		if guide.step!=last_stage:
-			timeline.append({"step":guide.step,"seconds":now-start,"match":match_count,"pass":battle.match_model.pass_number,"phase":battle.match_model.phase,"speed":fighter.speed,"aim":fighter.aim,"guard":fighter.guard,"lean":fighter.lean,"text":guide.instruction(mouse_only)})
+			timeline.append({"step":guide.step,"seconds":now-start,"match":match_count,"pass":battle.match_model.pass_number,"phase":battle.match_model.phase,"speed":fighter.speed,"aim":fighter.aim,"guard":fighter.guard,"lean":fighter.lean,"text":guide.instruction(mouse_only,battle._practice_coach_waits122())})
 			last_stage=guide.step;entered_stage=now;first_aim_sent=false
 			await capture("step_%02d" % guide.step)
 		if not guide.coach_attacks():
 			check(not battle.exchange_log.any(func(event):return int(event.attacker)==1),"Coach attacked before the defensive lesson")
+		if battle._practice_coach_waits122():
+			coach_wait_observed122=true
+			check("下一轮" in battle.tactics_label.text and "下一轮" in battle.hint.text,"Rendered lesson HUD promised a suppressed coach attack this pass")
 		if not guide.complete():
 			check(not bool(state.profile.settings.get("guided_combat_v122",false)),"Revised combat completion was saved before the supported exchange finished")
 		if guide.complete():
@@ -188,6 +226,7 @@ func run() -> void:
 			urge(false);forward(false)
 			if main.result_visible:
 				await capture("08_lesson_result")
+				exit_reason122="completed_result"
 				break
 			if now-done_at>1.0 and is_instance_valid(battle.lesson_result_button):
 				var finish=InputEventMouseButton.new()
@@ -196,12 +235,21 @@ func run() -> void:
 				finish.pressed=true;root.push_input(finish,true)
 				finish=finish.duplicate();finish.pressed=false;root.push_input(finish,true)
 				continue
-			if now-done_at>65:check(false,"Lesson completed but match did not reach result");break
+			if now-done_at>65:
+				check(false,"Lesson completed but match did not reach result after 65 seconds")
+				exit_reason122="completed_result_wait_65s";break
 		elif main.result_visible:
 			await capture("continue_%02d" % match_count)
 			urge(false);forward(false)
-			match_count+=1
-			main._start_match("arena",true,guide)
+			var old_battle_id=battle.get_instance_id()
+			var preserved_step=guide.step
+			if not await click_button122("继续本次练习"):
+				exit_reason122="continue_button_unavailable";break
+			check(is_instance_valid(main.battle) and main.battle.get_instance_id()!=old_battle_id,"Continue button did not start a new actual match")
+			check(main.active_guide==guide and guide.step==preserved_step,"Continue button discarded earned lesson progress")
+			if not is_instance_valid(main.battle) or main.battle.get_instance_id()==old_battle_id:
+				exit_reason122="continue_did_not_start_match";break
+			continue_clicks122+=1;match_count+=1
 			prepare_battle()
 			continue
 		match guide.step:
@@ -215,24 +263,38 @@ func run() -> void:
 			4:forward(not guide.leaned)
 			5,6:
 				forward(false)
-				urge(true)
-				if now-last_pointer_time>.20:
-					aim_body();last_pointer_time=now
+				if continue_test122 and continue_clicks122==0 and guide.step==6:
+					# Deliberately defer the torso task through ordinary input.
+					# The real match must end before its Continue button is used.
+					deferred_torso122=true;urge(false)
+					if now-last_pointer_time>.20:
+						aim_angle(-.60);last_pointer_time=now
+				else:
+					urge(true)
+					if now-last_pointer_time>.20:
+						aim_body();last_pointer_time=now
 			7:
 				urge(false);guard_slot(1);forward(true)
 				if not first_aim_sent:aim_angle(-.60);first_aim_sent=true
 	urge(false);forward(false)
-	check(guide.complete(),"Guided practice did not complete within 180 real seconds")
-	check(guide.support_verified and guide.combat_verified(),"Course completed without surviving a supported shield exchange")
-	check(bool(state.profile.settings.get("guided_practice_v087",false))==(not partial120),"Partial practice incorrectly changed full tutorial completion")
-	check(bool(state.profile.settings.get("guided_combat_v122",false)),"Completed full or partial combat course did not record revised completion")
+	if exit_reason122.is_empty():exit_reason122="lesson_deadline_180s"
+	check(guide.complete(),"Course unfinished at step %d after %.2f wall seconds; exit=%s" % [guide.step,Time.get_ticks_msec()/1000.0-start,exit_reason122])
 	var saved=state._read_save(state.save_path)
-	check(not saved.is_empty() and bool(saved.settings.get("guided_practice_v087",false))==(not partial120),"Saved tutorial completion does not match the completed scope")
-	check(not saved.is_empty() and bool(saved.settings.get("guided_combat_v122",false)),"Revised combat completion did not survive reading the QA save")
+	if guide.complete():
+		check(guide.support_verified and guide.combat_verified(),"Course completed without surviving a supported shield exchange")
+		check(bool(state.profile.settings.get("guided_practice_v087",false))==(not partial120),"Partial practice incorrectly changed full tutorial completion")
+		check(bool(state.profile.settings.get("guided_combat_v122",false)),"Completed full or partial combat course did not record revised completion")
+		check(not saved.is_empty() and bool(saved.settings.get("guided_practice_v087",false))==(not partial120),"Saved tutorial completion does not match the completed scope")
+		check(not saved.is_empty() and bool(saved.settings.get("guided_combat_v122",false)),"Revised combat completion did not survive reading the QA save")
+		check(not guide.last_contact.is_empty() and not guide.last_block.is_empty(),"Completion lacked actual outgoing contact or shield interception")
+		check(not guide.last_solid.is_empty() and not guide.last_solid.get("glanced",true) and guide.last_solid.get("zone","") in ["body","flank"],"Eight-step lesson lacked an actual exposed-torso solid hit")
+	else:
+		check(not bool(state.profile.settings.get("guided_combat_v122",false)) and not bool(saved.get("settings",{}).get("guided_combat_v122",false)),"Unfinished course incorrectly saved combat completion")
 	check(state.profile.coins==520 and state.profile.matches==0,"Practice incorrectly awarded money or counted a match")
-	check(not guide.last_contact.is_empty() and not guide.last_block.is_empty(),"Completion lacked actual outgoing contact or shield interception")
-	check(not guide.last_solid.is_empty() and not guide.last_solid.get("glanced",true),"Eight-step lesson lacked an actual clean hit")
-	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"last_contact":guide.last_contact,"last_solid":guide.last_solid,"last_block":guide.last_block,"support_verified":guide.support_verified,"combat_completion_saved":bool(saved.get("settings",{}).get("guided_combat_v122",false)),"scope":"Real-time background Battle; viewport mouse/guard events and Input.parse_input_event keyboard. No OS input, forced hit or pose changes."}
+	check(coach_wait_observed122,"Full course never observed the natural wait before coach retaliation")
+	if continue_test122:check(deferred_torso122 and continue_clicks122>=1,"Continue-test did not defer the torso target then click an actual unfinished-result Continue button")
+	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"continue_test":continue_test122,"torso_task_deliberately_deferred":deferred_torso122,"continue_button_clicks":continue_clicks122,"coach_wait_observed":coach_wait_observed122,"last_contact":guide.last_contact,"last_solid":guide.last_solid,"last_block":guide.last_block,"support_verified":guide.support_verified,"combat_completion_saved":bool(saved.get("settings",{}).get("guided_combat_v122",false)),"scope":"Real-time background Battle; viewport mouse/guard/menu events and Input.parse_input_event keyboard. Optional continue-test deliberately raises the lance and releases spur at the torso task until a natural unfinished match result, then clicks Continue and resumes ordinary torso input. No OS input, forced hit, fabricated result or pose changes."}
+	result.exit_reason=exit_reason122;result.button_attempts=button_attempts122;result.middle_reset_clicks=middle_resets122
 	var report=FileAccess.open(folder+"/report.json",FileAccess.WRITE);report.store_string(JSON.stringify(result,"\t"));report.close()
 	main.sounds.set_enabled(false);main._close_battle();main.queue_free()
 	await create_timer(.15,true,false,true).timeout

@@ -917,6 +917,8 @@ func _solve_torso_contacts() -> void:
 		var normal: float = depth/_rigid_weight(r,n)
 		if collect_ground_feedback117:_ground_feedback117(("chest" if local.y<-40.0 else "pelvis") if index<corners.size() else SHOULDER_PARTS115[index-corners.size()],point,before,normal/depth)
 		_rigid_push(r,n*normal)
+		r=local.rotated(theta)
+		point=x+r+Vector2(0,lift)
 		var w_t: float = _rigid_weight(r,Vector2.RIGHT)
 		var tangent: float = clampf(-(point.x-before.x)/w_t,-FRICTION*normal,FRICTION*normal)
 		_rigid_push(r,Vector2(tangent,0))
@@ -946,6 +948,8 @@ func _solve_pelvis_contacts115() -> void:
 		var normal: float =depth/(1.0/pelvis_mass+r.x*r.x/pelvis_inertia)
 		if collect_ground_feedback117:_ground_feedback117("pelvis",point,before,normal/depth)
 		_root_impulse115(true,Vector2.UP,r.cross(Vector2.UP),normal,false)
+		r=local.rotated(pelvis_theta)
+		point=pelvis_x+r+Vector2(0,lift)
 		var tangent: float =clampf(-(point.x-before.x)/(1.0/pelvis_mass+r.y*r.y/pelvis_inertia),-FRICTION*normal,FRICTION*normal)
 		_root_impulse115(true,Vector2.RIGHT,r.cross(Vector2.RIGHT),tangent,false)
 		core_contact=true

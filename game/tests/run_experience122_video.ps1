@@ -4,6 +4,7 @@ param(
     [ValidateRange(0,3)][int]$Tier=0,
     [ValidateSet('head','body','opening')][string]$Target='opening',
     [ValidateSet('held','cruise','late','release')][string]$Pace='held',
+    [ValidateSet('starter','heavy','fast','balanced')][string]$Kit='starter',
     [switch]$Brace
 )
 $ErrorActionPreference='Stop'
@@ -15,7 +16,7 @@ $ffmpeg=Join-Path $repo 'tools/media-qa/imageio_ffmpeg/binaries/ffmpeg-win-x86_6
 $audit=Join-Path $PSScriptRoot 'prepare_experience122_video.py'
 foreach($tool in @($python,$ffmpeg,$audit)){if(!(Test-Path -LiteralPath $tool -PathType Leaf)){throw "Missing verified media tool: $tool"}}
 if(Test-Path -LiteralPath $run){throw 'Preserve earlier evidence: video run already exists.'}
-$extra="--first=$Index --count=1 --tier=$Tier --strategy=$Target --pace=$Pace"
+$extra="--first=$Index --count=1 --tier=$Tier --strategy=$Target --pace=$Pace --kit=$Kit"
 if($Brace){$extra+=' --brace'}
 & "$PSScriptRoot/run_phys115.ps1" -Name $Name -Script test_experience122_video.gd -Budget gpu -Extra $extra -TimeoutSeconds 180
 if($LASTEXITCODE -ne 0){throw 'Protected capture failed; retain all frames.'}

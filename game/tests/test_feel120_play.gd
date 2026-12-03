@@ -13,6 +13,8 @@ var brace120=false
 var spur_pressed120=false
 var input_error120=0.0
 var entry_prompt_seen120=false
+func fixture_equipment120()->Dictionary:
+	return {"armor":"de_armor_0","helmet":"fr_helmet_1","horse":"horse_cob","lance":"lance_long","shield":"shield_basic","caparison":"caparison_none","crest":"crest_bend"}
 func play(index:int)->void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--strategy="):strategy120=arg.trim_prefix("--strategy=")
@@ -20,7 +22,7 @@ func play(index:int)->void:
 		if arg=="--review":review120=true
 		if arg=="--brace":brace120=true
 	var state=root.get_node("GameState")
-	var equipment={"armor":"de_armor_0","helmet":"fr_helmet_1","horse":"horse_cob","lance":"lance_long","shield":"shield_basic","caparison":"caparison_none","crest":"crest_bend"}
+	var equipment=fixture_equipment120()
 	for id in equipment.values():
 		if id not in state.profile.owned:state.profile.owned.append(id)
 	state.profile.equipped=equipment

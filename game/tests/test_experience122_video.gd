@@ -8,6 +8,8 @@ const DISK_START_BYTES122=6*1024*1024*1024
 const FRAME_BYTE_LIMIT122=4*1024*1024*1024
 const DISK_RESERVE_BYTES122=2*1024*1024*1024
 var pace122="held"
+var kit122="starter"
+var fixture_metadata122={}
 var recording122=false
 var first_usec122=-1
 var next_usec122=0
@@ -34,10 +36,16 @@ func reject122(message:String)->void:
 
 func run()->void:
 	count=1
+	var kit_arguments=0
 	for argument in OS.get_cmdline_args():
 		if argument in ["--write-movie","--fixed-fps"] or argument.begins_with("--write-movie=") or argument.begins_with("--fixed-fps="):
 			reject122("Video122 requires the production real presentation clock, not MovieMaker/fixed-fps");return
 	for argument in OS.get_cmdline_user_args():
+		if argument=="--kit":
+			reject122("Video122 kit requires --kit=starter|heavy|fast|balanced");return
+		if argument.begins_with("--kit="):
+			kit_arguments+=1
+			kit122=argument.trim_prefix("--kit=")
 		if argument.begins_with("--count=") and argument!="--count=1":
 			reject122("Video122 records exactly one match per protected process");return
 		if argument.begins_with("--solver=") or argument=="--review" or argument.begins_with("--mode="):
@@ -49,10 +57,36 @@ func run()->void:
 			reject122("Video122 tier must be 0 through 3");return
 	if pace122 not in ["held","cruise","late","release"]:
 		reject122("Video122 pace must be held, cruise, late, or release");return
+	if kit_arguments>1 or kit122 not in ["starter","heavy","fast","balanced"]:
+		reject122("Video122 requires at most one kit: starter, heavy, fast, or balanced");return
+	var state=root.get_node("GameState")
+	var equipment=fixture_equipment120()
+	for slot in equipment:
+		var item=Catalogue.find(state.items,str(equipment[slot]))
+		if item.is_empty() or str(item.get("slot",""))!=str(slot):
+			reject122("Video122 kit contains missing or wrong-slot catalogue item: "+str(equipment[slot]));return
 	await super.run()
+
+func fixture_equipment120()->Dictionary:
+	match kit122:
+		"heavy":return {"armor":"de_armor_5","helmet":"de_helmet_5","horse":"horse_steady","lance":"de_lance_stout_5","shield":"de_shield_5","caparison":"caparison_none","crest":"crest_bend"}
+		"fast":return {"armor":"fr_armor_0","helmet":"fr_helmet_0","horse":"horse_courser","lance":"fr_lance_light_0","shield":"fr_shield_0","caparison":"caparison_none","crest":"crest_bend"}
+		"balanced":return {"armor":"eng_armor_2","helmet":"eng_helmet_2","horse":"horse_bay","lance":"eng_lance_long_2","shield":"eng_shield_2","caparison":"caparison_none","crest":"crest_bend"}
+	return super.fixture_equipment120()
 
 func configure_game(index:int,battle)->void:
 	super.configure_game(index,battle)
+	var equipment=root.get_node("GameState").profile.equipped.duplicate(true)
+	var expected_coat={"starter":"flaxen","heavy":"grey","fast":"black","balanced":"bay"}[kit122]
+	fixture_metadata122={"declared_kit":kit122,"requested_equipment":fixture_equipment120(),"actual_equipped":equipment,
+		"expected_player_coat":expected_coat,"fighters":[],"scope":"QA profile equipment selected before Main creates the match. Actual initial fighter stats are observed, never overwritten; coats below are resolved model stats, not a human image judgment."}
+	for side in range(battle.match_model.fighters.size()):
+		var fighter:Dictionary=battle.match_model.fighters[side]
+		fixture_metadata122.fighters.append({"side":side,"direction":fighter.direction,
+			"actual_stats":fighter.stats.duplicate(true),"actual_coat":str(fighter.stats.get("horse_coat",""))})
+	if equipment!=fixture_equipment120():failures.append("Video122 actual equipment differs from requested kit")
+	if str(battle.match_model.fighters[0].stats.get("horse_coat",""))!=str(expected_coat):
+		failures.append("Video122 player coat differs from the selected catalogue kit")
 	# The inherited historical harness disables Main._process. Restore its
 	# ordinary result transition; do not call show_result early or invent KO.
 	main.set_process(true)
@@ -223,10 +257,11 @@ func inspect_game(index:int,battle,row:Dictionary)->void:
 		"disk_available_at_start":disk_available_at_start122,"required_start_disk":DISK_START_BYTES122,
 		"frame_byte_limit":FRAME_BYTE_LIMIT122,"minimum_disk_reserve":DISK_RESERVE_BYTES122,
 		"capture_budget_seconds":35,"pace":pace122,"mode":row.mode,"tier":tier120,"strategy":strategy120,"brace":brace120,
+		"kit":kit122,"fixture":fixture_metadata122,
 		"game_index":index,"model_rng_seed_after_initialization":12001+index,"ai_rng_seed_after_initialization":12432+index,
 		"equipped":root.get_node("GameState").profile.equipped.duplicate(true),"markers":markers122,
 		"raw_events":battle.exchange_log.duplicate(true),"recorded_event_count":frame_rows122[-1].event_count if not frame_rows122.is_empty() else 0,
 		"limits":"One real rendered match, <=35 wall seconds/840 full-resolution BMPs/4 GiB frame files. At least 6 GiB free disk before capture, 2 GiB retained during it. Post-draw wall timestamps precede readback. Recording still has measured overhead and is not an uninstrumented performance benchmark. No retiming, frame interpolation, inserted hits, damage, KO or forced result. A budget-limited recording is incomplete coverage even when the natural match later finishes. Audio is muted and not recorded. Human motion/impact judgment is still required."}
 
 func control_scope120()->String:
-	return super.control_scope120()+" Bounded single-match post-draw recording, actual wall-clock timestamps, normal Main result transition. Optional spur pace uses actual input only. No fixed-fps or MovieMaker; no normal-speed quality or human readability claim. See video122 capture overhead and coverage."
+	return super.control_scope120()+" Bounded single-match post-draw recording, actual wall-clock timestamps, normal Main result transition. Kit "+kit122+" is equipped before match creation; optional spur pace uses actual input only. No fixed-fps or MovieMaker; no normal-speed quality or human readability claim. See video122 capture overhead and coverage."

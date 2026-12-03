@@ -2,6 +2,8 @@
 
 ## EXPERIENCE-122：体验闭环、攻防反制与完整成长（2026-12-02，进行中）
 
+- 后续独占分工：growth负责新core/campaign_honors122.gd及UID、main.gd仅章节荣誉UI、新test_experience122_honors.gd及UID；从现有通关记录推导，不改经济/解锁/存档结构。learning完成并释放课程文件，仅独占新test_experience122_video.gd及UID并只读复核长测保护器。growth已完成新test_experience122_audio.gd及UID。combat仅修改日志副本和test_experience122_boot_solver.gd及UID，不并行修改生产身体；root继续唯一执行引擎与共享文档。
+
 - 负责人：Codex。基线codex/v0.5 / 692dbfbc58e8d4eab0ccbb825563411ba848261b，游戏c8。三份既有他人差异与旧未跟踪证据保留。
 - 授权范围：MARKET121第06节优先问题、第07节可执行的技术验收，以及第08节1体验段、2攻防反制、3完整成长审查。暂不推进第08节4 Windows发布候选及5 iOS，不以自动测试声称已完成人类受试者验收。
 - 运行负责人唯一为root：所有Godot经Start-MemoryBound，隔离GPU与QA档，一次一个引擎，保护设置不变，不接管桌面。
@@ -22,6 +24,8 @@
 - 长跑验收：root认领Start-MemoryBound.ps1、game/tests/run_phys115.ps1及test_play087.gd，仅增加显式隔离QA长跑开关（最长35分钟、默认仍10分钟），用于第07节30分钟同进程记录；内存/CPU/余量/单实例及其他限制不改。普通执行不得使用扩展时限。
 - 长QA审查发现全参数串标记可能误匹配，实施临时转交growth独占上述三个文件：用真实Windows参数分区及唯一引擎script核对，长跑要求明确1800s报告与回执，普通契约保持；root不并行改写。
 - growth长QA实现完成释放；另独占新logs/experience122-damping-reference与-candidate、test_experience122_damping.gd/UID及test_experience122_solver.gd，为两次阻尼复用不变几何的逐tick等价候选，生产body不改。combat仅在logs/experience122-guard-candidates和guard122夹具诊断鞍座PD，不与生产文件并行改写。
+- root接回生产rider_body114.gd：46/47确认隐式鞍座有限PD通过原失败和完整12组后局部集成。49/50/51确认阻尼几何复用22组逐tick等价，但CPU收益不足1%，暂不合入该额外复杂性。仍需新生产128组落马/画面/策略复验；84收势尾段继续诊断，不放宽4秒门。
+- learning接回practice_guide.gd及battle.gd仅课程提示/教练状态文案与test_learning122.gd相关断言：第7步要求实际胸腹实击，不让盾击绕过；切入防守课需等自然新轮时写清，不能将acted清零伪造同轮第二击。其余battle改动冻结。
 - 验收：保留c8基线，逐项复现→修复→后台画面/规则复验；完整成长必须在新源码上重新跑，旧80关成绩不代替；记录正常速度动作、声效触发与材质差异、轻重甲长帧及资源趋势；真人手感/听音/8至12人无提示观察保留为真实待验收项。
 
 ## MARKET-121：产品阶段与 Apple 游戏市场对标（2026-12-02，交出，占用已释放）

@@ -155,6 +155,9 @@ var shield_roll: float = 0.0
 var shield_theta115: float = 0.0
 var shield_previous115: float = 0.0
 var shield_strap_previous115: float = 0.0
+# Neutral strap relation in capture coordinates. Older stored bodies omit
+# this field and retain their original zero reference and trajectories.
+var shield_rest_reference122: float = 0.0
 var shield_omega115: float = 0.0
 var shield_inertia115: float = 3000.0
 var shield_mass115: float = 3.0
@@ -228,6 +231,7 @@ func end_position(end) -> Vector2:
 ## Build from world-space capture data. Every point must be in world space.
 func build(data: Dictionary) -> void:
 	facing = int(data.facing)
+	shield_rest_reference122=float(data.get("shield_rest_reference122",0.0))
 	ground = float(data.ground)
 	mass = float(data.torso_mass)
 	x = data.com
@@ -678,7 +682,7 @@ func _shield_joint115(h: float) -> void:
 	if not extensions.has("shield"):return
 	var bone: Vector2 = p[HAND_L]-p[ELBOW_L]
 	var turn: float =wrapf(bone.angle()-float(extensions.shield.angle0),-PI,PI)
-	var relative: float =wrapf(shield_theta115-turn,-PI,PI)
+	var relative: float =wrapf(shield_theta115-turn-shield_rest_reference122,-PI,PI)
 	# Passive wrist/strap compression transmits load before the hard stop.
 	# This local elastic response has no world-space resting pose.
 	# This is projected forearm/wrist travel, not wrist flexion alone. The
@@ -693,7 +697,11 @@ func _shield_joint115(h: float) -> void:
 	var wanted: float =clampf(relative,-1.95,1.95)
 	var hard_limit: bool =not is_equal_approx(wanted,relative)
 	if hard_limit or (tone>0.0 and targets.has("shield_relative")):
-		if not hard_limit:wanted=clampf(float(targets.shield_relative),-1.95,1.95)
+		if not hard_limit:
+			var target_relative: float = float(targets.shield_relative)
+			# Preserve legacy zero-reference arithmetic exactly for old captures.
+			if shield_rest_reference122!=0.0: target_relative=wrapf(target_relative-shield_rest_reference122,-PI,PI)
+			wanted=clampf(target_relative,-1.95,1.95)
 		var change: float =wrapf(wanted-relative,-PI,PI)
 		if not hard_limit:change=clampf(change*(1.0-exp(-38.0*tone*h)),-5.5*h,5.5*h)
 		_project_shield115(change,INF if hard_limit else 600000.0*tone*motor_step115*h)
@@ -821,7 +829,8 @@ func _solve_bone(bone: Bone115) -> void:
 	var a: int = bone.a
 	var b: int = bone.b
 	var start: Vector2 = ((pelvis_x+bone.local.rotated(pelvis_theta)) if bone.pelvic else (x+bone.local.rotated(theta))) if bone.rooted else p[a]
-	var delta: Vector2 = p[b]-start
+	var finish: Vector2 = p[b]
+	var delta: Vector2 = finish-start
 	var length: float = delta.length()
 	if length<.0001: return
 	var n: Vector2 = delta/length
@@ -834,7 +843,7 @@ func _solve_bone(bone: Bone115) -> void:
 		var r: Vector2 = start-(pelvis_x if pelvic else x)
 		var wa: float = 1.0/(pelvis_mass if pelvic else mass)+pow(r.cross(n),2)/(pelvis_inertia if pelvic else inertia)
 		var s: float = error/(wa+wb)
-		p[b] -= n*s*wb
+		p[b] = finish-n*s*wb
 		var impulse: Vector2 = n*s
 		if pelvic:
 			pelvis_x+=impulse*1.0/pelvis_mass
@@ -845,8 +854,8 @@ func _solve_bone(bone: Bone115) -> void:
 	else:
 		var wa: float = inv_mass[a]
 		var s: float = error/(wa+wb)
-		p[b] -= n*s*wb
-		p[a] += n*s*wa
+		p[b] = finish-n*s*wb
+		p[a] = start+n*s*wa
 
 func _record(part: String) -> void:
 	if not contacts.has(part): contacts[part] = age
@@ -1100,6 +1109,18 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 		if candidate.y-ground>depth:
 			depth=candidate.y-ground;selected=index;point=candidate;selected_weight=ankle_weight
 	if selected<0:return
+	var shin:Vector2=finish-p[data.a]
+	var cuff_fraction:float=(point-p[data.a]).dot(shin)/maxf(shin.length_squared(),.001)
+	if cuff_fraction<.12:
+		# A cuff contact uses the same knee correction, without the sole's
+		# unused lever/previous-point work. All skin samples remain evaluated.
+		_record(part)
+		var compression:float=minf(depth,EXTENSION_PUSH)
+		var knee:Vector2=p[data.a]
+		knee.y-=compression
+		knee.x-=clampf(knee.x-prev[data.a].x,-FRICTION*compression,FRICTION*compression)
+		p[data.a]=knee;touching[data.a]=1
+		return
 	var ids:Vector3i=indices[selected];var weights:Vector3=barycentric[selected]
 	var foot_lever:Vector2=(skin_vertices216[ids.x]*vertex_weights[ids.x])*weights.x+(skin_vertices216[ids.y]*vertex_weights[ids.y])*weights.y+(skin_vertices216[ids.z]*vertex_weights[ids.z])*weights.z
 	if float(data.get("previous_skin_tick116",-1.0))!=age:
@@ -1114,18 +1135,6 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 			if not previous_points.has(vertex):previous_points[vertex]=_extension_point(data,true,offsets[vertex])
 			old_point+=Vector2(previous_points[vertex])*weights[index]
 	_record(part)
-	var shin:Vector2=finish-p[data.a]
-	var cuff_fraction:float=(point-p[data.a]).dot(shin)/maxf(shin.length_squared(),.001)
-	if cuff_fraction<.12:
-		# The soft upper boot wraps the knee; its flat sprite cut is not a
-		# rigid platform that can balance an inverted lower leg. Transfer
-		# cuff compression through the knee, without a fictitious ankle lever.
-		var compression:float=minf(depth,EXTENSION_PUSH)
-		var knee:Vector2=p[data.a]
-		knee.y-=compression
-		knee.x-=clampf(knee.x-prev[data.a].x,-FRICTION*compression,FRICTION*compression)
-		p[data.a]=knee;touching[data.a]=1
-		return
 	var impulse=_push_extension115(data,point,Vector2.UP,minf(depth,EXTENSION_PUSH),INF,0.0,foot_lever)
 	if collect_ground_feedback117:_ground_feedback117(part,point,old_point,impulse/minf(depth,EXTENSION_PUSH))
 	var tangent_travel:float=old_point.x-point.x
@@ -1303,7 +1312,7 @@ func _damp_joints(h: float) -> void:
 	var weight: float =1.0/shield_inertia115+gradient.length_squared()*(inv_mass[HAND_L]+inv_mass[ELBOW_L])
 	# Local strap/wrist damping transfers equal and opposite angular impulse;
 	# it does not brake the unsupported shoulder or choose a resting angle.
-	var relative:float=wrap_angle(shield_theta115-bone.angle()+float(extensions.shield.angle0)) if extensions.has("shield") else 0.0
+	var relative:float=wrap_angle(shield_theta115-bone.angle()+float(extensions.shield.angle0)-shield_rest_reference122) if extensions.has("shield") else 0.0
 	var compression:float=maxf(0.0,absf(relative)-SHIELD_STRAP_SOFT117)
 	var shield_stiffness117:float=8000000.0*compression
 	if (chest_contact115 or pelvis_contact115) and extensions.has("shield"):
@@ -1424,7 +1433,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			_joint_rates115(previous_flex115,h)
 			for index in range(fast_bones115.size()-1,-1,-1): _solve_bone(fast_bones115[index])
 			_waist_hinge115()
-			if not support.is_empty(): _mounted_contacts115(support,h,float(substep+1)/substeps115)
+			if not support.is_empty(): _mounted_contacts115(support,h,float(substep+1)/substeps115,h/iterations)
 			_solve_torso_contacts()
 			_solve_pelvis_contacts115()
 			for i in FLOOR_PARTICLES115:
@@ -1466,7 +1475,9 @@ func step(dt: float, support: Dictionary = {}) -> void:
 		if pelvis_contact115:
 			pelvis_v=_floor_rest_velocity117(pelvis_v,keep,dt)
 			pelvis_omega*=keep
-		if contacts.has("shield"):shield_omega115*=keep
+		# Shield contact already supplies load-dependent rolling resistance
+		# and reciprocal strap damping. An extra whole-shield brake here also
+		# slowed the still-falling hand, extending the final collapse.
 		for i in range(COUNT):
 			if touching[i]: vel[i] = _floor_rest_velocity117(vel[i],keep,dt)
 	if grounded_age<0.0 and not contacts.is_empty(): grounded_age = 0.0
@@ -1596,7 +1607,7 @@ func _support_rigid115(pelvic: bool, local: Vector2, current: Vector2, previous:
 	_root_impulse115(pelvic,axis,r.cross(axis),tangent,false)
 	support_contacts115[tag]=true
 
-func _mounted_contacts115(support: Dictionary, h: float, alpha: float) -> void:
+func _mounted_contacts115(support: Dictionary, h: float, alpha: float, motor_h: float) -> void:
 	var saddle_before: Vector2=support.saddle_previous
 	var saddle_now: Vector2=support.saddle
 	var saddle: Vector2 =saddle_before.lerp(saddle_now,alpha)
@@ -1610,8 +1621,14 @@ func _mounted_contacts115(support: Dictionary, h: float, alpha: float) -> void:
 	# orient a free body in midair or hold the rider through an arbitrarily hard hit.
 	if support_contacts115.has("saddle") and float(support.get("brace_torque",0.0))>0.0:
 		var turn: float =wrap_angle(hip_down_axis().angle()-PI*.5-float(support.get("pelvis_angle",0.0)))
-		var torque: float =clampf(-16000000.0*turn-1300000.0*pelvis_omega,-float(support.brace_torque),float(support.brace_torque))
-		pelvis_theta+=torque*h*h*.5/pelvis_inertia
+		# Use the current constrained trajectory, not the previous substep's
+		# angular rate. Share the finite torque budget between solver sweeps;
+		# implicit damping avoids repeatedly amplifying a corrective impulse.
+		var angular_rate:float=wrap_angle(pelvis_theta-pelvis_theta_prev)/h
+		var brace_step:float=h*motor_h/pelvis_inertia
+		var response:float=1.0+16000000.0*brace_step+1300000.0*brace_step/h
+		var torque:float=clampf((-16000000.0*turn-1300000.0*angular_rate)/response,-float(support.brace_torque),float(support.brace_torque))
+		pelvis_theta+=torque*brace_step
 	for side in ["near","far"]:
 		var index: int =ANKLE_N if side=="near" else ANKLE_F
 		var knee: int =KNEE_N if side=="near" else KNEE_F

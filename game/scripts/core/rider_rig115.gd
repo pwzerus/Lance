@@ -292,6 +292,21 @@ static func world_legs(value: Dictionary, seated: Dictionary) -> Dictionary:
 			result[side][key]=origin+Vector2(seated[side][key])*mirror
 	return result
 
+static func shield_rest_reference122(value: Dictionary, pose: Dictionary, shield_frame: Transform2D) -> float:
+	# Capture coordinates are arbitrary: creating the body with a low guard
+	# must not consume most of the strap's legal angular range. Register its
+	# local neutral relation from the same legal middle-guard arm geometry.
+	# At guard .5 the shared shield centre is (55,-56.5); its rear grip adds
+	# (-10,4). This is a torso-local anatomical reference, not a world angle.
+	var torso: Transform2D = pose.torso_transform
+	var facing = int(value.direction)
+	var middle_hand = torso*Vector2(45.0*facing,-52.5)
+	var middle = arms(value,torso,pose.right.hand,middle_hand,pose.shield_center)
+	var middle_axis = torso.x*facing
+	var face_turn = wrapf(middle_axis.angle()-shield_frame.x.angle(),-PI,PI)
+	var arm_turn = wrapf((Vector2(middle.left.hand)-Vector2(middle.left.elbow)).angle()-(Vector2(pose.left.hand)-Vector2(pose.left.elbow)).angle(),-PI,PI)
+	return wrapf(face_turn-arm_turn,-PI,PI)
+
 static func capture_data(value: Dictionary, pose: Dictionary, legs: Dictionary, gait_pitch: float = 0.0) -> Dictionary:
 	# Arms, legs and torso are ALL world-space. No renderer or mutable body
 	# object is retained in this capture; callers explicitly set velocities.
@@ -340,6 +355,7 @@ static func capture_data(value: Dictionary, pose: Dictionary, legs: Dictionary, 
 		"radii":[9.0,9.0,9.0,9.0,8.0,0.0,8.0,0.0,0.0],
 		"boot_n":boots.near,"boot_f":boots.far,"shield":shield,"head":head_corners,
 		"shield_basis_x":shield_frame.x,"shield_basis_y":shield_frame.y,"shield_mass":shield_kg,
+		"shield_rest_reference122":shield_rest_reference122(value,pose,shield_frame),
 		"neck_limit":DETACHED_NECK_LIMIT113,"conscious":not bool(value.get("unconscious",false)) and not bool(value.get("dead",false))}
 
 static func capture(value: Dictionary, pose: Dictionary, legs: Dictionary, gait_pitch: float) -> Dictionary:

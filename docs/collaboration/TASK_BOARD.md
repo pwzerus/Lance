@@ -2,7 +2,18 @@
 
 ## EXPERIENCE-122：体验闭环、攻防反制与完整成长（2026-12-02，进行中）
 
+- 静态阶段交出：QA保存点`7bd5a7f66ddeb8cec8cb9779f81479d84029ebfd`，生产仍为E。下列认领在交接文档提交后全部释放，不表示任务完成。下一次先接手实际HEAD，取得恢复动态验证的指示后再认领L自然姿态诊断；尚未完成的门槛见ACCEPTANCE。无前台操作，保护不变。
+
+- 2026-12-03静态检查点：用户限制为仅静态审查；不启动引擎、GPU或编码器。此前子任务均已交回，root本轮仅占用下列交付文件：`.gitattributes`、`HANDOFF.md`、`docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md`、`docs/collaboration/handoffs/2026-12-03-EXPERIENCE-122-Codex.md`及本轮`EXPERIENCE122_*`审查／索引。已暂存QA工具和三个冻结协议按明确清单提交，不纳入L/M候选或三份他人差异。独立review agent只读复核，不能运行或修改文件。以下分工为本轮历史记录，不表示子任务仍占用文件。
+- 静态交付复核补充：`test_experience122_counter_guard.gd`依赖本地未跟踪的`test_counterplay_trace122.gd`。root将父脚本与UID一并审查纳入QA提交，保持实际使用过的字节，不改记录器逻辑。默认测试不能因漏交父脚本在另一台机器解析失败；候选清单仍单列为本地前提。
+
+- 2026-12-03当前分工：root接回E镜像的五个生产文件（rider_rig115、mounted_body115、head_fit、rider_view、fallen_rider）并唯一执行引擎；combat独占新game/tests/prepare_experience122_formal.py，准备独立e1计划，不改旧1000行证据；learning独占EXPERIENCE122_GROWTH_REVIEW.md整理最终新档复跑。其他历史分工已完成的文件由root保管，未获新分配不得更改冻结驱动。
+- 本轮证据工具分工追加：combat独占summarize_experience122_throttle.py、summarize_experience122_counterplay.py，仅兼容明确的冻结计划并保留旧审计；media_review独占prepare_experience122_media.py、summarize_experience122_motion.py、summarize_experience122_longqa.py及EXPERIENCE122_MEDIA_REVIEW.md。新录像十段、新四档各1800秒记录由root统一运行，工具不修改生产、旧证据或保护限额。
+- e1首16行仍显示高盾先受力风险；combat独占新test_experience122_brace_guard.gd、test_experience122_counter_guard.gd及UID、日志候选H/match_H.gd与manifest.json。前者只增加原门槛下共同前倾.66；H只试验高盾随实际缓动guard收向面前，不改中低盾、力或伤害。root先跑生产对照再跑候选，未验证前不合入，正式e1协议和驱动冻结。
+
 - 后续独占分工：growth负责新core/campaign_honors122.gd及UID、main.gd仅章节荣誉UI、新test_experience122_honors.gd及UID；从现有通关记录推导，不改经济/解锁/存档结构。learning完成并释放课程文件，仅独占新test_experience122_video.gd及UID并只读复核长测保护器。growth已完成新test_experience122_audio.gd及UID。combat仅修改日志副本和test_experience122_boot_solver.gd及UID，不并行修改生产身体；root继续唯一执行引擎与共享文档。
+- GPU对照后root追加game/scripts/visual/lance_art.gd，仅复用已计算的枪杆轮廓绘制上下描边；lance66/70逐像素相同，70的116测量帧绘制提交CPU约减7.88%，不是整局FPS收益。其余候选须单独验收，不能将拒绝的日志副本覆盖生产代码。
+- 交叉审查追加：growth独占game/tests/test_experience122_broken_fatigue.gd及UID，复现断柄补偿分母和原枪长输入不一致；root在红测后仅修joust_match.gd共同输入参考。combat独占新game/tests/test_counterplay122.gd及UID，显式交叉目标/盾位、共同有限前倾、同装同延迟配对；原strategy122口径不动。当前自然旅程73保留为修复前中间证据，不得冒充补偿修复后的最终成长链。
 
 - 负责人：Codex。基线codex/v0.5 / 692dbfbc58e8d4eab0ccbb825563411ba848261b，游戏c8。三份既有他人差异与旧未跟踪证据保留。
 - 授权范围：MARKET121第06节优先问题、第07节可执行的技术验收，以及第08节1体验段、2攻防反制、3完整成长审查。暂不推进第08节4 Windows发布候选及5 iOS，不以自动测试声称已完成人类受试者验收。
@@ -27,6 +38,16 @@
 - root接回生产rider_body114.gd：46/47确认隐式鞍座有限PD通过原失败和完整12组后局部集成。49/50/51确认阻尼几何复用22组逐tick等价，但CPU收益不足1%，暂不合入该额外复杂性。仍需新生产128组落马/画面/策略复验；84收势尾段继续诊断，不放宽4秒门。
 - learning接回practice_guide.gd及battle.gd仅课程提示/教练状态文案与test_learning122.gd相关断言：第7步要求实际胸腹实击，不让盾击绕过；切入防守课需等自然新轮时写清，不能将acted清零伪造同轮第二击。其余battle改动冻结。
 - 验收：保留c8基线，逐项复现→修复→后台画面/规则复验；完整成长必须在新源码上重新跑，旧80关成绩不代替；记录正常速度动作、声效触发与材质差异、轻重甲长帧及资源趋势；真人手感/听音/8至12人无提示观察保留为真实待验收项。
+
+EXPERIENCE-122补充认领：growth只负责新game/tests/summarize_experience122_journey.py，离线严格核对本轮段落的源码指纹、真实1–80关链与存档连续，不启动引擎。生产文件由root冻结；新成长以journey79及experience122-journey-frozen/qa_journey为起点，旧73不能混入最终链。
+
+续审：learning独占battle.gd教学HUD末端及test_learning122/新test_experience122_lesson_hud.gd（含UID），修详细HUD/关闭瞄准提示后课程文字被隐藏，普通战斗不加文字。combat独占新test_counterplay_trace122.gd及UID，纯观察近身枪盾120Hz时序，不改数值/生产；大盾合法覆盖头胸不直接判成bug。root统一保护运行。79已自然完成1–10/12场，教学修复后最终成长另起冻结新档，仍不混版。
+
+lessonhud81完成后battle归还root并冻结。learning仅独占logs/experience122-tissue-candidates及test_experience122_solver的候选CLI适配，复用腿部组织约束内部无写入间隔的几何；必须逐tick完全等价且稳定CPU收益≥3%才考虑生产，不再扩展低收益微优化。combat待trace83执行后改counterplay测试的头/腹与轻重盾协议，旧默认兼容，生产不改。82新档成长已启动。
+
+root追加game/tests/run_experience122_video.ps1：单段保护录制、无损/预览编码及帧时序和像素核对；只有核对通过才按已解析绝对清单删除本段临时BMP，不覆盖/清理旧证据。growth独占summarize_experience122_counterplay.py，严格核对修订协议600条完整矩阵和配对统计；learning新增test_experience122_tissue_solver.gd/UID为固定候选精确比较，生产不改。
+
+反制续审：84/86/87未发现已接触却漏判或低瞄准限幅错误，但新盾击会让原有限腕部补偿暂停160ms，覆盖两次接触间约67–75ms。combat仅独占game/tests/test_counterplay_wrist122.gd/UID及logs/experience122-wrist-candidates/{mounted_wrist_active122.gd,match_wrist_active122.gd}做候选对照：保留原补偿范围/速度、枪轴6rad/s、真实力/骨架和收枪等待，只评估清醒未离鞍时是否应持续有限稳枪。未经实际效果和回归不集成，不把实验混入正式矩阵。生产仍a0ecda3；82→85→88已同档自然完成1–30，候选若影响规则会另注明链的适用版本。
 
 ## MARKET-121：产品阶段与 Apple 游戏市场对标（2026-12-02，交出，占用已释放）
 
@@ -942,3 +963,51 @@ CLEAN-118结果：删除35项、3,988,801,078字节；c6散列未变。旧稳定
 ## RESTORE-119（已完成，占用释放）
 基线31f35c8；恢复缺失的builds/LanceAndLaurel-v0.4.60-c5，来源为保留的同版本便携验包；核对全部散列，不改源码/入口/存档，不运行游戏。认领本次恢复记录与共享交接。
 
+正式筛查执行认领：root独占game/tests/run_experience122_formal.ps1；固定声明式64批清单逐批校验源/驱动SHA，保护串行运行，任何不完整或错误停止，不换种子重抽。combat仅新增summarize_experience122_throttle.py离线审计，不运行引擎。
+
+成长提示续审认领：growth仅新增game/tests/test_growth_ui122.gd及UID、logs/experience122-growth-ui-proposal.patch，准备第39关显示名修正和首次跨声望门槛的简短军械库提示；不改冻结生产。root在完整成长后再评估集成，须证明80关行为/装备/奖励配置不变，并明确旧链与显示修订的证据边界。
+
+反馈文案续审：root追加game/scripts/ui/combat_report.gd与game/tests/test_experience122_explanation.gd及UID，拟仅在实际盾击、己方无hit且没有更明确人体伤势/失衡原因时提示受击可能扰枪。冻结成长阶段先准备夹具；不根据事件数组顺序推定抢先或宣称未记录的因果，不改碰撞/支撑/伤害。
+
+录像覆盖续审：learning接手game/tests/test_feel120_play.gd（仅默认装备选择钩子，原行为不变）、test_experience122_video.gd及run_experience122_video.ps1，增加显式starter/heavy/fast/balanced QA装备选项，确保10段素材实际覆盖轻重装备与四套马皮；不改生产或正在运行的journey驱动，不运行引擎。
+
+EXPERIENCE-122续接（2026-12-02）：root现独占main.gd、core/campaign.gd、ui/combat_report.gd三处展示修复和test_experience122_explanation.gd；growth独占test_growth_ui122.gd及自身GROWTH_REVIEW。两行建议与待保存组合重叠已由root移动待保存区域，106/107后台复验中。learning已完成并释放3个录像工具的四档装备钩子。combat已完成并释放formal runner/汇总器审查；root接回run_experience122_formal.ps1、summarize_experience122_{throttle,counterplay}.py和正式manifest冻结。完整80链已审计通过，显示修复提交后只更新正式矩阵的源码指纹，1000行协议不变，首次正式执行尚未开始。
+
+长测取证认领：growth已完成并释放game/tests/test_play087.gd与新summarize_experience122_longqa.py，root接回待60秒冒烟及两种代表装备各1800秒隔离GPU。追加精确>16.7ms计数、真实离鞍/重开活动分区与逐分钟心跳历史；未改生产、run_phys115或保护器。learning已完成并释放新summarize_experience122_motion.py；媒体完整性与真人连续动作/收势审查分列，拒绝复制视频充数。combat只读交叉复核的4项边界均已在对应工具修正。当前正式矩阵运行，HEAD保持14077f9直到全部同源取证完成；不提前提交QA驱动造成标签漂移。
+
+EXPERIENCE-122左右审查追加：400催马正式矩阵完整性通过，但same-policy的50个唯一物理配置中13单方胜均为绝对侧1；role交换后的13胜13负不证明公平。267双落马平、45未决、零死亡，neutral lean=0，791接触中763为盾击，限制适用范围。600攻防仍按14077f9完成冻结基线，不根据结果改样本。
+
+combat独占新game/tests/test_experience122_mirror.gd/UID与logs/experience122-mirror-candidates/候选链，root仍唯一执行引擎。候选A生产，B只将肩锚按朝向镜像，C统一arm projection，D两者；原始质量/规则/控制/角限公式保持，派生capture限位变化必须记录。learning只读审查Rig/Body/渲染接口及自己的arm-projection-review。尚未证明根因或合入生产；正式基线完成后优先诊断此风险，再跑最终源码长测与余下录像，避免将旧图性能冒充修复后验收。
+
+左右诊断续审认领：combat独占新离线镜像A/正式基线等价汇总器与counter中期只读报告；learning独占新game/tests/test_experience122_arm_geometry.gd及UID；mirror_visual独占新game/tests/test_experience122_arm_view.gd及UID和logs/experience122-arm-view-plan.json。三者不运行引擎、不改生产或共享记录，root统一串行执行保护测试。镜像几何、真实接触、画面连接分项验证，不用胜负变化代替结构证明。
+
+2026-12-03续审：原1000首轮全部完成，counter600完整性审计0阻断；A观察原相位玩法逐字段等价已确认（首份比较器误解res://父驱动记录，修复工具后r2通过，失败原件保留）。54对结构A/B/C均有差异、D零差异。root已接回arm_geometry/arm_view并执行；learning追加独占test_experience122_guard.gd的可选Model候选工厂与实际目标取证，原默认行为/门槛保持，测试完整初始盾位/两向/静止疾驰12组。生产仍冻结14077f9，尚未合入候选。
+
+2026-12-03支撑续审认领：root独占logs/experience122-support-candidates/body_trace.gd及独立manifest；仅候选逐子步观测与接触顺序消融，不改生产。learning独占test_experience122_support.gd/UID，保留真实有限输入、原40度门和D失败；combat独占新的头颈注册E候选及manifest，须同时核对可见领口，不改既有A–D证据。全部引擎仍由root串行后台保护运行。
+
+E候选画面认领：root扩展test_experience122_arm_view.gd和test_experience122_mirror.gd的显式清单/候选renderer入口，旧默认行为不变，原驱动SHA副本保留；所有生产修改仍待候选回归。
+
+root同时接回arm_geometry的显式清单入口，仅扩展新候选的来源核对，54对几何/角度/有限输入门保持。
+
+root认领镜像F候选：基于冻结E六份源码，仅在Mounted.initialize从canonical点重建按朝向的鞍座访问序；E保持原座序用于因果对照。新目录logs/experience122-mirror-candidates/F，生产不改。
+
+G支撑候选认领：root仅在新logs/experience122-mirror-candidates/G中对两个鞍座接触点做同状态法向块求解及有限摩擦，本sweep真实承载控制brace；保留E/F原证据、所有现有力/曲率/采样/迭代参数，无空中扶正。未经原门槛复验不合入生产。
+
+learning独占新增test_saddle122.gd/UID：候选鞍座座点反序/反射一致性、有限状态和无载荷边界检查；实际末gap作为统计，不宽松造通过。root仍唯一引擎执行。
+
+root开始集成E已验证的注册/绘制修复：game/scripts/core/rider_rig115.gd、mounted_body115.gd、visual/rider_view.gd、head_fit.gd、fallen_rider.gd。原生产SHA逐一核对后接入；F/G鞍座候选失败不合入，Body114和JoustMatch规则不改。接入后原80关及1000筛查保留为修复前证据，必须重验实际当前源码。
+
+combat接手run_experience122_formal.ps1的显式计划路径/独立ledger入口，保持原64批1000行冻结协议与所有保护/逐行完整性；旧计划与结果不覆写。后续E最终源码另立计划，旧数据不改标签。
+
+EXPERIENCE-122 后续认领：root 继续独占保护引擎与共享记录。learning 仅建立 logs/experience122-mirror-candidates/J 候选及来源清单：从生产 E 修复盾手中段目标不可达和肘分支连续性，不含 H/I 收盾，不扩大限位，不改生产。combat 独占新增 docs/development/EXPERIENCE122_COUNTER_DIAGNOSIS.md，记录 E/H/I 与固定胸盾的实际证据；media_review 只读性能诊断。H/I 未采用，原失败保留；本次范围仍为第08节1–3，不导出、不改入口。
+learning 追加独占新 game/tests/test_experience122_guard_path.gd/UID：逐段盾手可达性、双朝向、既有限位及有限变化检查；root 唯一运行引擎。J 目标肘限2.5799rad计入旧capture+.02注册余量，半径约25.0191px，1px连续过渡；实际中盾约移1.9486px，最大约5.0191px，低/高端点和枪臂目标保持。
+media_review 追加独占 game/tests/prepare_experience122_media.py 及新轻量离线HEAD读取检查：兼容loose/packed refs和worktree，修复干净检出后的计划生成；旧e1计划保留原散列，之后新来源另立计划。不能改旧冻结证据。
+root 接入已过guard12、brace12、54镜像与342密集路径/684身体注册的J：仅rider_rig115.gd及rider_view.gd缰绳复用实际姿态。原poses-j1因清单误列生产renderer为候选文件而拒绝，源码不变另建view-manifest后poses-j2后台12图通过，查看中盾前倾/高盾后仰两张。接入后复验原128收势、完整教学和实际成长；未验证前不提交生产。
+J集成128组发现35=5.0s、79=4.8s超过原4秒，故未提交生产放行；其余126原门通过，失败和GPU复现保留。learning独占新logs/experience122-settle-candidates/K/body_K.gd及manifest，只验证手已实际触地时不再使用自由悬垂摆附加阻尼；基础阻尼、组织、有限摩擦和原4秒门不改，生产Body不动，root唯一执行A/B。
+root已按restoration.json逐字节核对并撤回本轮两份未提交J改动，生产game/scripts与2ff0178再次无差异。K仅隔离候选，未改生产Body。正式e1来源保持，继续原预登记984剩余策略行、11–80成长与媒体长测。J/K不可达性/收势矛盾仍为待解决项，不列已修。
+文档复核认领：learning仅EXPERIENCE122_GROWTH_REVIEW.md，修正E完整教学/前十关实际结果、四档长测口径并隔离J失败；media_review仅EXPERIENCE122_REVIEW_KIT.md，e1待生成录像及旧匿名音频来源。生产、64批正式驱动与协议均冻结，root引擎17090串行进行1–25。
+后续独立候选认领：combat仅logs/experience122-mirror-candidates/L与新test_experience122_lane_geometry.gd/UID，核实屏幕投影角误用于身体握点弧；当前E54结构夹具因lane_y=0未覆盖。media_review仅logs/experience122-performance-candidates/M与新等轨迹/计时夹具，试验保持全部顺序的骨约束循环合并。所有生产与e1冻结驱动保持不动，两位不运行引擎；root在当前正式基线串行完成后执行。候选未通过前不合入。
+2026-12-03 14:23 UTC续接：E1催马25批400条已完整、离线审计0阻断；learning独占新增EXPERIENCE122_THROTTLE_E1_REVIEW.md，按唯一物理配置分析侧别。L新真实跑道门E60/60失败、候选0/60失败，原断言保持；root串行运行12条自然L接触后再决定集成。M夹具实际文件名game/tests/test_experience122_bone_batch.gd，仅root运行。没有将07:56后的等待间隔算成持续开发或引擎运行。
+combat独占新增docs/development/EXPERIENCE122_LANE_REVIEW.md：记录lane-e1/l1真实60对红绿及12条自然L/E对照，不把更少双落马或单方胜解释为已平衡。root仍唯一引擎执行；L未合入，当前M第1轮正在后台。
+root临时集成L：仅game/scripts/core/joust_match.gd的握点物理角与共用纯标量反投影；60真实跑道红绿及12自然对冲已实际完成，但胜负不作为平衡通过。E Model副本按470fd4散列保留，正式e1其余counter暂缓，原数据保留不改标签。接入后跑原128收势、54注册、12举盾/教学及实际画面，失败则诊断；M因全22例收益1.37%未达到预登记3%拒绝，Body不改。
+静态交付认领：root修改.gitattributes，仅对两份e1计划涉及的9个换行风险QA/保护文件固定当前字节（-text !eol），不编辑其内容或减弱保护；显式暂存后核对索引原始blob散列与计划，避免检出时换行破坏取证。新增EXPERIENCE122_CHECKPOINT.json及本轮handoff由root维护。L已按integration_pending.json恢复E，当前只静态审查。

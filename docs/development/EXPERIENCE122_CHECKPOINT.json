@@ -1,0 +1,103 @@
+{
+  "kind": "EXPERIENCE122_static_checkpoint",
+  "recorded_utc": "2026-12-03T14:37:27.4600256Z",
+  "runtime_source_revision": "2ff0178565f90654f00b02df77e913bbd467f060",
+  "live_model_sha256": "470fd42fd452596c3f3735df9f8ea4041e5e2235e1dc9ebfbea532b725fc5f5c",
+  "formal_throttle_e1": {
+    "path": "docs/development/logs/experience122-throttle-e1-audit.json",
+    "sha256": "fd43a0895b9d2e99f58f6f9f7cfacf4a1ccd414822a99e376d2e27e867bbc17c",
+    "passed": true,
+    "included_trials": 400
+  },
+  "actual_runs": [
+    {
+      "name": "lane-e1",
+      "report": "docs/development/logs/phys115-experience122-lane-e1/report.json",
+      "report_sha256": "6ae27ba29b3eee646219b3e5f892d0a1274c3be9cc04a2553d1496900a8ac7a9",
+      "receipt_sha256": "b1f8852dc8b8ef969f7b8ea6c74deddc2bac01f4540d0cae9f9d08b658f3b2d4",
+      "target_sha256": "14738a352010e70e353d6eaadafdea25cf40cc9f807d1315ee091abd47e3a313",
+      "passed": false,
+      "completed_pairs": 60,
+      "asymmetric_pairs": 60
+    },
+    {
+      "name": "lane-l1",
+      "report": "docs/development/logs/phys115-experience122-lane-l1/report.json",
+      "report_sha256": "4793d12143ecd1d0a9585efb62c202df74a04e303393b79cac66dfd226d158a1",
+      "receipt_sha256": "7316531b0d1729f62fdccdff0bfbf4678617e8fa0a713f4d6707427496e62115",
+      "target_sha256": "264d551a25106bdf73cbd5de6d102e669b860d0e7abf4a1c00b85ea5a66c1bef",
+      "passed": true,
+      "completed_pairs": 60,
+      "asymmetric_pairs": 0
+    },
+    {
+      "name": "countertrace-head-l1",
+      "report": "docs/development/logs/phys115-experience122-countertrace-head-l1/report.json",
+      "report_sha256": "d84bdb0ad5c200d99160c1cdaf64071a54c8be7473af60d9ef82720f0c021aa8",
+      "receipt_sha256": "90ea70c9c52b1d04980902b18bb8160bc56132a85a51928c9aeb5432e10bd809",
+      "target_sha256": "130c9bc479ebe8874c42c63cb2282b6151f9e0172967113321817ec94fc51aaf",
+      "passed": true
+    },
+    {
+      "name": "countertrace-shield-l1",
+      "report": "docs/development/logs/phys115-experience122-countertrace-shield-l1/report.json",
+      "report_sha256": "b50620ec8b45e7ce8dc21626c02ed85bb85b66a4ae85150737482e6e2b4feae2",
+      "receipt_sha256": "1be321468966f3117116c25b8af23c1ec0940e1a1fecaaec0e640f99f6ca6d8c",
+      "target_sha256": "db2e4ef67a636669e5af49cdc751f693802f19bd4ca0664f6e29c78189ec3c30",
+      "passed": true
+    },
+    {
+      "name": "chestguard-head-l1",
+      "report": "docs/development/logs/phys115-experience122-chestguard-head-l1/report.json",
+      "report_sha256": "bfb10999298e1ff2e1f1c90e8614027b921184c1ab2efea1dc57368b69fe2ef3",
+      "receipt_sha256": "da64386d49e7b443721c2bc009270f913b58c3c37868a191763d220c7675f82c",
+      "target_sha256": "20d2c9488da250868f1848a686dec23999a14f7e59d06e788cd67eae4be94cd5",
+      "passed": true
+    },
+    {
+      "name": "bone-m-b1-normal",
+      "report": "docs/development/logs/phys115-experience122-bone-m-b1-normal/report.json",
+      "report_sha256": "e2f91d58874416d52918b439491e56186febd6c56fc306a1e16f20713fc94517",
+      "receipt_sha256": "956ae8caab566bc33b64aa1684d18cdcebe1bd72cb464edad64ee8086c78e0c7",
+      "target_sha256": "e40627a6ce9e081a3120696b5dd0bb5d85afa7ec367787fb60a7344ded7125e1",
+      "passed": true,
+      "cases": 6,
+      "old_us": 18724531.0,
+      "new_us": 18469521.0
+    },
+    {
+      "name": "bone-m-b1-stress",
+      "report": "docs/development/logs/phys115-experience122-bone-m-b1-stress/report.json",
+      "report_sha256": "75ca7c1aa7c10c1e9b8096caccd5411fe410de698934972aad86fda4473621c2",
+      "receipt_sha256": "9dff0e7674e426b8e22dee31e36ec4e486db008e8dcb4fd2c509f41326ae1a64",
+      "target_sha256": "09ab830f7f324c2378bb4c4c2038cca26af6ef4946b69777c6bfc2cb342ac612",
+      "passed": true,
+      "cases": 12,
+      "old_us": 16826147.0,
+      "new_us": 16610772.0
+    },
+    {
+      "name": "bone-m-b1-shared",
+      "report": "docs/development/logs/phys115-experience122-bone-m-b1-shared/report.json",
+      "report_sha256": "8b0b4d110f34c9c8cfc10e20801eaa2be054a76d4b14c71198279fbdf56ad486",
+      "receipt_sha256": "6e6f9c881c72ba419a1a0ac4109c55f9ab9f09961328b0d24371d814ae999800",
+      "target_sha256": "5e3094a0f05097f69627c9acddca6c825024e6ebd16e2f286e3cb6bd7af24454",
+      "passed": true,
+      "cases": 4,
+      "old_us": 715150.0,
+      "new_us": 688509.0
+    }
+  ],
+  "pending_integration": {
+    "path": "docs/development/logs/experience122-mirror-candidates/L/integration_pending.json",
+    "sha256": "d34df8b569e06ab89b412e4f1abac241bf9d2a87a5492acad938f57a0fcb007a"
+  },
+  "limits": [
+    "User requested static-only; no further engine launches until explicitly resumed.",
+    "L target geometry passes but natural posture risk and full regression remain; production restored to E.",
+    "M exact trajectories do not imply useful speedup; first complete22 gain1.3705%, rejected.",
+    "Original all64/1000 A0 and80level journey are earlier sources; current E400 and1-10 are not a full final acceptance.",
+    "No new export, foreground input, human review or commercialization approval.",
+    "Raw traces/candidates/videos remain local, not implied to be bundled by this index."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "kind": "raw_index_byte_check",
+  "passed": false,
+  "rows": [
+    {
+      "path": "game/tests/test_strategy122.gd",
+      "index_sha256": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab",
+      "expected_sha256": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab",
+      "passed": true
+    },
+    {
+      "path": "game/tests/test_counterplay122.gd",
+      "index_sha256": "5d39d90bbc094427adcd13a295cec085553ffe2f8cfda92dc6704fe66290e12a",
+      "expected_sha256": "5d39d90bbc094427adcd13a295cec085553ffe2f8cfda92dc6704fe66290e12a",
+      "passed": true
+    },
+    {
+      "path": "game/tests/run_phys115.ps1",
+      "index_sha256": "7170d986f9ed204311a6d4cbf6a68977626103004fc54d4de42194ab10552420",
+      "expected_sha256": "7dba15eb1ed789c488e03f7cb0c8ff4456db027d2a02115a808af53bc504d4ed",
+      "passed": false
+    },
+    {
+      "path": "Start-MemoryBound.ps1",
+      "index_sha256": "e8d854f1989c659565edb01443d2d2ea6547d5e8bd62f3c4a15b518250fee2ca",
+      "expected_sha256": "e8d854f1989c659565edb01443d2d2ea6547d5e8bd62f3c4a15b518250fee2ca",
+      "passed": true
+    },
+    {
+      "path": "game/tests/prepare_experience122_formal.py",
+      "index_sha256": "317dcfdb27f0886f9a511e939e111291bdd4b3fa2d64aad466870fd525a13115",
+      "expected_sha256": "317dcfdb27f0886f9a511e939e111291bdd4b3fa2d64aad466870fd525a13115",
+      "passed": true
+    },
+    {
+      "path": "game/tests/run_experience122_formal.ps1",
+      "index_sha256": "d965672653f1d14478fe196f3e20a92220d220b29711c5835ba13fe0ce56c5a2",
+      "expected_sha256": "d965672653f1d14478fe196f3e20a92220d220b29711c5835ba13fe0ce56c5a2",
+      "passed": true
+    },
+    {
+      "path": "game/tests/summarize_experience122_throttle.py",
+      "index_sha256": "597bb876b68c47495faa6b773555e42878fab2b40b17da749a27ec267ed3c791",
+      "expected_sha256": "597bb876b68c47495faa6b773555e42878fab2b40b17da749a27ec267ed3c791",
+      "passed": true
+    },
+    {
+      "path": "game/tests/summarize_experience122_counterplay.py",
+      "index_sha256": "0e2ed414f9880789ddc41bd4f8a48b0e54090bb464a2f793e02994d54c81851a",
+      "expected_sha256": "0e2ed414f9880789ddc41bd4f8a48b0e54090bb464a2f793e02994d54c81851a",
+      "passed": true
+    },
+    {
+      "path": "game/tests/test_experience122_video.gd",
+      "index_sha256": "c4495b38706e7a851cca7f4eacd37d7ade4b4d952694c5d2e19525bd546b92e5",
+      "expected_sha256": "c4495b38706e7a851cca7f4eacd37d7ade4b4d952694c5d2e19525bd546b92e5",
+      "passed": true
+    },
+    {
+      "path": "game/tests/test_feel120_play.gd",
+      "index_sha256": "ec27aeb4fb5571752e2375fc5b6e9d90305bdf31259bd74da2b6935095b4bb46",
+      "expected_sha256": "eee65c871874aa9dffb0a1f6676159085ed0bd3167554005433e16ba3c4df558",
+      "passed": false
+    },
+    {
+      "path": "game/tests/test_games115.gd",
+      "index_sha256": "11bffab5d92d29392e73bba7a51c6e94ed841d8fc0d0021a1ffefc90105b0eb7",
+      "expected_sha256": "abae7219a82ec156668b34d3e75fadb599c9a7a4cf0de02cf239df30041555b0",
+      "passed": false
+    },
+    {
+      "path": "game/tests/test_games114.gd",
+      "index_sha256": "dcbd7c82484bd9f6eac8ef6fd23d1a1fc8623831c6df99fded8b2f4650dda96c",
+      "expected_sha256": "f5ef161af61b3f1bf37d7138aab184585b1dc4d74440ab254461526f50ca4ab6",
+      "passed": false
+    },
+    {
+      "path": "game/tests/test_play087.gd",
+      "index_sha256": "a8527b3df812088c34d6da15f462493fee7a9cbe539456b5699dd9bd3eb30dc4",
+      "expected_sha256": "a8527b3df812088c34d6da15f462493fee7a9cbe539456b5699dd9bd3eb30dc4",
+      "passed": true
+    },
+    {
+      "path": "game/tests/test_live084.gd",
+      "index_sha256": "452bdc03f865d61fbf0abfd7c4f284e0dd80524ef50a7938b2a8f2ac4628adf6",
+      "expected_sha256": "c32e903841681581fc02261d1571834c0016460b32eb8b88f36bee95778d10d8",
+      "passed": false
+    },
+    {
+      "path": "game/tests/run_experience122_video.ps1",
+      "index_sha256": "1628d45febd842121735a364c4f78dd6cb7d7abc024abd0158bc9d6da7264a0e",
+      "expected_sha256": "1628d45febd842121735a364c4f78dd6cb7d7abc024abd0158bc9d6da7264a0e",
+      "passed": true
+    },
+    {
+      "path": "game/tests/prepare_experience122_video.py",
+      "index_sha256": "537f46d2b217d30c7294f9db72edf5cd70063ab39ba063e600a836ce75844f6b",
+      "expected_sha256": "537f46d2b217d30c7294f9db72edf5cd70063ab39ba063e600a836ce75844f6b",
+      "passed": true
+    },
+    {
+      "path": "docs/development/logs/experience122-formal-plan.json",
+      "index_sha256": "885dfe5f4fb55974943c8ac217dfba43ac1188cc0020cfd91e39ee85ca4c35a9",
+      "expected_sha256": "885dfe5f4fb55974943c8ac217dfba43ac1188cc0020cfd91e39ee85ca4c35a9",
+      "passed": true
+    },
+    {
+      "path": "docs/development/logs/experience122-formal-plan-e1.json",
+      "index_sha256": "f58c4a41acb23efa4100cd0f44d85a2af704f2255510b4faaa0fcb88bf5f89ee",
+      "expected_sha256": "f58c4a41acb23efa4100cd0f44d85a2af704f2255510b4faaa0fcb88bf5f89ee",
+      "passed": true
+    },
+    {
+      "path": "docs/development/logs/experience122-media-plan-e1.json",
+      "index_sha256": "e60fe0706715f9679643fea182230625fb439c5ed57beb02707ce58229b6641e",
+      "expected_sha256": "e60fe0706715f9679643fea182230625fb439c5ed57beb02707ce58229b6641e",
+      "passed": true
+    }
+  ],
+  "scope": "Raw staged blobs vs frozen plans; no engine run and no text-pipe newline conversion."
+}

@@ -151,8 +151,16 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 	var glances = 0
 	var touches = 0
 	var opponent_breaks = 0
+	var shield_contact_received122 = false
+	var outgoing_hits122 = 0
 	for event in events:
 		var zone = str(event.get("zone",""))
+		# A fall can repeat the last impact attribution. Only real hit events
+		# support this observation; array order does not establish who hit first.
+		if event.get("type","")=="hit":
+			if int(event.get("attacker",-1))==0:outgoing_hits122+=1
+			if int(event.get("attacker",-1))==1 and int(event.get("defender",-1))==0 and zone=="shield" and float(event.get("impulse",0.0))>0.0:
+				shield_contact_received122=true
 		if int(event.get("attacker",-1))==1 and zone=="shield" and event.get("broke",false) and not event.get("glanced",false): opponent_breaks+=1
 		if int(event.get("defender",-1))==0:
 			if event.get("type","")=="unseat":
@@ -177,6 +185,8 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 	if unstable_fall:
 		return "受击时重心不稳：提前调好枪盾，"+("滚轮向上前倾支撑。" if mouse_only else "按住 W 前倾支撑。")
 	if weapon_recoil_fall:return "持枪反冲后离鞍：提前回正并稍前倾支撑，接触时避免大幅挥枪。"
+	if shield_contact_received122 and outgoing_hits122==0 and injury.head+injury.body+injury.flank<=0.0:
+		return "本场你的盾牌受击，枪尖未碰到对手。\n受击可能带偏枪线；提前前倾，留时间稳枪。"
 	if healthy_fall:return "血量尚多也会失去鞍座支撑。提前前倾支撑，接触前减少急摆枪盾。"
 	var most = "head"
 	for zone in ["body","flank"]:

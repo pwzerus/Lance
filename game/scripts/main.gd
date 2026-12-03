@@ -893,6 +893,23 @@ func _process(_delta: float) -> void:
 	if smoke_mode:
 		_run_smoke()
 
+func _new_equipment_available122(won: bool) -> bool:
+	# Derived only from this saved first-clear receipt and existing item gates.
+	# No new rewards, flags, unlocks or forced purchases.
+	if not won or practice_match or current_level.is_empty() or GameState.profile_save_pending:
+		return false
+	if reward.get("first_clear",false)!=true or int(reward.get("level",0))!=int(current_level.get("number",0)):
+		return false
+	var earned = int(reward.get("renown",0))
+	if earned<=0: return false
+	var after = int(GameState.profile.renown)
+	var before = maxi(0,after-earned)
+	for item in GameState.items:
+		if bool(item.get("legacy",false)) or str(item.id) in GameState.profile.owned: continue
+		var gate = Catalogue.required_renown(item)
+		if before<gate and gate<=after: return true
+	return false
+
 func show_result() -> void:
 	var trace_started = Trace099.begin()
 	result_visible = true
@@ -987,10 +1004,18 @@ func show_result() -> void:
 	result_progress.set_meta("chapter_honor",earned_honor122)
 	result_progress.set_meta("normal_text",advice)
 	result_progress.set_meta("debug_text",progress)
+	if _new_equipment_available122(won):
+		# Below the navigation row; never replaces two-line advice or honors.
+		# The right-hand H hint and pending-save explanation keep their space.
+		UI.button(panel,"新装备已开放 · 前往军械库",Rect2(35,534,550,30),func():
+			_close_battle()
+			show_armory()).name="NewEquipmentNotice122"
 	if GameState.profile_save_pending:
-		var save_status = UI.label(panel,"本局进度暂未保存。",Vector2(35,439),16,Color("efb566"),490)
+		# Reuse the equipment-notice row while saving is pending; two-line
+		# combat advice must remain clear above the main navigation buttons.
+		var save_status = UI.label(panel,"本局进度暂未保存。",Vector2(35,538),14,Color("efb566"),360)
 		save_status.name = "PendingRewardSave"
-		UI.button(panel,"重试保存",Rect2(550,432,190,32),func():
+		UI.button(panel,"重试保存",Rect2(415,534,170,30),func():
 			save_status.text = "本局进度已保存。" if GameState.save_profile() else "仍未保存，请检查磁盘空间或写入权限。")
 	if not current_level.is_empty():
 		var number = int(current_level.number)

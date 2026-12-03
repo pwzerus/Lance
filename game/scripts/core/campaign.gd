@@ -203,7 +203,7 @@ static func build(items: Array, n: int) -> Dictionary:
 	# The teaching profile can override the archetype's normal behaviour.
 	# Do not advertise a continuous head-hunter or an in-pass feint when this
 	# encounter actually shows a fixed line and changes it only next round.
-	if n<=20 and kind=="headhunter":role_name="高低枪教习"
+	if n<=40 and kind=="headhunter":role_name="高低枪教习"
 	if n<=20 and kind=="trickster":role_name="换线骑手"
 	if training>0:
 		ai.training=training

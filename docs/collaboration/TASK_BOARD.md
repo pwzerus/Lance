@@ -2,6 +2,37 @@
 
 ## EXPERIENCE-122：体验闭环、攻防反制与完整成长（2026-12-02，进行中）
 
+- 2026-12-03本轮后台复验交付：QA提交892d191、正式Y四行修复80d115e，128组及生产GPU八例通过，旧c8/入口不变。U/V/X骑姿与落马组合未采用，整个阶段未完成。本轮引擎全部退出，生产和QA实现已释放；root及support_trace仅完成明确交付文档/索引，文档提交后本轮共享记录占用同时释放。以下此前认领为过程记录，不构成下一轮文件锁；新任务须重新核对最新工作区并认领。
+
+- 恢复验证续审：support_trace独占新`docs/development/EXPERIENCE122_RESUME_QA_REVIEW.md`，审计U原128与五例隔离GPU的真实结果恒等、图像数量及新QA依赖；只读运行证据，不执行引擎。physics_review仅在已认领U_INTEGRATION_REVIEW追加V范围与清单陈旧文字；root唯一运行V消融回归，生产仍不变。
+- contact_review追加独占`logs/experience122-mirror-candidates/W/`及`game/tests/test_experience122_abdominal_contact.gd`／UID，先查明腹部接触仅近腿的历史理由；只有遗漏证据成立时制作U基础的最小远腿接触候选和0/1/2腿真实内力夹具。不调整力、角限或落马验收门，不运行引擎，root统一执行。
+- 上述远腿候选未创建即撤销：PHYS116历史证据明确远腿为不同深度，不能补投影碰撞。physics_review转而独占`logs/experience122-fall-observer/W/`与`test_experience122_fall_force.gd`／UID，只加有界只读落地分项观测，剥除钩子须精确还原U。先复现53并核对原U完整case恒等，再读受力；root统一保护执行。
+- root追加小型`docs/development/EXPERIENCE122_RESUME_CHECKPOINT.json`，按明确运行清单记录实际报告散列、结果、资源峰值和候选身份；不扫描混入旧版本或压缩失败。只读原始报告，不复制大图像/全轨迹进 Git。
+- 上述RESUME_CHECKPOINT的初版整理转交support_trace独占，范围至已实际完成guard-u1；W/X保持待执行。释放后root仅追加后续真实证据，不预填通过。
+- contact_review独占`logs/experience122-mirror-candidates/X/`及`test_experience122_floor_friction.gd`／UID：U基础仅修躯干/骨盆地面法向后仍用旧接点做摩擦的顺序错误，原接触范围、摩擦系数、法向预算和点序不改。以实际函数局部红绿及最终整体回归验证；不因局部错误成立就宣称53根因或合入。
+- root独占`logs/experience122-mirror-candidates/Y/`：同一个已证地面摩擦修复单独施加到正式E基础，排除U新骑姿带来的落马初态变化。仅原四行接点刷新及诊断工厂路径；用现有完整身体128驱动检验，不增加新的参数或放宽门槛。
+- root重新明确占用`game/scripts/visual/rider_body114.gd`，仅在Y完整回归通过后原地合入上述四行，并在实际生产路径复验；其余生产文件不在本轮新修改范围。未通过时不应用。
+- Y完整128通过后，root按原地四行集成，正式Body与Y逐字节相同。contact_review独占已释放的RESUME_QA_REVIEW补独立生产diff／实际GPU八例审查；support_trace独占索引追加W/X/Y和集成证据，待root通知共享文档冻结后更新引用。引擎仍仅root执行。
+
+- 2026-12-03恢复后台验证：用户明确允许恢复。基线`2d1d460124adb13d39caa8b2edf8ffbdc0d11d47`，生产仍为E/2ff0178；三份他人差异保持。root重新认领共享交接文档和唯一串行引擎执行；新增`game/tests/test_experience122_support_trace.gd`及UID由support_trace代理独占，补齐E/L初始化至首次接触的支撑、目标、疲劳记录，不改变控制和生产；physics_review代理只读审查身体支撑。生产文件暂不改动，诊断明确后再登记。全部后台／隔离QA，内存与其他保护开启，不接管屏幕。
+- 静态发现髋关节目标使用世界向下轴、鞍座却要求倾斜骨盆，非零lean下参考系差`lean*.14`。physics_review追加独占新`logs/experience122-mirror-candidates/N/{mounted_N.gd,match_N.gd,manifest.json}`和`game/tests/test_experience122_hip_target.gd`／UID，仅验证这一目标参考差，候选基于L且不改任何力或保护限额；生产仍只读。root统一运行E/L/N，未复验不合入。
+- support_trace独占小型离线回执`docs/development/logs/experience122-support-stream-audit.json`：逐行检查E3/L2轨迹散列、计数和旧模拟结果恒等，不运行引擎、不将完整JSONL载入内存。root独占新`docs/development/EXPERIENCE122_SUPPORT_REVIEW.md`记录实际失败与后续结果。
+- N32目标检查通过但自然骑姿峰值恶化，不合入。physics_review独占新`logs/experience122-force-observer/O/`内body/mounted/model_E/model_L/manifest观察副本与`game/tests/test_experience122_force_trace.gd`／UID，只在6.90–7.60秒采集每次约束分段、鞍面修正和有限brace/muscle记录。必须核对完整自然事件与E/L等值；不改变力度或生产。root统一串行执行。
+- root独占V独立消融副本：从U只撤除此前单独未获放行的N髋目标参考改动，保留L枪线与U躯干传感；用于区分新落马回归是否来自不必要捆绑，不改力量/阻尼/收势标准。U128失败完整保留。
+- physics_review只读生产集成复核，独占docs/development/EXPERIENCE122_U_INTEGRATION_REVIEW.md；contact_review独立只读复核新lane_body链与原几何门，root不改其审查文档。
+- root新增test_experience122_lane_body.gd/UID：原L-only实现路径断言阻止已登记的whole-body候选；改为清单+实际factory解析出的唯一Mounted/Body路径严格相等，原60几何/有限速度门不变。lane-u1/u2保留为身份断言失败（几何60对相等），不是通过；首次直接改原夹具触发u3来源SHA保护，已逐字节还原原夹具，仅在新入口扩展chain检查。
+- root认领.gitattributes追加本轮已实测QA脚本精确字节保留，保存运行来源散列可复核；只提交明确QA文件，不暂存他人差异或大轨迹。
+- R前倾举盾1项失败、参考骑手最坏误差31.91°，T自然最坏33.60°，均未放行。physics_review独占U副本/清单与test_experience122_torso_sensing.gd/UID：N基础仅补躯干世界倾角传感至有限内部脊柱目标，不混PD或S、不施加外部空中力；先共同转动红绿和自然验证。
+- root独占新logs/experience122-mirror-candidates/T/：R有限关节控制与S接触点刷新两项组合，只有原自然矩阵/举盾/原落马收势及画面均通过才考虑合入；不放宽门槛。
+- contact_review追加独占test_experience122_physical_fuzz.gd/UID，仅原128协议替换whole Model工厂并核对函数源码变换，不改变随机/受击/收势/断言；原fuzz文件不动。
+- support_trace独占新game/tests/summarize_experience122_support.py及小型汇总回执；root独占新test_experience122_capture_candidate.gd/UID，复用实际自然capture时序用于不带force观察的候选画面，不额外积分或摆拍。
+- contact_review独占新logs/experience122-mirror-candidates/S/及test_experience122_support_friction.gd/UID，仅法向后刷新切向摩擦使用的真实点/力臂；以L为基，不混Q/R、不改μ、接触资格/上限。root执行独立自然矩阵后决定。
+- physics_review独占新logs/experience122-mirror-candidates/R/及必要test_experience122_joint_pd.gd/UID，评估共同当前角速率控制；仅Q基础的骑乘主动关节，保留互易反力、原上限与全部离鞍路径。局部检查不替代自然通过。
+- root追加独立logs/experience122-mirror-candidates/Q/：仅组合N已证髋参考修正与P有限脊柱速率响应，不调力量；P单独4组对照有改善也有恶化，尚不采用。contact_review独立只读复核接触机制。
+- 受力证据与8行等价审计已通过；root仅认领新logs/experience122-mirror-candidates/P/独立脊柱控制候选与必要专项驱动，先对现有有限肌肉增加当前相对角速率响应，不改接触资格、力量上限或生产。physics_review独占新test_experience122_spine_pd.gd/UID，以实际body核验零速等响应、当前相对速率阻尼、互易反作用、上限和离鞍旧路径；root串行运行。support_trace审计回执释放。
+- root接回已释放的capture/render测试与UID，仅修Godot4序列化签名并执行后台画面复验；不改变捕获身体。
+- 观察窗口追加2.70–3.10秒以捕捉首次接触分歧；总计1.1秒。support_trace仅新增`game/tests/test_experience122_capture_support.gd`／UID和`test_experience122_render_support.gd`／UID：有限采样实际fighter快照，另在隔离GPU以原渲染器读取，不改父驱动或生产。用于检查受力姿势，不能冒充连续动画或真人试玩。
+
 - 静态阶段交出：QA保存点`7bd5a7f66ddeb8cec8cb9779f81479d84029ebfd`，生产仍为E。下列认领在交接文档提交后全部释放，不表示任务完成。下一次先接手实际HEAD，取得恢复动态验证的指示后再认领L自然姿态诊断；尚未完成的门槛见ACCEPTANCE。无前台操作，保护不变。
 
 - 2026-12-03静态检查点：用户限制为仅静态审查；不启动引擎、GPU或编码器。此前子任务均已交回，root本轮仅占用下列交付文件：`.gitattributes`、`HANDOFF.md`、`docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md`、`docs/collaboration/handoffs/2026-12-03-EXPERIENCE-122-Codex.md`及本轮`EXPERIENCE122_*`审查／索引。已暂存QA工具和三个冻结协议按明确清单提交，不纳入L/M候选或三份他人差异。独立review agent只读复核，不能运行或修改文件。以下分工为本轮历史记录，不表示子任务仍占用文件。
@@ -542,6 +573,8 @@ RULE-076 / Codex / 2026-11-09：用户已确认实战有效重击可一击结束
 当前版本分支为 `codex/v0.4`。同版本的修复、同一／相近功能继续在该分支提交 commit；大的结构性改动形成新版本时再创建新的版本分支。不按每个小任务新建分支。
 
 ## 当前文件占用
+
+2026-12-03 EXPERIENCE-122：以页首本轮交付状态为准。当前分支为codex/v0.5；下方DEV-113及更早的“仍持有”文字是历史过程，不能当作当前锁。该阶段后续受力修复未认领；本轮文档提交后无本轮活动占用。
 
 DEV-113 / Codex：仍持有页首列明的生产、测试、文案和发布文件，正在验证实际 v0.4.60-c4 包；19 项基础/流程门及前三种持续配置已通过，剩余配置和最终正式档核对继续。最终交出后才释放，下方旧任务的释放记录不适用于本轮。
 

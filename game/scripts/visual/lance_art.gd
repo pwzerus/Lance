@@ -133,8 +133,9 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	if layer!=Layer.REAR:
 		_paint(canvas,stats,map,maxf(section_start,24.0),shaft_end-4.0,full_length)
 	# Do not draw an artificial end cap at the split inside the hand.
-	canvas.draw_polyline(_mapped(upper,hand,angle,length,broken,recoil),INK,2.0,false)
-	canvas.draw_polyline(_mapped(lower,hand,angle,length,broken,recoil),INK,2.0,false)
+	# The filled outline already contains both edges in their drawing order.
+	canvas.draw_polyline(mapped.slice(0,25),INK,2.0,false)
+	canvas.draw_polyline(mapped.slice(25,50),INK,2.0,false)
 	if layer!=Layer.FRONT:
 		canvas.draw_line(mapped[0],mapped[-1],INK,2.0,false)
 	if layer!=Layer.REAR:

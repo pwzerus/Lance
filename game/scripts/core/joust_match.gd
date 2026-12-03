@@ -417,12 +417,15 @@ static func flank_position(fighter: Dictionary) -> Vector2:
 static func lance_length(fighter: Dictionary) -> float:
 	return 66.0 if fighter.broken else float(fighter.stats.get("reach", 247.0))
 
+static func lance_input_length122(fighter: Dictionary) -> float:
+	return maxf(1.0,float(fighter.stats.get("reach",247.0)))
+
 static func aim_for_height122(fighter: Dictionary, height: float) -> float:
 	# Cursor height describes a chosen line, not a request to extend a broken
 	# stub to the enemy. Keep input sensitivity across a fracture; changing
 	# reach from the full shaft to 66 made a stationary cursor abruptly demand
 	# a large arm movement. Collision and drawing still use lance_length.
-	var reference_length=maxf(1.0,float(fighter.stats.get("reach",247.0)))
+	var reference_length=lance_input_length122(fighter)
 	return asin(clampf((height-hand_position(fighter).y)/reference_length,-.629,.548))
 
 static func lance_angle(fighter: Dictionary) -> float:
@@ -498,7 +501,9 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	# travel is a stable carry. Only the remaining intentional redirection
 	# pays the feint cost; otherwise the stronger gait punishes bracing.
 	var signed_turn = (float(fighter.aim)-previous_aim)/maxf(delta,.00001)
-	var mount_compensation = float(fighter.get("mount_velocity_y",0.0))/maxf(40,cos(float(fighter.aim))*lance_length(fighter))
+	# Use the same height-to-angle reference as input after a fracture. A
+	# short physical stub does not turn normal saddle compensation into a feint.
+	var mount_compensation = float(fighter.get("mount_velocity_y",0.0))/maxf(40,cos(float(fighter.aim))*lance_input_length122(fighter))
 	movement = minf(movement,absf(signed_turn+mount_compensation))
 	# Small corrections are free. Large late redirects sacrifice the support
 	# behind the lance; the player keeps control instead of hitting an input lock.

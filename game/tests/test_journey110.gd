@@ -4,6 +4,29 @@ extends "test_earned109.gd"
 ## match rewards supply all growth. Finite scripted controls are not humans.
 var navigation=[]
 func profile_root110()->String:return "E:/GALUMU/docs/development/logs/ux110-"
+## Keep historical journey input unchanged by default. New fixtures can drive
+## the production input route without duplicating purchases/navigation/ledger.
+func begin_controls110(_battle,context:Dictionary)->void:
+	context.next_input=-1.0;context.holding=false
+func drive_controls110(battle,context:Dictionary)->void:
+	var p=battle.match_model.fighters[0];var enemy=battle.match_model.fighters[1];var gap=absf(p.x-enemy.x)
+	var strategy=str(context.strategy)
+	battle.mouse_held=(gap<1500 if strategy=="reserve" else (gap>1500 if strategy=="coast" else gap<3000));battle.ui_pointer_held=false
+	var want=gap<1600 and battle.match_model.phase=="charge"
+	if want!=bool(context.holding):context.holding=want;forward_key(want)
+	if battle.match_model.time_elapsed>=float(context.next_input):
+		context.next_input=battle.match_model.time_elapsed+.6
+		var target=Model103.flank_position(enemy) if bool(context.low_line) or float(enemy.guard)>.55 else Model103.head_position(enemy)
+		battle.pointer_aim=asin(clampf((target.y-8-Model103.hand_position(p).y)/Model103.lance_length(p),-.629,.548))
+		var incoming=Model103.tip_position(enemy).y
+		var wanted_guard=0 if incoming<Model103.body_position(p).y-30 else (2 if incoming>Model103.body_position(p).y+22 else 1)
+		if bool(context.high_guard):wanted_guard=0
+		if battle.guard_slot!=wanted_guard:battle._select_guard(wanted_guard)
+func end_controls110(_battle,context:Dictionary)->void:
+	if bool(context.holding):forward_key(false)
+func controls_report110(_context:Dictionary)->Dictionary:return {}
+func scope110()->String:
+	return "Actual menu/chapter/card/next/R/camp viewport navigation with finite engine-local aim/guard/W; UI purchases and natural growth in persistent isolated save. Card selection in armory still uses its existing pressed signal; combat is scripted, not human. No granted coins/items/clears/outcomes, no OS input/human skill claim. A lost segment remains incomplete, never replaced by an invented win."
 func key110(code:int)->void:
 	var event=InputEventKey.new();event.keycode=code;event.physical_keycode=code;event.pressed=true
 	root.push_input(event,true);event=event.duplicate();event.pressed=false;root.push_input(event,true)
@@ -26,7 +49,16 @@ func enter110(main:Node,n:int)->void:
 	await press(main,"关卡挑战")
 	var chapter=(n-1)/10
 	if int(main.level_chapter)!=chapter:
-		await press(main,str(chapter+1)+"　")
+		# Current chapter tabs can show a completed-honor tick instead of a
+		# number. Click the same actual button through its stable UI name;
+		# retain the caption route for historical bundles without that name.
+		var chapter_tab=main.screen.find_child("ChapterTab%d" % (chapter+1),true,false)
+		if chapter_tab is Button:
+			check(not chapter_tab.disabled,"Earned chapter tab is enabled")
+			if chapter_tab.disabled:return
+			click(chapter_tab)
+			for i in range(8):await process_frame
+		else:await press(main,str(chapter+1)+"　")
 	# Card coordinates belong to the production grid; the button is found
 	# from its containing card, not by calling _start_level.
 	var select:Button=null
@@ -90,26 +122,17 @@ func run()->void:
 			var b=main.battle
 			if root.focus_exited.is_connected(b._on_focus_lost):root.focus_exited.disconnect(b._on_focus_lost)
 			b.match_model.rng.seed=10301+attempt*97;b.ai_rng.seed=10732+attempt*97
-			var began=Time.get_ticks_msec();var next_input=-1.0;var holding=false;var hit_captured=false
+			var began=Time.get_ticks_msec();var hit_captured=false
 			var strategy=["forward","reserve","coast"][attempt]
+			var control_context={"strategy":strategy,"high_guard":high_guard,"low_line":low_line,"level":n,"attempt":attempt+1}
+			begin_controls110(b,control_context)
 			while Time.get_ticks_msec()-began<115000 and not main.result_visible:
 				await process_frame
 				if not b.presentation_ready:continue
-				var p=b.match_model.fighters[0];var enemy=b.match_model.fighters[1];var gap=absf(p.x-enemy.x)
-				b.mouse_held=(gap<1500 if strategy=="reserve" else (gap>1500 if strategy=="coast" else gap<3000));b.ui_pointer_held=false
-				var want=gap<1600 and b.match_model.phase=="charge"
-				if want!=holding:holding=want;forward_key(holding)
-				if b.match_model.time_elapsed>=next_input:
-					next_input=b.match_model.time_elapsed+.6
-					var target=Model103.flank_position(enemy) if low_line or float(enemy.guard)>.55 else Model103.head_position(enemy)
-					b.pointer_aim=asin(clampf((target.y-8-Model103.hand_position(p).y)/Model103.lance_length(p),-.629,.548))
-					var incoming=Model103.tip_position(enemy).y
-					var wanted_guard=0 if incoming<Model103.body_position(p).y-30 else (2 if incoming>Model103.body_position(p).y+22 else 1)
-					if high_guard:wanted_guard=0
-					if b.guard_slot!=wanted_guard:b._select_guard(wanted_guard)
+				drive_controls110(b,control_context)
 				if not hit_captured and not b.exchange_log.is_empty():
 					hit_captured=true;await capture(folder,"level%d-attempt%d-hit"%[n,attempt+1])
-			if holding:forward_key(false)
+			end_controls110(b,control_context)
 			check(main.result_visible,"Earned match reaches result "+str(n))
 			if not main.result_visible:main._close_battle();completed=false;break
 			for i in range(5):await process_frame
@@ -136,6 +159,9 @@ func run()->void:
 			var disk=state.sanitize(state._read_save(state.save_path))
 			check(disk==state.profile,"Natural result matches disk")
 			rows.append({"level":n,"attempt":attempt+1,"strategy":strategy,"high_guard":high_guard,"low_line":low_line,"result":main.pending_result.duplicate(true),"reward":main.reward.duplicate(true),"coins":state.profile.coins,"renown":state.profile.renown,"equipped":state.profile.equipped.duplicate(),"hits":b.exchange_log.duplicate(true)})
+			var input_report=controls_report110(control_context)
+			if not input_report.is_empty():rows[-1].controls=input_report
+			rows[-1].seeds={"model":10301+attempt*97,"ai":10732+attempt*97,"applied_after_initialization":true}
 			FileAccess.open(folder+"/partial.json",FileAccess.WRITE).store_string(JSON.stringify({"rows":rows,"purchases":purchase_log,"ui_waits":ui_wait_log,"profile":state.profile},"\t"))
 			if won:break
 			if attempt+1<max_attempts:
@@ -150,6 +176,6 @@ func run()->void:
 	await press(main,"关卡挑战")
 	for i in range(8):await process_frame
 	await capture(folder,"earned-progress")
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"completed_requested_segment":completed,"initial_profile":initial,"final_profile":state.profile,"first":first,"last":last,"heavy":heavy,"rows":rows,"purchases":purchase_log,"ui_waits":ui_wait_log,"navigation":navigation,"scope":"Actual menu/chapter/card/next/R/camp viewport navigation with finite engine-local aim/guard/W; UI purchases and natural growth in persistent isolated save. Card selection in armory still uses its existing pressed signal; combat is scripted, not human. No granted coins/items/clears/outcomes, no OS input/human skill claim. A lost segment remains incomplete, never replaced by an invented win."},"\t"))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"completed_requested_segment":completed,"initial_profile":initial,"final_profile":state.profile,"first":first,"last":last,"heavy":heavy,"rows":rows,"purchases":purchase_log,"ui_waits":ui_wait_log,"navigation":navigation,"version":ProjectSettings.get_setting("application/config/version"),"scope":scope110()},"\t"))
 	await main._shutdown_and_quit()
 	quit(0 if failures.is_empty() else 1)

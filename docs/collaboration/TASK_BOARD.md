@@ -1,5 +1,13 @@
 # 任务、审查建议与文件认领
 
+physics_review追加独占 `logs/experience123-shoulder-ablation18/` 与 `game/tests/test_shoulder_ablation123.gd`/UID：首次原静止之后原力/仅去肩后伸弹性两秒因果诊断，不作为生产修改。contact_review独占 `EXPERIENCE123_ANATOMY_NEXT.md`，核查颈合同来源及最小自由度方案，只读设计研究。root继续全部动态/共享文档职责。
+
+physics_review追加独占 `logs/experience123-support-load18/`、`game/tests/test_support_load123.gd`/UID及对应载荷审查：C14-18四真实子步纯观察，原轨迹严格等值。root追加认领CHECKPOINT_19并汇总共享交接，继续唯一引擎执行。
+
+追加独占：physics_review负责 `logs/experience123-tissue/C14/` 与 `game/tests/test_experience123_c14_fuzz.gd`/UID，仅C11+A1及撤M2对照，不调参数；contact_review负责 `logs/experience123-neck18/` 与 `game/tests/test_neck_pose123.gd`/UID和 `EXPERIENCE123_SEATED18_REVIEW.md`，只读定位颈限/绘制，当前不增加自由度或改范围。root认领CHECKPOINT_18并继续唯一后台引擎执行。
+
+续认领（基线 bfc5c5c）：contact_review独占 `EXPERIENCE123_SUPPORT_V2_REVIEW.md`、`logs/experience123-seated18/`及新的18延续诊断入口，只读记录首次静止前后同一身体，不调材料、不改生产；physics_review独占 `logs/experience123-tissue/C13/`及对应新fuzz入口、A1独立自然来源清单和 `EXPERIENCE123_ARM_PROJECTION_REVIEW.md`，机械组合A1并保留旧门；support_trace独占 `tools/boot-kernel123/r4/`，只准备每足不可变原生计划新候选，旧r3和全部失败保留。root独占新增回执索引17及后续共享交接，且是唯一引擎/编译执行者。
+
 root追加认领 `docs/development/EXPERIENCE123_NATIVE_REVIEW.md`、`EXPERIENCE123_CHECKPOINT_15.json`及`EXPERIENCE123_CHECKPOINT_16.json`，登记后续实际红绿、后台画面与未采用性能候选；不改变生产。
 
 root追加认领 `game/tests/audit_experience123.py`：修正有限隔离渲染回执被误标为headless的展示字段，保留实际原回执和所有历史索引。

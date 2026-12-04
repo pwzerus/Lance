@@ -1,0 +1,184 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "7eb66ac3758036bd28859cf2a03b132e10e42e6eda6e66af967bce8637edf3dc",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-supported-v2-1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:24:30.8524464Z pid=49592 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=4.4"
+      ],
+      "peak_private_mib": 159.4,
+      "peak_working_mib": 193.2,
+      "minimum_available_ram_mib": 1678.0,
+      "files": {
+        "target.json": "aff78df1c44f840f01c484d8a01e2eb9f79583087fd1f5ac4999ef8d26966839",
+        "receipt.json": "0be5dfc67e5e24d555a20133f4fef5ea2d50779b1554468058e1449e680e4a9b",
+        "memory.log": "d31e882a5159f97dbc9322fd92952ac9445b8b05f0f689e90124657e513dd10d",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "ba9ee8714ac7921d8c3ad2389d23fca1d3d44c99c6edfe69c734098d72fec8c4",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "C12 same-body original physics/RNG/hits/trace preserved. Only the legacy gap>14 clause may receive a separately evidenced conscious supported pose exception. Four-second rest, raised unsupported leg, ownership/transfer and all other failures remain. No pose force, ground lock, hidden resimulation, release adoption or visual/human acceptance.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/manifest.json",
+              "sha256": "23125a40576a068cc3e9dbff4d5dcec7c53d34ced72f86a7bbb587a8e5917352"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/model_C12.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/mounted_C12.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/body_C12.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-supported-v2-eight1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:25:05.1238867Z pid=25476 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=40.2"
+      ],
+      "peak_private_mib": 160.1,
+      "peak_working_mib": 195.4,
+      "minimum_available_ram_mib": 1248.0,
+      "files": {
+        "target.json": "26900d65fc5015c27dddc28335ccca1a189c250f77efea29c84e8e38006e8cb9",
+        "receipt.json": "6a8f3324448decbc839fb787651eba9fbaa1a7ff3f49ced1014895699af11263",
+        "memory.log": "a61f04bb4a439530904ca2d68e60ec8b3b2a390aebcab778a667f36214bb9543",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "e0d5989828e3034433aaa291af3acca62ba4067709547d2b6bb3930ac54d2290",
+          "passed": false,
+          "complete": true,
+          "failures": [
+            "Four-second shared-body rest: 4",
+            "Four-second shared-body rest: 49",
+            "Four-second shared-body rest: 108",
+            "Four-second shared-body rest: 123"
+          ],
+          "scope": "C12 same-body original physics/RNG/hits/trace preserved. Only the legacy gap>14 clause may receive a separately evidenced conscious supported pose exception. Four-second rest, raised unsupported leg, ownership/transfer and all other failures remain. No pose force, ground lock, hidden resimulation, release adoption or visual/human acceptance.",
+          "case_count": 8,
+          "releases": 8,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/manifest.json",
+              "sha256": "23125a40576a068cc3e9dbff4d5dcec7c53d34ced72f86a7bbb587a8e5917352"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/model_C12.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/mounted_C12.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/C12/body_C12.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-arm-projection-base1",
+      "source_revision": "bfc5c5c3dd7d16964fc12067fb389640a0a0b922",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:27:32.5966873Z pid=27728 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=3.9"
+      ],
+      "peak_private_mib": 135.3,
+      "peak_working_mib": 174.0,
+      "minimum_available_ram_mib": 1694.0,
+      "files": {
+        "target.json": "10a2acbac31b1b2274fce9e44212676cd6b6224aa1e3e34ef80b21ceadfa3eb3",
+        "receipt.json": "3159ee86f79827b6dfa80084c0fb84731e7ecbd3f3f3dc7be4e28ad01ba9b1e1",
+        "memory.log": "62595767223dbb849fdc24c1275ed38e716dbb1328ed86f039928518dc3c6114",
+        "engine.log": "de20ecb3144be8f660739a6d60fe6ad4784d413301bddd4db77bd839a4a64bad"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "9cd92759dc8d796f309421ad0ec4aaf362fc531ebfe844ebecc5cd404f670303",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Actual shoulder and elbow dissipation preserves both same-arm length rates",
+            "Actual operator agrees with the independent five-coordinate mass response",
+            "Actual reciprocal angular impulse matches independent virtual work"
+          ],
+          "scope": "One actual shoulder/elbow velocity operator per true-capture fixture; independent five-coordinate mass response. Same-arm two bone-length rates only. No full-body constrained-damping claim, external support, forced pose, modified material, relaxed rest gate, engine-step replay, rendering or human acceptance.",
+          "case_count": null,
+          "checks": 30534
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-arm-projection-a1-1",
+      "source_revision": "bfc5c5c3dd7d16964fc12067fb389640a0a0b922",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:27:51.6184206Z pid=53428 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=2.8"
+      ],
+      "peak_private_mib": 119.9,
+      "peak_working_mib": 159.5,
+      "minimum_available_ram_mib": 2252.0,
+      "files": {
+        "target.json": "4fe2678546ca69132cff8cd6963ff597a8f63e4b3b6c72c043e381bd20fe3dac",
+        "receipt.json": "63b0562c6134fb4a230b2437d3b44acfe2a863a7f22628ae10e2c6e7994b9856",
+        "memory.log": "a9b8bc377df6e5c0bd1443f320c68998c0a0ea87108d88d9e6041a528124f439",
+        "engine.log": "9054395de91697612889c383233c1cf629c844149ee813ec72e5f8b5f723e520"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "ac55b6bc09c0964ad4d2f6911e31af3200cbc130689c5647b1b49614a46930de",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "One actual shoulder/elbow velocity operator per true-capture fixture; independent five-coordinate mass response. Same-arm two bone-length rates only. No full-body constrained-damping claim, external support, forced pose, modified material, relaxed rest gate, engine-step replay, rendering or human acceptance.",
+          "case_count": null,
+          "checks": 30547
+        }
+      ]
+    }
+  ]
+}

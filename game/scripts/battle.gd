@@ -156,6 +156,7 @@ func _ready() -> void:
 			enemy_stats.appearance = preload("res://scripts/core/character_appearance.gd").sanitize(level.appearance)
 		ai_controller.configure(level.ai)
 	match_model = Model.new(mode, player_stats, enemy_stats, demo_seed if demo_seed else int(Time.get_ticks_usec()))
+	_initialize_pointer_aim123()
 	if practice_guide: practice_guide.begin_attempt(match_model.fighters[0])
 	match_model.fighters[0].guard = GUARD_VALUES[guard_slot]
 	match_model.fighters[0].guard_target = GUARD_VALUES[guard_slot]
@@ -171,6 +172,11 @@ func _ready() -> void:
 	_build_hud()
 	_update_hud()
 	_finish_presentation()
+
+func _initialize_pointer_aim123() -> void:
+	# Until an actual pointer height is supplied, preserve the model's carry angle.
+	if match_model!=null and not pointer_height_valid120:
+		pointer_aim=float(match_model.fighters[0].aim)
 
 func _build_rider(i: int) -> void:
 	var rider = Rider.new()

@@ -113,6 +113,9 @@ func _make_fighter(x: float, direction: int, stats: Dictionary) -> Dictionary:
 		"reaction_legs":0.0,"reaction_legs_velocity":0.0,"reaction_horse":0.0,"reaction_horse_velocity":0.0}
 	RiderCondition.initialize(fighter)
 	fighter.physics115=true
+	# Both lanes carry the lance at the same physical elevation; aim is projected.
+	var depth:float=-2.0*float(fighter.lane_y)/lance_input_length122(fighter)
+	fighter.aim=asin(clampf(sin(-.08)+depth*cos(-.08),-1.0,1.0))
 	return fighter
 
 func _reset_positions() -> void:

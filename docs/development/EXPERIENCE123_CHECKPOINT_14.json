@@ -1,0 +1,44 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "7eb66ac3758036bd28859cf2a03b132e10e42e6eda6e66af967bce8637edf3dc",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-material-production-view4",
+      "source_revision": "a1662efffb63135f23d0961e2e174f4dc42807f4",
+      "budget": "gpu",
+      "verification_mode": "isolated GPU",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 1,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T15:41:19.1610244Z pid=53680 jobMiB=1024 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1780 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=15.5"
+      ],
+      "peak_private_mib": 468.2,
+      "peak_working_mib": 529.7,
+      "minimum_available_ram_mib": 1396.0,
+      "files": {
+        "target.json": "61a8383fa6e177002cb49fd88f3131633be1494feb744b1121da1ef8edc1398e",
+        "receipt.json": "d660e30d68cacdeeb14222bdf7b153a9dfd15057be46f10252b917e655c03998",
+        "memory.log": "b392eda17589ecd8902da302c7709e357a0c7d389a9e0d194d72535caf52bf6c",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "7ed493bad659a0e75eb5eb2eeabc59f8a721e70592cf6ec026ab067389409a18",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 4,
+          "releases": 4
+        }
+      ]
+    }
+  ]
+}

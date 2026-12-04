@@ -1,11 +1,23 @@
 # 任务、审查建议与文件认领
 
+root追加认领 `game/tests/audit_experience123.py`：修正有限隔离渲染回执被误标为headless的展示字段，保留实际原回执和所有历史索引。
+
+physics_review追加独占 `game/tests/test_spine_material123.gd`／UID及 `docs/development/logs/experience123-material-contract/M2/`：只验证脊柱限幅弹性与实际耗能切线，一项可逆候选基于正式M1；保留系数、支撑倍率、普通拖曳、弹性及端限，不改生产或原验收，不预称自然姿态修复。root唯一引擎执行。
+
 ### EXPERIENCE-123 续修认领（2026-12-04，a93aab7）
 
 - root继续持有生产与共享交接文件；新增 `game/tests/test_fall_task_fault123.gd`／UID由contact_review制作，root执行。修复旧双落马等待失败后继续发布的问题，正常回归已通过，异常路径待验。
 - physics_review独占新增 `game/tests/test_passive_material123.gd`／UID及 `docs/development/logs/experience123-material-contract/`，先验证实际被动材料曲面和深屈膝交叉梯度，禁止按第49例反解参数；不改生产、不运行引擎。
 - support_trace独占新增 `docs/development/EXPERIENCE123_FALL_PERF_NEXT.md`，只读提出一个可逐轨迹证明等值的落马计算优化；root仍为唯一受保护引擎执行者。
 - 继续后台隔离、资源保护与QA档；不导出、不改c8入口，不以候选局部通过宣布阶段完成。
+- contact_review追加独占 `docs/development/logs/experience123-contact/F4/`、`game/tests/test_experience123_extension_f4.gd`／UID和`test_experience123_f4_fuzz.gd`／UID：仅在当前F3上验证剩余刚性头盔／盾面法向后接点刷新，不混C10或新参数。先核对既有失败证据，未执行过该组合才建立候选；root运行。
+- root追加认领 `docs/development/EXPERIENCE122_ACCEPTANCE.md`，在保留历史证据的前提下更新阶段总状态，区分已实现、最终来源待验和必须真人参与的门槛。
+- physics_review独占新增 `docs/development/EXPERIENCE123_MATERIAL_REVIEW.md`，记录实际材料红绿和M1范围；root正在受保护执行M1原128，来源冻结。
+- contact_review独占新增 `docs/development/logs/experience123-tissue/C11/`、`game/tests/test_experience123_c11_fuzz.gd`／UID。组合已独立验证数学修正的C10、F4和M1；逐段反剥离证明，不改旧失败、参数、四秒或同体移交门槛。候选组合仍须实际回归，不能以局部通过放行。
+- support_trace独占新增 `tools/boot-kernel123/`，准备可选Godot4.5.1原生靴几何批处理的最小接口，先审构建依赖和受保护编译方式；不安装系统软件、不改生产、不运行引擎。原GDScript回退、全部采样、浮点次序和严格等值门保留。此为实验，不代表已提速或已采用。
+- physics_review独占新增 `docs/development/EXPERIENCE123_C11_INTEGRATION_REVIEW.md`，只读列出C11的函数级生产移入范围与MP2保留边界；root仍独占集成，组合完整自然与画面未通过前不放行。root单独管理`tools/boot-kernel123/toolchain/`官方编译器下载／散列验证，未安装到系统。
+
+- root接续 M1 正式移入与后台画面，生产 Body SHA b1118db6e08c26500d2f9bddae8c88f9411052c378a5a15f2bf347ebe260ec84；仅六个已审片段，默认材料及八个变化案例通过。contact_review已释放 EXPERIENCE123_C11_FALL_REVIEW.md；113姿态选择待用户回复，四项组合失败不改门。physics_review仅继续只读分析其它限幅弹力的导数一致性；support_trace只读复核原生局部工具，root唯一编译与引擎执行。
 
 ## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
 

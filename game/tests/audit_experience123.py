@@ -35,7 +35,7 @@ def audit(name):
     row = {
         "name": name, "source_revision": target.get("source_revision"),
         "budget": target.get("budget"),
-        "verification_mode": "isolated GPU" if target.get("budget") == "gpu" else "headless",
+        "verification_mode": "isolated GPU" if target.get("budget") in ("gpu", "render_diagnostics_512") else "headless",
         "exit_code": receipt.get("exit_code"),
         "guardian_exit_zero": receipt.get("guardian_exit_zero"),
         "isolated_desktop_closed": receipt.get("isolated_desktop_closed"),

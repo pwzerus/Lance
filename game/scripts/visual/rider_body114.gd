@@ -1914,6 +1914,14 @@ func _thigh_geometry123()->Dictionary:
 	# is not a physical collision. One deepest sample shares one force budget.
 	if thigh_hull123.is_empty():return {}
 	var hip=anchor("hip_n");var knee:Vector2=p[KNEE_N]
+	# Conservative capsule/circle rejection only. The exact sampled surface
+	# remains unchanged whenever contact is possible; no reduced sampling.
+	var hull_radius2=0.0
+	for vertex in thigh_hull123:hull_radius2=maxf(hull_radius2,vertex.length_squared())
+	var axis=knee-hip
+	var broad_fraction=clampf((x-hip).dot(axis)/maxf(axis.length_squared(),.000001),0.0,1.0)
+	var bound=sqrt(hull_radius2)+float(radius[KNEE_N])+1.0
+	if x.distance_squared_to(hip+axis*broad_fraction)>bound*bound:return {}
 	var result:Dictionary={};var deepest=0.0
 	for fraction in THIGH_SAMPLES123:
 		var point=hip.lerp(knee,float(fraction))

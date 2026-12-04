@@ -1,0 +1,2195 @@
+{
+  "schema": "experience123-counter-summary-v1",
+  "source_path": "docs/development/logs/experience123-counter-c0-audit1.json",
+  "source_sha256": "6805082c667b93433b784643c211271281e82cd197363f524742f749aabbde89",
+  "interpretation": "Evidence complete; fairness remains unaccepted. Exact controller protocol retained; these are automatic paired simulations, not human wins.",
+  "passed": true,
+  "status": "evidence_complete",
+  "blockers": [],
+  "auditor_sha256": "450319bccd14d70c5fe19d0f1fa6f9ae19308eab3d706a6a7885962ddbe433ac",
+  "registered_unique_pairs": 50,
+  "registered_role_rows": 100,
+  "included_unique_pairs": 50,
+  "included_role_rows": 100,
+  "batches": [
+    {
+      "directory": "phys115-experience123-counter-c0-01",
+      "first_seed": 122000,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "04affa582d63a11ecc3347aecb34c255b25b181e1924976ab3444b757251d479",
+        "receipt.json": "bb8941ac13c225fc42a95d58250351b43e419dac3bd832c8f4cb91cbb4c72792",
+        "target.json": "648c82e014ab04ef2bb00ac7adaf1b36d035841bab9c6160f7afcf4314490c64",
+        "engine.log": "7749b7eaf286c348f954112bdb1ac825a788848e8bbcd6aa4d0e6f18eae448a1",
+        "memory.log": "8c755de7f5bd55d3738a36f82bc66253b92293d6066c0ad31783e450b8bd3b05"
+      },
+      "source_revision": "5db5ef00cf7c32bfa369a032af411f8015e996e8",
+      "source_count": 67,
+      "wall_seconds": 102.282854,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 3,
+        "draws": 5,
+        "undecided": 0
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-02",
+      "first_seed": 122008,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "76a44e74c56056136c5bc96ae796edf7fcbb62c17f6c1e9713f0d4661aeeb5f3",
+        "receipt.json": "042bf84286c73f72660cb58aad56ff3d5c02593ddb91289bab802c73a4a66dd1",
+        "target.json": "f05594ba7cefdd95b43af84e4629bd67f7b3e4ed6862b136e125184fe7da9d09",
+        "engine.log": "7e071a3023930d3492c0722e52e90f407ab43631fab8f29a8e5f2bc313b99a8f",
+        "memory.log": "ccdf190e5403b713c7f39cbdb6ed534c82ff226203ad3216b6f627c9b7495d62"
+      },
+      "source_revision": "5db5ef00cf7c32bfa369a032af411f8015e996e8",
+      "source_count": 67,
+      "wall_seconds": 103.880263,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 2,
+        "draws": 6,
+        "undecided": 0
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-03",
+      "first_seed": 122016,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "e2fc907df6b28592fc30c13cab90daaaa6757ef065c08e386677f2a2d2fbbf20",
+        "receipt.json": "f4912fd9fcc8b3fe60765895f1e15e5978085825534058d495ecb0730be63067",
+        "target.json": "2b766a32f36e4bb438244a1f972a2d9c55f6b9f03862a6a84004884828f377d0",
+        "engine.log": "a70d52e3904a805c285b18c0770e3b6dbc3bf8f4d87907d38709ef5688c2cc7e",
+        "memory.log": "93236b2d40f202858b600854da755bf6cc0d419e0be517967523d880515c3026"
+      },
+      "source_revision": "7abd74c3e6215be0e69f9620c99281f657194722",
+      "source_count": 67,
+      "wall_seconds": 102.562336,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 6,
+        "undecided": 1
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-04",
+      "first_seed": 122024,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "b32fd468be4607ca627b13b4e7e4bde1307f3bea018b9cfb0bd6f39646b3c93d",
+        "receipt.json": "3f3d9a36eca40cee1844df5626323bcac29047d9c0d2ae74330f41a8bc5346cd",
+        "target.json": "5f604eaf84c3b9407b08d1f641544baeac19ba65b0b92eaa637c06464484cad3",
+        "engine.log": "485eec28695f9186c93f1b12d2bd2c343c711e82fea11a5bb9d8422fa77a3af8",
+        "memory.log": "5f6d78d95ac4865e45e3a5a4b456cbfccf4f219d8e6dcc21f494e2a7fa6692ac"
+      },
+      "source_revision": "ca536eed1523b244ca31cb841ea858581226a75c",
+      "source_count": 67,
+      "wall_seconds": 105.379682,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 2,
+        "draws": 6,
+        "undecided": 0
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-05",
+      "first_seed": 122032,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "7891d5935c6953b4c45c09cc2a59b84bb51a7dfe85c0e83f1664bd2687508a3b",
+        "receipt.json": "9e6647b3ca1c33f0e27e830a63ef7de272078f4065e3363d28ab67b0ecfde81b",
+        "target.json": "1ff4aa7019e1e5a0e1d46465ac164e941d700e44880d18ad3ce8948694a882ff",
+        "engine.log": "619898f09385f1023842011942b939a5dce43b49a3b6a32dd4a96cb470ad1c57",
+        "memory.log": "435976baced6a15584a6d2b8bcaf3750f12b201160d8ba3ed062a61e7ff045a0"
+      },
+      "source_revision": "ca536eed1523b244ca31cb841ea858581226a75c",
+      "source_count": 67,
+      "wall_seconds": 104.48909,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 2,
+        "side1_wins": 1,
+        "draws": 4,
+        "undecided": 1
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-06",
+      "first_seed": 122040,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "d753474f66e7ead92c16c313ab1f771c30cd8bd3fb753112721e6393a1d764de",
+        "receipt.json": "74718e65bc5273a959f7f79d4cac2dc12a409c7b4a7b869cc07d98ace8a8a71b",
+        "target.json": "4be6f16adbcef42593c797b5e397399bf0c382d79d4610c3b8ee358da4a6eb53",
+        "engine.log": "4aa222a6fc0924d5447033e9019f3f8f500073accfa1188c8c5985ff81259b7a",
+        "memory.log": "df7f9de414c8bb7d57f82efb55a6915be8b28e051717a404c652826f90327c70"
+      },
+      "source_revision": "ca536eed1523b244ca31cb841ea858581226a75c",
+      "source_count": 67,
+      "wall_seconds": 102.989744,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 2,
+        "draws": 6,
+        "undecided": 0
+      }
+    },
+    {
+      "directory": "phys115-experience123-counter-c0-07",
+      "first_seed": 122048,
+      "pairs": 2,
+      "role_records": 4,
+      "artifact_sha256": {
+        "report.json": "664fe1ee35214bd010ed278a3cc756453a53b6f7d0473f4344521916638fe408",
+        "receipt.json": "d719c6d3220fabe5902036e6d6d9eb968526a6b33b6d010a52362f624ecfc5e1",
+        "target.json": "b7ae0a1bf6a894167230f919e20a171b000a3373b8da67a5c1b2cf4d0a4479e9",
+        "engine.log": "1565c2832fda6387a0beac9e3c599c1bde473042e1461dfedf4d666e761bc053",
+        "memory.log": "abb2f7ca4697deb11428af743918a9839472b01a65f484601aae542054c84806"
+      },
+      "source_revision": "ca536eed1523b244ca31cb841ea858581226a75c",
+      "source_count": 67,
+      "wall_seconds": 22.780541,
+      "engine_warnings": 0,
+      "absolute_outcomes": {
+        "side0_wins": 0,
+        "side1_wins": 0,
+        "draws": 2,
+        "undecided": 0
+      }
+    }
+  ],
+  "versions": {
+    "e1": {
+      "overall": {
+        "physical_configs": 50,
+        "side0_wins": 2,
+        "side1_wins": 11,
+        "draws": 35,
+        "undecided": 2,
+        "first_hit_order": {
+          "side1_first": 20,
+          "same_emission_tick": 20,
+          "side0_first": 6,
+          "side1_only": 2,
+          "side0_only": 2
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 46,
+          "min": -33.33333333333055,
+          "median": 0.0,
+          "mean": 7.42753623188381,
+          "max": 74.99999999999929
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 2,
+            "recorded_hits": 48,
+            "actual_zones": {
+              "shield": 45,
+              "flank": 1,
+              "body": 2
+            },
+            "first_actual_zones": {
+              "shield": 45,
+              "flank": 1,
+              "body": 2
+            },
+            "shield_regions": {
+              "center": 41,
+              "face": 3,
+              "rim": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 47,
+            "impulse": {
+              "count": 48,
+              "min": 22.6932852418381,
+              "median": 67.1417096057726,
+              "mean": 62.55892250019593,
+              "max": 74.7677479944385
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 48,
+              "min": 417.374328613281,
+              "median": 940.0606689453125,
+              "mean": 896.4324035644531,
+              "max": 1050.0
+            },
+            "damage_inflicted": 494.48250979101675,
+            "shield_loss_inflicted": 4013.508698647345,
+            "final_flags": {
+              "dead": 1,
+              "ko": 46,
+              "unseated": 46,
+              "unconscious": 1,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 2,
+            "recorded_hits": 48,
+            "actual_zones": {
+              "shield": 45,
+              "head": 2,
+              "body": 1
+            },
+            "first_actual_zones": {
+              "shield": 45,
+              "head": 2,
+              "body": 1
+            },
+            "shield_regions": {
+              "center": 33,
+              "face": 10,
+              "rim": 2
+            },
+            "glances": 3,
+            "non_glancing_hits": 45,
+            "impulse": {
+              "count": 48,
+              "min": 22.5079559581019,
+              "median": 66.5142754722992,
+              "mean": 60.914417897570154,
+              "max": 72.8294006332819
+            },
+            "head_impulse": {
+              "count": 2,
+              "min": 44.4738540270139,
+              "median": 51.64167074546325,
+              "mean": 51.64167074546325,
+              "max": 58.8094874639126
+            },
+            "contact_speed": {
+              "count": 48,
+              "min": 769.255859375,
+              "median": 950.2691345214845,
+              "mean": 948.8555259704591,
+              "max": 1050.0
+            },
+            "damage_inflicted": 581.9715739287799,
+            "shield_loss_inflicted": 3948.974350870207,
+            "final_flags": {
+              "dead": 0,
+              "ko": 37,
+              "unseated": 37,
+              "unconscious": 0,
+              "broken": 7
+            }
+          }
+        ]
+      },
+      "by_requested_target": {
+        "head": {
+          "physical_configs": 17,
+          "side0_wins": 2,
+          "side1_wins": 0,
+          "draws": 15,
+          "undecided": 0,
+          "first_hit_order": {
+            "same_emission_tick": 6,
+            "side0_first": 2,
+            "side1_first": 7,
+            "side0_only": 2
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 15,
+            "min": -8.333333333330195,
+            "median": 0.0,
+            "mean": 3.3333333333337953,
+            "max": 16.66666666667016
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 0,
+              "recorded_hits": 17,
+              "actual_zones": {
+                "shield": 17
+              },
+              "first_actual_zones": {
+                "shield": 17
+              },
+              "shield_regions": {
+                "center": 16,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 17,
+              "impulse": {
+                "count": 17,
+                "min": 56.0961867268996,
+                "median": 65.256219953082,
+                "mean": 65.39110643885995,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 17,
+                "min": 787.94140625,
+                "median": 921.230773925781,
+                "mean": 921.6925695082721,
+                "max": 1050.0
+              },
+              "damage_inflicted": 158.18712945240657,
+              "shield_loss_inflicted": 1547.3193831968374,
+              "final_flags": {
+                "dead": 0,
+                "ko": 15,
+                "unseated": 15,
+                "unconscious": 0,
+                "broken": 1
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 2,
+              "recorded_hits": 15,
+              "actual_zones": {
+                "shield": 15
+              },
+              "first_actual_zones": {
+                "shield": 15
+              },
+              "shield_regions": {
+                "face": 2,
+                "center": 12,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 14,
+              "impulse": {
+                "count": 15,
+                "min": 23.9680544882504,
+                "median": 65.2229767241546,
+                "mean": 61.329257450331504,
+                "max": 68.8979777778479
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 15,
+                "min": 828.013122558594,
+                "median": 919.675415039063,
+                "mean": 915.6302815755209,
+                "max": 966.616271972656
+              },
+              "damage_inflicted": 129.0027626546223,
+              "shield_loss_inflicted": 1329.1408705029887,
+              "final_flags": {
+                "dead": 0,
+                "ko": 17,
+                "unseated": 17,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        },
+        "body": {
+          "physical_configs": 16,
+          "side0_wins": 0,
+          "side1_wins": 0,
+          "draws": 16,
+          "undecided": 0,
+          "first_hit_order": {
+            "same_emission_tick": 14,
+            "side1_first": 1,
+            "side0_first": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 16,
+            "min": -8.333333333339965,
+            "median": 0.0,
+            "mean": -6.106226635438361E-13,
+            "max": 8.333333333330195
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 0,
+              "recorded_hits": 16,
+              "actual_zones": {
+                "shield": 16
+              },
+              "first_actual_zones": {
+                "shield": 16
+              },
+              "shield_regions": {
+                "center": 16
+              },
+              "glances": 0,
+              "non_glancing_hits": 16,
+              "impulse": {
+                "count": 16,
+                "min": 62.2971299318824,
+                "median": 70.33168932065375,
+                "mean": 69.99116320848536,
+                "max": 72.2158559144775
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 16,
+                "min": 935.539794921875,
+                "median": 964.3824157714845,
+                "mean": 958.5560646057129,
+                "max": 992.540283203125
+              },
+              "damage_inflicted": 159.36498559046288,
+              "shield_loss_inflicted": 1518.1055852284042,
+              "final_flags": {
+                "dead": 0,
+                "ko": 16,
+                "unseated": 16,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 0,
+              "recorded_hits": 16,
+              "actual_zones": {
+                "shield": 16
+              },
+              "first_actual_zones": {
+                "shield": 16
+              },
+              "shield_regions": {
+                "center": 14,
+                "face": 1,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 15,
+              "impulse": {
+                "count": 16,
+                "min": 26.3553706749779,
+                "median": 70.15134919702581,
+                "mean": 67.75438510095371,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 16,
+                "min": 935.457763671875,
+                "median": 964.865692138672,
+                "mean": 960.2273101806642,
+                "max": 994.246704101563
+              },
+              "damage_inflicted": 153.25750367853294,
+              "shield_loss_inflicted": 1481.9739288178955,
+              "final_flags": {
+                "dead": 0,
+                "ko": 16,
+                "unseated": 16,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        },
+        "shield": {
+          "physical_configs": 17,
+          "side0_wins": 0,
+          "side1_wins": 11,
+          "draws": 4,
+          "undecided": 2,
+          "first_hit_order": {
+            "side1_first": 12,
+            "side1_only": 2,
+            "side0_first": 3
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 15,
+            "min": -33.33333333333055,
+            "median": 16.66666666667016,
+            "mean": 19.444444444443874,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 2,
+              "recorded_hits": 15,
+              "actual_zones": {
+                "shield": 12,
+                "flank": 1,
+                "body": 2
+              },
+              "first_actual_zones": {
+                "shield": 12,
+                "flank": 1,
+                "body": 2
+              },
+              "shield_regions": {
+                "center": 9,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 14,
+              "impulse": {
+                "count": 15,
+                "min": 22.6932852418381,
+                "median": 54.560233685392,
+                "mean": 51.42139061420133,
+                "max": 70.9649025679186
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 15,
+                "min": 417.374328613281,
+                "median": 880.375122070313,
+                "mean": 801.5389770507813,
+                "max": 1050.0
+              },
+              "damage_inflicted": 176.93039474814728,
+              "shield_loss_inflicted": 948.0837302221038,
+              "final_flags": {
+                "dead": 1,
+                "ko": 15,
+                "unseated": 15,
+                "unconscious": 1,
+                "broken": 1
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 0,
+              "recorded_hits": 17,
+              "actual_zones": {
+                "shield": 14,
+                "head": 2,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 14,
+                "head": 2,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 7,
+                "face": 7
+              },
+              "glances": 1,
+              "non_glancing_hits": 16,
+              "impulse": {
+                "count": 17,
+                "min": 22.5079559581019,
+                "median": 54.3823359836301,
+                "mean": 54.11076680665503,
+                "max": 72.4778581156013
+              },
+              "head_impulse": {
+                "count": 2,
+                "min": 44.4738540270139,
+                "median": 51.64167074546325,
+                "mean": 51.64167074546325,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 17,
+                "min": 769.255859375,
+                "median": 980.015869140625,
+                "mean": 967.4690623563881,
+                "max": 1050.0
+              },
+              "damage_inflicted": 299.7113075956247,
+              "shield_loss_inflicted": 1137.859551549323,
+              "final_flags": {
+                "dead": 0,
+                "ko": 4,
+                "unseated": 4,
+                "unconscious": 0,
+                "broken": 3
+              }
+            }
+          ]
+        }
+      },
+      "by_armour": {
+        "light": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 5,
+          "draws": 18,
+          "undecided": 1,
+          "first_hit_order": {
+            "side1_first": 13,
+            "side0_first": 4,
+            "same_emission_tick": 6,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -33.33333333333055,
+            "median": 8.333333333329307,
+            "mean": 6.884057971013716,
+            "max": 50.00000000000071
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 20,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.6932852418381,
+                "median": 69.07964362180425,
+                "mean": 62.315171963912235,
+                "max": 74.4977342329937
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 491.490356445313,
+                "median": 962.8523864746095,
+                "mean": 918.3751856486002,
+                "max": 1050.0
+              },
+              "damage_inflicted": 242.0620570681835,
+              "shield_loss_inflicted": 2025.767469163167,
+              "final_flags": {
+                "dead": 1,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 1,
+                "broken": 2
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "shield_regions": {
+                "center": 16,
+                "face": 6,
+                "rim": 1
+              },
+              "glances": 2,
+              "non_glancing_hits": 22,
+              "impulse": {
+                "count": 24,
+                "min": 22.5079559581019,
+                "median": 65.93704527896865,
+                "mean": 60.66692197043827,
+                "max": 72.4778581156013
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 58.8094874639126,
+                "median": 58.8094874639126,
+                "mean": 58.8094874639126,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 769.255859375,
+                "median": 964.865692138672,
+                "mean": 952.432876586914,
+                "max": 1050.0
+              },
+              "damage_inflicted": 292.2673605216336,
+              "shield_loss_inflicted": 2012.08474451761,
+              "final_flags": {
+                "dead": 0,
+                "ko": 19,
+                "unseated": 19,
+                "unconscious": 0,
+                "broken": 5
+              }
+            }
+          ]
+        },
+        "heavy": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 6,
+          "draws": 17,
+          "undecided": 1,
+          "first_hit_order": {
+            "same_emission_tick": 14,
+            "side1_first": 7,
+            "side0_first": 2,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -25.000000000000355,
+            "median": 0.0,
+            "mean": 7.971014492753904,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 21,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 24,
+              "impulse": {
+                "count": 24,
+                "min": 37.5316217028414,
+                "median": 65.0526671831096,
+                "mean": 62.80267303647963,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 417.374328613281,
+                "median": 917.6614074707035,
+                "mean": 874.4896214803061,
+                "max": 1050.0
+              },
+              "damage_inflicted": 252.42045272283326,
+              "shield_loss_inflicted": 1987.7412294841781,
+              "final_flags": {
+                "dead": 0,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "face": 4,
+                "center": 17,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 23.9680544882504,
+                "median": 67.4662618188204,
+                "mean": 61.16191382470205,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 44.4738540270139,
+                "median": 44.4738540270139,
+                "mean": 44.4738540270139,
+                "max": 44.4738540270139
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 828.013122558594,
+                "median": 946.2634277343755,
+                "mean": 945.2781753540044,
+                "max": 1050.0
+              },
+              "damage_inflicted": 289.7042134071463,
+              "shield_loss_inflicted": 1936.8896063525972,
+              "final_flags": {
+                "dead": 0,
+                "ko": 18,
+                "unseated": 18,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        }
+      },
+      "by_gait": {
+        "False": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 5,
+          "draws": 18,
+          "undecided": 1,
+          "first_hit_order": {
+            "side1_first": 12,
+            "same_emission_tick": 8,
+            "side0_first": 3,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -33.33333333333055,
+            "median": 8.333333333329307,
+            "mean": 6.88405797101414,
+            "max": 50.00000000000071
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 20,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.6932852418381,
+                "median": 69.04139668507875,
+                "mean": 62.41744302661902,
+                "max": 74.4977342329937
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 491.490356445313,
+                "median": 957.6589965820315,
+                "mean": 917.5266520182291,
+                "max": 1050.0
+              },
+              "damage_inflicted": 243.0275167406818,
+              "shield_loss_inflicted": 2027.661883934763,
+              "final_flags": {
+                "dead": 1,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 1,
+                "broken": 2
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "shield_regions": {
+                "center": 18,
+                "face": 5
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.5079559581019,
+                "median": 66.7909747270179,
+                "mean": 62.29264255757662,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 58.8094874639126,
+                "median": 58.8094874639126,
+                "mean": 58.8094874639126,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 769.255859375,
+                "median": 950.0789184570315,
+                "mean": 949.8864847819009,
+                "max": 1050.0
+              },
+              "damage_inflicted": 299.4509219440407,
+              "shield_loss_inflicted": 2050.1108156997143,
+              "final_flags": {
+                "dead": 0,
+                "ko": 19,
+                "unseated": 19,
+                "unconscious": 0,
+                "broken": 7
+              }
+            }
+          ]
+        },
+        "True": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 6,
+          "draws": 17,
+          "undecided": 1,
+          "first_hit_order": {
+            "same_emission_tick": 12,
+            "side1_first": 8,
+            "side0_first": 3,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -25.000000000000355,
+            "median": 0.0,
+            "mean": 7.971014492753479,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 21,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 24,
+              "impulse": {
+                "count": 24,
+                "min": 37.5316217028414,
+                "median": 64.69993190267334,
+                "mean": 62.70040197377285,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 417.374328613281,
+                "median": 917.6614074707035,
+                "mean": 875.3381551106771,
+                "max": 1050.0
+              },
+              "damage_inflicted": 251.45499305033496,
+              "shield_loss_inflicted": 1985.8468147125823,
+              "final_flags": {
+                "dead": 0,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "face": 5,
+                "center": 15,
+                "rim": 2
+              },
+              "glances": 2,
+              "non_glancing_hits": 22,
+              "impulse": {
+                "count": 24,
+                "min": 23.9680544882504,
+                "median": 66.3781996544696,
+                "mean": 59.53619323756368,
+                "max": 71.9273710877448
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 44.4738540270139,
+                "median": 44.4738540270139,
+                "mean": 44.4738540270139,
+                "max": 44.4738540270139
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 828.013122558594,
+                "median": 951.6153564453125,
+                "mean": 947.8245671590172,
+                "max": 1050.0
+              },
+              "damage_inflicted": 282.5206519847392,
+              "shield_loss_inflicted": 1898.8635351704927,
+              "final_flags": {
+                "dead": 0,
+                "ko": 18,
+                "unseated": 18,
+                "unconscious": 0,
+                "broken": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "current_y_c0": {
+      "overall": {
+        "physical_configs": 50,
+        "side0_wins": 2,
+        "side1_wins": 11,
+        "draws": 35,
+        "undecided": 2,
+        "first_hit_order": {
+          "side1_first": 20,
+          "same_emission_tick": 20,
+          "side0_first": 6,
+          "side1_only": 2,
+          "side0_only": 2
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 46,
+          "min": -33.33333333333055,
+          "median": 0.0,
+          "mean": 7.42753623188381,
+          "max": 74.99999999999929
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 2,
+            "recorded_hits": 48,
+            "actual_zones": {
+              "shield": 45,
+              "flank": 1,
+              "body": 2
+            },
+            "first_actual_zones": {
+              "shield": 45,
+              "flank": 1,
+              "body": 2
+            },
+            "shield_regions": {
+              "center": 41,
+              "face": 3,
+              "rim": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 47,
+            "impulse": {
+              "count": 48,
+              "min": 22.6932852418381,
+              "median": 67.1417096057726,
+              "mean": 62.55892250019593,
+              "max": 74.7677479944385
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 48,
+              "min": 417.374328613281,
+              "median": 940.0606689453125,
+              "mean": 896.4324035644531,
+              "max": 1050.0
+            },
+            "damage_inflicted": 494.48250979101675,
+            "shield_loss_inflicted": 4013.508698647345,
+            "final_flags": {
+              "dead": 1,
+              "ko": 46,
+              "unseated": 46,
+              "unconscious": 1,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 2,
+            "recorded_hits": 48,
+            "actual_zones": {
+              "shield": 45,
+              "head": 2,
+              "body": 1
+            },
+            "first_actual_zones": {
+              "shield": 45,
+              "head": 2,
+              "body": 1
+            },
+            "shield_regions": {
+              "center": 33,
+              "face": 10,
+              "rim": 2
+            },
+            "glances": 3,
+            "non_glancing_hits": 45,
+            "impulse": {
+              "count": 48,
+              "min": 22.5079559581019,
+              "median": 66.5142754722992,
+              "mean": 60.914417897570154,
+              "max": 72.8294006332819
+            },
+            "head_impulse": {
+              "count": 2,
+              "min": 44.4738540270139,
+              "median": 51.64167074546325,
+              "mean": 51.64167074546325,
+              "max": 58.8094874639126
+            },
+            "contact_speed": {
+              "count": 48,
+              "min": 769.255859375,
+              "median": 950.2691345214845,
+              "mean": 948.8555259704591,
+              "max": 1050.0
+            },
+            "damage_inflicted": 581.9715739287799,
+            "shield_loss_inflicted": 3948.974350870207,
+            "final_flags": {
+              "dead": 0,
+              "ko": 37,
+              "unseated": 37,
+              "unconscious": 0,
+              "broken": 7
+            }
+          }
+        ]
+      },
+      "by_requested_target": {
+        "head": {
+          "physical_configs": 17,
+          "side0_wins": 2,
+          "side1_wins": 0,
+          "draws": 15,
+          "undecided": 0,
+          "first_hit_order": {
+            "same_emission_tick": 6,
+            "side0_first": 2,
+            "side1_first": 7,
+            "side0_only": 2
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 15,
+            "min": -8.333333333330195,
+            "median": 0.0,
+            "mean": 3.3333333333337953,
+            "max": 16.66666666667016
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 0,
+              "recorded_hits": 17,
+              "actual_zones": {
+                "shield": 17
+              },
+              "first_actual_zones": {
+                "shield": 17
+              },
+              "shield_regions": {
+                "center": 16,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 17,
+              "impulse": {
+                "count": 17,
+                "min": 56.0961867268996,
+                "median": 65.256219953082,
+                "mean": 65.39110643885995,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 17,
+                "min": 787.94140625,
+                "median": 921.230773925781,
+                "mean": 921.6925695082721,
+                "max": 1050.0
+              },
+              "damage_inflicted": 158.18712945240657,
+              "shield_loss_inflicted": 1547.3193831968374,
+              "final_flags": {
+                "dead": 0,
+                "ko": 15,
+                "unseated": 15,
+                "unconscious": 0,
+                "broken": 1
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 2,
+              "recorded_hits": 15,
+              "actual_zones": {
+                "shield": 15
+              },
+              "first_actual_zones": {
+                "shield": 15
+              },
+              "shield_regions": {
+                "face": 2,
+                "center": 12,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 14,
+              "impulse": {
+                "count": 15,
+                "min": 23.9680544882504,
+                "median": 65.2229767241546,
+                "mean": 61.329257450331504,
+                "max": 68.8979777778479
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 15,
+                "min": 828.013122558594,
+                "median": 919.675415039063,
+                "mean": 915.6302815755209,
+                "max": 966.616271972656
+              },
+              "damage_inflicted": 129.0027626546223,
+              "shield_loss_inflicted": 1329.1408705029887,
+              "final_flags": {
+                "dead": 0,
+                "ko": 17,
+                "unseated": 17,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        },
+        "body": {
+          "physical_configs": 16,
+          "side0_wins": 0,
+          "side1_wins": 0,
+          "draws": 16,
+          "undecided": 0,
+          "first_hit_order": {
+            "same_emission_tick": 14,
+            "side1_first": 1,
+            "side0_first": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 16,
+            "min": -8.333333333339965,
+            "median": 0.0,
+            "mean": -6.106226635438361E-13,
+            "max": 8.333333333330195
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 0,
+              "recorded_hits": 16,
+              "actual_zones": {
+                "shield": 16
+              },
+              "first_actual_zones": {
+                "shield": 16
+              },
+              "shield_regions": {
+                "center": 16
+              },
+              "glances": 0,
+              "non_glancing_hits": 16,
+              "impulse": {
+                "count": 16,
+                "min": 62.2971299318824,
+                "median": 70.33168932065375,
+                "mean": 69.99116320848536,
+                "max": 72.2158559144775
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 16,
+                "min": 935.539794921875,
+                "median": 964.3824157714845,
+                "mean": 958.5560646057129,
+                "max": 992.540283203125
+              },
+              "damage_inflicted": 159.36498559046288,
+              "shield_loss_inflicted": 1518.1055852284042,
+              "final_flags": {
+                "dead": 0,
+                "ko": 16,
+                "unseated": 16,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 0,
+              "recorded_hits": 16,
+              "actual_zones": {
+                "shield": 16
+              },
+              "first_actual_zones": {
+                "shield": 16
+              },
+              "shield_regions": {
+                "center": 14,
+                "face": 1,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 15,
+              "impulse": {
+                "count": 16,
+                "min": 26.3553706749779,
+                "median": 70.15134919702581,
+                "mean": 67.75438510095371,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 16,
+                "min": 935.457763671875,
+                "median": 964.865692138672,
+                "mean": 960.2273101806642,
+                "max": 994.246704101563
+              },
+              "damage_inflicted": 153.25750367853294,
+              "shield_loss_inflicted": 1481.9739288178955,
+              "final_flags": {
+                "dead": 0,
+                "ko": 16,
+                "unseated": 16,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        },
+        "shield": {
+          "physical_configs": 17,
+          "side0_wins": 0,
+          "side1_wins": 11,
+          "draws": 4,
+          "undecided": 2,
+          "first_hit_order": {
+            "side1_first": 12,
+            "side1_only": 2,
+            "side0_first": 3
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 15,
+            "min": -33.33333333333055,
+            "median": 16.66666666667016,
+            "mean": 19.444444444443874,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 2,
+              "recorded_hits": 15,
+              "actual_zones": {
+                "shield": 12,
+                "flank": 1,
+                "body": 2
+              },
+              "first_actual_zones": {
+                "shield": 12,
+                "flank": 1,
+                "body": 2
+              },
+              "shield_regions": {
+                "center": 9,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 14,
+              "impulse": {
+                "count": 15,
+                "min": 22.6932852418381,
+                "median": 54.560233685392,
+                "mean": 51.42139061420133,
+                "max": 70.9649025679186
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 15,
+                "min": 417.374328613281,
+                "median": 880.375122070313,
+                "mean": 801.5389770507813,
+                "max": 1050.0
+              },
+              "damage_inflicted": 176.93039474814728,
+              "shield_loss_inflicted": 948.0837302221038,
+              "final_flags": {
+                "dead": 1,
+                "ko": 15,
+                "unseated": 15,
+                "unconscious": 1,
+                "broken": 1
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 0,
+              "recorded_hits": 17,
+              "actual_zones": {
+                "shield": 14,
+                "head": 2,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 14,
+                "head": 2,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 7,
+                "face": 7
+              },
+              "glances": 1,
+              "non_glancing_hits": 16,
+              "impulse": {
+                "count": 17,
+                "min": 22.5079559581019,
+                "median": 54.3823359836301,
+                "mean": 54.11076680665503,
+                "max": 72.4778581156013
+              },
+              "head_impulse": {
+                "count": 2,
+                "min": 44.4738540270139,
+                "median": 51.64167074546325,
+                "mean": 51.64167074546325,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 17,
+                "min": 769.255859375,
+                "median": 980.015869140625,
+                "mean": 967.4690623563881,
+                "max": 1050.0
+              },
+              "damage_inflicted": 299.7113075956247,
+              "shield_loss_inflicted": 1137.859551549323,
+              "final_flags": {
+                "dead": 0,
+                "ko": 4,
+                "unseated": 4,
+                "unconscious": 0,
+                "broken": 3
+              }
+            }
+          ]
+        }
+      },
+      "by_armour": {
+        "light": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 5,
+          "draws": 18,
+          "undecided": 1,
+          "first_hit_order": {
+            "side1_first": 13,
+            "side0_first": 4,
+            "same_emission_tick": 6,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -33.33333333333055,
+            "median": 8.333333333329307,
+            "mean": 6.884057971013716,
+            "max": 50.00000000000071
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 20,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.6932852418381,
+                "median": 69.07964362180425,
+                "mean": 62.315171963912235,
+                "max": 74.4977342329937
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 491.490356445313,
+                "median": 962.8523864746095,
+                "mean": 918.3751856486002,
+                "max": 1050.0
+              },
+              "damage_inflicted": 242.0620570681835,
+              "shield_loss_inflicted": 2025.767469163167,
+              "final_flags": {
+                "dead": 1,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 1,
+                "broken": 2
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "shield_regions": {
+                "center": 16,
+                "face": 6,
+                "rim": 1
+              },
+              "glances": 2,
+              "non_glancing_hits": 22,
+              "impulse": {
+                "count": 24,
+                "min": 22.5079559581019,
+                "median": 65.93704527896865,
+                "mean": 60.66692197043827,
+                "max": 72.4778581156013
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 58.8094874639126,
+                "median": 58.8094874639126,
+                "mean": 58.8094874639126,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 769.255859375,
+                "median": 964.865692138672,
+                "mean": 952.432876586914,
+                "max": 1050.0
+              },
+              "damage_inflicted": 292.2673605216336,
+              "shield_loss_inflicted": 2012.08474451761,
+              "final_flags": {
+                "dead": 0,
+                "ko": 19,
+                "unseated": 19,
+                "unconscious": 0,
+                "broken": 5
+              }
+            }
+          ]
+        },
+        "heavy": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 6,
+          "draws": 17,
+          "undecided": 1,
+          "first_hit_order": {
+            "same_emission_tick": 14,
+            "side1_first": 7,
+            "side0_first": 2,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -25.000000000000355,
+            "median": 0.0,
+            "mean": 7.971014492753904,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 21,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 24,
+              "impulse": {
+                "count": 24,
+                "min": 37.5316217028414,
+                "median": 65.0526671831096,
+                "mean": 62.80267303647963,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 417.374328613281,
+                "median": 917.6614074707035,
+                "mean": 874.4896214803061,
+                "max": 1050.0
+              },
+              "damage_inflicted": 252.42045272283326,
+              "shield_loss_inflicted": 1987.7412294841781,
+              "final_flags": {
+                "dead": 0,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "face": 4,
+                "center": 17,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 23.9680544882504,
+                "median": 67.4662618188204,
+                "mean": 61.16191382470205,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 44.4738540270139,
+                "median": 44.4738540270139,
+                "mean": 44.4738540270139,
+                "max": 44.4738540270139
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 828.013122558594,
+                "median": 946.2634277343755,
+                "mean": 945.2781753540044,
+                "max": 1050.0
+              },
+              "damage_inflicted": 289.7042134071463,
+              "shield_loss_inflicted": 1936.8896063525972,
+              "final_flags": {
+                "dead": 0,
+                "ko": 18,
+                "unseated": 18,
+                "unconscious": 0,
+                "broken": 2
+              }
+            }
+          ]
+        }
+      },
+      "by_gait": {
+        "False": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 5,
+          "draws": 18,
+          "undecided": 1,
+          "first_hit_order": {
+            "side1_first": 12,
+            "same_emission_tick": 8,
+            "side0_first": 3,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -33.33333333333055,
+            "median": 8.333333333329307,
+            "mean": 6.88405797101414,
+            "max": 50.00000000000071
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 20,
+                "face": 2,
+                "rim": 1
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.6932852418381,
+                "median": 69.04139668507875,
+                "mean": 62.41744302661902,
+                "max": 74.4977342329937
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 491.490356445313,
+                "median": 957.6589965820315,
+                "mean": 917.5266520182291,
+                "max": 1050.0
+              },
+              "damage_inflicted": 243.0275167406818,
+              "shield_loss_inflicted": 2027.661883934763,
+              "final_flags": {
+                "dead": 1,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 1,
+                "broken": 2
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "first_actual_zones": {
+                "shield": 23,
+                "head": 1
+              },
+              "shield_regions": {
+                "center": 18,
+                "face": 5
+              },
+              "glances": 1,
+              "non_glancing_hits": 23,
+              "impulse": {
+                "count": 24,
+                "min": 22.5079559581019,
+                "median": 66.7909747270179,
+                "mean": 62.29264255757662,
+                "max": 72.8294006332819
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 58.8094874639126,
+                "median": 58.8094874639126,
+                "mean": 58.8094874639126,
+                "max": 58.8094874639126
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 769.255859375,
+                "median": 950.0789184570315,
+                "mean": 949.8864847819009,
+                "max": 1050.0
+              },
+              "damage_inflicted": 299.4509219440407,
+              "shield_loss_inflicted": 2050.1108156997143,
+              "final_flags": {
+                "dead": 0,
+                "ko": 19,
+                "unseated": 19,
+                "unconscious": 0,
+                "broken": 7
+              }
+            }
+          ]
+        },
+        "True": {
+          "physical_configs": 25,
+          "side0_wins": 1,
+          "side1_wins": 6,
+          "draws": 17,
+          "undecided": 1,
+          "first_hit_order": {
+            "same_emission_tick": 12,
+            "side1_first": 8,
+            "side0_first": 3,
+            "side1_only": 1,
+            "side0_only": 1
+          },
+          "first_side0_minus_side1_ms": {
+            "count": 23,
+            "min": -25.000000000000355,
+            "median": 0.0,
+            "mean": 7.971014492753479,
+            "max": 74.99999999999929
+          },
+          "sides": [
+            {
+              "absolute_side": 0,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "flank": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "center": 21,
+                "face": 1
+              },
+              "glances": 0,
+              "non_glancing_hits": 24,
+              "impulse": {
+                "count": 24,
+                "min": 37.5316217028414,
+                "median": 64.69993190267334,
+                "mean": 62.70040197377285,
+                "max": 74.7677479944385
+              },
+              "head_impulse": {
+                "count": 0,
+                "min": null,
+                "median": null,
+                "mean": null,
+                "max": null
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 417.374328613281,
+                "median": 917.6614074707035,
+                "mean": 875.3381551106771,
+                "max": 1050.0
+              },
+              "damage_inflicted": 251.45499305033496,
+              "shield_loss_inflicted": 1985.8468147125823,
+              "final_flags": {
+                "dead": 0,
+                "ko": 23,
+                "unseated": 23,
+                "unconscious": 0,
+                "broken": 0
+              }
+            },
+            {
+              "absolute_side": 1,
+              "no_hit_configs": 1,
+              "recorded_hits": 24,
+              "actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "first_actual_zones": {
+                "shield": 22,
+                "head": 1,
+                "body": 1
+              },
+              "shield_regions": {
+                "face": 5,
+                "center": 15,
+                "rim": 2
+              },
+              "glances": 2,
+              "non_glancing_hits": 22,
+              "impulse": {
+                "count": 24,
+                "min": 23.9680544882504,
+                "median": 66.3781996544696,
+                "mean": 59.53619323756368,
+                "max": 71.9273710877448
+              },
+              "head_impulse": {
+                "count": 1,
+                "min": 44.4738540270139,
+                "median": 44.4738540270139,
+                "mean": 44.4738540270139,
+                "max": 44.4738540270139
+              },
+              "contact_speed": {
+                "count": 24,
+                "min": 828.013122558594,
+                "median": 951.6153564453125,
+                "mean": 947.8245671590172,
+                "max": 1050.0
+              },
+              "damage_inflicted": 282.5206519847392,
+              "shield_loss_inflicted": 1898.8635351704927,
+              "final_flags": {
+                "dead": 0,
+                "ko": 18,
+                "unseated": 18,
+                "unconscious": 0,
+                "broken": 0
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "outcome_transitions": {
+    "1->1": 11,
+    "-1->-1": 35,
+    "-2->-2": 2,
+    "0->0": 2
+  },
+  "changed_outcome_seeds": [],
+  "source_changes_vs_e1": [
+    {
+      "path": "res://scripts/core/joust_match.gd",
+      "e1_sha256": "470fd42fd452596c3f3735df9f8ea4041e5e2235e1dc9ebfbea532b725fc5f5c",
+      "current_sha256": "7dd68893511cdd4972c602b31ef31d52d0dd84205578d92d24218476e2e90e99"
+    },
+    {
+      "path": "res://scripts/visual/rider_body114.gd",
+      "e1_sha256": "64492a8dbdf8671ba3d95c74f3bd0bff1b69afdc360dc5461bb2fc328da54260",
+      "current_sha256": "ec13cc7da4603ba62715e8c0ae027059b883e379f234b340eabcbdc9e974d223"
+    }
+  ],
+  "metadata_notes": [
+    "phys115-experience123-counter-c0-01: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "phys115-experience123-counter-c0-02: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "phys115-experience123-counter-c0-03: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "phys115-experience123-counter-c0-04: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "phys115-experience123-counter-c0-05: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "phys115-experience123-counter-c0-06: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence",
+    "Final two-pair batch used a stricter 300s watchdog; it exited normally in 23.6s with the unchanged natural simulation protocol.",
+    "phys115-experience123-counter-c0-07: wrapper scope has generic GPU wording; this report is rule simulation, not visual evidence"
+  ],
+  "limits": [
+    "Technical evidence gates only: no post-hoc fairness pass rate or human win-rate claim.",
+    "One unique seed is one physical configuration; its two role records are not two independent outcomes.",
+    "Y+C0 is the current composite version. Historical E1 comparison does not isolate C0 causality; source differences are listed.",
+    "Requested head/body/shield is separate from actual head/body/flank/shield and shield region. Body means chest centre.",
+    "First-hit time is event-emission time, not sub-tick geometric contact. Same emission tick does not establish simultaneous force.",
+    "Non-glancing does not mean lethal or independently define a heavy blow. Report impulse/HP/KO without inventing thresholds.",
+    "Head-line strength is described by actual zone, no-hit, glance, impulse and outcome per absolute side; it is not inferred from requested aim.",
+    "Natural first-pass undecided remains -2. No score-derived winner; no AI, GPU, sound or player-experience acceptance.",
+    "The six separate counterplay configurations and the other throttle policies remain outside this 50-pair replication."
+  ]
+}

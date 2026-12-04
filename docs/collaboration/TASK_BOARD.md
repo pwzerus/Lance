@@ -2,6 +2,15 @@
 
 ## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
 
+- contact_review 追加独占 `logs/experience123-fairness/C1/` 及 `test_experience123_initial_aim.gd`／UID，核对构造中性角与Battle无有效指针时默认角的坐标单位，候选区分仅构造修复和调用端同步；正式Brain/玩家输入保留原行为，不修改旧策略协议。
+- support_trace 追加独占新P3等值计算候选及配套测试，限定同一姿态脊柱角/颈锚点复用、实际投影后立即重新计算；不改变采样、迭代、算式顺序或物理语义，原值逐步一致和预登记3%收益仍须实际检查。
+
+- root 独占 `build_contact_combo123.py` 及 `logs/experience123-tissue/T5/`：冻结T4加局部F1，两函数反向替换精确还原T4；已运行15例，原五例通过，28/52/113/123仍失败，完整矩阵待验。禁止据局部改善放行。
+- physics_review 独占新的T5只读受力观察器与配套诊断入口，重点113肘膝支撑、52盾尾及28手尾；观察不得改变求解，须与无观察完整案例等值。contact_review继续只读区分反制脚本主动高盾与真正侧偏差；不把所有盾击当漏头。
+- support_trace 已交付 `logs/experience123-shield-cache/S1_live/`、`test_experience123_shield_live.gd`／UID，root实际GPU对照中。继承正式Main场景，仅诊断构造器切换挂载Rider；父子绘制总费用、缓存失效率及真实重开/关闭的弱引用释放均需检查。S2一像素不一致已拒绝，不改容差。
+
+- contact_review 独占 `logs/experience123-contact/F1/` 及 `test_experience123_extension_friction.gd`／UID：以正式Body做独立局部红绿，仅刷新盾/头/足皮法向解算后的真实接点、足部三顶点杠杆和滑移。保留原点序、法向乘子、摩擦系数、反馈和滚阻，不改生产。root在专项通过后另建与T4组合的T5，完整回归前不集成。
+
 - physics_review 独占 `logs/experience123-tissue/T4/` 与对应前侧组织标定测试：T3 基础仅将前侧松弛阈值由2.15对齐既有膝终端起点2.10，弹性/耗能同值；依据87全膝角势曲线的倒立峰和稳定根，不改变硬范围、刚度、力上限或收势门。root唯一运行，完整回归前不集成。
 - support_trace 独占 `logs/experience123-shield-cache/S2/` 与 `test_experience123_shield_transform.gd`／UID：先验证固定盾背与内面平移/调制保留原逐像素输出，持续后坐力不得量化；差异不放宽容差。通过预检后才考虑实际对局适配。
 - contact_review 独占 `game/tests/audit_counter123.py`，仅汇总七个指定C0批次及单个固定E1审计，核对50种子／100角色、同源和绝对侧统计。root维护 `game/tests/audit_experience123.py` 与只读回执索引，失败记录不覆写为通过。

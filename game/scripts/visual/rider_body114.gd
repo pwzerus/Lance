@@ -1,4 +1,5 @@
 extends RefCounted
+var latest_ground_contact123:Dictionary={}
 var skin_vertices216=PackedVector2Array()
 ## PHYS-114 body extended by PHYS-115 to riding and loss of saddle support.
 ## Chest and pelvis are rigid bodies joined at the waist; nine mass points
@@ -668,7 +669,10 @@ func _leg_tissue117(pair:Array,hip_ratio:float,knee_ratio:float,slack:float,cap:
 	var weight:float=root_g.length_squared()/pelvis_mass+turn*turn/pelvis_inertia+knee_g.length_squared()*inv_mass[hip.child]+ankle_g.length_squared()*inv_mass[knee.child]
 	if damp:
 		var rate:float=root_g.dot(pelvis_v)+turn*pelvis_omega+knee_g.dot(vel[hip.child])+ankle_g.dot(vel[knee.child])
-		var impulse:float=-rate*(1.0-exp(-2.0*sqrt(16000000.0*strain*weight)*h))/weight
+		# The existing capped elastic force is locally constant above its cap.
+		# Use its actual tangent for critical damping; ordinary joint drag remains.
+		var stiffness:float=16000000.0*strain if 8000000.0*strain*strain<cap else 0.0
+		var impulse:float=-rate*(1.0-exp(-2.0*sqrt(stiffness*weight)*h))/weight
 		pelvis_v+=root_g*impulse/pelvis_mass;pelvis_omega+=turn*impulse/pelvis_inertia
 		vel[hip.child]=vel[hip.child]+knee_g*impulse*inv_mass[hip.child]
 		vel[knee.child]=vel[knee.child]+ankle_g*impulse*inv_mass[knee.child]
@@ -858,6 +862,7 @@ func _solve_bone(bone: Bone115) -> void:
 		p[a] = start+n*s*wa
 
 func _record(part: String) -> void:
+	latest_ground_contact123[part]=age
 	if not contacts.has(part): contacts[part] = age
 
 func _ground_feedback117(part: String, point: Vector2, before: Vector2, effective_mass: float) -> void:
@@ -1141,6 +1146,18 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 	_record(part)
 	var impulse=_push_extension115(data,point,Vector2.UP,minf(depth,EXTENSION_PUSH),INF,0.0,foot_lever)
 	if collect_ground_feedback117:_ground_feedback117(part,point,old_point,impulse/minf(depth,EXTENSION_PUSH))
+	# F1: refresh only the selected triangle after the normal projection.
+	finish=p[data.b]
+	turn=(finish-p[data.a]).angle()-float(data.angle0)
+	delta=wrap_angle(float(feet115[data.foot115].angle)-turn)
+	var contact_a123:Vector2=offsets[ids.x].rotated(turn+delta*vertex_weights[ids.x])
+	var contact_b123:Vector2=offsets[ids.y].rotated(turn+delta*vertex_weights[ids.y])
+	var contact_c123:Vector2=offsets[ids.z].rotated(turn+delta*vertex_weights[ids.z])
+	point=finish
+	if weights.x!=0.0:point+=contact_a123*weights.x
+	if weights.y!=0.0:point+=contact_b123*weights.y
+	if weights.z!=0.0:point+=contact_c123*weights.z
+	foot_lever=(contact_a123*vertex_weights[ids.x])*weights.x+(contact_b123*vertex_weights[ids.y])*weights.y+(contact_c123*vertex_weights[ids.z])*weights.z
 	var tangent_travel:float=old_point.x-point.x
 	# A leather boot already sliding on the surface has lower traction than
 	# a planted sole. Keep static support and a normal-load-limited impulse;
@@ -1269,6 +1286,26 @@ func total_mass() -> float:
 		total += 1.0/inv_mass[i]
 	return total
 
+func _ground_contact_now123(part:String)->bool:
+	# contacts retains FIRST contact in the whole step. This separate stamp
+	# is refreshed by EVERY real contact, so repeated contact remains current.
+	return latest_ground_contact123.has(part) and float(latest_ground_contact123[part])==age
+
+func _arm_gravity_free123(joint:Joint115)->bool:
+	# A grounded endpoint is constrained, not a freely hanging pendulum.
+	# Terminal tissue damping and ordinary contact/friction remain separate.
+	if joint.kind_code116==0:
+		var hand=HAND_L if joint.child==ELBOW_L else HAND_R
+		return not _ground_contact_now123(PARTICLE_NAMES[joint.child]) and not _ground_contact_now123(PARTICLE_NAMES[hand])
+	return not _ground_contact_now123(PARTICLE_NAMES[joint.child])
+
+func _gravity_pivot_supported123()->bool:
+	# A head or rigid shoulder contact can carry the trunk through the neck/
+	# chest even when the chest/pelvis hull itself has not touched the floor.
+	# Only actual, latched ground contacts qualify. This enables the existing
+	# finite reciprocal gravity-pendulum damping; it adds no force or target.
+	return chest_contact115 or pelvis_contact115 or contacts.has("head") or contacts.has("left_shoulder") or contacts.has("right_shoulder")
+
 func _damp_joints(h: float) -> void:
 	# Apply dissipative internal angular impulses through the same Jacobian
 	# as the joint limit. Contact need not borrow a global momentum correction.
@@ -1289,7 +1326,7 @@ func _damp_joints(h: float) -> void:
 		# With the trunk supported, a hanging arm is a gravity pendulum.
 		# Dampen its stable downward arc, not an arm still falling from above.
 		# This is relative joint damping, not a world-space pose or pin.
-		if (chest_contact115 or pelvis_contact115) and joint.kind_code116<=1:
+		if _gravity_pivot_supported123() and joint.kind_code116<=1 and _arm_gravity_free123(joint):
 			var shoulder:Vector2=_joint_anchor115(joint)
 			if joint.kind_code116==0:
 				var hand:int=HAND_L if joint.child==ELBOW_L else HAND_R
@@ -1319,7 +1356,7 @@ func _damp_joints(h: float) -> void:
 	var relative:float=wrap_angle(shield_theta115-bone.angle()+float(extensions.shield.angle0)-shield_rest_reference122) if extensions.has("shield") else 0.0
 	var compression:float=maxf(0.0,absf(relative)-SHIELD_STRAP_SOFT117)
 	var shield_stiffness117:float=8000000.0*compression
-	if (chest_contact115 or pelvis_contact115) and extensions.has("shield"):
+	if _gravity_pivot_supported123() and extensions.has("shield") and not _ground_contact_now123("shield"):
 		# Once the trunk is supported, a shield hanging below its hand is a
 		# gravity pendulum too. Its independent wrist degree of freedom was
 		# missing the mass-aware dissipation already used by the arm chain,
@@ -1367,6 +1404,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			joint.strength115=float(targets.get(joint.name+"_tone",1.0))*tone
 	support_contacts115.clear()
 	contacts.clear()
+	latest_ground_contact123.clear()
 	ground_feedback117.clear()
 	core_contact = false
 	torso_contact = false

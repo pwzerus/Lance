@@ -428,7 +428,8 @@ static func hand_position(fighter: Dictionary) -> Vector2:
 	# actual eased aim, never the input target, so the arm cannot teleport.
 	# A short arc preserves the couched shoulder and neutral grip while the
 	# same anchor continues to drive the visible hand, lance and swept hits.
-	var relative_aim = float(fighter.aim)-angle
+	var depth = -2.0*float(fighter.get("lane_y",0.0))/maxf(1.0,float(fighter.stats.get("reach",247.0)))
+	var relative_aim = asin(clampf(sin(float(fighter.aim))/sqrt(1.0+depth*depth),-1.0,1.0))-atan(depth)-angle
 	var neutral = -.08
 	var grip = Vector2(48,-53)+18.0*Vector2(cos(relative_aim)-cos(neutral),sin(relative_aim)-sin(neutral))
 	return rider_origin(fighter)+grip.rotated(angle)*Vector2(int(fighter.direction),1)-ray*float(fighter.get("lance_compression",0.0))

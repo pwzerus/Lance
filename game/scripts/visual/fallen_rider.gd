@@ -115,6 +115,10 @@ func setup(value: Dictionary, event: Dictionary, mounted: RiderView = null, shar
 			initial_pose[side][joint] -= position
 	initial_pose.shield_center -= position
 	initial_pose.shield_grip -= position
+	# A published mounted pose carries a world-space shield frame. Rebase it
+	# with the hands before both collider capture and detached rendering.
+	if initial_pose.has("shield_transform"):
+		initial_pose.shield_transform.origin -= position
 	initial_pose.torso_transform.origin = Vector2.ZERO
 	# FEEL-097: momentum instead of one fixed throw. The rider leaves with his
 	# horse's ground velocity and the lance carries him toward the attacker's;
@@ -217,7 +221,7 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	for side in ["near","far"]:
 		for key in ["hip","knee","ankle","foot","bar","stirrup"]:
 			initial_legs[side][key]=(Vector2(initial_legs[side][key])-capture_origin115)*mirror
-	com_local114=Vector2(original.data.com)-capture_origin115
+	com_local114=Vector2(body.chest_initial123)-capture_origin115
 	_sync_from_body()
 	initial_position=position
 	# The irons stay where they were at detachment, then fade; their old
@@ -334,6 +338,7 @@ func _make_body(lift: float) -> void:
 	# still carries the legs through their initial velocity above.
 	body = Body.new()
 	body.build(data)
+	com_local114=body.chest_initial123-origin
 	# Compatibility captures obey the same passive contacts as shared bodies.
 	# A late world-angle guide was keeping some folded bodies upright on their
 	# boots/shield instead of letting them collapse under their own weight.

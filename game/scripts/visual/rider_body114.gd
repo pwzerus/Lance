@@ -1,6 +1,18 @@
 extends RefCounted
+const THIGH_SAMPLES123=[.35,.65,1.0]
+var thigh_hull123=PackedVector2Array()
+var thigh_normals123=PackedVector2Array()
+var thigh_length123:float=0.0
+var trunk_hull123=PackedVector2Array()
+var trunk_normals123=PackedVector2Array()
+var trunk_length123:float=0.0
+var trunk_impulse123:float=0.0
+var trunk_vector123=Vector2.ZERO
+var thigh_normal_impulse123:float=0.0
+var thigh_normal_vector123=Vector2.ZERO
 var latest_ground_contact123:Dictionary={}
 var skin_vertices216=PackedVector2Array()
+var mounted_torso_control122=false
 ## PHYS-114 body extended by PHYS-115 to riding and loss of saddle support.
 ## Chest and pelvis are rigid bodies joined at the waist; nine mass points
 ## form head/arm/leg chains. Finite muscles, passive coupled tissue, joint
@@ -195,6 +207,7 @@ var support_contacts115: Dictionary = {}
 # finite muscle torque, producing different landings from the same anatomy.
 var motor_torque115: Dictionary = {"shoulder":1800000.0,"elbow":1500000.0,"hip":3500000.0,"knee":2400000.0,"spine":8000000.0,"neck":450000.0}
 var motor_step115: float = 0.0
+var chest_initial123: Vector2 = Vector2.ZERO
 
 static func wrap_angle(angle: float) -> float:
 	return wrapf(angle,-PI,PI)
@@ -255,7 +268,8 @@ func build(data: Dictionary) -> void:
 	pelvis_theta=0.0
 	pelvis_theta_prev=0.0
 	pelvis_mass=float(data.get("pelvis_mass",18.0))
-	mass=maxf(20.0,mass-pelvis_mass)
+	mass=mass-pelvis_mass
+	assert(mass>0.0,"MASS123 capture must leave positive chest mass")
 	inertia=mass*(size.x*size.x+size.y*size.y*.60)/12.0
 	pelvis_inertia=pelvis_mass*(42.0*42.0+32.0*32.0)/12.0
 	pelvis_down0=Vector2(data.get("pelvis_down",Vector2.DOWN)).normalized()
@@ -278,6 +292,22 @@ func build(data: Dictionary) -> void:
 		else:
 			upper_corners.append(corner)
 	corners=upper_corners
+	# The capture describes the aggregate chest+pelvis, not the chest alone.
+	# Preserve its COM, rigid velocity field and total inertia while splitting.
+	# Rebase local registration only; all captured world points stay in place.
+	var compound_com123:Vector2=data.com
+	var compound_v123:Vector2=data.com_velocity
+	var pelvis_offset123:Vector2=pelvis_x-compound_com123
+	var chest_offset123:Vector2=-pelvis_offset123*pelvis_mass/mass
+	x=compound_com123+chest_offset123
+	x_prev=x
+	chest_initial123=x
+	v=compound_v123+Vector2(-chest_offset123.y,chest_offset123.x)*omega
+	inertia=float(data.torso_mass)*(size.x*size.x+size.y*size.y)/12.0-pelvis_inertia-mass*chest_offset123.length_squared()-pelvis_mass*pelvis_offset123.length_squared()
+	assert(inertia>0.0,"MASS123 compound inertia cannot support this split")
+	for name in anchors:anchors[name]=Vector2(anchors[name])-chest_offset123
+	for index in range(corners.size()):corners[index]-=chest_offset123
+	waist_chest-=chest_offset123
 	p = PackedVector2Array(data.points)
 	prev = p.duplicate()
 	vel = PackedVector2Array(data.velocities)
@@ -330,6 +360,8 @@ func build(data: Dictionary) -> void:
 	brace_direction = data.get("brace_direction",brace_direction)
 	configure_shield115(float(data.get("shield_mass",3.0)))
 	configure_feet115()
+	_prepare_thigh_contact123()
+	_prepare_trunk_contact123()
 
 func configure_feet115() -> void:
 	feet115.clear()
@@ -560,6 +592,9 @@ func _project_angle115(joint: Joint115, change: float, damping_keep: float = -1.
 		parent_gradient = -root_gradient-child_gradient
 		var r: Vector2 = pivot-root_x
 		theta_gradient = root_gradient.dot(Vector2(-r.y,r.x))
+	# Only velocity dissipation uses the same-arm rigid-length tangent space.
+	if damping_keep>=0.0 and joint.kind_code116<=1 and not joint.pelvic:
+		if _project_arm_velocity123(joint,root_gradient,parent_gradient,child_gradient,theta_gradient,damping_keep,limit,spring_h,stiffness):return
 	var weight: float = root_gradient.length_squared()/root_mass+theta_gradient*theta_gradient/root_inertia+child_gradient.length_squared()*inv_mass[child]
 	if parent>=0: weight+=parent_gradient.length_squared()*inv_mass[parent]
 	if weight<.000000001: return
@@ -589,6 +624,52 @@ func _project_angle115(joint: Joint115, change: float, damping_keep: float = -1.
 
 func _turn_joint(joint: Joint115, flex_change: float, _stop: bool = false) -> void:
 	_project_angle115(joint,flex_change)
+
+func _project_arm_velocity123(joint: Joint115, root_gradient: Vector2, parent_gradient: Vector2, child_gradient: Vector2, theta_gradient: float, damping_keep: float, limit: float, spring_h: float, stiffness: float) -> bool:
+	# A contains the two actual same-arm length Jacobians. Project the angular
+	# impulse covector, not velocities after damping: Jc=J-A^T(AM^-1A^T)^-1AM^-1J.
+	# Chest translation and rotation remain finite mobile degrees of freedom.
+	var elbow:int=joint.child if joint.rooted else joint.parent
+	var hand:int=HAND_L if elbow==ELBOW_L else HAND_R
+	if elbow not in [ELBOW_L,ELBOW_R] or joint.pelvic:return false
+	var pivot:Vector2=x+joint.local.rotated(theta)
+	var upper:Vector2=p[elbow]-pivot
+	var lower:Vector2=p[hand]-p[elbow]
+	if upper.length_squared()<.001 or lower.length_squared()<.001:return false
+	var r:Vector2=pivot-x
+	var ux:float=upper.x;var uy:float=upper.y
+	var lx:float=lower.x;var ly:float=lower.y
+	var im:float=1.0/mass;var ii:float=1.0/inertia
+	var ie:float=inv_mass[elbow];var ih:float=inv_mass[hand]
+	var turn:float=-(float(r.x)*uy-float(r.y)*ux)
+	var g11:float=(ux*ux+uy*uy)*(im+ie)+turn*turn*ii
+	var g12:float=-(ux*lx+uy*ly)*ie
+	var g22:float=(lx*lx+ly*ly)*(ie+ih)
+	var scale:float=g11*g22
+	var determinant:float=scale-g12*g12
+	# Explicit binary64 determinant-resolution rejection, not a diagonal ridge.
+	# A rejection writes nothing and leaves the caller's original operator intact.
+	if not is_finite(scale) or not is_finite(determinant) or scale<=0.0 or determinant<=64.0*0.0000000000000002220446049250313*scale:return false
+	var eg:Vector2=child_gradient if joint.rooted else parent_gradient
+	var hg:Vector2=Vector2.ZERO if joint.rooted else child_gradient
+	var rhs1:float=-(ux*float(root_gradient.x)+uy*float(root_gradient.y))*im+turn*theta_gradient*ii+(ux*float(eg.x)+uy*float(eg.y))*ie
+	var rhs2:float=-(lx*float(eg.x)+ly*float(eg.y))*ie+(lx*float(hg.x)+ly*float(hg.y))*ih
+	var alpha:float=(rhs1*g22-rhs2*g12)/determinant
+	var beta:float=(rhs2*g11-rhs1*g12)/determinant
+	var rg:Vector2=Vector2(float(root_gradient.x)+ux*alpha,float(root_gradient.y)+uy*alpha)
+	eg=Vector2(float(eg.x)-ux*alpha+lx*beta,float(eg.y)-uy*alpha+ly*beta)
+	hg=Vector2(float(hg.x)-lx*beta,float(hg.y)-ly*beta)
+	var tg:float=theta_gradient-turn*alpha
+	# Use these same stored covectors for mobility, rate and every reaction.
+	var weight:float=(float(rg.x)*rg.x+float(rg.y)*rg.y)*im+tg*tg*ii+(float(eg.x)*eg.x+float(eg.y)*eg.y)*ie+(float(hg.x)*hg.x+float(hg.y)*hg.y)*ih
+	if not is_finite(weight) or weight<.000000001:return false
+	if spring_h>0.0 and stiffness>0.0:damping_keep=minf(damping_keep,exp(-2.0*sqrt(stiffness*weight)*spring_h))
+	var rate:float=float(rg.x)*v.x+float(rg.y)*v.y+tg*omega+float(eg.x)*vel[elbow].x+float(eg.y)*vel[elbow].y+float(hg.x)*vel[hand].x+float(hg.y)*vel[hand].y
+	var impulse:float=clampf(-rate*(1.0-damping_keep)/weight,-limit,limit)
+	v+=rg*impulse*im;omega+=tg*impulse*ii
+	vel[elbow]=vel[elbow]+eg*impulse*ie
+	vel[hand]=vel[hand]+hg*impulse*ih
+	return true
 
 func _solve_joint(joint: Joint115, h: float) -> void:
 	var value: float = _in_range(_fast_flex115(joint),float(joint.lo))
@@ -844,6 +925,9 @@ func _spine_constraint115(h: float, previous: float, motor_h: float) -> void:
 		_spine_angle115(target-flexion)
 	elif tone>0.0 and targets.has("spine"):
 		var wanted: float =clampf(float(targets.spine),spine_range.x,spine_range.y)
+		# Original U mounted-only world target; finite reciprocal motor unchanged.
+		if mounted_torso_control122 and conscious and targets.has("torso_world_angle122"):
+			wanted=clampf(facing*wrap_angle(float(targets.torso_world_angle122)-hip_down_axis().angle()),spine_range.x,spine_range.y)
 		var strength: float =tone*float(targets.get("spine_tone",1.0))
 		_spine_angle115(clampf((wanted-flexion)*(1.0-exp(-MUSCLE_RATE*strength*motor_h)),-SPINE_RATE115*motor_h,SPINE_RATE115*motor_h),float(motor_torque115.get("spine",INF))*h*motor_h*strength)
 	var compressed: float =maxf(0.0,spine_flex()-.68)
@@ -1106,6 +1190,9 @@ func _extension_contact(key: String, part: String) -> void:
 	# the shield an incorrect impulse and flung the arm at first contact.
 	var normal_impulse: float = _push_extension115(data,point,Vector2.UP,deepest,INF,chosen_weight)
 	if collect_ground_feedback117:_ground_feedback117(part,point,previous_point,normal_impulse/deepest)
+	# F1: friction follows this material point after the normal projection.
+	point = _extension_point(data,false,chosen)
+	travel = point.x-previous_point.x
 	var grip: float = SHIELD_FRICTION if key=="shield" else FRICTION
 	_push_extension115(data,point,Vector2.RIGHT,-travel,grip*normal_impulse,chosen_weight)
 	if rolling and support_right116>support_left116:
@@ -1425,6 +1512,7 @@ func _damp_joints(h: float) -> void:
 		_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h,true)
 		_leg_tissue117(pair,-.70,1.0,2.15,1800000.0,h,true)
 	_abdominal_contact116(h,true)
+	_trunk_contact123(h,true)
 	_damp_neck116(h)
 
 func set_muscles(value_tone: float, value_targets: Dictionary) -> void:
@@ -1432,6 +1520,7 @@ func set_muscles(value_tone: float, value_targets: Dictionary) -> void:
 	targets = value_targets
 
 func step(dt: float, support: Dictionary = {}) -> void:
+	mounted_torso_control122=not support.is_empty()
 	# Free/fallen limbs have a tightly coupled floor/boot/waist contact graph.
 	# Four smaller predictions resolve it better than two large predictions
 	# with ten repeated sweeps. Riding retains its established two substeps.
@@ -1460,6 +1549,10 @@ func step(dt: float, support: Dictionary = {}) -> void:
 	var step_x: Vector2 = last_x if has_last else x
 	var step_theta: float = last_theta if has_last else theta
 	for substep in range(substeps115):
+		thigh_normal_impulse123=0.0
+		thigh_normal_vector123=Vector2.ZERO
+		trunk_impulse123=0.0
+		trunk_vector123=Vector2.ZERO
 		age += h
 		var previous_spine115: float =spine_flex()
 		var previous_flex115: PackedFloat32Array =PackedFloat32Array()
@@ -1511,6 +1604,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			_posterior_tissue115(h/iterations)
 			_anterior_tissue115(h/iterations)
 			_abdominal_contact116(h/iterations)
+			_trunk_contact123(h/iterations)
 			_shield_joint115(h/iterations)
 			_ankles115(h/iterations)
 			_spine_constraint115(h,previous_spine115,h/iterations)
@@ -1779,39 +1873,190 @@ func _mounted_contacts115(support: Dictionary, h: float, alpha: float, motor_h: 
 				support_contacts115.head=true
 
 
+func _prepare_thigh_contact123()->void:
+	# Exact retained chest collision outline, not an expanded torso-centre
+	# capsule or an initial-distance envelope. Cache the four-sided hull.
+	thigh_hull123=Geometry2D.convex_hull(corners)
+	if thigh_hull123.size()>1 and thigh_hull123[0].is_equal_approx(thigh_hull123[-1]):thigh_hull123.resize(thigh_hull123.size()-1)
+	var signed_area=0.0
+	for index in range(thigh_hull123.size()):signed_area+=thigh_hull123[index].cross(thigh_hull123[(index+1)%thigh_hull123.size()])
+	if signed_area<0.0:thigh_hull123.reverse()
+	thigh_normals123.clear()
+	for index in range(thigh_hull123.size()):
+		var edge=thigh_hull123[(index+1)%thigh_hull123.size()]-thigh_hull123[index]
+		thigh_normals123.append(Vector2(edge.y,-edge.x).normalized())
+	thigh_length123=float(bones[4][2])
+	assert(thigh_length123>0.0 and thigh_hull123.size()>=3,"T1 requires the captured chest and near-thigh geometry")
+
+func _chest_sample123(world:Vector2)->Dictionary:
+	var local=(world-x).rotated(-theta)
+	var max_plane=-INF;var plane_index=-1
+	var closest=Vector2.ZERO;var closest2=INF
+	for index in range(thigh_hull123.size()):
+		var a:Vector2=thigh_hull123[index];var b:Vector2=thigh_hull123[(index+1)%thigh_hull123.size()]
+		var edge=b-a
+		var separation=(local-a).dot(thigh_normals123[index])
+		if separation>max_plane:max_plane=separation;plane_index=index
+		var nearest=a+edge*clampf((local-a).dot(edge)/maxf(edge.length_squared(),.000001),0.0,1.0)
+		var distance2=local.distance_squared_to(nearest)
+		if distance2<closest2:closest2=distance2;closest=nearest
+	var distance=max_plane
+	var normal:Vector2=thigh_normals123[plane_index]
+	if max_plane>0.0:
+		distance=sqrt(closest2)
+		if distance>.000001:normal=(local-closest)/distance
+	else:
+		closest=local-normal*distance
+	return {"distance":distance,"normal":normal.rotated(theta),"surface":x+closest.rotated(theta)}
+
+func _thigh_geometry123()->Dictionary:
+	# Only the near leg shares this plane. The far leg's projected overlap
+	# is not a physical collision. One deepest sample shares one force budget.
+	if thigh_hull123.is_empty():return {}
+	var hip=anchor("hip_n");var knee:Vector2=p[KNEE_N]
+	var result:Dictionary={};var deepest=0.0
+	for fraction in THIGH_SAMPLES123:
+		var point=hip.lerp(knee,float(fraction))
+		var sample=_chest_sample123(point)
+		var depth=float(radius[KNEE_N])-float(sample.distance)
+		if depth>deepest:
+			deepest=depth
+			result={"point":point,"surface":sample.surface,"normal":sample.normal,"fraction":float(fraction),"depth":depth,"hip":hip}
+	return result
+
+func _thigh_jacobian123(contact:Dictionary)->Dictionary:
+	var n:Vector2=contact.normal;var fraction=float(contact.fraction)
+	var chest_g=-n
+	# For a rotating face, use Q (or its projection along n) for the lever.
+	# This includes the face-normal rotation term in the signed distance.
+	var chest_turn=-(Vector2(contact.point)-x).cross(n)
+	var pelvis_g=n*(1.0-fraction)
+	var pelvis_turn=(Vector2(contact.hip)-pelvis_x).cross(pelvis_g)
+	var knee_g=n*fraction
+	var weight=chest_g.length_squared()/mass+chest_turn*chest_turn/inertia+pelvis_g.length_squared()/pelvis_mass+pelvis_turn*pelvis_turn/pelvis_inertia+knee_g.length_squared()*inv_mass[KNEE_N]
+	return {"chest":chest_g,"chest_turn":chest_turn,"pelvis":pelvis_g,"pelvis_turn":pelvis_turn,"knee":knee_g,"weight":weight}
+
 func _abdominal_contact116(h: float, damp:bool=false) -> void:
-	# Chest/thigh compression has ONE combined gradient. Two independent
-	# hip/spine springs injected opposite pelvis reactions at different scales.
-	# Apply a finite internal contact torque to the real chest and thigh;
-	# there is no target in world space and no time-dependent final pose.
-	for pair in [posterior_pairs115[0]]:
-		var hip:Joint115=pair[0]
-		var strain:float=maxf(0.0,_fast_flex115(hip)+spine_flex()-2.75)
-		if strain<=0.0:continue
-		var pivot:Vector2=_joint_anchor115(hip)
-		var arm:Vector2=p[hip.child]-pivot
-		var child_g:Vector2=-facing*Vector2(-arm.y,arm.x)/maxf(arm.length_squared(),.001)
-		var root_g:Vector2=-child_g
-		var root_turn:float=(pivot-pelvis_x).cross(root_g)
-		var weight:float=1.0/inertia+root_g.length_squared()/pelvis_mass+root_turn*root_turn/pelvis_inertia+child_g.length_squared()*inv_mass[hip.child]
-		if damp:
-			# Tangent stiffness of k*C^2 gives mass-aware critical damping.
-			# Damping only the closing stroke left the loaded trunk oscillating.
-			var rate:float=facing*omega+root_g.dot(pelvis_v)+root_turn*pelvis_omega+child_g.dot(vel[hip.child])
-			if rate!=0.0:
-				var critical:float=2.0*sqrt(150000000.0*strain*weight)
-				var friction:float=-rate*(1.0-exp(-critical*h))/weight
-				omega+=facing*friction/inertia
-				pelvis_v+=root_g*friction/pelvis_mass
-				pelvis_omega+=root_turn*friction/pelvis_inertia
-				vel[hip.child]=vel[hip.child]+child_g*friction*inv_mass[hip.child]
-			continue
-		var limit:float=minf(3000000.0,75000000.0*strain*strain)*motor_step115*h
-		var impulse:float=maxf(-strain/weight,-limit)
-		theta+=facing*impulse/inertia
-		pelvis_x+=root_g*impulse/pelvis_mass
-		pelvis_theta+=root_turn*impulse/pelvis_inertia
-		p[hip.child]=p[hip.child]+child_g*impulse*inv_mass[hip.child]
+	var contact=_thigh_geometry123()
+	if contact.is_empty():return
+	var j=_thigh_jacobian123(contact)
+	var depth=float(contact.depth);var weight=float(j.weight)
+	if weight<.000000001:return
+	# Convert the existing angular law using the captured thigh length L:
+	# U=k_angle*(depth/L)^3/3, hence F=k_angle*depth^2/L^3.
+	# This is a bounded game-scale contact approximation, not tissue data.
+	var stiffness=75000000.0/pow(thigh_length123,3)
+	var force_cap=3000000.0/thigh_length123
+	var force=minf(force_cap,stiffness*depth*depth)
+	var impulse=0.0
+	if damp:
+		var rate=Vector2(j.chest).dot(v)+float(j.chest_turn)*omega+Vector2(j.pelvis).dot(pelvis_v)+float(j.pelvis_turn)*pelvis_omega+Vector2(j.knee).dot(vel[KNEE_N])
+		# Use the actual tangent of the capped elastic law. At the force cap
+		# the potential is locally linear; do not invent an infinite stiffness.
+		var tangent=2.0*stiffness*depth if stiffness*depth*depth<force_cap else 0.0
+		var desired=-rate*(1.0-exp(-2.0*sqrt(tangent*weight)*h))/weight
+		# Damping opposes motion without creating a tensile/adhesive contact.
+		# Elastic and damping impulses share one substep normal-load budget.
+		var opening_budget=maxf(0.0,Vector2(contact.normal).dot(thigh_normal_vector123))
+		var remaining=maxf(0.0,force_cap*motor_step115-thigh_normal_impulse123)
+		impulse=clampf(desired,-opening_budget,remaining)
+		v+=Vector2(j.chest)*impulse/mass;omega+=float(j.chest_turn)*impulse/inertia
+		pelvis_v+=Vector2(j.pelvis)*impulse/pelvis_mass;pelvis_omega+=float(j.pelvis_turn)*impulse/pelvis_inertia
+		vel[KNEE_N]=vel[KNEE_N]+Vector2(j.knee)*impulse*inv_mass[KNEE_N]
+	else:
+		var remaining=maxf(0.0,force_cap*motor_step115-thigh_normal_impulse123)
+		impulse=minf(depth/weight,minf(force*motor_step115*h,remaining*motor_step115))
+		x+=Vector2(j.chest)*impulse/mass;theta+=float(j.chest_turn)*impulse/inertia
+		pelvis_x+=Vector2(j.pelvis)*impulse/pelvis_mass;pelvis_theta+=float(j.pelvis_turn)*impulse/pelvis_inertia
+		p[KNEE_N]=p[KNEE_N]+Vector2(j.knee)*impulse*inv_mass[KNEE_N]
+		var normal_impulse=impulse/maxf(motor_step115,.000001)
+		thigh_normal_impulse123+=normal_impulse
+		thigh_normal_vector123+=Vector2(contact.normal)*normal_impulse
+
+
+func _prepare_trunk_contact123()->void:
+	# Keep the existing hard outlines. The renderer blends the intervening
+	# y=-45..-8 abdomen: do not fill that bridge with two rigid cut faces.
+	trunk_hull123=Geometry2D.convex_hull(pelvis_corners)
+	if trunk_hull123.size()>1 and trunk_hull123[0].is_equal_approx(trunk_hull123[-1]):trunk_hull123.resize(trunk_hull123.size()-1)
+	var area=0.0
+	for i in range(trunk_hull123.size()):area+=trunk_hull123[i].cross(trunk_hull123[(i+1)%trunk_hull123.size()])
+	if area<0.0:trunk_hull123.reverse()
+	trunk_normals123.clear()
+	for i in range(trunk_hull123.size()):
+		var edge=trunk_hull123[(i+1)%trunk_hull123.size()]-trunk_hull123[i]
+		trunk_normals123.append(Vector2(edge.y,-edge.x).normalized())
+	# Fixed captured length of this trunk segment, not a per-pose force knob.
+	# d/L converts the existing finite abdominal angular material to strain.
+	trunk_length123=waist_pelvis.length()
+	assert(trunk_length123>0.0 and trunk_hull123.size()>=3,"T3 requires captured hard pelvis geometry and waist length")
+
+func _trunk_geometry123()->Dictionary:
+	# Convex SAT over both sets of faces. A nonnegative separating face
+	# means no contact, including edge/edge crossings without an inside
+	# vertex. The deepest incident vertex defines the local gap derivative.
+	var chest_frame=Transform2D(theta,x);var hip_frame=Transform2D(pelvis_theta,pelvis_x)
+	var chest=PackedVector2Array();var hip=PackedVector2Array()
+	for point in thigh_hull123:chest.append(chest_frame*point)
+	for point in trunk_hull123:hip.append(hip_frame*point)
+	var result:Dictionary={};var best=-INF
+	for reference in range(2):
+		var vertices:PackedVector2Array=chest if reference==0 else hip
+		var incident:PackedVector2Array=hip if reference==0 else chest
+		var normals:PackedVector2Array=thigh_normals123 if reference==0 else trunk_normals123
+		var frame:Transform2D=chest_frame if reference==0 else hip_frame
+		for edge in range(vertices.size()):
+			var n=frame.basis_xform(normals[edge]);var separation=INF;var vertex=-1
+			for i in range(incident.size()):
+				var gap=(incident[i]-vertices[edge]).dot(n)
+				if gap<separation:separation=gap;vertex=i
+			if separation>=0.0:return {}
+			if separation>best:
+				best=separation
+				result={"depth":-separation,"normal":n,"point":incident[vertex],"reference":reference,"edge":edge,"vertex":vertex}
+	return result
+
+func _trunk_gap123(reference:int,edge:int,vertex:int)->float:
+	# Expose the actual selected feature for independent gradient probes.
+	if reference==0:
+		var q=pelvis_x+trunk_hull123[vertex].rotated(pelvis_theta)
+		return (q-x-thigh_hull123[edge].rotated(theta)).dot(thigh_normals123[edge].rotated(theta))
+	var q=x+thigh_hull123[vertex].rotated(theta)
+	return (q-pelvis_x-trunk_hull123[edge].rotated(pelvis_theta)).dot(trunk_normals123[edge].rotated(pelvis_theta))
+
+func _trunk_jacobian123(contact:Dictionary)->Dictionary:
+	var n:Vector2=contact.normal;var q:Vector2=contact.point
+	var chest_g=-n if int(contact.reference)==0 else n
+	var hip_g=-chest_g
+	# Signed SAT gap includes the rotating reference face normal. Applying
+	# both reactions at Q keeps force and torque reciprocal, even deep in
+	# overlap; this is a local separating-axis potential, not a full manifold.
+	var chest_turn=(q-x).cross(chest_g);var hip_turn=(q-pelvis_x).cross(hip_g)
+	var weight=1.0/mass+chest_turn*chest_turn/inertia+1.0/pelvis_mass+hip_turn*hip_turn/pelvis_inertia
+	return {"chest":chest_g,"chest_turn":chest_turn,"pelvis":hip_g,"pelvis_turn":hip_turn,"weight":weight}
+
+func _trunk_contact123(h:float,damp:bool=false)->void:
+	var contact=_trunk_geometry123()
+	if contact.is_empty():return
+	var j=_trunk_jacobian123(contact);var depth=float(contact.depth);var weight=float(j.weight)
+	var stiffness=75000000.0/pow(trunk_length123,3);var force_cap=3000000.0/trunk_length123
+	var force=minf(force_cap,stiffness*depth*depth);var impulse=0.0
+	if damp:
+		var rate=Vector2(j.chest).dot(v)+float(j.chest_turn)*omega+Vector2(j.pelvis).dot(pelvis_v)+float(j.pelvis_turn)*pelvis_omega
+		var tangent=2.0*stiffness*depth if stiffness*depth*depth<force_cap else 0.0
+		var desired=-rate*(1.0-exp(-2.0*sqrt(tangent*weight)*h))/weight
+		var opening=maxf(0.0,Vector2(j.pelvis).dot(trunk_vector123))
+		var remaining=maxf(0.0,force_cap*motor_step115-trunk_impulse123)
+		impulse=clampf(desired,-opening,remaining)
+		v+=Vector2(j.chest)*impulse/mass;omega+=float(j.chest_turn)*impulse/inertia
+		pelvis_v+=Vector2(j.pelvis)*impulse/pelvis_mass;pelvis_omega+=float(j.pelvis_turn)*impulse/pelvis_inertia
+	else:
+		var remaining=maxf(0.0,force_cap*motor_step115-trunk_impulse123)
+		impulse=minf(depth/weight,minf(force*motor_step115*h,remaining*motor_step115))
+		x+=Vector2(j.chest)*impulse/mass;theta+=float(j.chest_turn)*impulse/inertia
+		pelvis_x+=Vector2(j.pelvis)*impulse/pelvis_mass;pelvis_theta+=float(j.pelvis_turn)*impulse/pelvis_inertia
+		var applied=impulse/maxf(motor_step115,.000001)
+		trunk_impulse123+=applied;trunk_vector123+=Vector2(j.pelvis)*applied
 
 func _damp_neck116(h:float) -> void:
 	# The head hinge needs the same finite, reciprocal relative damping as

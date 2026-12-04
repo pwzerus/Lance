@@ -360,7 +360,7 @@ static func capture(value: Dictionary, pose: Dictionary, legs: Dictionary, gait_
 
 static func body_pose(body, captured: Dictionary, targets: Dictionary = {}, solved_points: PackedVector2Array = PackedVector2Array()) -> Dictionary:
 	var original: Dictionary=captured.pose
-	var moved=Transform2D(body.theta,body.x)*Transform2D(0.0,-Vector2(captured.data.com))
+	var moved=Transform2D(body.theta,body.x)*Transform2D(0.0,-Vector2(body.chest_initial123))
 	var torso: Transform2D=moved*Transform2D(original.torso_transform)
 	var lower=Transform2D(body.pelvis_theta,body.pelvis_x)*Transform2D(0.0,-Vector2(body.pelvis_initial))
 	# Callers which already projected this exact body state share that snapshot.

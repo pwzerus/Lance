@@ -77,6 +77,7 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 	var down=Transform2D(pose.torso_transform).basis_xform(Vector2.DOWN)
 	var desired_hip=float(value.get("lean",0.0))*.14*body.facing
 	var result={"spine":body.facing*wrapf(down.angle()-PI*.5-desired_hip,-PI,PI),"neck":0.0}
+	result.torso_world_angle122=down.angle()
 	var head_fit=Rig.HeadFit.layout(value.stats)
 	var collar=Vector2(float(head_fit.collar.center[0])*body.facing,float(head_fit.collar.center[1])+2.0)
 	var target_head=Rig.head_transform(pose,value,float(targets.get("gait_pitch",0.0)))*Rect2(head_fit.helmet).get_center()
@@ -96,7 +97,7 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 		var leg: Dictionary=targets.legs[side]
 		var upper=Vector2(leg.knee)-Vector2(leg.hip)
 		var lower=Vector2(leg.ankle)-Vector2(leg.knee)
-		result[side+"_hip"]=wrapf(_af(Vector2.DOWN)-_af(upper),-PI,PI)
+		result[side+"_hip"]=wrapf(_af(Vector2.DOWN.rotated(desired_hip))-_af(upper),-PI,PI)
 		result[side+"_knee"]=wrapf(_af(lower)-_af(upper),-PI,PI)
 	var strength=clampf(float(value.get("arm",100.0))/100.0,.25,1.0)
 	var seat_fatigue=clampf(float(value.get("seat_strain",0.0)),0.0,1.0)

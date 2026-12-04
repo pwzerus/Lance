@@ -1,0 +1,327 @@
+{
+  "baseline": "8dfefd009f001304067ded6e14d11d2863bc7e15",
+  "date": "2026-12-04",
+  "scope": "30-minute continuation; background only; no screen input",
+  "body_sha256": "460d15fd53e4c70d44bd653445c047e12e6cb1735afbfe78661aa98a1638ad5b",
+  "fuzz128_cases_exact": true,
+  "pairs": [
+    {
+      "name": "broadphase-pair2",
+      "passed": true,
+      "rows": 12,
+      "all_exact": true,
+      "old_us": 28999735,
+      "new_us": 28542945,
+      "cpu_reduction_percent": 1.5751523246677945
+    },
+    {
+      "name": "broadphase-production-pair1",
+      "passed": true,
+      "rows": 12,
+      "all_exact": true,
+      "old_us": 27830434,
+      "new_us": 27254674,
+      "cpu_reduction_percent": 2.068814305950095
+    }
+  ],
+  "runs": [
+    {
+      "name": "counter-c14-r2-04-resume2",
+      "sha256": {
+        "target.json": "174062915e4e5e5a05b0f58cddb4027c6b4d0e8649822ed9dddbfaa75955642c",
+        "receipt.json": "ef5060d7d8c2489197a5d31f25ab984b0db59ee0e9eb04861dcdc5d97f8efa5e",
+        "memory.log": "7a2a8ad860b5e6c81d9372192096dbe59ea79a14689cae5aad612429ffddea5e",
+        "engine.log": "f4bcf2a44015d60df76626c10a13dbd1aee677f4d346bba5aedfd476504bfbed",
+        "report.json": "44fedc30b56172d057ab37e8ea5ee9099bd1d36950fe5ddc652210418238d1f4"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 16
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 134.6,
+      "min_available_ram_mib": 837.0
+    },
+    {
+      "name": "counter-c14-r2-05-resume1",
+      "sha256": {
+        "target.json": "9ccb5ecae5e1f793a26dc2738bac226049c75f4b84d31b191e77be64d5fec2e0",
+        "receipt.json": "17e5b3ee19df861ea00c0d56a9c1e669c7a2d2078cf1a8f2568bae670d318daa",
+        "memory.log": "c9b43293ccb2ee40f49da5821e64d433e72d79ca447769596e22592bc323c482",
+        "engine.log": "b2b520da7be7e50b2496e02a9e41bdf3aa0d70a6753008fa27414f90e687d6fc",
+        "report.json": "51dfa0ce7bb05bcdf9adff7942fa55b8696aeb320ac67146f4421e2d282ad269"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 16
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 137.2,
+      "min_available_ram_mib": 1219.0
+    },
+    {
+      "name": "counter-c14-r2-06",
+      "sha256": {
+        "target.json": "49f8526129be1aec1a390dd71222ff312e50bfc5255e07884642496d9c939500",
+        "receipt.json": "fbdb3f1aa13fb371c19168d4aa41b61896809d940cec71a7eeed810a7922d52d",
+        "memory.log": "a894a7c431f4fdfde98a17c59c859054369fef8635469f17544aa58b3cbe9ac7",
+        "engine.log": "90a8dc25dfd64a3ddef2a53202f54b17323b643deddc485580589613187d8e04",
+        "report.json": "7b1ba1400eb9126d4073570b2f57c9fb03d2c51d7c6705a4ab4c94361d23d42f"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 16
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 136.9,
+      "min_available_ram_mib": 1244.0
+    },
+    {
+      "name": "counter-c14-r2-07",
+      "sha256": {
+        "target.json": "e2219b23cbdb1b827db31eaecbd4acd9b228ba532a1b877df9daa59eccfd5950",
+        "receipt.json": "f75f5b2959e9f028be6ad0d2011d32a863cd228f98d1f4e60e4548795842b039",
+        "memory.log": "b60a071223c2e3a465e1510a3fc87fa1261a83d4c83c2f0398c39a74cd509c4e",
+        "engine.log": "00fef5914b1064e04a8b7068a3474d6faf2486f89ad3bbaf25f84d39e5c1d138",
+        "report.json": "d8e1bfacb125d9a0c99a73a901e12e2a1097132d10aa671319e569be07443830"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 4
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 137.2,
+      "min_available_ram_mib": 1425.0
+    },
+    {
+      "name": "c14-profile1",
+      "sha256": {
+        "target.json": "a9685aa02921a5d0edf4c9bb66fd842681ecab5227e64607d79b84dfd2757d92",
+        "receipt.json": "0065ffa1bfe04989d8a81952ccd8455d6845dd0a4be04fc38cfa2a65230b9f7c",
+        "memory.log": "36105831abe58498cc0d7814739a0a731feb99f1589379e0d7ced5ee8b615b93",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "report.json": "ca571bac956bd65a4e43389c7294b74a10122ec8d5023e064d569328e0723299"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 8
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 172.6,
+      "min_available_ram_mib": 1251.0
+    },
+    {
+      "name": "broadphase-pair1",
+      "sha256": {
+        "target.json": "df87848020b03d942308a68269cc9b0fc4bb1e3a3b46a98557c27c91b1c77ebd",
+        "receipt.json": "073e19dd3cd8418aca98d89a6f4bc3480290b266da0d33db1dede8988303c78d",
+        "memory.log": "519a75770d7bfa25b2a66c6da3df4ba365bedbdc695f336106f7bb759ae2fa90",
+        "engine.log": "93ba6e4c678fdfa338ae226513078f2d70d162828ac5b09c93787583244319dc",
+        "report.json": "e96f62a8dd71e5939d6585970f95d00baa0503007e360d0929f237a8b1e0c097"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": false,
+          "failures": [
+            "Every tick preserves body, speed, rest, feet and ground events"
+          ],
+          "checks": null,
+          "cases": 0,
+          "rows": 12
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 170.3,
+      "min_available_ram_mib": 1616.0
+    },
+    {
+      "name": "broadphase-pair2",
+      "sha256": {
+        "target.json": "6ae88bc996e57dfa95ca8a446ff62a4abafeecb53c7ed8a459c86f3de5507792",
+        "receipt.json": "ce1d53b3cf654296484eec951bc57ea0cdb20817d1af04e11dd5ca2bc4a7da5c",
+        "memory.log": "0f637c2ef12ee25789090546334a2711a3a785d175259a69542b8166866031fc",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "report.json": "6b0429bec2ad711058437c40577d8271b0583655f43463baaecef3e4557b22d7"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 12
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 170.0,
+      "min_available_ram_mib": 1480.0
+    },
+    {
+      "name": "broadphase-fuzz1",
+      "sha256": {
+        "target.json": "afefe8cbf291190575dec2b0deecdc1194ca3f7b824653f5c512981e3a6c1ef5",
+        "receipt.json": "36ca6455c04f1f3b83a79c0a13e3259784f8cafad82dc8e8c06b8c9271406655",
+        "memory.log": "29f452e3a3551ec025b77798db817bb29576489d6401b5973b11a37d00e3a031",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "report.json": "48c50b493cce78f5bb0675a061ed25e429b83c78628f6001fe18637e6e7b767c"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 128,
+          "rows": 0
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 160.1,
+      "min_available_ram_mib": 1269.0
+    },
+    {
+      "name": "broadphase-geometry1",
+      "sha256": {
+        "target.json": "0bb88507ea980cce789ca9a0ca0300c3532a6f1614c9c9cdcc9264ecb599486b",
+        "receipt.json": "8608bc3ededd0d6d48365da127a5a58b9f08bd75443f57773bcbdc5e9b7b7a57",
+        "memory.log": "e43170200f8e2beaaf7a5383ce261d9165a3ebfe14ca8c55f5edefc82f3970f3",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "report.json": "a64f667cd830baf80f59a5a9b644499735d186f81707471f36028c20798f7a78"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": 6000,
+          "cases": 0,
+          "rows": 0
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 157.4,
+      "min_available_ram_mib": 1666.0
+    },
+    {
+      "name": "broadphase-live-before1",
+      "sha256": {
+        "target.json": "0839cf94653e3ed1e700a904298ceffa30f63c35bb68bee278c76007493c3f97",
+        "receipt.json": "775f63003e36d4f99c6e6431376eda79019a9f7c1b9fd96922b877d156b78fce",
+        "memory.log": "f0c908c0cb8c80e6dec18d0d6522cde8ae82898899a05ffea8283441f23e9917",
+        "engine.log": "cb4c5ff8d4d153e08a24f8309a4635b9d4ea8eb030ca636060541f1b0bc64745",
+        "results/report.json": "0f9cef8e3584c02d98ebe44350b3d2bce1957d8425145cb745c326b2a59b2345"
+      },
+      "reports": [
+        {
+          "path": "results/report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 0
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 679.5,
+      "min_available_ram_mib": 951.0
+    },
+    {
+      "name": "broadphase-live-after2",
+      "sha256": {
+        "target.json": "dbdd2da283fb569320552d632f9a5c6cc4fb90c96d439df07cc8e0607e0dbf26",
+        "receipt.json": "d3518ce488aebffd6e9c6bf5c7c4235073c8249cb01225131f816d0201868728",
+        "memory.log": "ee5bb23e0a3e12d6926def953d25b02fcedae70cbe656d31e9e92d43682a6c39",
+        "engine.log": "46920758069438e59329c0b5dd91bb463bd3f59c7c802e32546c715fb34b7cb5"
+      },
+      "reports": [],
+      "stopped": true,
+      "peak_private_mib": 676.6,
+      "min_available_ram_mib": 410.0
+    },
+    {
+      "name": "broadphase-production-contact1",
+      "sha256": {
+        "target.json": "68628d3d4dabf5d465e3aa0ea3bcbf25c240b39642edad54fcf259190a9c871e",
+        "receipt.json": "cb1bb3136fd2248e394ab4632a4c24ddca0e84a6c2f3a09e9ff8272f6161ba96",
+        "memory.log": "acbd3f3f5f9a5b930e91548a4acc6fd02a3d5b4b59cc4030d390cb3b18f49f05",
+        "engine.log": "c85e4ece4275c0fbbb9c82fe3726675993f5725f7419e7f844985a401d6ce9c2",
+        "report.json": "5b19b99476317368b4ecad9786f2fa4634948487b21ed84017ac9d85a03e2943"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": 3051,
+          "cases": 0,
+          "rows": 0
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 154.9,
+      "min_available_ram_mib": 1195.0
+    },
+    {
+      "name": "broadphase-production-pair1",
+      "sha256": {
+        "target.json": "4e881e735484fee3eabb4f4a516f7eaeb084a2bccf8ecdd61c48d9a91d8cfe08",
+        "receipt.json": "f0a6baa4325f4ad1108f609c4c5e8b29663440a964c4a2eec5e9e153236768cd",
+        "memory.log": "d4a3c8e540fd48ec1360370810546697d562948a8db92672d7deffde1e6843ec",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334",
+        "report.json": "54708f2688162cd72266fdd963a6734bf3bb62e0ca460d0826c889d816642a1f"
+      },
+      "reports": [
+        {
+          "path": "report.json",
+          "passed": true,
+          "failures": [],
+          "checks": null,
+          "cases": 0,
+          "rows": 12
+        }
+      ],
+      "stopped": false,
+      "peak_private_mib": 171.1,
+      "min_available_ram_mib": 1167.0
+    }
+  ],
+  "not_passed": [
+    "unconscious seated posture",
+    "compact resting poses",
+    "stable 60 FPS",
+    "new real-render 90-second completion"
+  ],
+  "protection": "Explicit lean startup only under this user authorization; runtime 500MiB reserve, process hard limit, CPU, timeout and isolated desktop unchanged. GPU candidate stopped and desktop closed at low system RAM."
+}

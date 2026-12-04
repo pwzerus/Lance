@@ -4,6 +4,8 @@ param(
     [ValidateRange(0,2100)][int]$TimeoutSeconds = 60,
     [string]$MemoryLog = '',
     [switch]$InspectOnly,
+    [switch]$LeanHeadlessStartup123,
+    [switch]$LeanRenderStartup123,
     [switch]$MemoryMap,
     [switch]$HeadlessDiagnostics,
     [switch]$GeometryDiagnostics,
@@ -179,7 +181,7 @@ public static class MemoryBound {
     public static string InspectSelfMap() {
         using (var current = System.Diagnostics.Process.GetCurrentProcess()) { return Map(current.Handle); }
     }
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122) {
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123) {
         if ((headlessDiagnostics ? 1 : 0) + (geometryDiagnostics ? 1 : 0) + (renderDiagnostics ? 1 : 0) > 1)
             throw new ArgumentException("Choose only one diagnostic memory profile.");
         // The long path already validated exact Windows tokens, including
@@ -209,6 +211,18 @@ public static class MemoryBound {
         ulong childMiB = geometryDiagnostics ? 256UL : ((headlessDiagnostics || renderDiagnostics) ? 512UL : 1024UL);
         const ulong systemReserveMiB = 500UL;
         ulong startupReserve = (systemReserveMiB+childMiB+256UL)*mib;
+        if (leanHeadlessStartup123) {
+            if (seconds < 1 || seconds > 600) throw new ArgumentException("Lean QA must have a finite timeout of at most 600 seconds.");
+            if (!headlessDiagnostics || geometryDiagnostics || renderDiagnostics || isolatedDesktop || longQa122 || !arguments.Contains("--test-profile") || !arguments.Contains("--script") || arguments.Contains("--editor") || arguments.Contains("--export"))
+                throw new ArgumentException("Lean startup is explicit finite headless QA only; runtime protections remain unchanged.");
+            startupReserve = (childMiB+256UL)*mib;
+        }
+        if (leanRenderStartup123) {
+            if (seconds < 1 || seconds > 600) throw new ArgumentException("Lean QA must have a finite timeout of at most 600 seconds.");
+            if (!isolatedDesktop || headlessDiagnostics || geometryDiagnostics || renderDiagnostics || longQa122 || !arguments.Contains("--test-profile") || !arguments.Contains("--script") || arguments.Contains("--editor") || arguments.Contains("--export"))
+                throw new ArgumentException("Lean render startup is explicit isolated finite QA only.");
+            startupReserve = (childMiB+256UL)*mib;
+        }
         if (memory.AvailablePhysical < startupReserve || memory.AvailablePageFile < (childMiB+256UL)*mib)
             throw new InvalidOperationException(String.Format("Insufficient launch budget: need {0} MiB available RAM and {1} MiB available commit.", startupReserve/mib, childMiB+256UL));
         using (var single = new System.Threading.Mutex(false, @"Local\GALUMU.MemoryBound")) {
@@ -319,4 +333,4 @@ if ($InspectOnly) {
     if ($MemoryMap) { [MemoryBound]::InspectSelfMap() }
     exit 0
 }
-exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122)
+exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122, $LeanHeadlessStartup123, $LeanRenderStartup123)

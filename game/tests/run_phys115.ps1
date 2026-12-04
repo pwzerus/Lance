@@ -8,9 +8,13 @@ param(
     [switch]$ReportOnly,
     [string]$Extra='',
     [ValidateRange(1,2100)][int]$TimeoutSeconds=600,
-    [switch]$LongQa122
+    [switch]$LongQa122,
+    [switch]$LeanHeadlessStartup123,
+    [switch]$LeanRenderStartup123
 )
 $ErrorActionPreference='Stop'
+if($LeanRenderStartup123 -and ($Budget -ne 'gpu' -or $Script -ne 'test_play087.gd' -or $LongQa122)){throw 'Lean render startup is restricted to finite isolated play QA.'}
+if($LeanHeadlessStartup123 -and ($Budget -ne 'small' -or $Script -notin @('test_counter_legacy123.gd','test_body_groups_current123.gd','test_self_contact123.gd','test_broadphase123.gd','test_broadphase_geometry123.gd'))){throw 'Lean startup is restricted to the finite current QA drivers.'}
 if(($LongQa122 -or $TimeoutSeconds -gt 600) -and (!$LongQa122 -or $Budget -ne 'gpu' -or $Script -cne 'test_play087.gd' -or $ReportOnly -or $TimeoutSeconds -lt 1860)){throw 'Long QA requires the protected GPU play driver, folder report, and a 1860-2100s timeout.'}
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $run=Join-Path $repo ('docs/development/logs/'+$Name)
@@ -64,6 +68,11 @@ if($Budget -eq 'gpu'){$parameters.IsolatedDesktop=$true}
 elseif($Budget -eq 'small'){$parameters.HeadlessDiagnostics=$true}
 elseif($Budget -eq 'geometry'){$parameters.GeometryDiagnostics=$true}
 if($LongQa122){$parameters.LongQa122=$true}
+$meta.lean_headless_startup123=[bool]$LeanHeadlessStartup123
+$meta.lean_render_startup123=[bool]$LeanRenderStartup123
+[IO.File]::WriteAllText("$run/target.json",($meta | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+if($LeanHeadlessStartup123){$parameters.LeanHeadlessStartup123=$true}
+if($LeanRenderStartup123){$parameters.LeanRenderStartup123=$true}
 & "$repo/Start-MemoryBound.ps1" @parameters | Out-Null
 $exitCode=$LASTEXITCODE
 $memory=Get-Content -LiteralPath "$run/memory.log" -Raw

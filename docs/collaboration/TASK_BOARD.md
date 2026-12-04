@@ -1,5 +1,30 @@
 # 任务、审查建议与文件认领
 
+## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
+
+- physics_review 独占 `logs/experience123-tissue/T4/` 与对应前侧组织标定测试：T3 基础仅将前侧松弛阈值由2.15对齐既有膝终端起点2.10，弹性/耗能同值；依据87全膝角势曲线的倒立峰和稳定根，不改变硬范围、刚度、力上限或收势门。root唯一运行，完整回归前不集成。
+- support_trace 独占 `logs/experience123-shield-cache/S2/` 与 `test_experience123_shield_transform.gd`／UID：先验证固定盾背与内面平移/调制保留原逐像素输出，持续后坐力不得量化；差异不放宽容差。通过预检后才考虑实际对局适配。
+- contact_review 独占 `game/tests/audit_counter123.py`，仅汇总七个指定C0批次及单个固定E1审计，核对50种子／100角色、同源和绝对侧统计。root维护 `game/tests/audit_experience123.py` 与只读回执索引，失败记录不覆写为通过。
+
+- contact_review 独占新 `game/tests/test_experience123_counter.gd`／UID 与 FAIRNESS_ANALYSIS 增补：原 E1 协议不变，补正式 C0 的 50 个唯一物理配置／100 个角色记录，按最多 8 个种子串行分批，只增加来源核验和绝对侧统计。root 唯一运行。
+- physics_review 独占新 `logs/experience123-tissue/T3/` 与配套局部几何测试（若证据成立才创建）：T2 基础检查实际保留的硬胸、硬骨盆互穿；不得将两者之间的软腹混合区刚化，不添加远侧二维投影碰撞，不以姿势目标或定时冻结代替接触。
+
+- 用户要求继续修复五种异常落姿，再解决公平性与帧率；不能强制定格或降低画质/动作质量。仅后台隔离 QA，保留全部资源保护，不接管屏幕。
+- 接手基线：`codex/v0.5`、`ea34effbeecbf7f374243df7906bbfa84508df2e`；正式源码含 Y 四行地面接点刷新。U/V/X 未合入。保留两份 V051 审查及 rules_v045_results.json 的既有他人差异，不覆盖未跟踪历史证据。
+- root 负责引擎串行运行、共享交接与集成，认领 `game/scripts/visual/rider_body114.gd`、`game/scripts/core/mounted_body115.gd`、`game/scripts/core/joust_match.gd`、新 `game/tests/test_experience123_*` 及 UID、新 `docs/development/logs/experience123-*`/`phys115-experience123-*`、`HANDOFF.md`、`docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md`、本轮交接与 `EXPERIENCE123_REVIEW.md`。先诊断再修改，不应用已失败候选整文件。
+- physics_review 仅独占新 `docs/development/EXPERIENCE123_FALL_ANALYSIS.md`，诊断五例实际支撑/被动组织；contact_review 仅独占新 `EXPERIENCE123_FAIRNESS_ANALYSIS.md`；support_trace 仅独占新 `EXPERIENCE123_PERF_ANALYSIS.md`。三者只读生产，不运行引擎/操作 Git；候选实施另行分配。
+- 验收保留原完整 128 姿势、同身体连续移交、骨长/支撑/四秒收势门槛；再验实际 GPU 运动、有限枪盾、同装换边对照和真实帧时间。不以静态截图或局部断言代替全部完成；不改旧 c8 包或入口。
+- support_trace 追加独占新 `game/tests/test_experience123_profile.gd`／UID 与 `docs/development/logs/experience123-profile/`：制作可反剥离成正式 Y 的有界分组计时观察器，原/计时全状态对照；仍由 root 串行受保护运行，不改生产。
+- physics_review 追加独占新 `docs/development/logs/experience123-mass/`，先用数学夹具验证胸/胯拆分的重心、惯量、速度场与视觉注册，不应用生产修改；如需新的测试入口，限定 `game/tests/test_experience123_mass.gd`／UID。root继续候选五例与完整128受保护运行。`game/tests/build_candidate123.py`由root独占，所有新候选冻结后不再修改。
+- contact_review 追加独占新 `game/tests/test_experience123_aim_limits.gd`／UID 与 `docs/development/logs/experience123-fairness/C0/`，为真实控制入口的跑道瞄准限幅制作独立红绿候选；保持原有限缓动与共同规则。root运行，生产 `joust_match.gd` 仍仅root集成。
+- support_trace 另独占新 `game/tests/test_experience123_passive_rates.gd`／UID、`logs/experience123-rate-probe/`，检查被动速度投影的实际动能、动量与不改位置，root统一执行。
+- physics_review 追加独占 `game/tests/test_experience123_mass_fuzz.gd`／UID：只在原完整128协议上选择已核验的质量修复 Fallen 工厂，保留同身体/骨长/支撑/四秒门；质量目录内可复制 Body/Rig/Mounted/Match/Fallen 做相同重心注册。此候选仅基于 B0/X，不混 A2/A3，不修改生产文件。
+- support_trace 追加独占 `game/tests/test_experience123_perf.gd`／UID 与 `logs/experience123-perf-candidates/`：基于实际触地两靴接触耗时制作纯计算优化；保持全部采样、次序、精度与迭代，原/新同进程交替精确对照，稳定收益不足3%不集成。root只运行。
+- root新增独占 `game/tests/build_mass_combo123.py`，按已冻结差异组合质量注册与被动限速修正，旧候选不覆盖；physics_review独占新 `test_experience123_combo_fuzz.gd`／UID扩展工厂验证，原128协议继续严格比对。
+- contact_review追加独占 `test_experience123_aim_integrated.gd`／UID与新的独立集成证据目录，保持C0旧清单不变；root已只集成C0最小输入限幅补丁。physics_review继续只读诊断49/53约束平衡；support_trace独占新P2等值碰撞计算候选，生产仍只由root修改。
+- 根据实际穿入胸轮廓与力矩平衡证据，physics_review独占新`logs/experience123-tissue/T1/`及`test_experience123_tissue.gd`／UID：以MR2为基，仅替换近腿胸腹角度代理为实际轮廓有限接触，先几何/动量专项再原矩阵；保留远腿排除、原门槛和旧失败。contact_review独占新`test_experience123_guide.gd`／UID，修测试鼠标在特写时指向HUD的问题，原教学要求不变。root仍唯一串行运行引擎。
+- root独占新`game/tests/build_tissue_with_rates123.py`与`logs/experience123-tissue/T2/`：从冻结T1精确撤去未获整体接受的A2限速变更，仅留质量注册和真实胸腹接触，避免为了保留诊断改动继续堆参数。support_trace独占新`logs/experience123-shield-cache/S1/`、`test_experience123_shield_cache.gd`／UID，探索保持原图元/层次/材质的盾面命令缓存；仍不改生产。新实际渲染计时入口`test_experience123_render_profile.gd`／UID亦由support_trace维护。
+
 ## EXPERIENCE-122：体验闭环、攻防反制与完整成长（2026-12-02，进行中）
 
 - 2026-12-03本轮后台复验交付：QA提交892d191、正式Y四行修复80d115e，128组及生产GPU八例通过，旧c8/入口不变。U/V/X骑姿与落马组合未采用，整个阶段未完成。本轮引擎全部退出，生产和QA实现已释放；root及support_trace仅完成明确交付文档/索引，文档提交后本轮共享记录占用同时释放。以下此前认领为过程记录，不构成下一轮文件锁；新任务须重新核对最新工作区并认领。

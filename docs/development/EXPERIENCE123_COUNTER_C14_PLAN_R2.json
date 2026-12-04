@@ -1,0 +1,522 @@
+{
+  "schema": "experience123-e1-current-production-plan-v1",
+  "status": "PRE_REGISTERED_STATIC_ONLY_NOT_ENGINE_RUN",
+  "entry": "res://tests/test_counter_legacy123.gd",
+  "entry_uid": "uid://bcounterleg123",
+  "entry_sha256": "5ac3ea05a1d7f67dcf89a3210499108b036de4cecba1d3a3788cb55c2ada8ceb",
+  "entry_normalized_sha256": "5ac3ea05a1d7f67dcf89a3210499108b036de4cecba1d3a3788cb55c2ada8ceb",
+  "baseline": {
+    "branch": "codex/v0.5",
+    "base_commit": "b3f27a865c3dcffc6a877f90af44257bfbc2e0f0",
+    "label": "b3f27a8 plus the five registered integrated C14 production changes and the four-line legacy shield-transform localization fix",
+    "uncommitted_production_paths": [
+      "game/scripts/core/joust_match.gd",
+      "game/scripts/core/mounted_body115.gd",
+      "game/scripts/visual/rider_body114.gd",
+      "game/scripts/core/rider_rig115.gd",
+      "game/scripts/visual/fallen_rider.gd"
+    ],
+    "integration_record": "docs/development/logs/experience123-c14-integration/integration.json",
+    "integration_record_sha256": "8d6feca4863d970d45c9b2afee5d3b5e10a702273d3cdc0d74bbcd3d98b8b101",
+    "integration_record_scope": "The original integration record describes C14 before the later four-line Fallen fix; revision_reason records the exact subsequent source delta."
+  },
+  "historical_protocol": "docs/development/EXPERIENCE123_FAIRNESS_ANALYSIS.md section 12; original E1 sustained/sustained, not the six-strategy counterplay122 matrix or C3 controller",
+  "parent": {
+    "path": "res://tests/test_strategy122.gd",
+    "sha256": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab",
+    "normalized_sha256": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab",
+    "methods_inherited_unchanged": [
+      "check",
+      "equipment",
+      "new_controller",
+      "observe",
+      "update_controller",
+      "metrics",
+      "collect_events",
+      "simulate",
+      "pass_evidence",
+      "summarize",
+      "absolute_events",
+      "check_identity",
+      "run"
+    ]
+  },
+  "source_pins_normalized": {
+    "res://tests/test_strategy122.gd": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab",
+    "res://scripts/core/joust_match.gd": "cc70a9dd37d7c4c2ab4d2c7237075d6390b27c6dd531e73cb36c2ebdbaaaf4c9",
+    "res://scripts/core/mounted_body115.gd": "5a010fc69b611c5f9b0ba31560381ba3b8b78b5ea7c6baa48bbea84fd427c607",
+    "res://scripts/visual/rider_body114.gd": "ff28432851b315168f2375782a578a7ee41e23d34b288f52dc08ebb903db1fac",
+    "res://scripts/core/rider_rig115.gd": "3ab9dfc5b3a8da46b8e9f390a721833a703165a192a322c77226ee21eb2d82c6",
+    "res://scripts/visual/fallen_rider.gd": "9ed80399ca34d43a439caa92842f577da426a2d5da48f81eb32e2535b6614be6"
+  },
+  "production_sources": [
+    {
+      "path": "res://scripts/core/joust_match.gd",
+      "raw_sha256": "67cb4be750eb87b9a01656596ae62051ee74e7ae6cec381f61986b3db81ae067",
+      "normalized_sha256": "cc70a9dd37d7c4c2ab4d2c7237075d6390b27c6dd531e73cb36c2ebdbaaaf4c9"
+    },
+    {
+      "path": "res://scripts/core/mounted_body115.gd",
+      "raw_sha256": "5a010fc69b611c5f9b0ba31560381ba3b8b78b5ea7c6baa48bbea84fd427c607",
+      "normalized_sha256": "5a010fc69b611c5f9b0ba31560381ba3b8b78b5ea7c6baa48bbea84fd427c607"
+    },
+    {
+      "path": "res://scripts/visual/rider_body114.gd",
+      "raw_sha256": "dcaca0a2d623179f8a0e4b048339671e6908cc6e2aee934eb0f736fbd180a7db",
+      "normalized_sha256": "ff28432851b315168f2375782a578a7ee41e23d34b288f52dc08ebb903db1fac"
+    },
+    {
+      "path": "res://scripts/core/rider_rig115.gd",
+      "raw_sha256": "3ab9dfc5b3a8da46b8e9f390a721833a703165a192a322c77226ee21eb2d82c6",
+      "normalized_sha256": "3ab9dfc5b3a8da46b8e9f390a721833a703165a192a322c77226ee21eb2d82c6"
+    },
+    {
+      "path": "res://scripts/visual/fallen_rider.gd",
+      "raw_sha256": "18c81cf0f681e536e447bbba4ed4e43e38acf9a901c12e5586ff27d4fe98b7d4",
+      "normalized_sha256": "9ed80399ca34d43a439caa92842f577da426a2d5da48f81eb32e2535b6614be6"
+    }
+  ],
+  "expected_runtime_source_sha256": {
+    "res://data/caparisons_v066.json": "28bebefca0dbd8c4303c39c21336daebbe220a0973b6852036954d2ea4211ed5",
+    "res://data/crests_v093.json": "2ffefc6465ffff5a5d0af35d85afb3f25a1976fa9f6c449315d5eda3945df06d",
+    "res://data/equipment.json": "44b0184e734937ec20db60501d5045953229ada8fcb3f1bb7913880694bf21f2",
+    "res://data/equipment_art_v051.json": "79067f8f786b2b6c4d705f7100b316d66c8cc0190cc52f477b65da0c3d5d9d97",
+    "res://data/equipment_expansion.json": "8e8535a64ae905c5e2bbc7d63e7a4b9d0dd421751c95bf498eeeecdd0b2d2d23",
+    "res://data/equipment_fit_v052.json": "d50a5a923facb9159d7822b011ff6c3d4efecf2020d1f93104c6a9984aceb352",
+    "res://data/equipment_weights_v066.json": "893c28d737d2d1814b5d033a93b6ee25baa92b3798d90b853cf7cacd30f7bdf3",
+    "res://data/head_contacts_v115.json": "3319b113150fce63f8f63db37a0b9d35d63330e022781d80d66c21ed1edbc9c0",
+    "res://data/helmet_vision_v090.json": "97a3c17ebd44f3f88d2be97c5715322311fbd7baac5e297662539157a8a3d47d",
+    "res://data/history_v051_de_it.json": "4385aff6a0825bf5e0118d954bb40a845b24b37232cbab5a64a2785b1203ba40",
+    "res://data/history_v051_en_fr.json": "1c9c22199b4ad2473599ccb33fd44cf179a977219faab97aef20b98b8cb37bec",
+    "res://project.godot": "b6b0008c9e5f5fa74a27b96225b5b6c457a1e31bbf789dd76c6c7ed7af56e353",
+    "res://scripts/battle.gd": "fa121c610f21b540c5bf103d0252acdf56a79385d16d4c4af33d79925026bedb",
+    "res://scripts/core/audio_mix.gd": "61a97e829fcadccad7aa64ae7c9e42e5f4b065b623b0b35cc9166db3009b44ad",
+    "res://scripts/core/campaign.gd": "da6f78ebeee326b556e13d9bcf87467eeeeb8bbdb1c9b4b64a09f7f08fd827e7",
+    "res://scripts/core/campaign_honors122.gd": "3b2f7c5d284e5c80f246b270ee3abf0790346834c28b2448987dc9090993c223",
+    "res://scripts/core/catalogue.gd": "0c6413ca45df0c20441e54a32ea60b5690fbabc300d5000a3d5d32b003f169d2",
+    "res://scripts/core/character_appearance.gd": "7c56a07f239dcfa01b64440ea482c7fb7d50eacc7b3f0c6e4335048fddae1506",
+    "res://scripts/core/contact_feedback.gd": "85705deb31a7b944f3a23418194642de92dc0805dc3e3369aa63f5e22a2cc237",
+    "res://scripts/core/desktop_input_audit.gd": "b6d2f81caad4fa5093f7076e2249af81449ac4ea1ed6e1a4af20f5a5d54d8c97",
+    "res://scripts/core/frame_trace099.gd": "fbb00dcf845d49762def702328381ef784042cf1f2f03451d18c1dfb71ac7d0c",
+    "res://scripts/core/free_duel120.gd": "98bf82ababb6833cd087023c933c7923367bbb9762becc7eb2308e2ba213c03b",
+    "res://scripts/core/game_state.gd": "c46462c681ebcd6319db6ba9716ec6bf40f116afe00d3feb5d51fdc30a164b5d",
+    "res://scripts/core/horse_condition.gd": "81be52a8d472685c8391d09e1bfc468d8501b7068e15129c8bc2f7fbf4d6c98f",
+    "res://scripts/core/horse_surface.gd": "31fff02bb3e0d7126e8457954c3c60eda07cf9e00a6e84944f26afa9c789d89b",
+    "res://scripts/core/joust_match.gd": "67cb4be750eb87b9a01656596ae62051ee74e7ae6cec381f61986b3db81ae067",
+    "res://scripts/core/mounted_body115.gd": "5a010fc69b611c5f9b0ba31560381ba3b8b78b5ea7c6baa48bbea84fd427c607",
+    "res://scripts/core/opponent_ai.gd": "b32dc3a9d38db6b8b90ea29f7d757698bf90823f8c6ebb374d949d1ef504ccc8",
+    "res://scripts/core/practice_guide.gd": "7116bf35223bcf15c879e0ced2b7020e1cbf0d9611c55bce173be9916d4d7817",
+    "res://scripts/core/rider_condition.gd": "01adcf63671718c120e159ee64b71b898f9814f778503166c45707d8a8698590",
+    "res://scripts/core/rider_rig115.gd": "3ab9dfc5b3a8da46b8e9f390a721833a703165a192a322c77226ee21eb2d82c6",
+    "res://scripts/core/shield_geometry.gd": "fe1d2bf018cd6a1814f29dfe799b34d48b327f38d1e312cfb280ceb7f530000c",
+    "res://scripts/core/window_activity.gd": "c0956423c43de7971df8d1094afce6d9153339d6fe0cba5b6e2189f6adb6f4cc",
+    "res://scripts/main.gd": "dd1ee61aefe4d809142e43ca3e66baa7e163a97baf95ea6c7ce1804106634a24",
+    "res://scripts/ui/build_queue.gd": "bf0ea99f28446c8ff445d4f190a29346dc61d812eacf72303c0b0ab9f3424920",
+    "res://scripts/ui/combat_report.gd": "0a39010ead2ef6985970e084c337de50e42c13aff7658e86dc52f0d5f361e3ee",
+    "res://scripts/ui/combat_status098.gd": "4c49ce838b46af5fae5a988357b5bb2d73903b10a3f3c484ea162164fd4079b3",
+    "res://scripts/ui/contact_review120.gd": "6633e5d51f3b4f442648d1ef3a7928129cdc093cb0ad5b1fbcc4002b2305ea6b",
+    "res://scripts/ui/equipment_comparison.gd": "15322a68eef4670d80b5be3b2ddc074d835f2dd8b48aaef11174441d35d52486",
+    "res://scripts/ui/equipment_icon.gd": "3bda9827232c8c31147b70467a41465075cd27c4b5fc2451a6426754c4c8c341",
+    "res://scripts/ui/help_pages.gd": "8be5948266a2f23149edcd9665a518a00357532149063c114f6840c17448d9aa",
+    "res://scripts/ui/home_camp.gd": "3ba8a0b9a1525f7c4d5cd0ef7a77600498941afae060bde5e28777b58523b86d",
+    "res://scripts/ui/result_prewarm099.gd": "b61cbb6e90173999c7909b03730f30f56470c842f72e9abdfa731dccc1c7eeba",
+    "res://scripts/ui/ui_factory.gd": "0b9d796b0e5a8a0d5609c8eb6faf18ec356152ba81684fe9802505a35f48a585",
+    "res://scripts/visual/character_face.gd": "bfed6560cf309146fdae2aca9e346a4c71e8aa662ed9ac8d3f1a6d422c14e564",
+    "res://scripts/visual/combat_cues.gd": "b828d65c64bf787f0926a24834fbb5e1d914ab47e0bd77c23f72fa54d94c3c12",
+    "res://scripts/visual/equipment_art.gd": "9d2641f9bb4c26c7d6d8857db436ba5c740883429ece5b203b850219fb63d032",
+    "res://scripts/visual/exchange_director.gd": "7e8d280cf23e0544e4693767d5ed1186c4cfd0f2591cbd49280b2e8ea5f0f4ef",
+    "res://scripts/visual/fallen_rider.gd": "18c81cf0f681e536e447bbba4ed4e43e38acf9a901c12e5586ff27d4fe98b7d4",
+    "res://scripts/visual/head_fit.gd": "1f985562e94830a940794e9af849c7e3bd0420f4f97a2aed27cd1a7b5a694e8b",
+    "res://scripts/visual/helmet_view.gd": "e171dfac128c075cef3d39f09339512fffa57e9fee60c590d96dad0634e8aa10",
+    "res://scripts/visual/heraldry.gd": "1e82693e80e9639d36afae7b41811c71d038f7487f752e6e3adc2eea0c7ef735",
+    "res://scripts/visual/hit_zone_overlay.gd": "fee4c190b0222030c235fec827bb6fbe0e0d516476e581b489b93401378d65da",
+    "res://scripts/visual/horse_art.gd": "7a49b62714ae821733a8569592dd093ca6592cb90bc082d4c44face8c0b09b48",
+    "res://scripts/visual/horse_gait.gd": "10372943289492d97585f5573c61a74fdf4ee2240ddfc4cfcafef031daec1c16",
+    "res://scripts/visual/horse_skin.gd": "48a2ef771834d086881d88fa547c568fdcb95f5ae728f543c29a3aecd3b4c743",
+    "res://scripts/visual/impact_fx.gd": "2321d8e3674265ed239f51613b482925bd1b953c5f0c03559599de53e7bb0828",
+    "res://scripts/visual/lance_art.gd": "6cd36c3dbf5372b00ba89fbe05699ed01dbec80a4619c1dba06a6edd1b5dea2c",
+    "res://scripts/visual/lance_shard.gd": "c642690fc35127e443918e1ff61f9c355473d7177a3357b592d08d9eaaaf4ba1",
+    "res://scripts/visual/rider_arm_art.gd": "66dcab34f819471b6da1eaf431b8d7368d28cb4e56af71404d71b346b04d3852",
+    "res://scripts/visual/rider_body114.gd": "dcaca0a2d623179f8a0e4b048339671e6908cc6e2aee934eb0f736fbd180a7db",
+    "res://scripts/visual/rider_view.gd": "ed83f60fc9c29f3d7d89414ffcfcd89a4856a7b09b871a8c93ff0862785f5c32",
+    "res://scripts/visual/shield_arms098.gd": "94311b70fb2394df81a4b420bf9f90c6c629ac75a80e7a01285203e146fdeb6b",
+    "res://scripts/visual/shield_art.gd": "d37a982bab6e3cfd1ed0c9420cc68da328dcc3aebbae47ae97d8f25ee2544dc6",
+    "res://scripts/visual/sound_bank.gd": "5a14a9be47e56449d9fd26138d913715656634c5588b88e83ffc49159041ebcc",
+    "res://tests/test_counter_legacy123.gd": "5ac3ea05a1d7f67dcf89a3210499108b036de4cecba1d3a3788cb55c2ada8ceb",
+    "res://tests/test_strategy122.gd": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab"
+  },
+  "source_integrity_contract": {
+    "runtime_admission": "Normalized SHA-256 of unchanged parent and all five registered production files; only CRLF/LF may differ. Exact formal Model identity, Mounted115 and Body resource paths and can_instantiate checks are retained.",
+    "factory_source_bindings": "Frozen production bytes also bind JoustMatch.Rig115, Mounted115.Rig, Body.SkinRig115 and FallenRider.Model/Body to the current formal paths. No candidate factory replacement, old frozen-wrapper load or model substitution.",
+    "runtime_start_end": "All res://scripts and res://data .gd/.json files, project.godot, the parent and this entry are hashed at start and again at completion; dictionaries must be identical.",
+    "batch_join": "Every completed batch must have equal source_sha256 and source_sha256_after, exactly the same source dictionary across all seven batches, and match expected_runtime_source_sha256 here. Report any legitimate platform newline difference explicitly instead of silently repinning this plan.",
+    "old_evidence": "Original test_experience123_counter.gd, C0 reports, the R1 test_counter_current123.gd/UID and EXPERIENCE123_COUNTER_C14_PLAN.json, and all old plans remain unchanged."
+  },
+  "copy_proof": {
+    "original_entry": "game/tests/test_counter_current123.gd",
+    "original_entry_sha256": "e0410db2d8943ad8f1a1140804f73b3a47aefd282b4d09b39f7ac5d341f93eb9",
+    "permitted_transformations": [
+      {
+        "label": "R2 provenance label",
+        "before": "\"protocol\":\"experience123_e1_sustained_replication_c14_v1\"",
+        "after": "\"protocol\":\"experience123_e1_sustained_replication_c14_legacy_v2\""
+      },
+      {
+        "label": "Fallen source pin after shield transform localization",
+        "before": "\"res://scripts/visual/fallen_rider.gd\":\"48f73f7de7c349e5d947d5bff201c1d1e701e6b6258305527553d16cabe02b5a\"",
+        "after": "\"res://scripts/visual/fallen_rider.gd\":\"9ed80399ca34d43a439caa92842f577da426a2d5da48f81eb32e2535b6614be6\""
+      }
+    ],
+    "reverse_transform_equals_original_bytes": true,
+    "restored_sha256": "e0410db2d8943ad8f1a1140804f73b3a47aefd282b4d09b39f7ac5d341f93eb9",
+    "new_entry_method_names": [
+      "_initialize",
+      "collect_sources123",
+      "capture_sources123",
+      "verify_entry123",
+      "outcome_bins123",
+      "add_outcome123",
+      "contact_bins123",
+      "absolute_summary123",
+      "write_report"
+    ],
+    "methods_byte_identical_to_original_wrapper": [
+      "_initialize",
+      "collect_sources123",
+      "capture_sources123",
+      "verify_entry123",
+      "outcome_bins123",
+      "add_outcome123",
+      "contact_bins123",
+      "absolute_summary123"
+    ],
+    "changed_method": "write_report; only its R2 protocol provenance string changes, with all report/summary/assertion logic identical",
+    "original_method_sha256": {
+      "_initialize": "92ac6c07a8a8966dad398e67efd9d896af3f3de4db6e2834b2e24a8e2333f277",
+      "collect_sources123": "f2565d70c9654d2ed0c7fd7dbb4b2ce9f0ebc1a1c7d927f8bac44170984d061e",
+      "capture_sources123": "44ba1edab758760186ce592091bfab764d1710e5cc8c012cccaed6278bca6988",
+      "verify_entry123": "014c9d176eba83cf35b21416dcd8185734d17901009e0494788fe9aa26f75f6f",
+      "outcome_bins123": "d07a22f6efb1e71fe9ed1a7fc8cb76ae565ff7af6d049c5696e64edfc92af84a",
+      "add_outcome123": "b8b4c143615758a3ce97dc412a04e23d5678cfa2c9e35d1d101c183ffd584203",
+      "contact_bins123": "5bb466b415566ee543dfa8824c3a37819e6d79f2b216133958ca9be218ce3691",
+      "absolute_summary123": "46c97651e8317bed7c595bafe7813a6d62e827aa968f257b7861a2480c88a841",
+      "write_report": "578ed555ac7a1ca965afe3a9c139f15dbefaea24bc21403dcdeffa4134e9b91c"
+    },
+    "new_method_sha256": {
+      "_initialize": "92ac6c07a8a8966dad398e67efd9d896af3f3de4db6e2834b2e24a8e2333f277",
+      "collect_sources123": "f2565d70c9654d2ed0c7fd7dbb4b2ce9f0ebc1a1c7d927f8bac44170984d061e",
+      "capture_sources123": "44ba1edab758760186ce592091bfab764d1710e5cc8c012cccaed6278bca6988",
+      "verify_entry123": "014c9d176eba83cf35b21416dcd8185734d17901009e0494788fe9aa26f75f6f",
+      "outcome_bins123": "d07a22f6efb1e71fe9ed1a7fc8cb76ae565ff7af6d049c5696e64edfc92af84a",
+      "add_outcome123": "b8b4c143615758a3ce97dc412a04e23d5678cfa2c9e35d1d101c183ffd584203",
+      "contact_bins123": "5bb466b415566ee543dfa8824c3a37819e6d79f2b216133958ca9be218ce3691",
+      "absolute_summary123": "46c97651e8317bed7c595bafe7813a6d62e827aa968f257b7861a2480c88a841",
+      "write_report": "96c7fcc491583b521340b9c23941f99ff2fdf49b9fb92bfe2d5dccecc381876f"
+    },
+    "parent_override_names": [
+      "_initialize",
+      "write_report"
+    ],
+    "old_wrapper_is_loaded": false,
+    "transitive_original_e1_proof": "R1 copy_proof remains frozen in prior_registration.plan; reversing these two R2 transformations restores R1 bytes, then its registered four transformations restore the C0 wrapper bytes."
+  },
+  "fixed_protocol": {
+    "strategies": [
+      "sustained"
+    ],
+    "reference_policy": "sustained",
+    "mode": "war",
+    "first_pass_screen": true,
+    "target": "balanced",
+    "kit": "balanced",
+    "guard": "adaptive",
+    "after_contact": "hold",
+    "phase_pairs": "alternating",
+    "lean": 0.0,
+    "cadence_seconds": 0.3,
+    "observation_delay_seconds": 0.25,
+    "threshold": 1500.0,
+    "max_simulation_seconds": 90.0,
+    "dt_seconds": "1/120",
+    "natural_terminal_tail_seconds": 1.0,
+    "first_seed": 122000,
+    "last_seed": 122049,
+    "unique_physical_configurations": 50,
+    "role_records": 100,
+    "targets_by_seed_mod_3": [
+      "head",
+      "body",
+      "shield"
+    ],
+    "kit_mapping": "seed mod 6 < 3: light; otherwise heavy",
+    "gait_mapping": "even: original; odd: swapped",
+    "target_counts": {
+      "head": 17,
+      "body": 16,
+      "shield": 17
+    },
+    "kit_counts": {
+      "light": 25,
+      "heavy": 25
+    },
+    "gait_counts": {
+      "original": 25,
+      "swapped": 25
+    },
+    "initial_gait_phases": [
+      0.0,
+      1.1
+    ],
+    "input_rng_seed_offset": 122731,
+    "aim_error_pixels": [
+      -5.0,
+      5.0
+    ],
+    "command_start_offset_seconds": [
+      0.0,
+      0.3
+    ],
+    "initial_no_height_aim": -0.08,
+    "equipment": "Original strategy122 equipment(); matched armor/helmet light or heavy, horse_bay, lance_ash, shield_basic, no caparison.",
+    "controller_rule": "Original observe/update_controller unchanged: delayed enemy observation, finite cadence, own-hand compensation of held world height, hold only after own acted=true; no per-tick perfect enemy tracking."
+  },
+  "batches": [
+    {
+      "batch": "01",
+      "first_seed": 122000,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-01",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-01/report.json",
+        "--first-seed=122000",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "02",
+      "first_seed": 122008,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-02",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-02/report.json",
+        "--first-seed=122008",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "03",
+      "first_seed": 122016,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-03",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-03/report.json",
+        "--first-seed=122016",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "04",
+      "first_seed": 122024,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-04",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-04/report.json",
+        "--first-seed=122024",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "05",
+      "first_seed": 122032,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-05",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-05/report.json",
+        "--first-seed=122032",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "06",
+      "first_seed": 122040,
+      "cases": 8,
+      "role_records": 16,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-06",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-06/report.json",
+        "--first-seed=122040",
+        "--cases=8",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    },
+    {
+      "batch": "07",
+      "first_seed": 122048,
+      "cases": 2,
+      "role_records": 4,
+      "run_directory": "E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-07",
+      "user_arguments": [
+        "--test-profile",
+        "--report=E:/GALUMU/docs/development/logs/phys115-experience123-counter-c14-r2-07/report.json",
+        "--first-seed=122048",
+        "--cases=2",
+        "--strategies=sustained",
+        "--reference-policy=sustained",
+        "--mode=war",
+        "--target=balanced",
+        "--kit=balanced",
+        "--guard=adaptive",
+        "--after-contact=hold",
+        "--first-pass-screen",
+        "--phase-pairs=alternating",
+        "--cadence=0.30",
+        "--delay=0.25",
+        "--threshold=1500",
+        "--max-seconds=90"
+      ]
+    }
+  ],
+  "execution": {
+    "owner": "root; serial after the current physics suite",
+    "wrapper": "Start-MemoryBound",
+    "profile": "HeadlessDiagnostics",
+    "timeout_seconds_per_batch": 600,
+    "qa_profile_required": true,
+    "memory_cpu_and_timeout_protection": "unchanged",
+    "desktop_takeover": false,
+    "engine_executed_by_preparing_agent": false,
+    "compiler_executed_by_preparing_agent": false,
+    "retry_rule": "Preserve failed/interrupted evidence; a retry gets a fresh directory with the same original seeds and parameters. No seed replacement or parallel instances."
+  },
+  "completion_gates": [
+    "Require successful protected receipt, engine parse/runtime without unclassified errors, complete=true and passed=true for all seven reports; preparing this plan does not assert any dynamic gate passed.",
+    "Require 100 role rows, 50 original exact same_policy_checks and 50 complete physical pairs, no pending/duplicate/foreign seed, and exact coverage 122000 through 122049 across the registered batches.",
+    "Preserve every original parent failure and exact result/event identity check. MP2 scheduling is current production; any identity failure remains failure, with no tolerance or serial override added.",
+    "Absolute outcomes use natural result.winner only; unfinished first-pass outcomes remain -2/undecided. Do not convert score advantage or missing attacks into wins.",
+    "Retain all raw events/role rows and summarize absolute side, requested target, actual hit zone, shield region, solid/glanced hits, damage/shield loss, missing hit records and first hit emission order.",
+    "No post-hoc fairness percentage gate. Identity checks establish role-label invariance, not near/far fairness."
+  ],
+  "limitations": [
+    "Static preparation only. No Godot import, parsing, simulation, rendering, OS input or human play occurred in this subtask.",
+    "Original E1 protocol is deliberately preserved, including aim=-0.08 until a delayed height command exists. Later C3 no-height initialization behavior is not imported; this is not a current player-input replication.",
+    "Targets, armor and gait are coupled by original seed mapping. These 50 physical configurations cannot isolate armor/gait causality or establish player win rate.",
+    "First actual hit ordering is event emission tick, not geometric substep contact time.",
+    "This tests formal rule simulation and mounted/terminal body state. Frozen FallenRider/Rig sources are recorded but this headless entry does not render FallenRider or validate visible motion.",
+    "C14 integration includes multiple production changes and retained MP2 scheduling. Differences from old E1/C0 cannot be assigned to a single fix.",
+    "Fairness distribution, six-policy counterplay, final visual motion, stable 60 FPS and human experience acceptance remain separate gates."
+  ],
+  "revision": 2,
+  "prior_registration": {
+    "entry": "res://tests/test_counter_current123.gd",
+    "entry_sha256": "e0410db2d8943ad8f1a1140804f73b3a47aefd282b4d09b39f7ac5d341f93eb9",
+    "plan": "docs/development/EXPERIENCE123_COUNTER_C14_PLAN.json",
+    "plan_sha256": "27db2ec759a1c06e089335ba2bc71e1d5c8fafe423526881a8c6f688ccaad525",
+    "preserved_untouched": true,
+    "fairness_run_before_revision": "None reported by root; R1 remains pre-registration history."
+  },
+  "revision_reason": {
+    "cause": "Legacy Fallen.setup rebased shield_center/shield_grip and hands but left initial_pose.shield_transform.origin in world space. Root reported four production mass cases with 991-1002 px shield discontinuity.",
+    "change": "Only the four registered lines in Fallen.setup localize an existing shield_transform.origin before collider capture and detached rendering. Parent, Model, Mounted, Body, Rig and all original E1 methods, parameters and strict identity gates are unchanged.",
+    "four_added_lines": [
+      "\t# A published mounted pose carries a world-space shield frame. Rebase it",
+      "\t# with the hands before both collider capture and detached rendering.",
+      "\tif initial_pose.has(\"shield_transform\"):",
+      "\t\tinitial_pose.shield_transform.origin -= position"
+    ],
+    "fallen_before_raw_sha256": "06a7c6e3d0cb7a349645fd4ae2b6b0e2cda544fe37ee2c2f9cb37c94f9205841",
+    "fallen_after_raw_sha256": "18c81cf0f681e536e447bbba4ed4e43e38acf9a901c12e5586ff27d4fe98b7d4",
+    "reverse_four_line_removal_restores_prior_fallen_bytes": true,
+    "source_delta_from_r1": [
+      "res://scripts/visual/fallen_rider.gd"
+    ],
+    "dynamic_evidence_boundary": "Root reports current GPU ten-case exact full traces and mass3 passing after the fix. The earlier default 128 run predates this isolated fix. This preparation did not execute or independently re-audit those runs and does not relabel their source."
+  }
+}

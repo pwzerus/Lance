@@ -1,5 +1,21 @@
 # 任务、审查建议与文件认领
 
+c14_source_review 追加独占 `logs/experience123-c14-profile/` 与新 `test_body_groups_current123.gd`／UID，仅准备当前C14计算分组观察。实际90秒重甲全场47.01FPS、落马24.68FPS，性能门未过；先保留同状态与观察开销证据，不改步长、采样或画质。root唯一引擎执行。c14_portable_contracts已交出三个新测试，root已追加盾面与原捕获/碰撞对齐断言并完成复验。
+
+root发现并修复 legacy 落马盾面坐标转换遗漏，`fallen_rider.gd` 仅追加四行；原未修两次实际失败保留，质量/衔接复验通过。c14_fairness_entry 追加独占新 `test_counter_legacy123.gd`／UID、`EXPERIENCE123_COUNTER_C14_PLAN_R2.json`，新冻结本次来源，原C14计划/入口不改。root另认领 `EXPERIENCE123_C14_TRAJECTORY.json` 及其本地审计工具，明确128与后续十例GPU之间仅有legacy转换差异。
+
+c14_fairness_entry 独占新增 `game/tests/test_counter_current123.gd`／UID 和 `docs/development/EXPERIENCE123_COUNTER_C14_PLAN.json`：为原 E1 同策略50种子新登记当前C14来源；原控制、角色身份检查、绝对侧汇总与旧C0证据保持。仅准备，root唯一执行引擎，尚未运行不得写通过。
+
+root继续认领 C14 正式来源回归、CHECKPOINT_21 及 `EXPERIENCE123_C14_INTEGRATION.md`。c14_source_review 只读审查五个已登记生产差异；c14_portable_contracts 独占新增 `game/tests/test_body_registration123.gd`、`test_self_contact123.gd`、`support/body_contract123.gd` 及各自 UID，将已有质量登记/实体接触合同转为当前源码入口，不改原验收和旧证据。root为唯一引擎执行者；所有动态检查后台并保留保护。
+
+root认领 C14 有限正确性接入（b3f27a8）：`game/scripts/visual/rider_body114.gd`、`game/scripts/core/mounted_body115.gd`、`game/scripts/core/joust_match.gd`、`game/scripts/core/rider_rig115.gd`、`game/scripts/visual/fallen_rider.gd`。实际C14原128及8例GPU已通过、完整轨迹一致；只接入已审物理/握点差异，保留当前MP2调度和失败锁。18昏迷坐姿及部分紧凑末姿仍未完成，非动作/发布放行。接入后另验默认生产、并行及画面。
+
+root继续认领 `EXPERIENCE123_CHECKPOINT_20.json`、`EXPERIENCE123_NATIVE_GPU_ABBA.json` 与共享交接：记录实际肩消融、原生线程/128/真实GPU结果；C14完整128另跑，尚未完成前不填通过。
+
+root追加认领 `tools/boot-kernel123/live-r4/`：在真实Main/Battle继承工厂中只安装候选足部计划，准备无hot trace的重甲90秒ABBA；必须实际128通过后冻结和运行。不改正式源码、画质、动作、生产入口或既有MP3证据。
+
+root续认领（b3f27a8）：子代理已交付静态文件；新增 `tools/boot-kernel123/r4/test_natural_prepared123_r2.gd`、`fix_natural_entry_r2.py`、`validation/natural-r4-m1-r2/`，修复诊断自身函数定位，不改原128流程；另接收 SUPPORT_LOAD_REVIEW、ANATOMY_NEXT 并负责后续实际回执。原r1及两次失败保存，生产M1不变。
+
 physics_review追加独占 `logs/experience123-shoulder-ablation18/` 与 `game/tests/test_shoulder_ablation123.gd`/UID：首次原静止之后原力/仅去肩后伸弹性两秒因果诊断，不作为生产修改。contact_review独占 `EXPERIENCE123_ANATOMY_NEXT.md`，核查颈合同来源及最小自由度方案，只读设计研究。root继续全部动态/共享文档职责。
 
 physics_review追加独占 `logs/experience123-support-load18/`、`game/tests/test_support_load123.gd`/UID及对应载荷审查：C14-18四真实子步纯观察，原轨迹严格等值。root追加认领CHECKPOINT_19并汇总共享交接，继续唯一引擎执行。

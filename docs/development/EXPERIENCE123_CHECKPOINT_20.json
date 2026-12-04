@@ -1,0 +1,101 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "7eb66ac3758036bd28859cf2a03b132e10e42e6eda6e66af967bce8637edf3dc",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-shoulder-control1",
+      "source_revision": "b3f27a865c3dcffc6a877f90af44257bfbc2e0f0",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T17:15:14.8593643Z pid=54720 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=6.7"
+      ],
+      "peak_private_mib": 159.5,
+      "peak_working_mib": 195.0,
+      "minimum_available_ram_mib": 2199.0,
+      "files": {
+        "target.json": "74e707ed29eaed421277fa0dc36fda5fa08688b137c7c29f7acb600ef9cf747a",
+        "receipt.json": "860b5f4f501f66f9d96363f3951716ba63ff2ad16d21ecceb4cd2dacb7461053",
+        "memory.log": "4c5f4c5d5e825dccb14bd81dc12d11fab4511e06be4dba748e149492fad6e3ca",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "4f49b270de70ae82006c7eca655d23260211cf4e4fa7a6ab4ede29e4dc2d8f76",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Case18 C14 original complete first-rest case/trace must match exactly. Then the same body continues240 fixed120Hz steps through only the two settled guards. Explicit --ablate=0 keeps original forces; --ablate=1 disables only the bounded posterior shoulder extension elastic term, after prefix equality. All damping, anatomical limits, collision, mass, and other forces remain unchanged. Four bounded arm-joint actual hard-stop totals are read-only. No pose/velocity reset, acceptance relaxation or production change.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/manifest.json",
+              "sha256": "5ede83758b0d5090549e2d992feeb1b49228b55d7a17478ec547d94da35934c5"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/model_ablation.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/mounted_ablation.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/body_ablation.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-shoulder-ablation1",
+      "source_revision": "b3f27a865c3dcffc6a877f90af44257bfbc2e0f0",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T17:15:30.3345555Z pid=3852 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=6.0"
+      ],
+      "peak_private_mib": 155.1,
+      "peak_working_mib": 189.9,
+      "minimum_available_ram_mib": 2291.0,
+      "files": {
+        "target.json": "d829a5ec15c46bbbaf2a5b33b4eeef32c23dd8d0102a3ade699f95a1b34b7715",
+        "receipt.json": "ccf5b89c66c97e9f0e42c7af61ca590cd916e389ebfdb98eef3a5aa65d0d92df",
+        "memory.log": "f709413e8badd63e6444cd390cf457ce322b946b7fe59f4c4c11a6e2a596bc58",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "0da1943431f871967d2ab0767b22718496192e2fccb42bc69207ba392e346eb4",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Case18 C14 original complete first-rest case/trace must match exactly. Then the same body continues240 fixed120Hz steps through only the two settled guards. Explicit --ablate=0 keeps original forces; --ablate=1 disables only the bounded posterior shoulder extension elastic term, after prefix equality. All damping, anatomical limits, collision, mass, and other forces remain unchanged. Four bounded arm-joint actual hard-stop totals are read-only. No pose/velocity reset, acceptance relaxation or production change.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/manifest.json",
+              "sha256": "5ede83758b0d5090549e2d992feeb1b49228b55d7a17478ec547d94da35934c5"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/model_ablation.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/mounted_ablation.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-shoulder-ablation18/body_ablation.gd"
+          }
+        }
+      ]
+    }
+  ]
+}

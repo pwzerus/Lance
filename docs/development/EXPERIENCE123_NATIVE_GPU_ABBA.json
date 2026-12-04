@@ -1,0 +1,952 @@
+{
+  "schema": "experience123-native-live-abba-v1",
+  "manifest_sha256": "eb73d49a53a9cb89d676f75e7011f172d10cfec9d69fd17ff5a6b891bc4eb24b",
+  "rows": [
+    {
+      "run": "off1",
+      "mode": "isolated GPU with engine input, no OS input",
+      "guard_exit_zero": true,
+      "desktop_closed": true,
+      "known_cache_warning_count": 1,
+      "files": {
+        "memory.log": "58cd03aa0a123a45fd544d30516fa22bae5211675cec981f34b7ba14c7c52799",
+        "engine.log": "1cab9db1e59678b2e9b758a855e2028562c8701152668102e81217a2249f8552",
+        "results/report.json": "1578eed41b0f1ec6489358ef3950050e6b75f99fe9d1a4cca046822e9eff7a70",
+        "results/native_live.json": "85302bccb67b0bc1962cbd24e9bdea5400456b3aae302500a66158348c52fa53",
+        "results/after_timing.png": "ebded20e9b1ea1735abcb04096c45d1844347413fdcbf434d68daeb3ead76081"
+      },
+      "all_frames": {
+        "fps": 51.6233843599809,
+        "frames": 4647,
+        "max_ms": 84.614,
+        "over_16_7ms": 2857,
+        "over_33ms": 139,
+        "over_50ms": 15,
+        "p50_ms": 17.524,
+        "p95_ms": 28.13,
+        "p99_ms": 42.946
+      },
+      "activities": {
+        "mounted_charge": {
+          "fps": 52.4319327434318,
+          "frames": 2417,
+          "max_ms": 33.681,
+          "over_16_7ms": 1582,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 17.997,
+          "p95_ms": 26.029,
+          "p99_ms": 28.316
+        },
+        "mounted_contact": {
+          "fps": 56.2905849807279,
+          "frames": 477,
+          "max_ms": 29.56,
+          "over_16_7ms": 271,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 17.089,
+          "p95_ms": 23.61,
+          "p99_ms": 26.021
+        },
+        "mounted_other": {
+          "fps": 55.1916761336417,
+          "frames": 1102,
+          "max_ms": 47.121,
+          "over_16_7ms": 626,
+          "over_33ms": 16,
+          "over_50ms": 0,
+          "p50_ms": 17.141,
+          "p95_ms": 26.884,
+          "p99_ms": 34.363
+        },
+        "replay_transition": {
+          "fps": 60.5281077400318,
+          "frames": 4,
+          "max_ms": 16.679,
+          "over_16_7ms": 0,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.653,
+          "p95_ms": 16.657,
+          "p99_ms": 16.657
+        },
+        "result_menu": {
+          "fps": 60.4047455618926,
+          "frames": 322,
+          "max_ms": 33.018,
+          "over_16_7ms": 64,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.663,
+          "p95_ms": 17.085,
+          "p99_ms": 17.625
+        },
+        "unseated": {
+          "fps": 32.235584395438,
+          "frames": 325,
+          "max_ms": 84.614,
+          "over_16_7ms": 314,
+          "over_33ms": 122,
+          "over_50ms": 15,
+          "p50_ms": 28.587,
+          "p95_ms": 48.985,
+          "p99_ms": 69.634
+        }
+      },
+      "wall_seconds": 90.017412,
+      "matches": [
+        {
+          "seed": 87000,
+          "seconds": 11.320319,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "head",
+            "shield",
+            "head"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 31.4622833277294,
+            "enemy_score": 0,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 99.6496598225511,
+            "player_score": 3,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87097,
+          "seconds": 23.931341,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.6025233583358,
+            "enemy_score": 1,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.7297607825828,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87194,
+          "seconds": 51.681465,
+          "hit_count": 4,
+          "passes": [
+            1,
+            2
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "flank",
+            "body",
+            "body"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 77.6172255166522,
+            "enemy_score": 3,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 2,
+            "player_dead": false,
+            "player_hp": 57.4265771933853,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87291,
+          "seconds": 65.782892,
+          "hit_count": 2,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 100.0,
+            "enemy_score": 2,
+            "enemy_unconscious": false,
+            "enemy_unseated": false,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.763413723896,
+            "player_score": 0,
+            "player_unconscious": false,
+            "player_unseated": true,
+            "reason": "terminal",
+            "winner": 1
+          }
+        }
+      ],
+      "native": {
+        "bodies": 0,
+        "failure": false,
+        "fallbacks_observed": 0,
+        "live_references": 0,
+        "native_calls_observed": 0,
+        "native_refs_checked": 0
+      },
+      "freed_battles": 5,
+      "observer_us": 112964,
+      "observations": 4652,
+      "peak_private_mib": 734.0,
+      "minimum_available_ram_mib": 1974.0,
+      "resource_range": [
+        129,
+        129
+      ]
+    },
+    {
+      "run": "on1",
+      "mode": "isolated GPU with engine input, no OS input",
+      "guard_exit_zero": true,
+      "desktop_closed": true,
+      "known_cache_warning_count": 1,
+      "files": {
+        "memory.log": "87cd535de4cdf9917cbeda95fe02797f520dcbe75755b587ece36d5e905fde5b",
+        "engine.log": "df8b4a3b41847c251dc8adee7d45a404ea1e6e66dfdd1be48c1ec1d45460579b",
+        "results/report.json": "8b27b10db448d5aeac815b58632ae970520851f74400e9bc81355a09f4b1e7ab",
+        "results/native_live.json": "0d7bd957818aa2f9d20b73c8dfc17a8a9cbe9c6a281740f5775db82ad27e6609",
+        "results/after_timing.png": "2a15fcd6f9c4dfbd57056b8a4a0dbd27c9bb22478cfe3948733049516582c328"
+      },
+      "all_frames": {
+        "fps": 51.9061609935578,
+        "frames": 4672,
+        "max_ms": 88.648,
+        "over_16_7ms": 2719,
+        "over_33ms": 132,
+        "over_50ms": 38,
+        "p50_ms": 17.317,
+        "p95_ms": 27.794,
+        "p99_ms": 47.604
+      },
+      "activities": {
+        "mounted_charge": {
+          "fps": 53.2146777700215,
+          "frames": 2519,
+          "max_ms": 35.271,
+          "over_16_7ms": 1529,
+          "over_33ms": 2,
+          "over_50ms": 0,
+          "p50_ms": 17.619,
+          "p95_ms": 25.926,
+          "p99_ms": 28.551
+        },
+        "mounted_contact": {
+          "fps": 55.3794032054901,
+          "frames": 408,
+          "max_ms": 31.122,
+          "over_16_7ms": 240,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 17.45,
+          "p95_ms": 24.786,
+          "p99_ms": 27.143
+        },
+        "mounted_other": {
+          "fps": 56.1191387789756,
+          "frames": 1121,
+          "max_ms": 34.032,
+          "over_16_7ms": 603,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 16.901,
+          "p95_ms": 25.258,
+          "p99_ms": 28.345
+        },
+        "replay_transition": {
+          "fps": 59.6925831965378,
+          "frames": 4,
+          "max_ms": 17.01,
+          "over_16_7ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.67,
+          "p95_ms": 16.693,
+          "p99_ms": 16.693
+        },
+        "result_menu": {
+          "fps": 60.3363018044302,
+          "frames": 322,
+          "max_ms": 37.275,
+          "over_16_7ms": 56,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 16.661,
+          "p95_ms": 17.179,
+          "p99_ms": 18.129
+        },
+        "unseated": {
+          "fps": 30.0235705178613,
+          "frames": 298,
+          "max_ms": 88.648,
+          "over_16_7ms": 290,
+          "over_33ms": 128,
+          "over_50ms": 38,
+          "p50_ms": 30.01,
+          "p95_ms": 58.399,
+          "p99_ms": 73.008
+        }
+      },
+      "wall_seconds": 90.008683,
+      "matches": [
+        {
+          "seed": 87000,
+          "seconds": 11.78498,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "head",
+            "shield",
+            "head"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 30.7433347457958,
+            "enemy_score": 0,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 99.6356491920925,
+            "player_score": 3,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87097,
+          "seconds": 24.394166,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.5805178276212,
+            "enemy_score": 1,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.730769381248,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87194,
+          "seconds": 66.243246,
+          "hit_count": 6,
+          "passes": [
+            1,
+            2,
+            3
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "body",
+            "shield",
+            "shield",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 97.0615014522759,
+            "enemy_score": 4,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 3,
+            "player_dead": false,
+            "player_hp": 57.6773350664609,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87291,
+          "seconds": 80.418179,
+          "hit_count": 2,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 100.0,
+            "enemy_score": 2,
+            "enemy_unconscious": false,
+            "enemy_unseated": false,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.762247295468,
+            "player_score": 0,
+            "player_unconscious": false,
+            "player_unseated": true,
+            "reason": "terminal",
+            "winner": 1
+          }
+        }
+      ],
+      "native": {
+        "bodies": 14,
+        "failure": false,
+        "fallbacks_observed": 0,
+        "live_references": 0,
+        "native_calls_observed": 32316,
+        "native_refs_checked": 28
+      },
+      "freed_battles": 5,
+      "observer_us": 202750,
+      "observations": 4677,
+      "peak_private_mib": 729.7,
+      "minimum_available_ram_mib": 2033.0,
+      "resource_range": [
+        130,
+        130
+      ]
+    },
+    {
+      "run": "on2",
+      "mode": "isolated GPU with engine input, no OS input",
+      "guard_exit_zero": true,
+      "desktop_closed": true,
+      "known_cache_warning_count": 1,
+      "files": {
+        "memory.log": "17cc9b07b3ff98d12adaf18ea6b04e61825f971be6939447f4df9bb9c1884449",
+        "engine.log": "b467b1240a72f5923b29f27b3a9873983ce103269bcb0d4a2dc0807be7a95819",
+        "results/report.json": "7c0275ee06824aab3507623356dced1367dcb4fbc57f2d135de26c6b434b699a",
+        "results/native_live.json": "397f9711fd20b45a81c291da1897e34bdb6bf5cec627a041e70678fa08f70335",
+        "results/after_timing.png": "d1d9ef688ee97418ad46d565e37811ca51b56c8c94842c1379fd8cda89be3de6"
+      },
+      "all_frames": {
+        "fps": 51.3793466024614,
+        "frames": 4625,
+        "max_ms": 78.359,
+        "over_16_7ms": 2834,
+        "over_33ms": 128,
+        "over_50ms": 44,
+        "p50_ms": 17.62,
+        "p95_ms": 27.552,
+        "p99_ms": 48.711
+      },
+      "activities": {
+        "mounted_charge": {
+          "fps": 52.3090035021262,
+          "frames": 2395,
+          "max_ms": 35.603,
+          "over_16_7ms": 1559,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 18.196,
+          "p95_ms": 25.839,
+          "p99_ms": 28.427
+        },
+        "mounted_contact": {
+          "fps": 58.0031074564196,
+          "frames": 507,
+          "max_ms": 27.691,
+          "over_16_7ms": 275,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.831,
+          "p95_ms": 22.452,
+          "p99_ms": 24.905
+        },
+        "mounted_other": {
+          "fps": 54.4552884543677,
+          "frames": 1088,
+          "max_ms": 33.675,
+          "over_16_7ms": 652,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 17.443,
+          "p95_ms": 26.405,
+          "p99_ms": 29.36
+        },
+        "replay_transition": {
+          "fps": 60.4540096121875,
+          "frames": 4,
+          "max_ms": 16.717,
+          "over_16_7ms": 1,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.583,
+          "p95_ms": 16.693,
+          "p99_ms": 16.693
+        },
+        "result_menu": {
+          "fps": 60.2649857053706,
+          "frames": 321,
+          "max_ms": 36.18,
+          "over_16_7ms": 59,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 16.664,
+          "p95_ms": 17.046,
+          "p99_ms": 17.736
+        },
+        "unseated": {
+          "fps": 30.6389172957775,
+          "frames": 310,
+          "max_ms": 78.359,
+          "over_16_7ms": 288,
+          "over_33ms": 125,
+          "over_50ms": 44,
+          "p50_ms": 28.647,
+          "p95_ms": 58.04,
+          "p99_ms": 65.13
+        }
+      },
+      "wall_seconds": 90.016856,
+      "matches": [
+        {
+          "seed": 87000,
+          "seconds": 11.479513,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "head",
+            "shield",
+            "head"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 31.7966692287681,
+            "enemy_score": 0,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 99.6405656574028,
+            "player_score": 3,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87097,
+          "seconds": 24.072472,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.5852075130393,
+            "enemy_score": 1,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.7182099711401,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87194,
+          "seconds": 51.042385,
+          "hit_count": 4,
+          "passes": [
+            1,
+            2
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "body",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.8451665324302,
+            "enemy_score": 3,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 2,
+            "player_dead": false,
+            "player_hp": 60.0044055799105,
+            "player_score": 1,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87291,
+          "seconds": 64.721897,
+          "hit_count": 2,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 100.0,
+            "enemy_score": 2,
+            "enemy_unconscious": false,
+            "enemy_unseated": false,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.7615074371073,
+            "player_score": 0,
+            "player_unconscious": false,
+            "player_unseated": true,
+            "reason": "terminal",
+            "winner": 1
+          }
+        }
+      ],
+      "native": {
+        "bodies": 14,
+        "failure": false,
+        "fallbacks_observed": 0,
+        "live_references": 0,
+        "native_calls_observed": 30869,
+        "native_refs_checked": 28
+      },
+      "freed_battles": 5,
+      "observer_us": 205086,
+      "observations": 4630,
+      "peak_private_mib": 729.1,
+      "minimum_available_ram_mib": 2001.0,
+      "resource_range": [
+        130,
+        130
+      ]
+    },
+    {
+      "run": "off2",
+      "mode": "isolated GPU with engine input, no OS input",
+      "guard_exit_zero": true,
+      "desktop_closed": true,
+      "known_cache_warning_count": 1,
+      "files": {
+        "memory.log": "fd1043874ed2d6da5366b436de3d9ab7e2f29a0853c691d3e6e5a9ebe01e850b",
+        "engine.log": "ca4208afdab01df3006e969386a4fb27604732888502f1bc4cfc93df260c50a3",
+        "results/report.json": "950dc033104ac96536ecd7e810da42250a59247ac7f39692e15d0b2505c36198",
+        "results/native_live.json": "58a08dab151bb13b09d1e18ae12680511b4a92df1202ae463a8d166e18ed90be",
+        "results/after_timing.png": "8c5dd967c0d083abd7928c1ecfcc49c551ae66473fdbdfe78fa76b34be018001"
+      },
+      "all_frames": {
+        "fps": 52.7991299876693,
+        "frames": 4752,
+        "max_ms": 94.856,
+        "over_16_7ms": 2798,
+        "over_33ms": 80,
+        "over_50ms": 45,
+        "p50_ms": 17.189,
+        "p95_ms": 26.089,
+        "p99_ms": 45.948
+      },
+      "activities": {
+        "mounted_charge": {
+          "fps": 54.6110827483392,
+          "frames": 2511,
+          "max_ms": 29.37,
+          "over_16_7ms": 1483,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 17.242,
+          "p95_ms": 24.879,
+          "p99_ms": 26.627
+        },
+        "mounted_contact": {
+          "fps": 55.8739580049884,
+          "frames": 463,
+          "max_ms": 29.341,
+          "over_16_7ms": 271,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 17.347,
+          "p95_ms": 23.989,
+          "p99_ms": 26.404
+        },
+        "mounted_other": {
+          "fps": 55.3587994842605,
+          "frames": 1104,
+          "max_ms": 41.199,
+          "over_16_7ms": 644,
+          "over_33ms": 1,
+          "over_50ms": 0,
+          "p50_ms": 17.036,
+          "p95_ms": 25.529,
+          "p99_ms": 28.61
+        },
+        "replay_transition": {
+          "fps": 59.2548700096289,
+          "frames": 4,
+          "max_ms": 17.428,
+          "over_16_7ms": 2,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.667,
+          "p95_ms": 16.761,
+          "p99_ms": 16.761
+        },
+        "result_menu": {
+          "fps": 60.4028133786398,
+          "frames": 321,
+          "max_ms": 30.762,
+          "over_16_7ms": 62,
+          "over_33ms": 0,
+          "over_50ms": 0,
+          "p50_ms": 16.663,
+          "p95_ms": 17.007,
+          "p99_ms": 17.712
+        },
+        "unseated": {
+          "fps": 33.5227480661745,
+          "frames": 349,
+          "max_ms": 94.856,
+          "over_16_7ms": 336,
+          "over_33ms": 79,
+          "over_50ms": 45,
+          "p50_ms": 24.242,
+          "p95_ms": 63.36,
+          "p99_ms": 74.545
+        }
+      },
+      "wall_seconds": 90.001547,
+      "matches": [
+        {
+          "seed": 87000,
+          "seconds": 11.555045,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "head",
+            "shield",
+            "head"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 31.4407809439335,
+            "enemy_score": 0,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 99.6336380780721,
+            "player_score": 3,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87097,
+          "seconds": 24.214906,
+          "hit_count": 3,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.594943882055,
+            "enemy_score": 1,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.720670021883,
+            "player_score": 2,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87194,
+          "seconds": 50.837596,
+          "hit_count": 4,
+          "passes": [
+            1,
+            2
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "body",
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 96.7220212555979,
+            "enemy_score": 3,
+            "enemy_unconscious": false,
+            "enemy_unseated": true,
+            "mode": "arena",
+            "passes": 2,
+            "player_dead": false,
+            "player_hp": 60.1754530915107,
+            "player_score": 1,
+            "player_unconscious": false,
+            "player_unseated": false,
+            "reason": "terminal",
+            "winner": 0
+          }
+        },
+        {
+          "seed": 87291,
+          "seconds": 64.274619,
+          "hit_count": 2,
+          "passes": [
+            1
+          ],
+          "unseated_hit_flags": 1,
+          "zones": [
+            "shield",
+            "shield"
+          ],
+          "result": {
+            "enemy_dead": false,
+            "enemy_hp": 100.0,
+            "enemy_score": 2,
+            "enemy_unconscious": false,
+            "enemy_unseated": false,
+            "mode": "arena",
+            "passes": 1,
+            "player_dead": false,
+            "player_hp": 96.7608326370974,
+            "player_score": 0,
+            "player_unconscious": false,
+            "player_unseated": true,
+            "reason": "terminal",
+            "winner": 1
+          }
+        }
+      ],
+      "native": {
+        "bodies": 0,
+        "failure": false,
+        "fallbacks_observed": 0,
+        "live_references": 0,
+        "native_calls_observed": 0,
+        "native_refs_checked": 0
+      },
+      "freed_battles": 5,
+      "observer_us": 109586,
+      "observations": 4757,
+      "peak_private_mib": 724.3,
+      "minimum_available_ram_mib": 2018.0,
+      "resource_range": [
+        129,
+        129
+      ]
+    }
+  ],
+  "conclusion": "All four protected real-scene runs and ownership checks passed. Separate real-time inputs are not identical workloads. No stable60FPS or demonstrated falling-stage improvement is inferred. Production remains unchanged.",
+  "not_covered": [
+    "long endurance",
+    "continuous motion/human acceptance",
+    "sound listening",
+    "release package"
+  ]
+}

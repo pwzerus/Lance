@@ -1,0 +1,310 @@
+{
+  "schema": "c14-default-trajectory123-v1",
+  "date": "2026-12-04",
+  "audit_sha256": "43df1ff04d8d9752c8c17733a303e7864814cfafe355c88ef0c5352f17ad2e22",
+  "scope": "Complete persisted case/trace equality, not all intermediate state or human motion acceptance.",
+  "candidate_default_exact_cases": 128,
+  "default_gpu_exact_cases": 10,
+  "releases": 109,
+  "maximum_settle_seconds": 3.89999999999999,
+  "maximum_transfer_error": 0.0,
+  "unsupported_legs": 0,
+  "source_fingerprints": [
+    {
+      "path": "game\\data\\caparisons_v066.json",
+      "sha256": "28BEBEFCA0DBD8C4303C39C21336DAEBBE220A0973B6852036954D2EA4211ED5"
+    },
+    {
+      "path": "game\\data\\crests_v093.json",
+      "sha256": "2FFEFC6465FFFF5A5D0AF35D85AFB3F25A1976FA9F6C449315D5EDA3945DF06D"
+    },
+    {
+      "path": "game\\data\\equipment_art_v051.json",
+      "sha256": "79067F8F786B2B6C4D705F7100B316D66C8CC0190CC52F477B65DA0C3D5D9D97"
+    },
+    {
+      "path": "game\\data\\equipment_expansion.json",
+      "sha256": "8E8535A64AE905C5E2BBC7D63E7A4B9D0DD421751C95BF498EEEECDD0B2D2D23"
+    },
+    {
+      "path": "game\\data\\equipment_fit_v052.json",
+      "sha256": "D50A5A923FACB9159D7822B011FF6C3D4EFECF2020D1F93104C6A9984ACEB352"
+    },
+    {
+      "path": "game\\data\\equipment_weights_v066.json",
+      "sha256": "893C28D737D2D1814B5D033A93B6EE25BAA92B3798D90B853CF7CACD30F7BDF3"
+    },
+    {
+      "path": "game\\data\\equipment.json",
+      "sha256": "44B0184E734937EC20DB60501D5045953229ADA8FCB3F1BB7913880694BF21F2"
+    },
+    {
+      "path": "game\\data\\head_contacts_v115.json",
+      "sha256": "3319B113150FCE63F8F63DB37A0B9D35D63330E022781D80D66C21ED1EDBC9C0"
+    },
+    {
+      "path": "game\\data\\helmet_vision_v090.json",
+      "sha256": "97A3C17EBD44F3F88D2BE97C5715322311FBD7BAAC5E297662539157A8A3D47D"
+    },
+    {
+      "path": "game\\data\\history_v051_de_it.json",
+      "sha256": "4385AFF6A0825BF5E0118D954BB40A845B24B37232CBAB5A64A2785B1203BA40"
+    },
+    {
+      "path": "game\\data\\history_v051_en_fr.json",
+      "sha256": "1C9C22199B4AD2473599CCB33FD44CF179A977219FAAB97AEF20B98B8CB37BEC"
+    },
+    {
+      "path": "game\\scripts\\battle.gd",
+      "sha256": "FA121C610F21B540C5BF103D0252ACDF56A79385D16D4C4AF33D79925026BEDB"
+    },
+    {
+      "path": "game\\scripts\\core\\audio_mix.gd",
+      "sha256": "61A97E829FCADCCAD7AA64AE7C9E42E5F4B065B623B0B35CC9166DB3009B44AD"
+    },
+    {
+      "path": "game\\scripts\\core\\campaign_honors122.gd",
+      "sha256": "3B2F7C5D284E5C80F246B270EE3ABF0790346834C28B2448987DC9090993C223"
+    },
+    {
+      "path": "game\\scripts\\core\\campaign.gd",
+      "sha256": "DA6F78EBEEE326B556E13D9BCF87467EEEEB8BBDB1C9B4B64A09F7F08FD827E7"
+    },
+    {
+      "path": "game\\scripts\\core\\catalogue.gd",
+      "sha256": "0C6413CA45DF0C20441E54A32EA60B5690FBABC300D5000A3D5D32B003F169D2"
+    },
+    {
+      "path": "game\\scripts\\core\\character_appearance.gd",
+      "sha256": "7C56A07F239DCFA01B64440EA482C7FB7D50EACC7B3F0C6E4335048FDDAE1506"
+    },
+    {
+      "path": "game\\scripts\\core\\contact_feedback.gd",
+      "sha256": "85705DEB31A7B944F3A23418194642DE92DC0805DC3E3369AA63F5E22A2CC237"
+    },
+    {
+      "path": "game\\scripts\\core\\desktop_input_audit.gd",
+      "sha256": "B6D2F81CAAD4FA5093F7076E2249AF81449AC4EA1ED6E1A4AF20F5A5D54D8C97"
+    },
+    {
+      "path": "game\\scripts\\core\\frame_trace099.gd",
+      "sha256": "FBB00DCF845D49762DEF702328381EF784042CF1F2F03451D18C1DFB71AC7D0C"
+    },
+    {
+      "path": "game\\scripts\\core\\free_duel120.gd",
+      "sha256": "98BF82ABABB6833CD087023C933C7923367BBB9762BECC7EB2308E2BA213C03B"
+    },
+    {
+      "path": "game\\scripts\\core\\game_state.gd",
+      "sha256": "C46462C681EBCD6319DB6BA9716EC6BF40F116AFE00D3FEB5D51FDC30A164B5D"
+    },
+    {
+      "path": "game\\scripts\\core\\horse_condition.gd",
+      "sha256": "81BE52A8D472685C8391D09E1BFC468D8501B7068E15129C8BC2F7FBF4D6C98F"
+    },
+    {
+      "path": "game\\scripts\\core\\horse_surface.gd",
+      "sha256": "31FFF02BB3E0D7126E8457954C3C60EDA07CF9E00A6E84944F26AFA9C789D89B"
+    },
+    {
+      "path": "game\\scripts\\core\\joust_match.gd",
+      "sha256": "67CB4BE750EB87B9A01656596AE62051EE74E7AE6CEC381F61986B3DB81AE067"
+    },
+    {
+      "path": "game\\scripts\\core\\mounted_body115.gd",
+      "sha256": "5A010FC69B611C5F9B0BA31560381BA3B8B78B5EA7C6BAA48BBEA84FD427C607"
+    },
+    {
+      "path": "game\\scripts\\core\\opponent_ai.gd",
+      "sha256": "B32DC3A9D38DB6B8B90EA29F7D757698BF90823F8C6EBB374D949D1EF504CCC8"
+    },
+    {
+      "path": "game\\scripts\\core\\practice_guide.gd",
+      "sha256": "7116BF35223BCF15C879E0CED2B7020E1CBF0D9611C55BCE173BE9916D4D7817"
+    },
+    {
+      "path": "game\\scripts\\core\\rider_condition.gd",
+      "sha256": "01ADCF63671718C120E159EE64B71B898F9814F778503166C45707D8A8698590"
+    },
+    {
+      "path": "game\\scripts\\core\\rider_rig115.gd",
+      "sha256": "3AB9DFC5B3A8DA46B8E9F390A721833A703165A192A322C77226EE21EB2D82C6"
+    },
+    {
+      "path": "game\\scripts\\core\\shield_geometry.gd",
+      "sha256": "FE1D2BF018CD6A1814F29DFE799B34D48B327F38D1E312CFB280CEB7F530000C"
+    },
+    {
+      "path": "game\\scripts\\core\\window_activity.gd",
+      "sha256": "C0956423C43DE7971DF8D1094AFCE6D9153339D6FE0CBA5B6E2189F6ADB6F4CC"
+    },
+    {
+      "path": "game\\scripts\\main.gd",
+      "sha256": "DD1EE61AEFE4D809142E43CA3E66BAA7E163A97BAF95EA6C7CE1804106634A24"
+    },
+    {
+      "path": "game\\scripts\\ui\\build_queue.gd",
+      "sha256": "BF0EA99F28446C8FF445D4F190A29346DC61D812EACF72303C0B0AB9F3424920"
+    },
+    {
+      "path": "game\\scripts\\ui\\combat_report.gd",
+      "sha256": "0A39010EAD2EF6985970E084C337DE50E42C13AFF7658E86DC52F0D5F361E3EE"
+    },
+    {
+      "path": "game\\scripts\\ui\\combat_status098.gd",
+      "sha256": "4C49CE838B46AF5FAE5A988357B5BB2D73903B10A3F3C484EA162164FD4079B3"
+    },
+    {
+      "path": "game\\scripts\\ui\\contact_review120.gd",
+      "sha256": "6633E5D51F3B4F442648D1EF3A7928129CDC093CB0AD5B1FBCC4002B2305EA6B"
+    },
+    {
+      "path": "game\\scripts\\ui\\equipment_comparison.gd",
+      "sha256": "15322A68EEF4670D80B5BE3B2DDC074D835F2DD8B48AAEF11174441D35D52486"
+    },
+    {
+      "path": "game\\scripts\\ui\\equipment_icon.gd",
+      "sha256": "3BDA9827232C8C31147B70467A41465075CD27C4B5FC2451A6426754C4C8C341"
+    },
+    {
+      "path": "game\\scripts\\ui\\help_pages.gd",
+      "sha256": "8BE5948266A2F23149EDCD9665A518A00357532149063C114F6840C17448D9AA"
+    },
+    {
+      "path": "game\\scripts\\ui\\home_camp.gd",
+      "sha256": "3BA8A0B9A1525F7C4D5CD0EF7A77600498941AFAE060BDE5E28777B58523B86D"
+    },
+    {
+      "path": "game\\scripts\\ui\\result_prewarm099.gd",
+      "sha256": "B61CBB6E90173999C7909B03730F30F56470C842F72E9ABDFA731DCCC1C7EEBA"
+    },
+    {
+      "path": "game\\scripts\\ui\\ui_factory.gd",
+      "sha256": "0B9D796B0E5A8A0D5609C8EB6FAF18EC356152BA81684FE9802505A35F48A585"
+    },
+    {
+      "path": "game\\scripts\\visual\\character_face.gd",
+      "sha256": "BFED6560CF309146FDAE2ACA9E346A4C71E8AA662ED9AC8D3F1A6D422C14E564"
+    },
+    {
+      "path": "game\\scripts\\visual\\combat_cues.gd",
+      "sha256": "B828D65C64BF787F0926A24834FBB5E1D914AB47E0BD77C23F72FA54D94C3C12"
+    },
+    {
+      "path": "game\\scripts\\visual\\equipment_art.gd",
+      "sha256": "9D2641F9BB4C26C7D6D8857DB436BA5C740883429ECE5B203B850219FB63D032"
+    },
+    {
+      "path": "game\\scripts\\visual\\exchange_director.gd",
+      "sha256": "7E8D280CF23E0544E4693767D5ED1186C4CFD0F2591CBD49280B2E8EA5F0F4EF"
+    },
+    {
+      "path": "game\\scripts\\visual\\fallen_rider.gd",
+      "sha256": "18C81CF0F681E536E447BBBA4ED4E43E38ACF9A901C12E5586FF27D4FE98B7D4"
+    },
+    {
+      "path": "game\\scripts\\visual\\head_fit.gd",
+      "sha256": "1F985562E94830A940794E9AF849C7E3BD0420F4F97A2AED27CD1A7B5A694E8B"
+    },
+    {
+      "path": "game\\scripts\\visual\\helmet_view.gd",
+      "sha256": "E171DFAC128C075CEF3D39F09339512FFFA57E9FEE60C590D96DAD0634E8AA10"
+    },
+    {
+      "path": "game\\scripts\\visual\\heraldry.gd",
+      "sha256": "1E82693E80E9639D36AFAE7B41811C71D038F7487F752E6E3ADC2EEA0C7EF735"
+    },
+    {
+      "path": "game\\scripts\\visual\\hit_zone_overlay.gd",
+      "sha256": "FEE4C190B0222030C235FEC827BB6FBE0E0D516476E581B489B93401378D65DA"
+    },
+    {
+      "path": "game\\scripts\\visual\\horse_art.gd",
+      "sha256": "7A49B62714AE821733A8569592DD093CA6592CB90BC082D4C44FACE8C0B09B48"
+    },
+    {
+      "path": "game\\scripts\\visual\\horse_gait.gd",
+      "sha256": "10372943289492D97585F5573C61A74FDF4EE2240DDFC4CFCAFEF031DAEC1C16"
+    },
+    {
+      "path": "game\\scripts\\visual\\horse_skin.gd",
+      "sha256": "48A2EF771834D086881D88FA547C568FDCB95F5AE728F543C29A3AECD3B4C743"
+    },
+    {
+      "path": "game\\scripts\\visual\\impact_fx.gd",
+      "sha256": "2321D8E3674265ED239F51613B482925BD1B953C5F0C03559599DE53E7BB0828"
+    },
+    {
+      "path": "game\\scripts\\visual\\lance_art.gd",
+      "sha256": "6CD36C3DBF5372B00BA89FBE05699ED01DBEC80A4619C1DBA06A6EDD1B5DEA2C"
+    },
+    {
+      "path": "game\\scripts\\visual\\lance_shard.gd",
+      "sha256": "C642690FC35127E443918E1FF61F9C355473D7177A3357B592D08D9EAAAF4BA1"
+    },
+    {
+      "path": "game\\scripts\\visual\\rider_arm_art.gd",
+      "sha256": "66DCAB34F819471B6DA1EAF431B8D7368D28CB4E56AF71404D71B346B04D3852"
+    },
+    {
+      "path": "game\\scripts\\visual\\rider_body114.gd",
+      "sha256": "DCACA0A2D623179F8A0E4B048339671E6908CC6E2AEE934EB0F736FBD180A7DB"
+    },
+    {
+      "path": "game\\scripts\\visual\\rider_view.gd",
+      "sha256": "ED83F60FC9C29F3D7D89414FFCFCD89A4856A7B09B871A8C93FF0862785F5C32"
+    },
+    {
+      "path": "game\\scripts\\visual\\shield_arms098.gd",
+      "sha256": "94311B70FB2394DF81A4B420BF9F90C6C629AC75A80E7A01285203E146FDEB6B"
+    },
+    {
+      "path": "game\\scripts\\visual\\shield_art.gd",
+      "sha256": "D37A982BAB6E3CFD1ED0C9420CC68DA328DCC3AEBBAE47AE97D8F25EE2544DC6"
+    },
+    {
+      "path": "game\\scripts\\visual\\sound_bank.gd",
+      "sha256": "5A14A9BE47E56449D9FD26138D913715656634C5588B88E83FFC49159041EBCC"
+    }
+  ],
+  "source_delta": {
+    "path": "game/scripts/visual/fallen_rider.gd",
+    "before": "06a7c6e3d0cb7a349645fd4ae2b6b0e2cda544fe37ee2c2f9cb37c94f9205841",
+    "after": "18c81cf0f681e536e447bbba4ed4e43e38acf9a901c12e5586ff27d4fe98b7d4",
+    "scope": "Only four-line legacy shield-frame rebase. Exact reverse-byte proof; shared-body path unchanged. Full128 predates this isolated legacy fix; ten current GPU cases also exact."
+  },
+  "evidence": {
+    "phys115-experience123-c14-fuzz1": {
+      "report.json": "b1779df6fa5fd66bf4dc243484700c80d79994a87ee8962630b166cbc404dc32",
+      "target.json": "46858fbd8b5c4044f038e2abaf67585217b4a2cf3c6bd0808989a7d71bd7dbdf",
+      "receipt.json": "801bd6e19ee202bde35b17f2d441eefcfb9132a0ea540f40100d381354db2cb7"
+    },
+    "phys115-experience123-c14-production-fuzz1": {
+      "report.json": "48c50b493cce78f5bb0675a061ed25e429b83c78628f6001fe18637e6e7b767c",
+      "target.json": "43c257b1ad36b29551e219c593d2b7838b410c8046faf9b712cafcf97f46b69e",
+      "receipt.json": "6d43a8aafed299547d3f36e99fca9c66fb4be792855caaf8efebd51c66d6b96a"
+    },
+    "phys115-experience123-c14-production-view1": {
+      "report.json": "0c99eab3772e8d42ffd9b47f2a5745fca10a797f9f540ddcd0398617468be08c",
+      "target.json": "fdc76c54e079f70683a5c75fb503ca7a577e25d6949deb82157c8691bed37c64",
+      "receipt.json": "65839cf699540a16a2871060d5793cfc306a0842218969fa51854b25cedfc9d3"
+    }
+  },
+  "unresolved": [
+    "Unconscious case18 seated pose",
+    "Some compact poses",
+    "Continuous visual and human acceptance"
+  ],
+  "rendered_case_ids": [
+    4,
+    12,
+    18,
+    35,
+    49,
+    53,
+    79,
+    108,
+    113,
+    123
+  ]
+}

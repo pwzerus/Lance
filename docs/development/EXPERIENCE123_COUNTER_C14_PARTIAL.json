@@ -1,0 +1,4599 @@
+{
+  "schema": "experience123_counter_c14_r2_audit_v1",
+  "passed": false,
+  "included_evidence_passed": true,
+  "full_matrix_passed": false,
+  "incomplete": true,
+  "partial_requested": true,
+  "status": "partial_evidence_valid",
+  "blockers": [],
+  "notes": [
+    "phys115-experience123-counter-c14-r2-01: wrapper has generic GPU wording; this E1 run supplies rule-simulation evidence only.",
+    "phys115-experience123-counter-c14-r2-02: wrapper has generic GPU wording; this E1 run supplies rule-simulation evidence only.",
+    "phys115-experience123-counter-c14-r2-03: wrapper has generic GPU wording; this E1 run supplies rule-simulation evidence only."
+  ],
+  "auditor_sha256": "f70598c95b874e4e2382991557d51930d3b6ea02acabf9dbb5e9ab4de83eff96",
+  "pure_helper_sha256": "450319bccd14d70c5fe19d0f1fa6f9ae19308eab3d706a6a7885962ddbe433ac",
+  "plan": {
+    "path": "E:\\GALUMU\\docs\\development\\EXPERIENCE123_COUNTER_C14_PLAN_R2.json",
+    "sha256": "01af96fbbf5208bd59d4b43c8a2d5084b6b2b6467fa5cae27e90ca2b89f831dd"
+  },
+  "source_sha256": {
+    "res://data/caparisons_v066.json": "28bebefca0dbd8c4303c39c21336daebbe220a0973b6852036954d2ea4211ed5",
+    "res://data/crests_v093.json": "2ffefc6465ffff5a5d0af35d85afb3f25a1976fa9f6c449315d5eda3945df06d",
+    "res://data/equipment.json": "44b0184e734937ec20db60501d5045953229ada8fcb3f1bb7913880694bf21f2",
+    "res://data/equipment_art_v051.json": "79067f8f786b2b6c4d705f7100b316d66c8cc0190cc52f477b65da0c3d5d9d97",
+    "res://data/equipment_expansion.json": "8e8535a64ae905c5e2bbc7d63e7a4b9d0dd421751c95bf498eeeecdd0b2d2d23",
+    "res://data/equipment_fit_v052.json": "d50a5a923facb9159d7822b011ff6c3d4efecf2020d1f93104c6a9984aceb352",
+    "res://data/equipment_weights_v066.json": "893c28d737d2d1814b5d033a93b6ee25baa92b3798d90b853cf7cacd30f7bdf3",
+    "res://data/head_contacts_v115.json": "3319b113150fce63f8f63db37a0b9d35d63330e022781d80d66c21ed1edbc9c0",
+    "res://data/helmet_vision_v090.json": "97a3c17ebd44f3f88d2be97c5715322311fbd7baac5e297662539157a8a3d47d",
+    "res://data/history_v051_de_it.json": "4385aff6a0825bf5e0118d954bb40a845b24b37232cbab5a64a2785b1203ba40",
+    "res://data/history_v051_en_fr.json": "1c9c22199b4ad2473599ccb33fd44cf179a977219faab97aef20b98b8cb37bec",
+    "res://project.godot": "b6b0008c9e5f5fa74a27b96225b5b6c457a1e31bbf789dd76c6c7ed7af56e353",
+    "res://scripts/battle.gd": "fa121c610f21b540c5bf103d0252acdf56a79385d16d4c4af33d79925026bedb",
+    "res://scripts/core/audio_mix.gd": "61a97e829fcadccad7aa64ae7c9e42e5f4b065b623b0b35cc9166db3009b44ad",
+    "res://scripts/core/campaign.gd": "da6f78ebeee326b556e13d9bcf87467eeeeb8bbdb1c9b4b64a09f7f08fd827e7",
+    "res://scripts/core/campaign_honors122.gd": "3b2f7c5d284e5c80f246b270ee3abf0790346834c28b2448987dc9090993c223",
+    "res://scripts/core/catalogue.gd": "0c6413ca45df0c20441e54a32ea60b5690fbabc300d5000a3d5d32b003f169d2",
+    "res://scripts/core/character_appearance.gd": "7c56a07f239dcfa01b64440ea482c7fb7d50eacc7b3f0c6e4335048fddae1506",
+    "res://scripts/core/contact_feedback.gd": "85705deb31a7b944f3a23418194642de92dc0805dc3e3369aa63f5e22a2cc237",
+    "res://scripts/core/desktop_input_audit.gd": "b6d2f81caad4fa5093f7076e2249af81449ac4ea1ed6e1a4af20f5a5d54d8c97",
+    "res://scripts/core/frame_trace099.gd": "fbb00dcf845d49762def702328381ef784042cf1f2f03451d18c1dfb71ac7d0c",
+    "res://scripts/core/free_duel120.gd": "98bf82ababb6833cd087023c933c7923367bbb9762becc7eb2308e2ba213c03b",
+    "res://scripts/core/game_state.gd": "c46462c681ebcd6319db6ba9716ec6bf40f116afe00d3feb5d51fdc30a164b5d",
+    "res://scripts/core/horse_condition.gd": "81be52a8d472685c8391d09e1bfc468d8501b7068e15129c8bc2f7fbf4d6c98f",
+    "res://scripts/core/horse_surface.gd": "31fff02bb3e0d7126e8457954c3c60eda07cf9e00a6e84944f26afa9c789d89b",
+    "res://scripts/core/joust_match.gd": "67cb4be750eb87b9a01656596ae62051ee74e7ae6cec381f61986b3db81ae067",
+    "res://scripts/core/mounted_body115.gd": "5a010fc69b611c5f9b0ba31560381ba3b8b78b5ea7c6baa48bbea84fd427c607",
+    "res://scripts/core/opponent_ai.gd": "b32dc3a9d38db6b8b90ea29f7d757698bf90823f8c6ebb374d949d1ef504ccc8",
+    "res://scripts/core/practice_guide.gd": "7116bf35223bcf15c879e0ced2b7020e1cbf0d9611c55bce173be9916d4d7817",
+    "res://scripts/core/rider_condition.gd": "01adcf63671718c120e159ee64b71b898f9814f778503166c45707d8a8698590",
+    "res://scripts/core/rider_rig115.gd": "3ab9dfc5b3a8da46b8e9f390a721833a703165a192a322c77226ee21eb2d82c6",
+    "res://scripts/core/shield_geometry.gd": "fe1d2bf018cd6a1814f29dfe799b34d48b327f38d1e312cfb280ceb7f530000c",
+    "res://scripts/core/window_activity.gd": "c0956423c43de7971df8d1094afce6d9153339d6fe0cba5b6e2189f6adb6f4cc",
+    "res://scripts/main.gd": "dd1ee61aefe4d809142e43ca3e66baa7e163a97baf95ea6c7ce1804106634a24",
+    "res://scripts/ui/build_queue.gd": "bf0ea99f28446c8ff445d4f190a29346dc61d812eacf72303c0b0ab9f3424920",
+    "res://scripts/ui/combat_report.gd": "0a39010ead2ef6985970e084c337de50e42c13aff7658e86dc52f0d5f361e3ee",
+    "res://scripts/ui/combat_status098.gd": "4c49ce838b46af5fae5a988357b5bb2d73903b10a3f3c484ea162164fd4079b3",
+    "res://scripts/ui/contact_review120.gd": "6633e5d51f3b4f442648d1ef3a7928129cdc093cb0ad5b1fbcc4002b2305ea6b",
+    "res://scripts/ui/equipment_comparison.gd": "15322a68eef4670d80b5be3b2ddc074d835f2dd8b48aaef11174441d35d52486",
+    "res://scripts/ui/equipment_icon.gd": "3bda9827232c8c31147b70467a41465075cd27c4b5fc2451a6426754c4c8c341",
+    "res://scripts/ui/help_pages.gd": "8be5948266a2f23149edcd9665a518a00357532149063c114f6840c17448d9aa",
+    "res://scripts/ui/home_camp.gd": "3ba8a0b9a1525f7c4d5cd0ef7a77600498941afae060bde5e28777b58523b86d",
+    "res://scripts/ui/result_prewarm099.gd": "b61cbb6e90173999c7909b03730f30f56470c842f72e9abdfa731dccc1c7eeba",
+    "res://scripts/ui/ui_factory.gd": "0b9d796b0e5a8a0d5609c8eb6faf18ec356152ba81684fe9802505a35f48a585",
+    "res://scripts/visual/character_face.gd": "bfed6560cf309146fdae2aca9e346a4c71e8aa662ed9ac8d3f1a6d422c14e564",
+    "res://scripts/visual/combat_cues.gd": "b828d65c64bf787f0926a24834fbb5e1d914ab47e0bd77c23f72fa54d94c3c12",
+    "res://scripts/visual/equipment_art.gd": "9d2641f9bb4c26c7d6d8857db436ba5c740883429ece5b203b850219fb63d032",
+    "res://scripts/visual/exchange_director.gd": "7e8d280cf23e0544e4693767d5ed1186c4cfd0f2591cbd49280b2e8ea5f0f4ef",
+    "res://scripts/visual/fallen_rider.gd": "18c81cf0f681e536e447bbba4ed4e43e38acf9a901c12e5586ff27d4fe98b7d4",
+    "res://scripts/visual/head_fit.gd": "1f985562e94830a940794e9af849c7e3bd0420f4f97a2aed27cd1a7b5a694e8b",
+    "res://scripts/visual/helmet_view.gd": "e171dfac128c075cef3d39f09339512fffa57e9fee60c590d96dad0634e8aa10",
+    "res://scripts/visual/heraldry.gd": "1e82693e80e9639d36afae7b41811c71d038f7487f752e6e3adc2eea0c7ef735",
+    "res://scripts/visual/hit_zone_overlay.gd": "fee4c190b0222030c235fec827bb6fbe0e0d516476e581b489b93401378d65da",
+    "res://scripts/visual/horse_art.gd": "7a49b62714ae821733a8569592dd093ca6592cb90bc082d4c44face8c0b09b48",
+    "res://scripts/visual/horse_gait.gd": "10372943289492d97585f5573c61a74fdf4ee2240ddfc4cfcafef031daec1c16",
+    "res://scripts/visual/horse_skin.gd": "48a2ef771834d086881d88fa547c568fdcb95f5ae728f543c29a3aecd3b4c743",
+    "res://scripts/visual/impact_fx.gd": "2321d8e3674265ed239f51613b482925bd1b953c5f0c03559599de53e7bb0828",
+    "res://scripts/visual/lance_art.gd": "6cd36c3dbf5372b00ba89fbe05699ed01dbec80a4619c1dba06a6edd1b5dea2c",
+    "res://scripts/visual/lance_shard.gd": "c642690fc35127e443918e1ff61f9c355473d7177a3357b592d08d9eaaaf4ba1",
+    "res://scripts/visual/rider_arm_art.gd": "66dcab34f819471b6da1eaf431b8d7368d28cb4e56af71404d71b346b04d3852",
+    "res://scripts/visual/rider_body114.gd": "dcaca0a2d623179f8a0e4b048339671e6908cc6e2aee934eb0f736fbd180a7db",
+    "res://scripts/visual/rider_view.gd": "ed83f60fc9c29f3d7d89414ffcfcd89a4856a7b09b871a8c93ff0862785f5c32",
+    "res://scripts/visual/shield_arms098.gd": "94311b70fb2394df81a4b420bf9f90c6c629ac75a80e7a01285203e146fdeb6b",
+    "res://scripts/visual/shield_art.gd": "d37a982bab6e3cfd1ed0c9420cc68da328dcc3aebbae47ae97d8f25ee2544dc6",
+    "res://scripts/visual/sound_bank.gd": "5a14a9be47e56449d9fd26138d913715656634c5588b88e83ffc49159041ebcc",
+    "res://tests/test_counter_legacy123.gd": "5ac3ea05a1d7f67dcf89a3210499108b036de4cecba1d3a3788cb55c2ada8ceb",
+    "res://tests/test_strategy122.gd": "45e0f44657b2aadedde7de774d60196649a22e7a736f2c726f5344bb236bebab"
+  },
+  "registered_unique_pairs": 50,
+  "registered_role_rows": 100,
+  "included_unique_pairs": 24,
+  "included_role_rows": 48,
+  "included_seeds": [
+    122000,
+    122001,
+    122002,
+    122003,
+    122004,
+    122005,
+    122006,
+    122007,
+    122008,
+    122009,
+    122010,
+    122011,
+    122012,
+    122013,
+    122014,
+    122015,
+    122016,
+    122017,
+    122018,
+    122019,
+    122020,
+    122021,
+    122022,
+    122023
+  ],
+  "missing_seeds": [
+    122024,
+    122025,
+    122026,
+    122027,
+    122028,
+    122029,
+    122030,
+    122031,
+    122032,
+    122033,
+    122034,
+    122035,
+    122036,
+    122037,
+    122038,
+    122039,
+    122040,
+    122041,
+    122042,
+    122043,
+    122044,
+    122045,
+    122046,
+    122047,
+    122048,
+    122049
+  ],
+  "supplied_runs": [
+    "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-01",
+    "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-02",
+    "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-03"
+  ],
+  "batches": [
+    {
+      "directory": "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-01",
+      "registered_batch": "01",
+      "first_seed": 122000,
+      "included_evidence_passed": true,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "718e5d4f113bdded532695f0439b90a23423e27dd0e7cf25907e269418887e5d",
+        "receipt.json": "647c8cac7c4e376999e383137c00a93c5b6285cbab21ff9524acac89b440e4b9",
+        "target.json": "d449baea442ff077a26f0864e9a39c06c755955eb227d7dc872cb6cb26c0c26f",
+        "engine.log": "8dd2454e8ce7aa779c951cddf9d144c5755d3749728400a904b67b140c80df0f",
+        "memory.log": "5e0d3fc3ec198e0153798c8e1450503ca194e3dc3a49f93322a8946852aa0b06"
+      },
+      "source_revision": "b3f27a865c3dcffc6a877f90af44257bfbc2e0f0",
+      "source_count": 67,
+      "wall_seconds": 87.191376,
+      "guardian_seconds": 88.3,
+      "summary": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 7,
+        "undecided": 0,
+        "first_hit_order": {
+          "side1_first": 3,
+          "same_emission_tick": 5
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 5.20833333333226,
+          "max": 16.666666666669272
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 7,
+              "body": 1
+            },
+            "first_actual_zones": {
+              "shield": 7,
+              "body": 1
+            },
+            "shield_regions": {
+              "center": 6,
+              "rim": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 7,
+            "impulse": {
+              "count": 8,
+              "min": 20.0835963944722,
+              "median": 63.4592415346688,
+              "mean": 60.47388966187738,
+              "max": 72.6628804888081
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 883.875305175781,
+              "median": 918.3358459472655,
+              "mean": 926.5049209594727,
+              "max": 982.617065429688
+            },
+            "damage_inflicted": 98.90881278000899,
+            "shield_loss_inflicted": 604.1565272550179,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 7,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 7,
+              "head": 1
+            },
+            "shield_regions": {
+              "face": 3,
+              "center": 4
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 38.4441177810316,
+              "median": 65.6353065395024,
+              "mean": 60.20704869123685,
+              "max": 72.5486857277927
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 38.4441177810316,
+              "median": 38.4441177810316,
+              "mean": 38.4441177810316,
+              "max": 38.4441177810316
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 887.800048828125,
+              "median": 955.9019470214845,
+              "mean": 946.4835052490237,
+              "max": 980.985046386719
+            },
+            "damage_inflicted": 115.6971241001053,
+            "shield_loss_inflicted": 628.3858628675162,
+            "final_flags": {
+              "dead": 0,
+              "ko": 7,
+              "unseated": 7,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "directory": "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-02",
+      "registered_batch": "02",
+      "first_seed": 122008,
+      "included_evidence_passed": true,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "ff6713922deb2e610e2f1c69ffbca53d177f0d512beb11b43ac3b5aed4a39108",
+        "receipt.json": "dd43d0a31510cd911d03904b9bfdbedc0ee70766f590c52bdf1905468673dc32",
+        "target.json": "d1931b7ac3ee6da926bbfb94f673db8cdb80dc3dccfdff3f8a97d955215d5805",
+        "engine.log": "15c682d30a0e547919f90ffb1040b73c52469f713c655c824f5193410ad7dbc7",
+        "memory.log": "e95fd701126c1eb6b29a3f1a5ea373328d5e4caf377a6824e598884be8766b63"
+      },
+      "source_revision": "b3f27a865c3dcffc6a877f90af44257bfbc2e0f0",
+      "source_count": 67,
+      "wall_seconds": 85.105328,
+      "guardian_seconds": 86.1,
+      "summary": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 7,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 5,
+          "side1_first": 3
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 12.500000000000068,
+          "max": 58.33333333333002
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 6,
+              "body": 1,
+              "flank": 1
+            },
+            "first_actual_zones": {
+              "shield": 6,
+              "body": 1,
+              "flank": 1
+            },
+            "shield_regions": {
+              "center": 5,
+              "face": 1
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 57.1699302534324,
+              "median": 68.4047449305344,
+              "mean": 67.58026298961906,
+              "max": 83.3259842237544
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 736.2412109375,
+              "median": 941.5401306152345,
+              "mean": 905.7236938476564,
+              "max": 983.896667480469
+            },
+            "damage_inflicted": 153.6886277393744,
+            "shield_loss_inflicted": 554.6370808296556,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 7,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 7,
+              "head": 1
+            },
+            "shield_regions": {
+              "center": 4,
+              "rim": 2,
+              "face": 1
+            },
+            "glances": 3,
+            "non_glancing_hits": 5,
+            "impulse": {
+              "count": 8,
+              "min": 7.690498700312,
+              "median": 64.37882074761075,
+              "mean": 47.22453713227766,
+              "max": 70.3435029295703
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 7.690498700312,
+              "median": 7.690498700312,
+              "mean": 7.690498700312,
+              "max": 7.690498700312
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 876.053466796875,
+              "median": 950.799468994141,
+              "mean": 944.4065170288087,
+              "max": 988.347900390625
+            },
+            "damage_inflicted": 62.56773699257849,
+            "shield_loss_inflicted": 535.1462092845188,
+            "final_flags": {
+              "dead": 0,
+              "ko": 7,
+              "unseated": 7,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "directory": "E:\\GALUMU\\docs\\development\\logs\\phys115-experience123-counter-c14-r2-03",
+      "registered_batch": "03",
+      "first_seed": 122016,
+      "included_evidence_passed": true,
+      "pairs": 8,
+      "role_records": 16,
+      "artifact_sha256": {
+        "report.json": "7d5889e743b7b14bf596dbaf4aa365ccdbd03b8b372df4af8e7758c665d9b2c1",
+        "receipt.json": "a0cff9af6d11d15588133403e108d5036e3d12076849a09bb9a13014e498e07b",
+        "target.json": "df54870b8c2d4df938238bcba6b46959d7aed000f5bb7474b3fd2c2ea3b634ec",
+        "engine.log": "2987cddfbb598c4c32a5f44726658ade1a66def4b005e65c102f949e22ef5d94",
+        "memory.log": "b406a0966d108430aa5df3eaa516c27c0d21ffc359114486cdf9fdd66983e284"
+      },
+      "source_revision": "7c9f339125086e07e8893efcc635da8c0b6a36dd",
+      "source_count": 67,
+      "wall_seconds": 88.518343,
+      "guardian_seconds": 89.4,
+      "summary": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 0,
+        "draws": 8,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 4,
+          "side1_first": 4
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 0.0,
+          "median": 4.1666666666646535,
+          "mean": 6.250000000001199,
+          "max": 25.000000000000355
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "center": 8
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 55.2677375701304,
+              "median": 68.27017833403914,
+              "mean": 67.02008932149651,
+              "max": 72.1201963164824
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 783.536987304688,
+              "median": 969.93994140625,
+              "mean": 949.0382537841799,
+              "max": 1050.0
+            },
+            "damage_inflicted": 76.5918434571701,
+            "shield_loss_inflicted": 738.2453111031497,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "center": 7,
+              "face": 1
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 37.0295350272834,
+              "median": 68.031448994954,
+              "mean": 63.2875353786475,
+              "max": 73.7813101827926
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 873.708618164063,
+              "median": 966.8955383300785,
+              "mean": 956.220046997071,
+              "max": 1007.80230712891
+            },
+            "damage_inflicted": 72.04690953689271,
+            "shield_loss_inflicted": 695.5670596702516,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "current_c14_r2": {
+    "overall": {
+      "physical_configs": 24,
+      "side0_wins": 0,
+      "side1_wins": 2,
+      "draws": 22,
+      "undecided": 0,
+      "first_hit_order": {
+        "side1_first": 10,
+        "same_emission_tick": 14
+      },
+      "first_side0_minus_side1_ms": {
+        "count": 24,
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 7.9861111111111756,
+        "max": 58.33333333333002
+      },
+      "sides": [
+        {
+          "absolute_side": 0,
+          "no_hit_configs": 0,
+          "recorded_hits": 24,
+          "actual_zones": {
+            "shield": 21,
+            "body": 2,
+            "flank": 1
+          },
+          "first_actual_zones": {
+            "shield": 21,
+            "body": 2,
+            "flank": 1
+          },
+          "shield_regions": {
+            "center": 19,
+            "rim": 1,
+            "face": 1
+          },
+          "glances": 1,
+          "non_glancing_hits": 23,
+          "impulse": {
+            "count": 24,
+            "min": 20.0835963944722,
+            "median": 67.5070957209568,
+            "mean": 65.02474732433099,
+            "max": 83.3259842237544
+          },
+          "head_impulse": {
+            "count": 0,
+            "min": null,
+            "median": null,
+            "mean": null,
+            "max": null
+          },
+          "contact_speed": {
+            "count": 24,
+            "min": 736.2412109375,
+            "median": 948.016082763672,
+            "mean": 927.088956197103,
+            "max": 1050.0
+          },
+          "damage_inflicted": 329.1892839765535,
+          "shield_loss_inflicted": 1897.038919187823,
+          "final_flags": {
+            "dead": 0,
+            "ko": 24,
+            "unseated": 24,
+            "unconscious": 0,
+            "broken": 2
+          }
+        },
+        {
+          "absolute_side": 1,
+          "no_hit_configs": 0,
+          "recorded_hits": 24,
+          "actual_zones": {
+            "shield": 22,
+            "head": 2
+          },
+          "first_actual_zones": {
+            "shield": 22,
+            "head": 2
+          },
+          "shield_regions": {
+            "face": 5,
+            "center": 15,
+            "rim": 2
+          },
+          "glances": 3,
+          "non_glancing_hits": 21,
+          "impulse": {
+            "count": 24,
+            "min": 7.690498700312,
+            "median": 66.25317735665,
+            "mean": 56.906373734054,
+            "max": 73.7813101827926
+          },
+          "head_impulse": {
+            "count": 2,
+            "min": 7.690498700312,
+            "median": 23.0673082406718,
+            "mean": 23.0673082406718,
+            "max": 38.4441177810316
+          },
+          "contact_speed": {
+            "count": 24,
+            "min": 873.708618164063,
+            "median": 955.9019470214845,
+            "mean": 949.0366897583011,
+            "max": 1007.80230712891
+          },
+          "damage_inflicted": 250.3117706295765,
+          "shield_loss_inflicted": 1859.0991318222866,
+          "final_flags": {
+            "dead": 0,
+            "ko": 22,
+            "unseated": 22,
+            "unconscious": 0,
+            "broken": 2
+          }
+        }
+      ]
+    },
+    "by_requested_target": {
+      "head": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 0,
+        "draws": 8,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 6,
+          "side1_first": 2
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 2.0833333333349913,
+          "max": 8.333333333339965
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "center": 8
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 63.2423691890434,
+              "median": 65.66913315374305,
+              "mean": 65.98768163422054,
+              "max": 69.3895842987457
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 883.875305175781,
+              "median": 928.560241699219,
+              "mean": 928.742301940918,
+              "max": 979.029052734375
+            },
+            "damage_inflicted": 75.3684807425188,
+            "shield_loss_inflicted": 743.7440477904473,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "face": 3,
+              "center": 5
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 55.2446395805562,
+              "median": 65.0666223658678,
+              "mean": 64.32919784721572,
+              "max": 69.1571994631096
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 873.708618164063,
+              "median": 938.262756347656,
+              "mean": 924.6151199340821,
+              "max": 967.223571777344
+            },
+            "damage_inflicted": 72.6103253581089,
+            "shield_loss_inflicted": 735.9682485944415,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          }
+        ]
+      },
+      "body": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 0,
+        "draws": 8,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 8
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "center": 8
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 68.7260929140651,
+              "median": 70.8623307929245,
+              "mean": 70.69054472950273,
+              "max": 72.6628804888081
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 935.597473144531,
+              "median": 956.899322509766,
+              "mean": 959.1222991943362,
+              "max": 984.838745117188
+            },
+            "damage_inflicted": 80.78919397657471,
+            "shield_loss_inflicted": 760.0,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 8
+            },
+            "first_actual_zones": {
+              "shield": 8
+            },
+            "shield_regions": {
+              "center": 8
+            },
+            "glances": 0,
+            "non_glancing_hits": 8,
+            "impulse": {
+              "count": 8,
+              "min": 67.9285056282238,
+              "median": 70.9432629775393,
+              "mean": 70.62562786803454,
+              "max": 73.7813101827926
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 923.845520019531,
+              "median": 959.8818359375005,
+              "mean": 959.6376647949226,
+              "max": 1007.80230712891
+            },
+            "damage_inflicted": 80.71500327775382,
+            "shield_loss_inflicted": 760.0,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      },
+      "shield": {
+        "physical_configs": 8,
+        "side0_wins": 0,
+        "side1_wins": 2,
+        "draws": 6,
+        "undecided": 0,
+        "first_hit_order": {
+          "side1_first": 8
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 8,
+          "min": 8.333333333329307,
+          "median": 16.666666666669716,
+          "mean": 21.874999999998536,
+          "max": 58.33333333333002
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 5,
+              "body": 2,
+              "flank": 1
+            },
+            "first_actual_zones": {
+              "shield": 5,
+              "body": 2,
+              "flank": 1
+            },
+            "shield_regions": {
+              "center": 3,
+              "rim": 1,
+              "face": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 7,
+            "impulse": {
+              "count": 8,
+              "min": 20.0835963944722,
+              "median": 61.3259368209457,
+              "mean": 58.39601560926969,
+              "max": 83.3259842237544
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 736.2412109375,
+              "median": 899.190673828125,
+              "mean": 893.4022674560547,
+              "max": 1050.0
+            },
+            "damage_inflicted": 173.03160925746,
+            "shield_loss_inflicted": 393.29487139737574,
+            "final_flags": {
+              "dead": 0,
+              "ko": 8,
+              "unseated": 8,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 8,
+            "actual_zones": {
+              "shield": 6,
+              "head": 2
+            },
+            "first_actual_zones": {
+              "shield": 6,
+              "head": 2
+            },
+            "shield_regions": {
+              "face": 2,
+              "center": 2,
+              "rim": 2
+            },
+            "glances": 3,
+            "non_glancing_hits": 5,
+            "impulse": {
+              "count": 8,
+              "min": 7.690498700312,
+              "median": 37.7368264041575,
+              "mean": 35.76429548691174,
+              "max": 71.8516480854179
+            },
+            "head_impulse": {
+              "count": 2,
+              "min": 7.690498700312,
+              "median": 23.0673082406718,
+              "mean": 23.0673082406718,
+              "max": 38.4441177810316
+            },
+            "contact_speed": {
+              "count": 8,
+              "min": 909.007080078125,
+              "median": 971.2849731445315,
+              "mean": 962.8572845458987,
+              "max": 996.349975585938
+            },
+            "damage_inflicted": 96.98644199371378,
+            "shield_loss_inflicted": 363.13088322784506,
+            "final_flags": {
+              "dead": 0,
+              "ko": 6,
+              "unseated": 6,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      }
+    },
+    "by_armour": {
+      "light": {
+        "physical_configs": 12,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 11,
+        "undecided": 0,
+        "first_hit_order": {
+          "side1_first": 5,
+          "same_emission_tick": 7
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 12,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 4.861111111111501,
+          "max": 16.66666666667016
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "flank": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "flank": 1
+            },
+            "shield_regions": {
+              "center": 10,
+              "rim": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 11,
+            "impulse": {
+              "count": 12,
+              "min": 20.0835963944722,
+              "median": 69.13321408926876,
+              "mean": 65.95878329178602,
+              "max": 83.3259842237544
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 897.30712890625,
+              "median": 967.219909667969,
+              "mean": 969.8581746419272,
+              "max": 1050.0
+            },
+            "damage_inflicted": 159.4689163183441,
+            "shield_loss_inflicted": 991.400299664896,
+            "final_flags": {
+              "dead": 0,
+              "ko": 12,
+              "unseated": 12,
+              "unconscious": 0,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "shield_regions": {
+              "face": 1,
+              "center": 10
+            },
+            "glances": 1,
+            "non_glancing_hits": 11,
+            "impulse": {
+              "count": 12,
+              "min": 7.690498700312,
+              "median": 65.6772250377593,
+              "mean": 60.021241574950835,
+              "max": 72.5486857277927
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 7.690498700312,
+              "median": 7.690498700312,
+              "mean": 7.690498700312,
+              "max": 7.690498700312
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 873.708618164063,
+              "median": 968.7593383789065,
+              "mean": 946.5648295084638,
+              "max": 996.349975585938
+            },
+            "damage_inflicted": 111.95183628791001,
+            "shield_loss_inflicted": 990.2043800054855,
+            "final_flags": {
+              "dead": 0,
+              "ko": 11,
+              "unseated": 11,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      },
+      "heavy": {
+        "physical_configs": 12,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 11,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 7,
+          "side1_first": 5
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 12,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 11.11111111111085,
+          "max": 58.33333333333002
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 10,
+              "body": 2
+            },
+            "first_actual_zones": {
+              "shield": 10,
+              "body": 2
+            },
+            "shield_regions": {
+              "center": 9,
+              "face": 1
+            },
+            "glances": 0,
+            "non_glancing_hits": 12,
+            "impulse": {
+              "count": 12,
+              "min": 55.2677375701304,
+              "median": 63.74330941346785,
+              "mean": 64.09071135687594,
+              "max": 72.1201963164824
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 736.2412109375,
+              "median": 892.088165283203,
+              "mean": 884.3197377522787,
+              "max": 984.838745117188
+            },
+            "damage_inflicted": 169.7203676582094,
+            "shield_loss_inflicted": 905.6386195229272,
+            "final_flags": {
+              "dead": 0,
+              "ko": 12,
+              "unseated": 12,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "shield_regions": {
+              "face": 4,
+              "center": 5,
+              "rim": 2
+            },
+            "glances": 2,
+            "non_glancing_hits": 10,
+            "impulse": {
+              "count": 12,
+              "min": 14.4282091228201,
+              "median": 66.25317735665,
+              "mean": 53.79150589315717,
+              "max": 73.7813101827926
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 38.4441177810316,
+              "median": 38.4441177810316,
+              "mean": 38.4441177810316,
+              "max": 38.4441177810316
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 909.007080078125,
+              "median": 951.5194091796875,
+              "mean": 951.5085500081385,
+              "max": 1007.80230712891
+            },
+            "damage_inflicted": 138.35993434166647,
+            "shield_loss_inflicted": 868.8947518168011,
+            "final_flags": {
+              "dead": 0,
+              "ko": 11,
+              "unseated": 11,
+              "unconscious": 0,
+              "broken": 1
+            }
+          }
+        ]
+      }
+    },
+    "by_gait": {
+      "False": {
+        "physical_configs": 12,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 11,
+        "undecided": 0,
+        "first_hit_order": {
+          "side1_first": 5,
+          "same_emission_tick": 7
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 12,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 4.861111111111501,
+          "max": 16.66666666667016
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "flank": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "flank": 1
+            },
+            "shield_regions": {
+              "center": 10,
+              "rim": 1
+            },
+            "glances": 1,
+            "non_glancing_hits": 11,
+            "impulse": {
+              "count": 12,
+              "min": 20.0835963944722,
+              "median": 68.80146839692846,
+              "mean": 65.35569425752439,
+              "max": 83.3259842237544
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 897.30712890625,
+              "median": 965.571685791016,
+              "mean": 964.3627217610679,
+              "max": 1050.0
+            },
+            "damage_inflicted": 158.43504940246697,
+            "shield_loss_inflicted": 991.400299664896,
+            "final_flags": {
+              "dead": 0,
+              "ko": 12,
+              "unseated": 12,
+              "unconscious": 0,
+              "broken": 2
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "shield_regions": {
+              "face": 1,
+              "center": 10
+            },
+            "glances": 1,
+            "non_glancing_hits": 11,
+            "impulse": {
+              "count": 12,
+              "min": 7.690498700312,
+              "median": 65.6772250377593,
+              "mean": 59.3989655502119,
+              "max": 73.7813101827926
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 7.690498700312,
+              "median": 7.690498700312,
+              "mean": 7.690498700312,
+              "max": 7.690498700312
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 873.708618164063,
+              "median": 932.928375244141,
+              "mean": 939.7238159179692,
+              "max": 1007.80230712891
+            },
+            "damage_inflicted": 110.8850773883576,
+            "shield_loss_inflicted": 990.2043800054855,
+            "final_flags": {
+              "dead": 0,
+              "ko": 11,
+              "unseated": 11,
+              "unconscious": 0,
+              "broken": 2
+            }
+          }
+        ]
+      },
+      "True": {
+        "physical_configs": 12,
+        "side0_wins": 0,
+        "side1_wins": 1,
+        "draws": 11,
+        "undecided": 0,
+        "first_hit_order": {
+          "same_emission_tick": 7,
+          "side1_first": 5
+        },
+        "first_side0_minus_side1_ms": {
+          "count": 12,
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 11.11111111111085,
+          "max": 58.33333333333002
+        },
+        "sides": [
+          {
+            "absolute_side": 0,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 10,
+              "body": 2
+            },
+            "first_actual_zones": {
+              "shield": 10,
+              "body": 2
+            },
+            "shield_regions": {
+              "center": 9,
+              "face": 1
+            },
+            "glances": 0,
+            "non_glancing_hits": 12,
+            "impulse": {
+              "count": 12,
+              "min": 55.2677375701304,
+              "median": 63.74330941346785,
+              "mean": 64.69380039113757,
+              "max": 72.6628804888081
+            },
+            "head_impulse": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 736.2412109375,
+              "median": 892.088165283203,
+              "mean": 889.8151906331381,
+              "max": 982.617065429688
+            },
+            "damage_inflicted": 170.75423457408652,
+            "shield_loss_inflicted": 905.6386195229272,
+            "final_flags": {
+              "dead": 0,
+              "ko": 12,
+              "unseated": 12,
+              "unconscious": 0,
+              "broken": 0
+            }
+          },
+          {
+            "absolute_side": 1,
+            "no_hit_configs": 0,
+            "recorded_hits": 12,
+            "actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "first_actual_zones": {
+              "shield": 11,
+              "head": 1
+            },
+            "shield_regions": {
+              "face": 4,
+              "center": 5,
+              "rim": 2
+            },
+            "glances": 2,
+            "non_glancing_hits": 10,
+            "impulse": {
+              "count": 12,
+              "min": 14.4282091228201,
+              "median": 66.25317735665,
+              "mean": 54.41378191789611,
+              "max": 72.5486857277927
+            },
+            "head_impulse": {
+              "count": 1,
+              "min": 38.4441177810316,
+              "median": 38.4441177810316,
+              "mean": 38.4441177810316,
+              "max": 38.4441177810316
+            },
+            "contact_speed": {
+              "count": 12,
+              "min": 909.007080078125,
+              "median": 957.804870605469,
+              "mean": 958.3495635986329,
+              "max": 988.347900390625
+            },
+            "damage_inflicted": 139.4266932412189,
+            "shield_loss_inflicted": 868.8947518168011,
+            "final_flags": {
+              "dead": 0,
+              "ko": 11,
+              "unseated": 11,
+              "unconscious": 0,
+              "broken": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "physical_pairs": [
+    {
+      "seed": 122000,
+      "requested_target": "shield",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": 2.39335107803345,
+      "command_start_offset": 0.203135460615158,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 8.333333333329307,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.62500000000017,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.3419832090174,
+              "speed": 959.853820800781,
+              "hp_loss": 9.048651053250893,
+              "shield_loss": 90.4897696280874,
+              "combat_elevation": 0.11474940331007,
+              "shaft_alignment": 0.993423508262256,
+              "angle_factor": 1.0,
+              "position_factor": 0.99995498024719,
+              "impulse_ratio": 1.64469869944309,
+              "attacker_speed": 496.5704707149,
+              "defender_speed": 496.5704707149,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.62500000000017,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.3419832090174,
+            "speed": 959.853820800781,
+            "hp_loss": 9.048651053250893,
+            "shield_loss": 90.4897696280874,
+            "combat_elevation": 0.11474940331007,
+            "shaft_alignment": 0.993423508262256,
+            "angle_factor": 1.0,
+            "position_factor": 0.99995498024719,
+            "impulse_ratio": 1.64469869944309,
+            "attacker_speed": 496.5704707149,
+            "defender_speed": 496.5704707149,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 94.8686966301241,
+            "shield": 22.8019924615337,
+            "arm": 57.3855878598419,
+            "stamina": 68.7742027646024,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.5624225769043
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 43.9664252393964,
+              "speed": 980.809692382813,
+              "hp_loss": 5.131303369875894,
+              "shield_loss": 72.1980075384663,
+              "combat_elevation": -0.118894871686655,
+              "shaft_alignment": 0.99294032691387,
+              "angle_factor": 1.0,
+              "position_factor": 0.667435267156379,
+              "impulse_ratio": 1.09411119682017,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 43.9664252393964,
+            "speed": 980.809692382813,
+            "hp_loss": 5.131303369875894,
+            "shield_loss": 72.1980075384663,
+            "combat_elevation": -0.118894871686655,
+            "shaft_alignment": 0.99294032691387,
+            "angle_factor": 1.0,
+            "position_factor": 0.667435267156379,
+            "impulse_ratio": 1.09411119682017,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.9513489467491,
+            "shield": 4.5102303719126,
+            "arm": 62.7118120870266,
+            "stamina": 68.7742027646024,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": true,
+            "durability": 30.0682689331055
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122001,
+      "requested_target": "head",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": -4.08399772644043,
+      "command_start_offset": 0.230085626244545,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.2423691890434,
+              "speed": 883.875305175781,
+              "hp_loss": 9.034624169863307,
+              "shield_loss": 90.34624169863339,
+              "combat_elevation": -0.241735703345434,
+              "shaft_alignment": 0.970923930657155,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 0.940321811225833,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.2423691890434,
+            "speed": 883.875305175781,
+            "hp_loss": 9.034624169863307,
+            "shield_loss": 90.34624169863339,
+            "combat_elevation": -0.241735703345434,
+            "shaft_alignment": 0.970923930657155,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 0.940321811225833,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 92.8534154384556,
+            "shield": 10.8817897405505,
+            "arm": 98.3672748528117,
+            "stamina": 66.7518272266165,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.9796907409668
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 55.2446395805562,
+              "speed": 954.636047363281,
+              "hp_loss": 7.146584561544401,
+              "shield_loss": 84.1182102594495,
+              "combat_elevation": -0.271161336145902,
+              "shaft_alignment": 0.963460481657222,
+              "angle_factor": 1.0,
+              "position_factor": 0.819998134946991,
+              "impulse_ratio": 0.821407234058947,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 55.2446395805562,
+            "speed": 954.636047363281,
+            "hp_loss": 7.146584561544401,
+            "shield_loss": 84.1182102594495,
+            "combat_elevation": -0.271161336145902,
+            "shaft_alignment": 0.963460481657222,
+            "angle_factor": 1.0,
+            "position_factor": 0.819998134946991,
+            "impulse_ratio": 0.821407234058947,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.9653758301367,
+            "shield": 4.65375830136661,
+            "arm": 96.4611182253497,
+            "stamina": 66.7518272266165,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.934449822998
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122002,
+      "requested_target": "body",
+      "kit": "heavy",
+      "phase_swapped": false,
+      "aim_error_pixels": 1.56116914749146,
+      "command_start_offset": 0.203897818922997,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 68.7260929140651,
+              "speed": 935.597473144531,
+              "hp_loss": 9.818013273437899,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0275142681898077,
+              "shaft_alignment": 0.999621506401634,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.02185678677301,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 68.7260929140651,
+            "speed": 935.597473144531,
+            "hp_loss": 9.818013273437899,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0275142681898077,
+            "shaft_alignment": 0.999621506401634,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.02185678677301,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.2385342804721,
+            "shield": 0.0,
+            "arm": 98.1806263539391,
+            "stamina": 65.5821316582334,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 33.2919001647949
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 68.3302600366952,
+              "speed": 930.511108398438,
+              "hp_loss": 9.761465719527905,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0441750194149205,
+              "shaft_alignment": 0.999024442489866,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.01597132908122,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 68.3302600366952,
+            "speed": 930.511108398438,
+            "hp_loss": 9.761465719527905,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0441750194149205,
+            "shaft_alignment": 0.999024442489866,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.01597132908122,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.1819867265621,
+            "shield": 0.0,
+            "arm": 98.8997166026287,
+            "stamina": 65.5821316582334,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 33.6545579711914
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122003,
+      "requested_target": "shield",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": -3.04960203170776,
+      "command_start_offset": 0.0513487346470356,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 16.666666666659502,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.76666666666684,
+              "zone": "body",
+              "shield_region": "",
+              "glanced": false,
+              "impulse": 63.5764998603202,
+              "speed": 901.07421875,
+              "hp_loss": 40.1520232725594,
+              "shield_loss": 0.0,
+              "combat_elevation": 0.107740890847609,
+              "shaft_alignment": 0.994201562546652,
+              "angle_factor": null,
+              "position_factor": null,
+              "impulse_ratio": 1.11150796516421,
+              "attacker_speed": 487.124643893402,
+              "defender_speed": 487.124643893402,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.76666666666684,
+            "zone": "body",
+            "shield_region": "",
+            "glanced": false,
+            "impulse": 63.5764998603202,
+            "speed": 901.07421875,
+            "hp_loss": 40.1520232725594,
+            "shield_loss": 0.0,
+            "combat_elevation": 0.107740890847609,
+            "shaft_alignment": 0.994201562546652,
+            "angle_factor": null,
+            "position_factor": null,
+            "impulse_ratio": 1.11150796516421,
+            "attacker_speed": 487.124643893402,
+            "defender_speed": 487.124643893402,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 45.6290334239697,
+            "shield": 95.0,
+            "arm": 53.5095795625123,
+            "stamina": 64.6463752035269,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 55.30671875
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.75000000000018,
+              "zone": "head",
+              "shield_region": "",
+              "glanced": false,
+              "impulse": 38.4441177810316,
+              "speed": 909.007080078125,
+              "hp_loss": 54.3709665760303,
+              "shield_loss": 0.0,
+              "combat_elevation": -0.224261555588125,
+              "shaft_alignment": 0.974958592922666,
+              "angle_factor": null,
+              "position_factor": null,
+              "impulse_ratio": 0.705108970630828,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.75000000000018,
+            "zone": "head",
+            "shield_region": "",
+            "glanced": false,
+            "impulse": 38.4441177810316,
+            "speed": 909.007080078125,
+            "hp_loss": 54.3709665760303,
+            "shield_loss": 0.0,
+            "combat_elevation": -0.224261555588125,
+            "shaft_alignment": 0.974958592922666,
+            "angle_factor": null,
+            "position_factor": null,
+            "impulse_ratio": 0.705108970630828,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 59.8479767274406,
+            "shield": 95.0,
+            "arm": 59.6132445674478,
+            "stamina": 64.6463752035269,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 54.913248828125
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122004,
+      "requested_target": "head",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": 0.80272912979126,
+      "command_start_offset": 0.153031378984451,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 68.8768438797918,
+              "speed": 967.606140136719,
+              "hp_loss": 9.839549125684599,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.26507872913591,
+              "shaft_alignment": 0.965071878000028,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.09642222083329,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 68.8768438797918,
+            "speed": 967.606140136719,
+            "hp_loss": 9.839549125684599,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.26507872913591,
+            "shaft_alignment": 0.965071878000028,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.09642222083329,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.79303549304,
+            "shield": 2.93035493039966,
+            "arm": 96.4025459716178,
+            "stamina": 69.056150969376,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.009682208252
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 64.4487515487202,
+              "speed": 887.800048828125,
+              "hp_loss": 9.206964506960006,
+              "shield_loss": 92.06964506960034,
+              "combat_elevation": -0.216865381560753,
+              "shaft_alignment": 0.976576720312213,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.02593323565038,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 64.4487515487202,
+            "speed": 887.800048828125,
+            "hp_loss": 9.206964506960006,
+            "shield_loss": 92.06964506960034,
+            "combat_elevation": -0.216865381560753,
+            "shaft_alignment": 0.976576720312213,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.02593323565038,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.1604508743154,
+            "shield": 0.0,
+            "arm": 99.1316237251201,
+            "stamina": 69.056150969376,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.6998565185547
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122005,
+      "requested_target": "body",
+      "kit": "light",
+      "phase_swapped": true,
+      "aim_error_pixels": -0.983589172363281,
+      "command_start_offset": 0.201336115598679,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 72.6628804888081,
+              "speed": 982.617065429688,
+              "hp_loss": 10.380411498401202,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0167892984637519,
+              "shaft_alignment": 0.99985906303921,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.1566905843817,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 72.6628804888081,
+            "speed": 982.617065429688,
+            "hp_loss": 10.380411498401202,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0167892984637519,
+            "shaft_alignment": 0.99985906303921,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.1566905843817,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.6359020388868,
+            "shield": 0.0,
+            "arm": 99.8372404952844,
+            "stamina": 68.1539167141005,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 29.9394032348633
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 72.5486857277927,
+              "speed": 980.985046386719,
+              "hp_loss": 10.364097961113202,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.0164066474632003,
+              "shaft_alignment": 0.999865413978517,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.15487276482976,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 72.5486857277927,
+            "speed": 980.985046386719,
+            "hp_loss": 10.364097961113202,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.0164066474632003,
+            "shaft_alignment": 0.999865413978517,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.15487276482976,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.6195885015988,
+            "shield": 0.0,
+            "arm": 96.4220817595798,
+            "stamina": 68.1539167141005,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 30.055766192627
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122006,
+      "requested_target": "shield",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": -0.860296249389648,
+      "command_start_offset": 0.0241556540131569,
+      "absolute_winner": 1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 16.666666666669272,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.62500000000017,
+              "zone": "shield",
+              "shield_region": "rim",
+              "glanced": true,
+              "impulse": 20.0835963944722,
+              "speed": 897.30712890625,
+              "hp_loss": 1.5954187640258937,
+              "shield_loss": 47.9192997004388,
+              "combat_elevation": 0.182570363031489,
+              "shaft_alignment": 0.983380272286955,
+              "angle_factor": 1.0,
+              "position_factor": 0.309216386703833,
+              "impulse_ratio": 0.352773122661384,
+              "attacker_speed": 496.702415159345,
+              "defender_speed": 496.702415159345,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.62500000000017,
+            "zone": "shield",
+            "shield_region": "rim",
+            "glanced": true,
+            "impulse": 20.0835963944722,
+            "speed": 897.30712890625,
+            "hp_loss": 1.5954187640258937,
+            "shield_loss": 47.9192997004388,
+            "combat_elevation": 0.182570363031489,
+            "shaft_alignment": 0.983380272286955,
+            "angle_factor": 1.0,
+            "position_factor": 0.309216386703833,
+            "impulse_ratio": 0.352773122661384,
+            "attacker_speed": 496.702415159345,
+            "defender_speed": 496.702415159345,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.7354788449403,
+            "shield": 0.0,
+            "arm": 76.7238752572923,
+            "stamina": 67.7027995864628,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.0220017089844
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.6083333333335,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 71.8516480854179,
+              "speed": 970.951171875,
+              "hp_loss": 10.264521155059697,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.00662189145570626,
+              "shaft_alignment": 0.99997807535689,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.18704745587101,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.6083333333335,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 71.8516480854179,
+            "speed": 970.951171875,
+            "hp_loss": 10.264521155059697,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.00662189145570626,
+            "shaft_alignment": 0.99997807535689,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.18704745587101,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 98.4045812359741,
+            "shield": 47.0807002995612,
+            "arm": 76.7955446684832,
+            "stamina": 67.7027995864628,
+            "support": 1.0,
+            "dead": false,
+            "ko": false,
+            "unseated": false,
+            "unconscious": false,
+            "broken": false,
+            "durability": 30.7711814453125
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122007,
+      "requested_target": "head",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": -3.96638250350952,
+      "command_start_offset": 0.0709510445594788,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.2808513595008,
+              "speed": 884.108215332031,
+              "hp_loss": 9.040121622785804,
+              "shield_loss": 90.40121622785823,
+              "combat_elevation": -0.239252959611641,
+              "shaft_alignment": 0.971515277260914,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 0.940893984986689,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.2808513595008,
+            "speed": 884.108215332031,
+            "hp_loss": 9.040121622785804,
+            "shield_loss": 90.40121622785823,
+            "combat_elevation": -0.239252959611641,
+            "shaft_alignment": 0.971515277260914,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 0.940893984986689,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.5487797500061,
+            "shield": 0.0,
+            "arm": 98.8189042438474,
+            "stamina": 66.927281561874,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.9630842468262
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 66.8218615302846,
+              "speed": 957.167846679688,
+              "hp_loss": 9.451220249993895,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.244442380601869,
+              "shaft_alignment": 0.970272428250516,
+              "angle_factor": 1.0,
+              "position_factor": 0.980245162857968,
+              "impulse_ratio": 0.993543642804022,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 66.8218615302846,
+            "speed": 957.167846679688,
+            "hp_loss": 9.451220249993895,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.244442380601869,
+            "shaft_alignment": 0.970272428250516,
+            "angle_factor": 1.0,
+            "position_factor": 0.980245162857968,
+            "impulse_ratio": 0.993543642804022,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.9598783772142,
+            "shield": 4.59878377214177,
+            "arm": 96.3840796062963,
+            "stamina": 66.927281561874,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.7539325317383
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122008,
+      "requested_target": "body",
+      "kit": "heavy",
+      "phase_swapped": false,
+      "aim_error_pixels": 1.78624153137207,
+      "command_start_offset": 0.298637092113495,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 69.3512846934058,
+              "speed": 944.444091796875,
+              "hp_loss": 9.907326384772304,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0229524431985066,
+              "shaft_alignment": 0.99973660423931,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.03115247689107,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 69.3512846934058,
+            "speed": 944.444091796875,
+            "hp_loss": 9.907326384772304,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0229524431985066,
+            "shaft_alignment": 0.99973660423931,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.03115247689107,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.2959277673966,
+            "shield": 0.0,
+            "arm": 97.8154773791437,
+            "stamina": 66.1084946640058,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 32.6611362548828
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 67.9285056282238,
+              "speed": 923.845520019531,
+              "hp_loss": 9.704072232603394,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.00930566892393141,
+              "shaft_alignment": 0.999956702575387,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.00999782685658,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 67.9285056282238,
+            "speed": 923.845520019531,
+            "hp_loss": 9.704072232603394,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.00930566892393141,
+            "shaft_alignment": 0.999956702575387,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.00999782685658,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.0926736152277,
+            "shield": 0.0,
+            "arm": 99.2641124966008,
+            "stamina": 66.1084946640058,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": true,
+            "durability": 34.1298144226074
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122009,
+      "requested_target": "shield",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": -1.09966731071472,
+      "command_start_offset": 0.044946551322937,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 58.33333333333002,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.76666666666684,
+              "zone": "body",
+              "shield_region": "",
+              "glanced": false,
+              "impulse": 59.309890432874,
+              "speed": 736.2412109375,
+              "hp_loss": 37.4574269767249,
+              "shield_loss": 0.0,
+              "combat_elevation": 0.104441129645708,
+              "shaft_alignment": 0.994550981057077,
+              "angle_factor": null,
+              "position_factor": null,
+              "impulse_ratio": 1.02257007625979,
+              "attacker_speed": 488.773949448958,
+              "defender_speed": 488.773949448958,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.76666666666684,
+            "zone": "body",
+            "shield_region": "",
+            "glanced": false,
+            "impulse": 59.309890432874,
+            "speed": 736.2412109375,
+            "hp_loss": 37.4574269767249,
+            "shield_loss": 0.0,
+            "combat_elevation": 0.104441129645708,
+            "shaft_alignment": 0.994550981057077,
+            "angle_factor": null,
+            "position_factor": null,
+            "impulse_ratio": 1.02257007625979,
+            "attacker_speed": 488.773949448958,
+            "defender_speed": 488.773949448958,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 97.9878997418517,
+            "shield": 58.0066175750127,
+            "arm": 58.0662688224605,
+            "stamina": 63.8860730840779,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 63.4824359375
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "rim",
+              "glanced": true,
+              "impulse": 19.9191597060806,
+              "speed": 948.402770996094,
+              "hp_loss": 2.012100258148294,
+              "shield_loss": 36.9933824249873,
+              "combat_elevation": -0.0902260590547135,
+              "shaft_alignment": 0.995932389704362,
+              "angle_factor": 1.0,
+              "position_factor": 0.499980752958344,
+              "impulse_ratio": 0.326501251046987,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "rim",
+            "glanced": true,
+            "impulse": 19.9191597060806,
+            "speed": 948.402770996094,
+            "hp_loss": 2.012100258148294,
+            "shield_loss": 36.9933824249873,
+            "combat_elevation": -0.0902260590547135,
+            "shaft_alignment": 0.995932389704362,
+            "angle_factor": 1.0,
+            "position_factor": 0.499980752958344,
+            "impulse_ratio": 0.326501251046987,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 62.5425730232751,
+            "shield": 95.0,
+            "arm": 64.526881758552,
+            "stamina": 63.8860730840779,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 32.3788824279785
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122010,
+      "requested_target": "head",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": -3.45388841629028,
+      "command_start_offset": 0.271852314472198,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 67.863419072581,
+              "speed": 964.309692382813,
+              "hp_loss": 9.650982549164794,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.280269599826835,
+              "shaft_alignment": 0.960980897949967,
+              "angle_factor": 1.0,
+              "position_factor": 0.990986339787929,
+              "impulse_ratio": 1.08028992708724,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 67.863419072581,
+            "speed": 964.309692382813,
+            "hp_loss": 9.650982549164794,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.280269599826835,
+            "shaft_alignment": 0.960980897949967,
+            "angle_factor": 1.0,
+            "position_factor": 0.990986339787929,
+            "impulse_ratio": 1.08028992708724,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.9895502411134,
+            "shield": 4.89550241113416,
+            "arm": 95.5129815355097,
+            "stamina": 69.056150969376,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.2447189331055
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.0731483122061,
+              "speed": 876.053466796875,
+              "hp_loss": 9.010449758886594,
+              "shield_loss": 90.10449758886584,
+              "combat_elevation": -0.254049253787796,
+              "shaft_alignment": 0.967902679674974,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.00403557207281,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.0731483122061,
+            "speed": 876.053466796875,
+            "hp_loss": 9.010449758886594,
+            "shield_loss": 90.10449758886584,
+            "combat_elevation": -0.254049253787796,
+            "shaft_alignment": 0.967902679674974,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.00403557207281,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.3490174508352,
+            "shield": 0.0,
+            "arm": 99.1164367446868,
+            "stamina": 69.056150969376,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 37.5373878173828
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122011,
+      "requested_target": "body",
+      "kit": "light",
+      "phase_swapped": true,
+      "aim_error_pixels": 0.158339500427246,
+      "command_start_offset": 0.00680101523175836,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 70.4880305142636,
+              "speed": 951.588073730469,
+              "hp_loss": 10.069718644894806,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.00957292993148953,
+              "shaft_alignment": 0.999954179856182,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.1220700398743,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 70.4880305142636,
+            "speed": 951.588073730469,
+            "hp_loss": 10.069718644894806,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.00957292993148953,
+            "shaft_alignment": 0.999954179856182,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.1220700398743,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.9509281529185,
+            "shield": 0.0,
+            "arm": 100.0,
+            "stamina": 68.4922545598288,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 32.1517703430176
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 70.3435029295703,
+              "speed": 953.196166992188,
+              "hp_loss": 10.049071847081507,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.0159613722551143,
+              "shaft_alignment": 0.999872620002236,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.11976936454635,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 70.3435029295703,
+            "speed": 953.196166992188,
+            "hp_loss": 10.049071847081507,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.0159613722551143,
+            "shaft_alignment": 0.999872620002236,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.11976936454635,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.9302813551052,
+            "shield": 0.0,
+            "arm": 98.511522522591,
+            "stamina": 68.4922545598288,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 32.037113293457
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122012,
+      "requested_target": "shield",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": -2.31860899925232,
+      "command_start_offset": 0.0469608716666698,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 16.66666666667016,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.67500000000017,
+              "zone": "flank",
+              "shield_region": "",
+              "glanced": false,
+              "impulse": 83.3259842237544,
+              "speed": 983.896667480469,
+              "hp_loss": 59.6206344904987,
+              "shield_loss": 0.0,
+              "combat_elevation": 0.15102252900742,
+              "shaft_alignment": 0.988617756224948,
+              "angle_factor": null,
+              "position_factor": null,
+              "impulse_ratio": 2.17942915860898,
+              "attacker_speed": 496.702415159345,
+              "defender_speed": 496.702415159345,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.67500000000017,
+            "zone": "flank",
+            "shield_region": "",
+            "glanced": false,
+            "impulse": 83.3259842237544,
+            "speed": 983.896667480469,
+            "hp_loss": 59.6206344904987,
+            "shield_loss": 0.0,
+            "combat_elevation": 0.15102252900742,
+            "shaft_alignment": 0.988617756224948,
+            "angle_factor": null,
+            "position_factor": null,
+            "impulse_ratio": 2.17942915860898,
+            "attacker_speed": 496.702415159345,
+            "defender_speed": 496.702415159345,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 88.6934635047804,
+            "shield": 95.0,
+            "arm": 54.4340636643108,
+            "stamina": 67.1389031769156,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 51.1987252929687
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.6583333333335,
+              "zone": "head",
+              "shield_region": "",
+              "glanced": true,
+              "impulse": 7.690498700312,
+              "speed": 971.618774414063,
+              "hp_loss": 11.306536495219603,
+              "shield_loss": 0.0,
+              "combat_elevation": -0.133425724587834,
+              "shaft_alignment": 0.991111985437891,
+              "angle_factor": null,
+              "position_factor": null,
+              "impulse_ratio": 0.168427818740198,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.6583333333335,
+            "zone": "head",
+            "shield_region": "",
+            "glanced": true,
+            "impulse": 7.690498700312,
+            "speed": 971.618774414063,
+            "hp_loss": 11.306536495219603,
+            "shield_loss": 0.0,
+            "combat_elevation": -0.133425724587834,
+            "shaft_alignment": 0.991111985437891,
+            "angle_factor": null,
+            "position_factor": null,
+            "impulse_ratio": 0.168427818740198,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 40.3793655095013,
+            "shield": 95.0,
+            "arm": 57.9836548097943,
+            "stamina": 67.1389031769156,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 51.8077087890625
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122013,
+      "requested_target": "head",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": -3.36135482788086,
+      "command_start_offset": 0.174293503165245,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 64.1874939381535,
+              "speed": 891.365539550781,
+              "hp_loss": 9.169641991164795,
+              "shield_loss": 91.69641991164782,
+              "combat_elevation": -0.212220741859922,
+              "shaft_alignment": 0.977565567805149,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 0.954374438085225,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 64.1874939381535,
+            "speed": 891.365539550781,
+            "hp_loss": 9.169641991164795,
+            "shield_loss": 91.69641991164782,
+            "combat_elevation": -0.212220741859922,
+            "shaft_alignment": 0.977565567805149,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 0.954374438085225,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.6849920939822,
+            "shield": 0.749519513524504,
+            "arm": 98.695670266859,
+            "stamina": 66.9857663402932,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.4456370300293
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 65.6844931830154,
+              "speed": 958.44189453125,
+              "hp_loss": 9.315007906017797,
+              "shield_loss": 94.2504804864755,
+              "combat_elevation": -0.247240650285924,
+              "shaft_alignment": 0.969591406236058,
+              "angle_factor": 1.0,
+              "position_factor": 0.985455072124373,
+              "impulse_ratio": 0.97663263396534,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 65.6844931830154,
+            "speed": 958.44189453125,
+            "hp_loss": 9.315007906017797,
+            "shield_loss": 94.2504804864755,
+            "combat_elevation": -0.247240650285924,
+            "shaft_alignment": 0.969591406236058,
+            "angle_factor": 1.0,
+            "position_factor": 0.985455072124373,
+            "impulse_ratio": 0.97663263396534,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.8303580088352,
+            "shield": 3.30358008835218,
+            "arm": 96.5858811583428,
+            "stamina": 66.9857663402932,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.6630929199219
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122014,
+      "requested_target": "body",
+      "kit": "heavy",
+      "phase_swapped": false,
+      "aim_error_pixels": -0.0464725494384766,
+      "command_start_offset": 0.00212488300167024,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 68.9460707884878,
+              "speed": 938.636169433594,
+              "hp_loss": 9.849438684069696,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0229493590552433,
+              "shaft_alignment": 0.999736675016963,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.02512753699884,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 68.9460707884878,
+            "speed": 938.636169433594,
+            "hp_loss": 9.849438684069696,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0229493590552433,
+            "shaft_alignment": 0.999736675016963,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.02512753699884,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.181602932001,
+            "shield": 0.0,
+            "arm": 97.9986108432095,
+            "stamina": 65.8745555503292,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 33.0752411193848
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 68.728779475993,
+              "speed": 935.345642089844,
+              "hp_loss": 9.818397067999001,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0129406853433466,
+              "shaft_alignment": 0.999916270499887,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.0218967320314,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 68.728779475993,
+            "speed": 935.345642089844,
+            "hp_loss": 9.818397067999001,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0129406853433466,
+            "shaft_alignment": 0.999916270499887,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.0218967320314,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.1505613159303,
+            "shield": 0.0,
+            "arm": 99.5522933415407,
+            "stamina": 65.8745555503292,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 33.3098557189941
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122015,
+      "requested_target": "shield",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": 0.2135009765625,
+      "command_start_offset": 0.14763343334198,
+      "absolute_winner": 1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 25.000000000000355,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.72500000000017,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 57.1699302534324,
+              "speed": 835.30810546875,
+              "hp_loss": 7.9634580180843955,
+              "shield_loss": 82.94066091800781,
+              "combat_elevation": 0.226467357581334,
+              "shaft_alignment": 0.974465680941446,
+              "angle_factor": 0.982769738518736,
+              "position_factor": 0.967414004018557,
+              "impulse_ratio": 0.872820669063924,
+              "attacker_speed": 487.322560560069,
+              "defender_speed": 487.322560560069,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.72500000000017,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 57.1699302534324,
+            "speed": 835.30810546875,
+            "hp_loss": 7.9634580180843955,
+            "shield_loss": 82.94066091800781,
+            "combat_elevation": 0.226467357581334,
+            "shaft_alignment": 0.974465680941446,
+            "angle_factor": 0.982769738518736,
+            "position_factor": 0.967414004018557,
+            "impulse_ratio": 0.872820669063924,
+            "attacker_speed": 487.322560560069,
+            "defender_speed": 487.322560560069,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 98.6478985733777,
+            "shield": 66.2021512158098,
+            "arm": 61.4435338632861,
+            "stamina": 64.4709208682694,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 40.4425320800781
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70000000000017,
+              "zone": "shield",
+              "shield_region": "rim",
+              "glanced": true,
+              "impulse": 14.4282091228201,
+              "speed": 988.347900390625,
+              "hp_loss": 1.3521014266222977,
+              "shield_loss": 28.797848784190194,
+              "combat_elevation": -0.146017218433312,
+              "shaft_alignment": 0.989358413597435,
+              "angle_factor": 1.0,
+              "position_factor": 0.430318250228463,
+              "impulse_ratio": 0.235180231522559,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70000000000017,
+            "zone": "shield",
+            "shield_region": "rim",
+            "glanced": true,
+            "impulse": 14.4282091228201,
+            "speed": 988.347900390625,
+            "hp_loss": 1.3521014266222977,
+            "shield_loss": 28.797848784190194,
+            "combat_elevation": -0.146017218433312,
+            "shaft_alignment": 0.989358413597435,
+            "angle_factor": 1.0,
+            "position_factor": 0.430318250228463,
+            "impulse_ratio": 0.235180231522559,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 92.0365419819156,
+            "shield": 12.0593390819922,
+            "arm": 68.1159956297484,
+            "stamina": 64.4709208682694,
+            "support": 1.0,
+            "dead": false,
+            "ko": false,
+            "unseated": false,
+            "unconscious": false,
+            "broken": false,
+            "durability": 29.5307947021484
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122016,
+      "requested_target": "head",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": -0.121737480163574,
+      "command_start_offset": 0.11343389749527,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.6083333333335,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 69.3895842987457,
+              "speed": 979.029052734375,
+              "hp_loss": 9.912797756963698,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.243848975950226,
+              "shaft_alignment": 0.970415870428011,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.10458432520964,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.6083333333335,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 69.3895842987457,
+            "speed": 979.029052734375,
+            "hp_loss": 9.912797756963698,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.243848975950226,
+            "shaft_alignment": 0.970415870428011,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.10458432520964,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.4420430676002,
+            "shield": 0.0,
+            "arm": 95.0340791711621,
+            "stamina": 69.2253198922402,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": true,
+            "durability": 30.1952285400391
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.6083333333335,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 66.9056985267984,
+              "speed": 921.889465332031,
+              "hp_loss": 9.557956932399804,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.209384575820721,
+              "shaft_alignment": 0.978159020765733,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.06504436662606,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.6083333333335,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 66.9056985267984,
+            "speed": 921.889465332031,
+            "hp_loss": 9.557956932399804,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.209384575820721,
+            "shaft_alignment": 0.978159020765733,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.06504436662606,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.0872022430363,
+            "shield": 0.0,
+            "arm": 99.1567594691657,
+            "stamina": 69.2253198922402,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 34.2692811218262
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122017,
+      "requested_target": "body",
+      "kit": "light",
+      "phase_swapped": true,
+      "aim_error_pixels": -3.93396186828613,
+      "command_start_offset": 0.0859591066837311,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 71.9931710489236,
+              "speed": 973.046203613281,
+              "hp_loss": 10.284738721274806,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0142702808909835,
+              "shaft_alignment": 0.999898181269535,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.14602975455807,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 71.9931710489236,
+            "speed": 973.046203613281,
+            "hp_loss": 10.284738721274806,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0142702808909835,
+            "shaft_alignment": 0.999898181269535,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.14602975455807,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.7427205803285,
+            "shield": 0.0,
+            "arm": 98.6229960302703,
+            "stamina": 68.2103063550552,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 30.6218056823731
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 71.8009559377005,
+              "speed": 978.848022460938,
+              "hp_loss": 10.257279419671505,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0118493456128447,
+              "shaft_alignment": 0.999929797325692,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.14296996105921,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 71.8009559377005,
+            "speed": 978.848022460938,
+            "hp_loss": 10.257279419671505,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0118493456128447,
+            "shaft_alignment": 0.999929797325692,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.14296996105921,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.7152612787252,
+            "shield": 0.0,
+            "arm": 97.3933661015711,
+            "stamina": 68.2103063550552,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 30.2081359985352
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122018,
+      "requested_target": "shield",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": 4.69463634490967,
+      "command_start_offset": 0.0636848881840706,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 8.333333333329307,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.62500000000017,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 65.0925029301565,
+              "speed": 1050.0,
+              "hp_loss": 9.298605600868598,
+              "shield_loss": 92.99123033636975,
+              "combat_elevation": 0.154946628161999,
+              "shaft_alignment": 0.988019768916684,
+              "angle_factor": 0.99993044714485,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.42902907238863,
+              "attacker_speed": 496.5704707149,
+              "defender_speed": 496.5704707149,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.62500000000017,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 65.0925029301565,
+            "speed": 1050.0,
+            "hp_loss": 9.298605600868598,
+            "shield_loss": 92.99123033636975,
+            "combat_elevation": 0.154946628161999,
+            "shaft_alignment": 0.988019768916684,
+            "angle_factor": 0.99993044714485,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.42902907238863,
+            "attacker_speed": 496.5704707149,
+            "defender_speed": 496.5704707149,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 92.4593185381497,
+            "shield": 19.5931853814973,
+            "arm": 58.1793215880803,
+            "stamina": 68.9997613284213,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 25.135
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 52.7847702329519,
+              "speed": 996.349975585938,
+              "hp_loss": 7.540681461850298,
+              "shield_loss": 75.4068146185027,
+              "combat_elevation": -0.0148515654486255,
+              "shaft_alignment": 0.99988971752896,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.16598048202681,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 52.7847702329519,
+            "speed": 996.349975585938,
+            "hp_loss": 7.540681461850298,
+            "shield_loss": 75.4068146185027,
+            "combat_elevation": -0.0148515654486255,
+            "shaft_alignment": 0.99988971752896,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.16598048202681,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.7013943991314,
+            "shield": 2.00876966363025,
+            "arm": 62.0480723252674,
+            "stamina": 68.9997613284213,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 28.9602467407227
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122019,
+      "requested_target": "head",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": 4.75360488891602,
+      "command_start_offset": 0.0183953959494829,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 8.333333333339965,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.9101189666155,
+              "speed": 892.810791015625,
+              "hp_loss": 9.130016995230804,
+              "shield_loss": 91.30016995230793,
+              "combat_elevation": -0.213991934942559,
+              "shaft_alignment": 0.977190965858703,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 0.950250276720466,
+              "attacker_speed": 486.992699448958,
+              "defender_speed": 486.992699448958,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.9101189666155,
+            "speed": 892.810791015625,
+            "hp_loss": 9.130016995230804,
+            "shield_loss": 91.30016995230793,
+            "combat_elevation": -0.213991934942559,
+            "shaft_alignment": 0.977190965858703,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 0.950250276720466,
+            "attacker_speed": 486.992699448958,
+            "defender_speed": 486.992699448958,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.1204000766986,
+            "shield": 0.0,
+            "arm": 98.5821805337316,
+            "stamina": 66.927281561874,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 36.3425906005859
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70000000000017,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 69.1571994631096,
+              "speed": 967.223571777344,
+              "hp_loss": 9.879599923301399,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.225778299582537,
+              "shaft_alignment": 0.974620168257098,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.02826671252733,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70000000000017,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 69.1571994631096,
+            "speed": 967.223571777344,
+            "hp_loss": 9.879599923301399,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.225778299582537,
+            "shaft_alignment": 0.974620168257098,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.02826671252733,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.8699830047692,
+            "shield": 3.69983004769207,
+            "arm": 96.7052981652684,
+            "stamina": 66.927281561874,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.0369593322754
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122020,
+      "requested_target": "body",
+      "kit": "heavy",
+      "phase_swapped": false,
+      "aim_error_pixels": -2.15490126609802,
+      "command_start_offset": 0.0557180531322956,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.71666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 72.1201963164824,
+              "speed": 984.838745117188,
+              "hp_loss": 10.302885188068899,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.0424514981180997,
+              "shaft_alignment": 0.999099070465279,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.07232215516092,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.71666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 72.1201963164824,
+            "speed": 984.838745117188,
+            "hp_loss": 10.302885188068899,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.0424514981180997,
+            "shaft_alignment": 0.999099070465279,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.07232215516092,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.4598128310296,
+            "shield": 0.0,
+            "arm": 98.1395348274935,
+            "stamina": 66.0500098855867,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 29.7809974731445
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.71666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 73.7813101827926,
+              "speed": 1007.80230712891,
+              "hp_loss": 10.540187168970405,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.00733821254802135,
+              "shaft_alignment": 0.999973075439123,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.09702049615368,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.71666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 73.7813101827926,
+            "speed": 1007.80230712891,
+            "hp_loss": 10.540187168970405,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.00733821254802135,
+            "shaft_alignment": 0.999973075439123,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.09702049615368,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.6971148119311,
+            "shield": 0.0,
+            "arm": 99.5717315950426,
+            "stamina": 66.0500098855867,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 28.143695501709
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122021,
+      "requested_target": "shield",
+      "kit": "heavy",
+      "phase_swapped": true,
+      "aim_error_pixels": 4.19016170501709,
+      "command_start_offset": 0.0336862057447433,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 25.000000000000355,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.73333333333351,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 55.2677375701304,
+              "speed": 783.536987304688,
+              "hp_loss": 7.895391081447201,
+              "shield_loss": 78.953910814472,
+              "combat_elevation": 0.191281522311822,
+              "shaft_alignment": 0.981761401923428,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.10886535622527,
+              "attacker_speed": 487.322560560069,
+              "defender_speed": 487.322560560069,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.73333333333351,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 55.2677375701304,
+            "speed": 783.536987304688,
+            "hp_loss": 7.895391081447201,
+            "shield_loss": 78.953910814472,
+            "combat_elevation": 0.191281522311822,
+            "shaft_alignment": 0.981761401923428,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.10886535622527,
+            "attacker_speed": 487.322560560069,
+            "defender_speed": 487.322560560069,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 94.9917687490926,
+            "shield": 40.2651701383014,
+            "arm": 56.5976168869325,
+            "stamina": 64.5294056466886,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 44.1338128051758
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.70833333333351,
+              "zone": "shield",
+              "shield_region": "face",
+              "glanced": false,
+              "impulse": 37.0295350272834,
+              "speed": 937.370910644531,
+              "hp_loss": 5.0082312509074,
+              "shield_loss": 54.7348298616986,
+              "combat_elevation": -0.0466237706164878,
+              "shaft_alignment": 0.99891330888007,
+              "angle_factor": 1.0,
+              "position_factor": 0.896330779825883,
+              "impulse_ratio": 0.616389758928561,
+              "attacker_speed": 486.926727226735,
+              "defender_speed": 486.926727226735,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.70833333333351,
+            "zone": "shield",
+            "shield_region": "face",
+            "glanced": false,
+            "impulse": 37.0295350272834,
+            "speed": 937.370910644531,
+            "hp_loss": 5.0082312509074,
+            "shield_loss": 54.7348298616986,
+            "combat_elevation": -0.0466237706164878,
+            "shaft_alignment": 0.99891330888007,
+            "angle_factor": 1.0,
+            "position_factor": 0.896330779825883,
+            "impulse_ratio": 0.616389758928561,
+            "attacker_speed": 486.926727226735,
+            "defender_speed": 486.926727226735,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 92.1046089185528,
+            "shield": 16.046089185528,
+            "arm": 60.2138539327427,
+            "stamina": 64.5294056466886,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 33.1654540710449
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122022,
+      "requested_target": "head",
+      "kit": "light",
+      "phase_swapped": false,
+      "aim_error_pixels": -3.86088991165161,
+      "command_start_offset": 0.114852540194988,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "side1_first",
+      "first_side0_minus_side1_ms": 8.333333333339965,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 67.1507723693326,
+              "speed": 966.833679199219,
+              "hp_loss": 9.590746531660997,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.279217948635604,
+              "shaft_alignment": 0.961271268707937,
+              "angle_factor": 1.0,
+              "position_factor": 0.999537016552783,
+              "impulse_ratio": 1.06894559658324,
+              "attacker_speed": 496.5704707149,
+              "defender_speed": 496.5704707149,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 67.1507723693326,
+            "speed": 966.833679199219,
+            "hp_loss": 9.590746531660997,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.279217948635604,
+            "shaft_alignment": 0.961271268707937,
+            "angle_factor": 1.0,
+            "position_factor": 0.999537016552783,
+            "impulse_ratio": 1.06894559658324,
+            "attacker_speed": 496.5704707149,
+            "defender_speed": 496.5704707149,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.957458480995,
+            "shield": 4.57458480994964,
+            "arm": 94.8216618451914,
+            "stamina": 69.1125406103308,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": true,
+            "durability": 31.0647586730957
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.6083333333335,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 63.2977906330353,
+              "speed": 873.708618164063,
+              "hp_loss": 9.042541519004999,
+              "shield_loss": 90.42541519005036,
+              "combat_elevation": -0.229297259557869,
+              "shaft_alignment": 0.973826363598167,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.00761156101805,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.6083333333335,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 63.2977906330353,
+            "speed": 873.708618164063,
+            "hp_loss": 9.042541519004999,
+            "shield_loss": 90.42541519005036,
+            "combat_elevation": -0.229297259557869,
+            "shaft_alignment": 0.973826363598167,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.00761156101805,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 90.409253468339,
+            "shield": 0.0,
+            "arm": 99.1595640238047,
+            "stamina": 69.1125406103308,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 37.7045755249023
+          }
+        }
+      ]
+    },
+    {
+      "seed": 122023,
+      "requested_target": "body",
+      "kit": "light",
+      "phase_swapped": true,
+      "aim_error_pixels": -4.95431280136108,
+      "command_start_offset": 0.0403660088777542,
+      "absolute_winner": -1,
+      "full_match_complete": true,
+      "first_hit_order": "same_emission_tick",
+      "first_side0_minus_side1_ms": 0.0,
+      "sides": [
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 71.2366310715854,
+              "speed": 962.210571289063,
+              "hp_loss": 10.176661581655097,
+              "shield_loss": 95.0,
+              "combat_elevation": -0.0074277487615814,
+              "shaft_alignment": 0.999972414400996,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.13398670503115,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 71.2366310715854,
+            "speed": 962.210571289063,
+            "hp_loss": 10.176661581655097,
+            "shield_loss": 95.0,
+            "combat_elevation": -0.0074277487615814,
+            "shaft_alignment": 0.999972414400996,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.13398670503115,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.7795681392131,
+            "shield": 0.0,
+            "arm": 98.9316140582326,
+            "stamina": 68.661423482693,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.3943862670898
+          }
+        },
+        {
+          "hits": [
+            {
+              "emission_time": 7.61666666666684,
+              "zone": "shield",
+              "shield_region": "center",
+              "glanced": false,
+              "impulse": 71.5430230255083,
+              "speed": 966.567504882813,
+              "hp_loss": 10.220431860786903,
+              "shield_loss": 95.0,
+              "combat_elevation": 0.00744280267762712,
+              "shaft_alignment": 0.999972302472011,
+              "angle_factor": 1.0,
+              "position_factor": 1.0,
+              "impulse_ratio": 1.13886403284762,
+              "attacker_speed": 496.504498492678,
+              "defender_speed": 496.504498492678,
+              "defender_dead": false,
+              "defender_ko": false,
+              "defender_unseated_at_hit": false
+            }
+          ],
+          "first_hit": {
+            "emission_time": 7.61666666666684,
+            "zone": "shield",
+            "shield_region": "center",
+            "glanced": false,
+            "impulse": 71.5430230255083,
+            "speed": 966.567504882813,
+            "hp_loss": 10.220431860786903,
+            "shield_loss": 95.0,
+            "combat_elevation": 0.00744280267762712,
+            "shaft_alignment": 0.999972302472011,
+            "angle_factor": 1.0,
+            "position_factor": 1.0,
+            "impulse_ratio": 1.13886403284762,
+            "attacker_speed": 496.504498492678,
+            "defender_speed": 496.504498492678,
+            "defender_dead": false,
+            "defender_ko": false,
+            "defender_unseated_at_hit": false
+          },
+          "final": {
+            "hp": 89.8233384183449,
+            "shield": 0.0,
+            "arm": 98.1505985750119,
+            "stamina": 68.661423482693,
+            "support": 0.0,
+            "dead": false,
+            "ko": true,
+            "unseated": true,
+            "unconscious": false,
+            "broken": false,
+            "durability": 31.0837369018555
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Valid included evidence is not complete-matrix, fairness, fun or player-win-rate acceptance.",
+    "One seed is one physical configuration; identical policy role labels do not create two independent samples.",
+    "Only explicitly supplied completed runs are read. No directory discovery or historical winner comparison.",
+    "Complete literal result/event identity has zero tolerance. Only re-summed serialized damage/shield totals allow abs_tol=1e-9.",
+    "Sources, normalized factory pins, driver, protected receipts and raw events were audited; no engine was run here.",
+    "Target Git revisions may differ through docs commits; admission uses the same frozen 67 source hashes, not a misleading commit equality.",
+    "Original E1 pre-observation aim=-0.08, coupled target/armour/gait and delayed controllers remain unchanged.",
+    "Requested target differs from actual hit zone. First-hit order is emitted tick, not substep geometry.",
+    "Undecided remains -2; no score-derived wins, fairness threshold or missing-seed extrapolation.",
+    "Rule simulation only; no rendered, audio, OS-input or human acceptance. The headless E1 driver does not exercise Fallen rendering."
+  ]
+}

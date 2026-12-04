@@ -1,5 +1,13 @@
 # 任务、审查建议与文件认领
 
+## 当前占用状态（2026-12-04，C14部分复验保存）
+
+EXPERIENCE-123仍进行中，动态验证因1268MiB启动预算暂停；前三批24/50配置已完成，剩余26配置未运行。root与本轮三个子代理的文件占用在此保存后释放，以下认领行作为历史记录保留，不表示仍有进程或编辑锁。三个子代理均已交出；无引擎、编译器或桌面操作正在运行。下一位接手先核对实际HEAD与未提交差异，按 `EXPERIENCE123_COUNTER_C14_REVIEW.md` 续跑，不覆盖第04批拒绝证据或三份他人差异。分组性能入口仅静态准备，未通过引擎解析／运行。
+
+root追加认领 `EXPERIENCE123_COUNTER_C14_REVIEW.md` 与现有共享交接：汇总实际24配置、受保护启动暂停和静态审查。`test_body_groups_current123.gd`／UID已由c14_source_review交出；root已核对83项来源及36块计时插入和一处调用展开的原始字节逆变换，尚未实际解析或运行。当前资源不足，不降低任何保护，不把准备好的诊断称为性能改善。
+
+c14_fairness_entry 追加独占 `game/tests/audit_counter_c14_123.py` 及 `logs/experience123-c14-counter-audit-dev/`，制作显式R2批次的有界审计；可用Python只读核查实际报告，不运行引擎。root认领 `EXPERIENCE123_COUNTER_C14_PARTIAL.json`：前三批24配置完成，第四批启动预算拒绝、未创建引擎，旧目录保留；剩余26待内存恢复，部分结果不称完整公平验收。
+
 c14_source_review 追加独占 `logs/experience123-c14-profile/` 与新 `test_body_groups_current123.gd`／UID，仅准备当前C14计算分组观察。实际90秒重甲全场47.01FPS、落马24.68FPS，性能门未过；先保留同状态与观察开销证据，不改步长、采样或画质。root唯一引擎执行。c14_portable_contracts已交出三个新测试，root已追加盾面与原捕获/碰撞对齐断言并完成复验。
 
 root发现并修复 legacy 落马盾面坐标转换遗漏，`fallen_rider.gd` 仅追加四行；原未修两次实际失败保留，质量/衔接复验通过。c14_fairness_entry 追加独占新 `test_counter_legacy123.gd`／UID、`EXPERIENCE123_COUNTER_C14_PLAN_R2.json`，新冻结本次来源，原C14计划/入口不改。root另认领 `EXPERIENCE123_C14_TRAJECTORY.json` 及其本地审计工具，明确128与后续十例GPU之间仅有legacy转换差异。

@@ -603,6 +603,7 @@ func _solve_joint(joint: Joint115, h: float) -> void:
 	# above the body. This bounded elastic torque releases stored compression;
 	# it is not the former straightening motor acting through the whole range.
 	var soft_end:float=joint.soft_end116
+	var coupled_hip123:bool=false
 	# An elbow also has finite tissue volume before its hard flexion stop.
 	# Without it, a limp loaded forearm remained fully folded at 2.6 rad,
 	# balancing its raised upper arm until the entire chain slowly toppled.
@@ -615,7 +616,11 @@ func _solve_joint(joint: Joint115, h: float) -> void:
 		# This finite local resistance has no world-space or timed pose target.
 		var knee_flex:float=_fast_flex115(fast_joints115[5 if joint.child==KNEE_N else 7])
 		soft_end-=.10*smoothstep(2.2,2.55,knee_flex)
-	if value>soft_end:
+		if knee_flex>2.2:
+			# One existing compression potential, now with its full hip/knee gradient.
+			_deep_hip_compression123(joint,h)
+			coupled_hip123=true
+	if value>soft_end and not coupled_hip123:
 		var stiffness:float=joint.stiffness116
 		var torque: float =minf(joint.torque116,stiffness*pow(value-soft_end,2))
 		_project_angle115(joint,soft_end-value,-1.0,torque*motor_step115*h)
@@ -638,6 +643,41 @@ func _solve_joint(joint: Joint115, h: float) -> void:
 	var cap: float = MUSCLE_MAX_SPEED*h
 	var limit:float=joint.active_torque116*motor_step115*h*strength
 	_project_angle115(joint,clampf((target-value)*(1.0-exp(-MUSCLE_RATE*strength*h)),-cap,cap),-1.0,limit)
+
+func _deep_hip_compression123(hip:Joint115,h:float,damp:bool=false)->void:
+	# C = hip - soft_end + .1*S(knee). Its full derivative includes .1*S'(knee).
+	# Re-read both current angles after any hard-limit projection. This replaces,
+	# rather than supplements, the original compression force and its one cap.
+	var knee:Joint115=fast_joints115[5 if hip.child==KNEE_N else 7]
+	var knee_flex:float=_fast_flex115(knee)
+	if knee_flex<=2.2:return
+	var t:float=clampf((knee_flex-2.2)/.35,0.0,1.0)
+	var shift:float=.10*t*t*(3.0-2.0*t)
+	var knee_ratio:float=.10*6.0*t*(1.0-t)/.35
+	var strain:float=maxf(0.0,_fast_flex115(hip)-hip.soft_end116+shift)
+	if strain<=0.0:return
+	var pivot:Vector2=_joint_anchor115(hip)
+	var upper:Vector2=p[hip.child]-pivot;var lower:Vector2=p[knee.child]-p[hip.child]
+	var root_g:Vector2=(1.0+knee_ratio)*facing*Vector2(-upper.y,upper.x)/maxf(upper.length_squared(),.001)
+	var ankle_g:Vector2=knee_ratio*facing*Vector2(-lower.y,lower.x)/maxf(lower.length_squared(),.001)
+	var knee_g:Vector2=-root_g-ankle_g
+	var turn:float=facing+(pivot-pelvis_x).cross(root_g)
+	var weight:float=root_g.length_squared()/pelvis_mass+turn*turn/pelvis_inertia+knee_g.length_squared()*inv_mass[hip.child]+ankle_g.length_squared()*inv_mass[knee.child]
+	if weight<.000000001:return
+	if damp:
+		var rate:float=root_g.dot(pelvis_v)+turn*pelvis_omega+knee_g.dot(vel[hip.child])+ankle_g.dot(vel[knee.child])
+		# Material tangent along C, not the full configuration-space Hessian.
+		# Ordinary joint drag remains separate, as for other biarticular tissues.
+		var tangent:float=2.0*hip.stiffness116*strain if hip.stiffness116*strain*strain<hip.torque116 else 0.0
+		var impulse:float=-rate*(1.0-exp(-2.0*sqrt(tangent*weight)*h))/weight
+		pelvis_v+=root_g*impulse/pelvis_mass;pelvis_omega+=turn*impulse/pelvis_inertia
+		vel[hip.child]=vel[hip.child]+knee_g*impulse*inv_mass[hip.child]
+		vel[knee.child]=vel[knee.child]+ankle_g*impulse*inv_mass[knee.child]
+	else:
+		var impulse:float=maxf(-strain/weight,-minf(hip.torque116,hip.stiffness116*strain*strain)*motor_step115*h)
+		pelvis_x+=root_g*impulse/pelvis_mass;pelvis_theta+=turn*impulse/pelvis_inertia
+		p[hip.child]=p[hip.child]+knee_g*impulse*inv_mass[hip.child]
+		p[knee.child]=p[knee.child]+ankle_g*impulse*inv_mass[knee.child]
 
 func _joint_rates115(previous: PackedFloat32Array, h: float) -> void:
 	for index in range(fast_joints115.size()):
@@ -1320,7 +1360,8 @@ func _damp_joints(h: float) -> void:
 		# Extra damping on every limb just because the pelvis touched dirt
 		# delayed hanging legs and arms instead of letting gravity finish them.
 		var stiffness:float=0.0
-		if angle>joint.soft_end116:stiffness+=2.0*joint.stiffness116*(angle-joint.soft_end116)
+		var coupled_hip123:bool=joint.kind_code116==2 and _fast_flex115(fast_joints115[5 if joint.child==KNEE_N else 7])>2.2
+		if angle>joint.soft_end116 and not coupled_hip123:stiffness+=2.0*joint.stiffness116*(angle-joint.soft_end116)
 		if angle<joint.soft_start116:stiffness+=160000000.0*(joint.soft_start116-angle)
 		if joint.kind_code116==0 and angle<-.90:stiffness+=36000000.0*(-.90-angle)
 		# With the trunk supported, a hanging arm is a gravity pendulum.
@@ -1333,6 +1374,8 @@ func _damp_joints(h: float) -> void:
 				stiffness+=.36*GRAVITY*maxf(0.0,(p[joint.child].y-shoulder.y)/inv_mass[joint.child]+(p[hand].y-shoulder.y)/inv_mass[hand])
 			else:stiffness+=.36*GRAVITY*maxf(0.0,p[joint.child].y-p[joint.parent].y)/inv_mass[joint.child]
 		_project_angle115(joint,0.0,keep,INF,h,stiffness)
+		# Ordinary hip drag remains; only the deep compression damping changes direction.
+		if coupled_hip123:_deep_hip_compression123(joint,h,true)
 		if (joint.kind_code116==0 or joint.kind_code116==1) and not contacts.is_empty():
 			# Bounded passive arm friction removes low-speed tail swing.
 			# It opposes only existing relative velocity; never sets a pose.

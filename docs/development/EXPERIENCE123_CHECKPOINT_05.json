@@ -1,0 +1,764 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "46bef30ea21c26528bf53e429f655ea908d95e73c43082d944a0328d8191381d",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-counter-c2-01",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:30:31.8946750Z pid=52548 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=106.0"
+      ],
+      "peak_private_mib": 134.9,
+      "peak_working_mib": 175.4,
+      "minimum_available_ram_mib": 2538.0,
+      "files": {
+        "target.json": "a81652f59acf44b90d9b67a6cc58545c3ad5916d5776163857b2a9d1b55d8891",
+        "receipt.json": "f876fc6a2aa0672212fa72b1a4f0fabec3f79a6548d12ab61c4421bae7900b19",
+        "memory.log": "815b08c580001696050b7556e38de83c2368b3bca557827335c1ea4319510964",
+        "engine.log": "b13ed8af6604b7c906848a490420bd2dd5915f64f4578d56acc99df5cbe0a229"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "5eca889acb9b016da43d3f29b0180840c5f3a98b734d19d6d9ae86f832aa83e9",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Production natural sweeps and articulated bodies; equal delayed fixed-cadence controllers; matched kits. Each selected gait assignment is paired across both control sides. No injected hits, damage, fatigue, KO, AI or human win-rate claim; no rendered/OS-input evidence.",
+          "case_count": null,
+          "wall_seconds": 105.126402
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-counter-c2-02",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:34:54.6159672Z pid=45868 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=107.4"
+      ],
+      "peak_private_mib": 135.2,
+      "peak_working_mib": 175.5,
+      "minimum_available_ram_mib": 2458.0,
+      "files": {
+        "target.json": "e933d6849a8438df288891703cb3025285a0a8ad321f15dbe3d3eae72cda8013",
+        "receipt.json": "d709b377064a55173a69267d4a381bf250dffd8903fbd45f08f03b37119139c9",
+        "memory.log": "10c437bac1faab1e5c431fbc0a23c9188580ef168b8eadc8b2f5560786aaaefc",
+        "engine.log": "b8d7ede559f268867ac3321aa6dcea31c96241a15a944985267795cb49602746"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "e8c257162b4a04257f2ae67bbec0c265f36b58f26bd5a05eceeb80c15649cd0b",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Production natural sweeps and articulated bodies; equal delayed fixed-cadence controllers; matched kits. Each selected gait assignment is paired across both control sides. No injected hits, damage, fatigue, KO, AI or human win-rate claim; no rendered/OS-input evidence.",
+          "case_count": null,
+          "wall_seconds": 106.47142
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-mounted-parallel1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:33:09.3877681Z pid=44248 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=480 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=9.3"
+      ],
+      "peak_private_mib": 119.4,
+      "peak_working_mib": 159.6,
+      "minimum_available_ram_mib": 2577.0,
+      "files": {
+        "target.json": "52c2a0252b193194ea44ef1e8ee27e5c547fafa9a28a5f87a2d12f2e1bd86eb6",
+        "receipt.json": "40982bbbc8fbcd421c113d4b0c90b83362fa08df54653e51efb8bdf06c2e7d3f",
+        "memory.log": "059f7cda6790abfac84715e9c80f83ffbc8d46f7b8f6b70d8f46d515a1d41d1c",
+        "engine.log": "57b53012b07d0d62cf57573d99461eaa8563d03eff40dd27dcbc2d7b08f35516"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "dc199fb33c27eef674365a2c3c5b1f572a215fc64fafdd0cdcd958230ad70f72",
+          "passed": false,
+          "complete": true,
+          "failures": [
+            "MP1 natural full-state divergence or incomplete first pass"
+          ],
+          "scope": null,
+          "case_count": null
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-endpoint-current1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:37:06.8127002Z pid=31832 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=1.8"
+      ],
+      "peak_private_mib": 148.6,
+      "peak_working_mib": 184.0,
+      "minimum_available_ram_mib": 2484.0,
+      "files": {
+        "target.json": "a1e39fac36cb5ef7f32640c4e204ead08027abda8c24083b6b6be2d471f6455b",
+        "receipt.json": "c137e379284d62e7b1e47850efa64a0c16c922f6b396a0e9d5d5320c291cbffa",
+        "memory.log": "ecffeff9eb1369b39576c6e6d52649e340c8a688f2511d86d1fa87b133575e28",
+        "engine.log": "fdf792832e1806373102f3b3315554d4327098f9f282653c12754126884e96e7"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "1d2cea842c673b28b36c59defae16d5168c2ad0864c3fa8a3228ec526d6cddc1",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": null,
+          "case_count": null,
+          "checks": 3329,
+          "candidate": {
+            "label": "T7b",
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/manifest.json",
+              "sha256": "2f55660a6574f6f765334aa86d008c6d4a2d5df4bf12bd75db5fa631af8e7525"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/match_Mass123.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/mounted_Mass123.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/body_Mass123.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-endpoint-current-fall1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:37:18.5841269Z pid=51424 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=49.4"
+      ],
+      "peak_private_mib": 141.3,
+      "peak_working_mib": 176.6,
+      "minimum_available_ram_mib": 2420.0,
+      "files": {
+        "target.json": "68ea353b00a456ac625c860ddfc999d140402261ee6b4fd79e9b1bd246a48943",
+        "receipt.json": "b974cbb63b241f4259ed7c4ed935b3270fe3bb2d626cb933591bc831eecdc9ec",
+        "memory.log": "0d77bf6983e18cb1377e7403f5d830da35510739e0c258c09eae7e0dad917fbb",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "fbea345545a5c60a64d2ad4f78ab992d7c8884783211267b796f4d50584d256c",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 4",
+            "Unsupported shared-body pose: 113",
+            "Four-second shared-body rest: 123"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 11,
+          "releases": 11,
+          "candidate": {
+            "label": "T7b",
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/manifest.json",
+              "sha256": "2f55660a6574f6f765334aa86d008c6d4a2d5df4bf12bd75db5fa631af8e7525"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/match_Mass123.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/mounted_Mass123.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/body_Mass123.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-endpoint-current-view1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "gpu",
+      "verification_mode": "isolated GPU",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 1,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:38:21.3516118Z pid=51492 jobMiB=1024 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1780 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=18.7"
+      ],
+      "peak_private_mib": 480.6,
+      "peak_working_mib": 557.3,
+      "minimum_available_ram_mib": 2184.0,
+      "files": {
+        "target.json": "20817eb0a3509899a6d42c75f7cde50d1009d18c3fba03a5f8196b7da68370fe",
+        "receipt.json": "c072c40bb199cc9dd43b6743269464d4679da34dd7bfdd40fd353c0294a001d0",
+        "memory.log": "71bf9dfe6e141deda5d32fdeccc27a5c4afe06694719cee7de0d740422acea8b",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "3dfdfc5e3ce33ecf5b52716ddb2660461dc31d0410e318d9a3752ef77a7613be",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 4",
+            "Unsupported shared-body pose: 113",
+            "Four-second shared-body rest: 123"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 3,
+          "releases": 3,
+          "candidate": {
+            "label": "T7b",
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/manifest.json",
+              "sha256": "2f55660a6574f6f765334aa86d008c6d4a2d5df4bf12bd75db5fa631af8e7525"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/match_Mass123.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/mounted_Mass123.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/body_Mass123.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-friction-only-fuzz1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:40:07.2916958Z pid=35300 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=367.2"
+      ],
+      "peak_private_mib": 157.4,
+      "peak_working_mib": 190.2,
+      "minimum_available_ram_mib": 2356.0,
+      "files": {
+        "target.json": "4d1d88fd9c6affc853db989e831adcb2428f31d396232ce3ea84443fb7a1212f",
+        "receipt.json": "de05513e954ddf6f7eac95529da1d24b1482199a90a28e21c6670f88d18fb035",
+        "memory.log": "8f0dd66a1267f1d68922f2f8b7093a5109bfa120c98e01de4a030759dc1429b3",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "d1413006d5ce8b4a101cc91b3ad7b3b142eba1ade4f67a95fe750dec71b4d958",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 19",
+            "Four-second shared-body rest: 55"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 128,
+          "releases": 103
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-thread-math1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:47:10.6457865Z pid=2104 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=240 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=10.1"
+      ],
+      "peak_private_mib": 116.1,
+      "peak_working_mib": 156.3,
+      "minimum_available_ram_mib": 2567.0,
+      "files": {
+        "target.json": "de618e4836eec37d7f37faefcec9a58c4faf4a7ee327f6aa02e006045bdbc7b5",
+        "receipt.json": "74693167d60a869435d7ff35b615d32ca8f38153ba510fa55b232c868222c347",
+        "memory.log": "2ba0a497b0561f8aedde767e59bf1c70da1488f3f963389cffa0fafb94c7885d",
+        "engine.log": "57b53012b07d0d62cf57573d99461eaa8563d03eff40dd27dcbc2d7b08f35516"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "fc7b1010a3e291c4d2fff6dc48f1c45b29367c804a20b3d5d5c3a7bd61cb0301",
+          "passed": false,
+          "complete": true,
+          "failures": [
+            "MP1 natural full-state divergence or incomplete first pass"
+          ],
+          "scope": "Frozen MP1 natural controller replay plus original _advance_lance115 evaluated on identical captured inputs by main/worker. No tolerance relaxation, new physics candidate, performance timing, or whole-match divergence acceptance.64 bounded math jobs, each joined synchronously; snapshots contain no Objects.",
+          "case_count": null
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-counter-c3-01",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:49:02.8456149Z pid=43740 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=109.8"
+      ],
+      "peak_private_mib": 136.0,
+      "peak_working_mib": 176.4,
+      "minimum_available_ram_mib": 2523.0,
+      "files": {
+        "target.json": "b85a4d12bf98ea84d270467a78022d62f5cfc1e1a3652e0266ec2e153782103d",
+        "receipt.json": "84b58dcb448e6fd9ceba7e0fc92b6ac05eacbb97540577a8efbb84069d5c3161",
+        "memory.log": "7ea3c64a9c26564c585f9f9145cb2f88554367c8315a1d939ecf2dc42a390856",
+        "engine.log": "e22d68bb2a38e74980b56b54955ed20073b747e6137ec4e16e459e2a90ecda0d"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "ff0e10237a0ae6c1a37658f70fa4d9407840d57f4ab1eaf28f39133a7e115a91",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "C3 idle-carry diagnostic, explicitly distinct from unchanged E1/C0/C2. No gameplay mutation, injected contact or result replacement.",
+          "case_count": null,
+          "wall_seconds": 108.833673
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-contact-portable-f1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:53:44.6276884Z pid=34524 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=1.2"
+      ],
+      "peak_private_mib": 112.3,
+      "peak_working_mib": 152.0,
+      "minimum_available_ram_mib": 2672.0,
+      "files": {
+        "target.json": "00f2fe0f97d737f5ac0199caafe69599f7b400649644e270282a8d4e245614f5",
+        "receipt.json": "5b36330d29e367e2da447098acc4649c6fafaca84f9796f324a0a9764a3888b8",
+        "memory.log": "b5cede67519291b5afaa973a8dea5ff5dc1b3282a4f288017cd51f4e2e7a5d5a",
+        "engine.log": "cdc58fb4c4db060b7eba1a4d931cca02d0597b25148917dd59c19bc19ae88f1b"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "cc94c7b6dc21833bf91f53d0aab8d6802120ce8bd8139e5ccbf0a968b5d043ad",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Actual captured production body, actual inherited extension and foot-skin contact methods; both facings, outline roll, zero penetration/gap, full captured skin and three-weight material samples, adaptive slip reversals, positional friction direction/cap, independent angular finite difference, original pre-normal feedback and probe/raw state equality.",
+          "case_count": null,
+          "checks": 4164
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-contact-portable-y",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:53:56.5238478Z pid=48072 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=1.3"
+      ],
+      "peak_private_mib": 113.0,
+      "peak_working_mib": 152.6,
+      "minimum_available_ram_mib": 2653.0,
+      "files": {
+        "target.json": "026ab1c8d0eaa957ee9d7e0d91d5f52e00ff1d5e4bed16ef5b9287f2ff459379",
+        "receipt.json": "4d939b9a304552e28f2725487c70b66b84c9be36122aff4c455c2049e7b135dd",
+        "memory.log": "98d9541f63f9b57815df53d5962052cf202ce35e78600354b8a0289a13d2fc6f",
+        "engine.log": "2473778a9f4a798b1ad3273e8ffbd0f2d42c8b10d9cb7a23ad5c67f308313f39"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "b0dfb4949895cba6d2364750a20577ef3dc93463753f411c07a55156d1fbc740",
+          "passed": false,
+          "complete": true,
+          "failures": [
+            "shield/outline/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s-0.023300/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s-0.023300/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d0.15/s-0.023300/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.225632/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.225632/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d1.50/s-0.225632/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s-0.002575/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d0.15/s-0.002575/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d0.15/s-0.002575/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.025719/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t-0.80/d1.50/s-0.025719/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t-0.80/d1.50/s-0.025719/rtrue/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s0.054413/rtrue/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t-0.80/d0.15/s0.054413/rtrue/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d0.15/s0.054413/rtrue/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s0.526928/rtrue/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t-0.80/d1.50/s0.526928/rtrue/v0.0: Friction used a stale material point",
+            "head/outline/f1/t-0.80/d1.50/s0.526928/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.062512/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.062512/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d0.15/s0.062512/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.620928/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.620928/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d1.50/s0.620928/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.025790/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d0.15/s0.025790/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d0.15/s0.025790/rtrue/v0.0: Friction ignored post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.257393/rtrue/v0.0: Friction assists actual post-normal slip",
+            "shield/outline/f1/t0.80/d1.50/s0.257393/rtrue/v0.0: Friction used a stale material point",
+            "shield/outline/f1/t0.80/d1.50/s0.257393/rtrue/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s-0.033726/rtrue/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t0.80/d0.15/s-0.033726/rtrue/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d0.15/s-0.033726/rtrue/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s-0.340239/rtrue/v0.0: Friction assists actual post-normal slip",
+            "head/outline/f1/t0.80/d1.50/s-0.340239/rtrue/v0.0: Friction used a stale material point",
+            "head/outline/f1/t0.80/d1.50/s-0.340239/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.066525/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.066525/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.066525/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d0.15/s-0.066525/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.663147/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.663147/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.663147/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t-0.80/d1.50/s-0.663147/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d0.15/s0.061916/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s0.061916/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d0.15/s0.061916/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d0.15/s0.061916/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/full/f1/t0.80/d1.50/s0.605759/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s0.605759/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/full/f1/t0.80/d1.50/s0.605759/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/full/f1/t0.80/d1.50/s0.605759/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.016836/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.016836/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d0.15/s0.016836/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.168909/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.168909/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.168909/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t-0.80/d1.50/s0.168909/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.020107/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.020107/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d0.15/s-0.020107/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.201691/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.201691/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.201691/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/mixed/f1/t0.80/d1.50/s-0.201691/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.003716/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.003716/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.003716/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d0.15/s-0.003716/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.039660/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.039660/rtrue/v0.0: Friction used a stale material point",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.039660/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_n/pure_one/f1/t0.40/d1.50/s-0.039660/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.085644/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.085644/rtrue/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.085644/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d0.15/s-0.085644/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction assists actual post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s0.000000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.850754/rtrue/v0.0: Friction assists actual post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.850754/rtrue/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.850754/rtrue/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t-0.80/d1.50/s-0.850754/rtrue/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction used a stale material point",
+            "boot_f/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Friction ignored post-normal slip",
+            "boot_f/full/f1/t0.80/d0.15/s-0.002000/rfalse/v0.0: Mixed three-vertex foot lever disagrees with angular finite difference",
+            "boot_f/full/f1/t0.80/d0.15/s0.000000/rfalse/v0.0: Friction used a stale material point"
+          ],
+          "scope": "Actual captured production body, actual inherited extension and foot-skin contact methods; both facings, outline roll, zero penetration/gap, full captured skin and three-weight material samples, adaptive slip reversals, positional friction direction/cap, independent angular finite difference, original pre-normal feedback and probe/raw state equality.",
+          "case_count": null,
+          "checks": 4163
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-arm-current-reference1",
+      "source_revision": "21c82211c4bf3f7afb0f236583aac104beaed376",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T01:54:21.0408924Z pid=34416 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=17.3"
+      ],
+      "peak_private_mib": 144.6,
+      "peak_working_mib": 179.9,
+      "minimum_available_ram_mib": 2626.0,
+      "files": {
+        "target.json": "25c902eaab0db84ac1f38e09d5010142407b98f48a4c5b61e681ac83d68c7358",
+        "receipt.json": "b23fc42363160afcfaa6740ca0671427d05abcb9d065607aa3eb154d4087ef03",
+        "memory.log": "40aa4211ad230052faedd0464abb74b778ff67a29d0ed9de02c3a3d2da4c561b",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "6b5281ed80e01cd3618093648d7757514cce05bc9584fdcc87a176123c64c65b",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 4",
+            "Four-second shared-body rest: 123"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 2,
+          "releases": 2,
+          "candidate": {
+            "label": "T7b",
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-arm-observer/O_T7b/manifest.json",
+              "sha256": "3ab771ce67e29cfd8ded26218b351f23b5f15ec5d19dc065c1e935b3415e4d4a"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/match_Mass123.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/mounted_Mass123.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/T7b/body_Mass123.gd"
+          }
+        }
+      ]
+    }
+  ]
+}

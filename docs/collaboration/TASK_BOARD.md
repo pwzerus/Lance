@@ -2,6 +2,17 @@
 
 ## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
 
+- contact_review 追加独占 `logs/experience123-fairness/C4/` 与 `test_experience123_hand_arc.gd`／UID：只修 C2 正式基线的握点弧屏幕角误用，不带新身体；先做局部等值、真实构造与自然对冲，沿用 C3 有效输入协议作独立对照。
+- root 追加独占 `game/scripts/battle.gd`，与已认领的 `core/joust_match.gd` 集成 C2：双方初始枪角使用共同物理角，无有效鼠标高度时同步一次默认输入。C1规则和C2实际Main/Battle后台启动、暂停、重开已验证；集成后再跑正式源码回归。
+- contact_review 独占 `test_experience123_initial_aim_regression.gd`／UID，提供不依赖日志副本的生产回归；已完成的 C2_live 候选与证据保持冻结。
+- contact_review 追加 `test_experience123_counter_c2.gd`／UID、`audit_counter_c2_123.py` 及 `logs/experience123-fairness/C2_counter/`，原50种子协议与父驱动不变，按新C2来源另建准入和审计，不改旧C0证据。
+- contact_review 另认领 `test_experience123_contact_refresh.gd`／UID：F1两处接触刷新应有独立生产回归，不与T5质量/骑姿组合绑定。root在当前C2加原Y身体上单独验证F1完整128与实际画面后再决定集成，不将T5局部通过当成F1生产放行。
+- F1回归追加同负责人 `game/tests/support/contact_probe123.gd`／UID，仅观察真实扩展接触调用并转发原方法；默认正式Body，显式候选仅替换父路径并记录来源。C2反制旧协议发现未瞄准时仍发送旧屏幕角，暂保留两批为隔离对照，不冒称正式C2无输入验收；contact_review另准备 `test_experience123_counter_c3.gd`／UID及 `logs/experience123-fairness/C3_counter/` 协议证明，先审查唯一控制器初始角差异再运行。
+- physics_review 追加独占 T6、精确支撑快照及新T7候选/专项测试：按实际接触区分自由悬摆和受地面约束的臂链，不改基础阻尼、摩擦或强制定格。完整矩阵通过前不集成身体。
+- support_trace 独占 `logs/experience123-mounted-parallel/MP1/` 及 `test_experience123_mounted_parallel.gd`／UID：同一物理步独立双身体并行，主线程准备、及时等待、原序发布；逐步等值与实际收益通过前不集成。最终来源在C2集成后冻结。S1反序真实对照无稳定收益，暂不采用。
+- MP1首个实际并行严格对照在tick634出现1.73e-18腕部补偿差异，未进入性能测试。support_trace追加独占新 `logs/experience123-mounted-parallel/MP1_math/`、`test_experience123_thread_math.gd`／UID，记录原方法实际输入与主/worker同输入运算，先定位差异，不修改旧MP1或放宽容差。
+- support_trace另认领新 `logs/experience123-perf/P4/` 与 `test_experience123_perf_p4.gd`／UID：固定48项靴皮肤采样的生成式展开，权重位值、乘加顺序、全部采样不变，未知拓扑回退原循环；原值轨迹与实际计时通过前不集成。physics_review认领O_T7b和新 `test_experience123_arm_current*.gd`／UID，仅4/123末窗有界只读观察，观察和无观察必须全帧相等。
+
 - contact_review 追加独占 `logs/experience123-fairness/C1/` 及 `test_experience123_initial_aim.gd`／UID，核对构造中性角与Battle无有效指针时默认角的坐标单位，候选区分仅构造修复和调用端同步；正式Brain/玩家输入保留原行为，不修改旧策略协议。
 - support_trace 追加独占新P3等值计算候选及配套测试，限定同一姿态脊柱角/颈锚点复用、实际投影后立即重新计算；不改变采样、迭代、算式顺序或物理语义，原值逐步一致和预登记3%收益仍须实际检查。
 

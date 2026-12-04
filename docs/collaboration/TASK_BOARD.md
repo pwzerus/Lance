@@ -1116,3 +1116,15 @@ EXPERIENCE-123 C8实接触诊断认领：physics_review 仅新增 logs/experienc
 C8局部回归认领补充：physics_review 仅新增 game/tests/test_experience123_c8_contact.gd/UID，沿用T1已验证的实际接触梯度/互易检查，重绑冻结C8工厂并加入C7实际穿入硬胸的近膝红例；原fuzz协议不改。
 
 C8只读快照认领：physics_review 仅新增 logs/experience123-tissue/C8_observer/ 与 test_experience123_c8_snapshot.gd/UID；复用原53的实际流程，在age>=5首帧读取胸/骨盆world hull、腰两端、近远腿及实际thigh几何，快照<=20KB。原case/trace必须与C8-case53-1逐值相同；不得改物理/旧驱动/旧报告。由实际SAT几何决定后续，不预先合入T3。
+
+C9真实硬轮廓接触认领：physics_review 仅新增 logs/experience123-tissue/C9/、test_experience123_c9_fuzz.gd/UID、test_experience123_c9_trunk.gd/UID；C8实际单帧快照与原轨迹精确相同，确认胸/骨盆硬轮廓最小SAT交叠15.877px、面积118.394px²，腰铰残差仅0.000924px。唯一新机制为旧T3真实硬胸/骨盆有限互易接触；不引入其它质量、材料、限位或整包T7b。先局部/53及四例，root串行运行。开发文档保存点d86b79e已推送，生产仍C2/Y。
+
+并行回归可移植入口认领：support_trace 仅新增 game/tests/test_mounted_parallel123.gd/UID 及需要的 tests/support/mounted_pair_contract123.gd/UID，移植现有MP2预登记的4自然终局+尾步、严格语义及原13边界，默认用实际生产Model，串行参考只覆写成旧逐侧推进。不得依赖logs/冻结候选、不放宽数值或语义、不改生产，尚未并行的生产必须明确报告未接入而非造通过。root在最终物理基线确定后决定集成和执行。
+
+EXPERIENCE-123 F3正式接入认领（2026-12-04，基线d86b79e）：root独占game/scripts/visual/rider_body114.gd，只应用已通过128例及107张后台截图的F3靴面接点、逐子步支撑与限幅弹力阻尼切线差异；逐字节核对Y基线及F3目标，不引入C5–C9。接入后使用默认生产入口重验材料、支撑、128姿态及实际渲染。旧冻结清单保持原来源，不给新源码沿用旧通过标签。physics_review继续只读分析C9-12/35，support_trace仅制作可移植并行回归。
+
+EXPERIENCE-123 MP2接入准备：root独占game/scripts/core/joust_match.gd，待F3正式128结束后加入已验证的双骑手同回调并行，目标、结果和命中顺序保留；首次集成另跑生产可移植回归和实际画面。contact_review仅新增game/tests/test_mounted_fault123.gd/UID，覆盖调度前失败和已安全join后模拟错误，证明失败不发布、不继续命中/奖励；不真杀测试进程、不运行引擎。生产异常须停止推进；无法证明join完成时仅终止当前游戏进程，不能继续结算或保存。
+
+EXPERIENCE-123 C10最小质量登记候选认领：physics_review仅新增logs/experience123-tissue/C10/及test_experience123_c10_mass.gd/UID、test_experience123_c10_fuzz.gd/UID；保留C9世界控制/真实接触，只抽旧Mass的胸胯分割COM、速度、惯量及Rig/Fallen初始原点读取，不搬旧Model或其他参数。先准备构建与自包含432capture专项，待root正式Model冻结后再生成精确来源清单。任何非正惯量须明确失败，不用clamp掩盖。不得改生产、旧候选、原验收门或运行引擎。
+
+EXPERIENCE-123 新正式来源实景对照：support_trace仅新增logs/experience123-mounted-parallel/MP3_live/及game/tests/test_experience123_mounted_live3.gd/UID。复用此前已审查的原Main/Battle/087机械适配与有界只读生命周期观察；on直接实际生产Model，off仅同生产Model的串行_advance_pair123钩子。不沿用旧MP1子类（重复声明生产新增字段），不改画质、输入、AI、结果、重开或采样协议。先准备构建器，待正式Model复验冻结后生成新manifest；root唯一运行隔离GPU。

@@ -1,0 +1,74 @@
+{
+  "schema": "experience123-render-review-v1",
+  "date": "2026-12-04",
+  "scope": "Actual isolated GPU capture and assistant visual inspection of listed end frames. Not normal-speed human motion acceptance, real desktop input, or release approval.",
+  "runs": [
+    {
+      "run": "phys115-experience123-tissue-f3-view3",
+      "report_sha256": "d116c3a08557ee408add92501a688cd21301608a34001392b0adc0149231e6df",
+      "all_case_fields_and_traces_exact_to_headless": true,
+      "total_png": 107,
+      "viewed_end_frames": [
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case000-t510.png",
+          "sha256": "cfe40f84ddef8f6f36c854e57455108c5f70b4e05b505bb14ea3fc4b41f7f4d3"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case012-t570.png",
+          "sha256": "5782546d2feafd14dabc2c47fee00ec6975fbd2bbd8b998efa04f19b3211095c"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case019-t630.png",
+          "sha256": "9e447977456c0056765cc0d5b0dd5f7828196cd78b27cf4e54a36a077fcba308"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case053-t420.png",
+          "sha256": "5c48f4fc9b9db2facdeccacad3e9c62b875360a84a7acbe5d9a61f3fc18593c1"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case055-t390.png",
+          "sha256": "f50ab3ed2f0915a20fc651e5c83eaaa8f77d4354e5efe09f4805b7dd4f6681c4"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-tissue-f3-view3/results/case079-t510.png",
+          "sha256": "f147e638c8b1bfd80ec598ec9f2549ee8b98c5a7925f7a873ee4f13097a2dee6"
+        }
+      ]
+    },
+    {
+      "run": "phys115-experience123-c7-view1",
+      "report_sha256": "07828658af5ac521c02573865cd8804206217cf5b4c99dfd59ab244682ad8d2f",
+      "all_case_fields_and_traces_exact_to_headless": true,
+      "total_png": 98,
+      "viewed_end_frames": [
+        {
+          "path": "docs/development/logs/phys115-experience123-c7-view1/results/case012-t660.png",
+          "sha256": "962e976961729832e1fcd03db52d5ec096c13ac658ffe8a25c96db3f3eb0cd8b"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-c7-view1/results/case049-t690.png",
+          "sha256": "6a0b4fa6a54208064f21777edc09bcc03bfd4c571d27fda9feb5abde073eb2be"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-c7-view1/results/case053-t870.png",
+          "sha256": "5cd803f2f2dc081c74fee6c55250a6ead5ad6c3a41b9d60d38d5b55d67d98b97"
+        },
+        {
+          "path": "docs/development/logs/phys115-experience123-c7-view1/results/case079-t600.png",
+          "sha256": "66260508bee44bd3a1127ead717842d26e93d930c57dc4dd232de6139872b321"
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "F3": "No new detached/vanished limb observed in these six end frames. Some poses remain compact; continuous naturalness is not accepted by these stills. Original fixture rules pass.",
+    "C7": "Original rules fail. Case12 has foot tucked near helmet with raised core; case49 end shape alone does not show its late settling; case53 has unsupported legs held overhead; case79 remains folded with raised core. Not accepted."
+  },
+  "render512_failure": {
+    "run": "phys115-experience123-tissue-f3-render512-1",
+    "receipt_sha256": "8e005447db2ba0dbd78ec55a2192dbbb58e65bcdc2f37e3d42272321d5d335f2",
+    "passed": false,
+    "reason": "Multiple equipment groups exceeded existing 448 MiB early-stop line under 512 MiB Job limit; actual sampled private peak 484.8 MiB. Guardian stopped child and closed isolated desktop. Partial images do not count as complete verification.",
+    "protections_changed": false
+  }
+}

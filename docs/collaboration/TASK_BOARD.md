@@ -2,7 +2,18 @@
 
 ## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
 
-- contact_review 追加独占 `logs/experience123-fairness/C4/` 与 `test_experience123_hand_arc.gd`／UID：只修 C2 正式基线的握点弧屏幕角误用，不带新身体；先做局部等值、真实构造与自然对冲，沿用 C3 有效输入协议作独立对照。
+- contact_review 追加独占 `logs/experience123-fairness/C4/` 与 `test_experience123_counter_c4.gd`／UID 与 `test_experience123_grip_controls.gd`／UID：只修 C2 正式基线的握点弧屏幕角误用，不带新身体；先做局部等值、真实构造与自然对冲，沿用 C3 有效输入协议作独立对照。
+- support_trace 追加独占 `logs/experience123-perf/P4b/` 与 `test_experience123_perf_p4b.gd`／UID：P4 实际 part/foot 键错配未进入展开，保留失败原件；新候选仅修键并增加真实调用覆盖，原全状态及性能门不变。
+- physics_review 追加独占 `logs/experience123-contact/build_split123.py`、`F1e/`、`F1s/`：从正式 Y 分别只取扩展点和靴面接触修正，保留 F1 原件，沿用原实际落马/接触回归，不改生产。
+- physics_review 追加独占 `logs/experience123-contact/F2s/`、`logs/experience123-contact/build_F2s.py` 与 `test_experience123_contact_support.gd`／UID：Y+F1s 靴面修正，加真实头肩支撑和当前子步端点识别；不合并质量/材料/新骑姿，先验原19/55及原五例，再决定完整128。
+- support_trace 追加独占 `test_experience123_mounted_parallel_tolerance.gd`／UID 与 `logs/experience123-mounted-parallel/MP2/`：单独预登记四场自然终局的数值传播界和严格语义门。MP1位相等失败不改写，MP2不等于生产放行；未分类字段严格、事件与控制决定不能被容差吞掉。
+- contact_review 追加独占 `test_experience123_counter_c3_pose.gd`／UID、`test_experience123_counter_c4_pose.gd`／UID 与 `logs/experience123-fairness/C3_pose/`、`C4_pose/`：两已知种子的同频胸/骨盆/脊柱目标只读记录，原C3/C4协议不改，以定位未受击前倾，不直接合入未经验证的N/P。
+- physics_review 追加独占 `logs/experience123-contact/F2s_observer/` 与 `test_experience123_contact_tail.gd`／UID：仅19末窗累计受力阶段标量和实际限速触发，目标输出小于1MB，先核对同帧哈希/原结果。保留可见轮廓休眠门，不强制定格。
+- contact_review 追加独占 `logs/experience123-fairness/C5/`、`test_experience123_torso_feedback.gd`／UID 与 `test_experience123_counter_c5.gd`／UID：同源观察证明原C3已有约50度未受击前倾，胸/骨盆参照抵消了肌肉误差；仅C4+U世界反馈，保留原角度和力矩限制及BodyY，不引入N/P/质量/组织。
+- physics_review 追加独占 `logs/experience123-contact/F3/` 与 `test_experience123_tissue_tangent.gd`／UID：只修已限幅跨关节组织弹性与临界阻尼仍用未限幅切线的不一致，保留其他参数；先数学红绿再原自然姿势。contact_review 的 C5 占用增加 `test_experience123_c5_fuzz.gd`／UID，复用原完整128协议。
+- support_trace 追加独占 `test_experience123_mounted_parallel_perf.gd`／UID 与 `logs/experience123-mounted-parallel/MP2_perf/`：保留原13边界严格门；独立验证Trace串行回退；正常模式按已预登记MP2界及严格语义做三批实际总步骤计时，每批收益≥3%。四场传播通过不代替这些门。
+- contact_review 追加独占 `logs/experience123-fairness/C6/`、`test_experience123_hip_reference.gd`／UID、`test_experience123_c6_fuzz.gd`／UID 及case35只读短观察入口：仅C5的髋目标加入实际已有desired_hip参考，身体/材料不改，原RNG和1.2秒冲击不变，先单变量验证受击前失鞍。
+- physics_review 追加独占 `game/tests/test_tissue_tangent123.gd`／UID：自包含生产回归，实际弹性反作用差分与耗能/互易检查，不依赖历史日志；F3完整128通过前不据此合入。
 - root 追加独占 `game/scripts/battle.gd`，与已认领的 `core/joust_match.gd` 集成 C2：双方初始枪角使用共同物理角，无有效鼠标高度时同步一次默认输入。C1规则和C2实际Main/Battle后台启动、暂停、重开已验证；集成后再跑正式源码回归。
 - contact_review 独占 `test_experience123_initial_aim_regression.gd`／UID，提供不依赖日志副本的生产回归；已完成的 C2_live 候选与证据保持冻结。
 - contact_review 追加 `test_experience123_counter_c2.gd`／UID、`audit_counter_c2_123.py` 及 `logs/experience123-fairness/C2_counter/`，原50种子协议与父驱动不变，按新C2来源另建准入和审计，不改旧C0证据。
@@ -1089,3 +1100,19 @@ root已按restoration.json逐字节核对并撤回本轮两份未提交J改动�
 combat独占新增docs/development/EXPERIENCE122_LANE_REVIEW.md：记录lane-e1/l1真实60对红绿及12条自然L/E对照，不把更少双落马或单方胜解释为已平衡。root仍唯一引擎执行；L未合入，当前M第1轮正在后台。
 root临时集成L：仅game/scripts/core/joust_match.gd的握点物理角与共用纯标量反投影；60真实跑道红绿及12自然对冲已实际完成，但胜负不作为平衡通过。E Model副本按470fd4散列保留，正式e1其余counter暂缓，原数据保留不改标签。接入后跑原128收势、54注册、12举盾/教学及实际画面，失败则诊断；M因全22例收益1.37%未达到预登记3%拒绝，Body不改。
 静态交付认领：root修改.gitattributes，仅对两份e1计划涉及的9个换行风险QA/保护文件固定当前字节（-text !eol），不编辑其内容或减弱保护；显式暂存后核对索引原始blob散列与计划，避免检出时换行破坏取证。新增EXPERIENCE122_CHECKPOINT.json及本轮handoff由root维护。L已按integration_pending.json恢复E，当前只静态审查。
+
+EXPERIENCE-123 后台真实帧率对照认领：support_trace 仅新增 game/tests/test_experience123_mounted_live.gd 与 UID、docs/development/logs/experience123-mounted-parallel/MP2_live/ 内的 Main/Battle/Model 机械适配器及来源清单；原场景、运行入口、规则、画质和采样保持。root 仍唯一运行保护引擎。候选/基线共享入口，真实 90 秒 GPU、结算/重开/释放均需核对；headless 步骤耗时下降不代表帧率已通过。
+
+EXPERIENCE-123 F3完整128已实际通过；physics_review 追加独占 game/tests/test_body_support123.gd/UID，移植靴面法向后接点与实际子步支撑的可移植回归，复用原观察器和断言，不依赖历史日志；不修改已有 support/contact_probe123.gd，生产仍待画面与审查。
+
+EXPERIENCE-123 C7最小组合认领：C6-fuzz2已在保护下启动，40例中实际观察到0/12姿态和19收势失败，完整结果仍待结束。contact_review 仅新增 logs/experience123-fairness/C7/ 及 test_experience123_c7_fuzz.gd/UID：C6 Model/Mounted不改玩法，仅把F3已复验的Body增量与C5世界目标合并，需双向剥离精确证明；不加入质量、新碰撞体或新参数。先原案例0/12/19/35/49/75/111，失败则继续诊断，不放宽门槛。
+
+EXPERIENCE-123 保守渲染诊断入口认领：support_trace 仅新增 game/tests/run_render123.ps1，调用现有 Start-MemoryBound 的 -RenderDiagnostics -IsolatedDesktop（512MiB子进程硬上限；500MiB系统保留/CPU/超时/QA隔离均不改）。仅白名单 test_physical_fuzz115.gd 的有限姿势截图，不允许实际Main对局/性能/导出。保留与run_phys兼容的来源、目标、日志和实际receipt，原runner与所有冻结清单不变。root唯一运行。
+
+run_render123 的有限姿势白名单扩展为原 test_physical_fuzz115.gd 及仅机械工厂继承的 test_experience123_c6_fuzz.gd / test_experience123_c7_fuzz.gd；后两者必须显式携带冻结Input清单。三者均不得创建Main/Battle或作为FPS测量；其他脚本全部拒绝。
+
+EXPERIENCE-123 C8实接触诊断认领：physics_review 仅新增 logs/experience123-tissue/C8/、test_experience123_c8_fuzz.gd/UID；先核实C7-53真实悬腿是否由旧腹部角度代理在无真实接触时施力造成。若成立，唯一候选仅用已有T1实际腿/躯干接触实现替换该代理，保留C7质量、世界控制、关节/材料参数和其余碰撞，不混入T7b整包。先实接触专项与原53，再实际失败四例/35；不扩展多参数矩阵或强制定姿。root仍唯一引擎执行。
+
+C8局部回归认领补充：physics_review 仅新增 game/tests/test_experience123_c8_contact.gd/UID，沿用T1已验证的实际接触梯度/互易检查，重绑冻结C8工厂并加入C7实际穿入硬胸的近膝红例；原fuzz协议不改。
+
+C8只读快照认领：physics_review 仅新增 logs/experience123-tissue/C8_observer/ 与 test_experience123_c8_snapshot.gd/UID；复用原53的实际流程，在age>=5首帧读取胸/骨盆world hull、腰两端、近远腿及实际thigh几何，快照<=20KB。原case/trace必须与C8-case53-1逐值相同；不得改物理/旧驱动/旧报告。由实际SAT几何决定后续，不预先合入T3。

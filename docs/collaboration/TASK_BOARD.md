@@ -1,8 +1,22 @@
 # 任务、审查建议与文件认领
 
+root追加认领 `docs/development/EXPERIENCE123_NATIVE_REVIEW.md`、`EXPERIENCE123_CHECKPOINT_15.json`及`EXPERIENCE123_CHECKPOINT_16.json`，登记后续实际红绿、后台画面与未采用性能候选；不改变生产。
+
 root追加认领 `game/tests/audit_experience123.py`：修正有限隔离渲染回执被误标为headless的展示字段，保留实际原回执和所有历史索引。
 
 physics_review追加独占 `game/tests/test_spine_material123.gd`／UID及 `docs/development/logs/experience123-material-contract/M2/`：只验证脊柱限幅弹性与实际耗能切线，一项可逆候选基于正式M1；保留系数、支撑倍率、普通拖曳、弹性及端限，不改生产或原验收，不预称自然姿态修复。root唯一引擎执行。
+
+contact_review追加独占 `game/tests/test_arm_tangent123.gd`／UID及 `docs/development/logs/experience123-arm-contract/`：先做真实身体手臂耗散对骨长速度切空间的有限局部取证，不改生产/冻结候选/四秒门，也不预称该离散误差为自然收势根因。root唯一引擎运行。
+
+physics_review追加独占 `docs/development/EXPERIENCE123_SPINE_REVIEW.md`，复核真实M2材料红绿与后续自然回归，记录限定范围，不把局部断言当动作达标。
+
+root认领 `DESIGN_DECISIONS.md`：记录用户明确批准清醒骑手有实际支撑的半跪姿；原历史失败不改标签，另审实际接触与稳定性验收，昏迷/死亡不使用该例外，四秒收势和无悬腿要求保留。
+
+physics_review追加独占 `docs/development/logs/experience123-tissue/C12/` 与 `game/tests/test_experience123_c12_fuzz.gd`／UID：在冻结C11五工厂上仅叠M2两段脊柱切线修正，重新登记当前真实来源，保持旧控制/质量/接触和原128断言。先核对18是否仍昏迷坐姿及原4/108/123/113失败，不直接采用组合、不改旧证据、门或生产。root运行。
+
+contact_review追加独占 `game/tests/support/conscious_support123.gd`／UID、`game/tests/test_experience123_supported_fuzz.gd`／UID及 `docs/development/logs/experience123-supported-v2/`：落实用户批准的清醒实支撑半跪验收，旧门/旧报告保持；新版本保留legacy_failures，只有实际满足清醒、真实肢体接触与连续稳定窗口时才对gap门分类，四秒/无悬腿/移交保持。要求昏迷/死亡/缺字段/旧标签/仅盾盔/越界COM/假静止等负例；不改生产、不运行引擎。
+
+physics_review追加独占 `docs/development/logs/experience123-arm-contract/A1/` 与 `game/tests/test_arm_projection123.gd`／UID：以正式M1为基线，仅实验肩/肘速度耗散的双骨长度质量正交投影，rate/有效质量/回传一致，胸平动旋转参与；不改变弹性、材料/摩擦预算、地面约束、步数或生产。局部单算子测试区分整套_damp_joints其它耦合，不宣称一次投影修好全身。先静态核对和局部真实反作用，再原4/108自然例决定是否扩展。
 
 ### EXPERIENCE-123 续修认领（2026-12-04，a93aab7）
 

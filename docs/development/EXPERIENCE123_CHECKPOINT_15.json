@@ -1,0 +1,231 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "7eb66ac3758036bd28859cf2a03b132e10e42e6eda6e66af967bce8637edf3dc",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-spine-baseline2",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T15:49:54.0359647Z pid=34872 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=8.5"
+      ],
+      "peak_private_mib": 131.6,
+      "peak_working_mib": 170.0,
+      "minimum_available_ram_mib": 1473.0,
+      "files": {
+        "target.json": "e282339bfa3839740b5bc3adcfccf988fa86c97d668341931734ba31ca057d5e",
+        "receipt.json": "e8632d5479c941c15b691a31887bc85440db0624f2272f51ef3a55eb9cc4036c",
+        "memory.log": "8458dbec8f8a7f701cbc17d7acd9bc70fa636240d80b07758e081760c2e23fc2",
+        "engine.log": "8f11c2efa036726fb1beeca4fcd549c96b50131b59940be5b3fecf556cf6b1eb"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "8d4c0ac99a52eceb396b4ba32c5d323e6b11c354cb4fbd4b35504bf1b2e723f6",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Actual spine damping follows the independently measured capped material tangent"
+          ],
+          "scope": "Current real armor masses; constitutive-coordinate fixtures with declared capture-axis registration for extension beyond the normal envelope. Actual elastic double-precision chest/pelvis reactions and two resolved force derivatives. Actual full damping with two read-only observations, exact reverse-source proof and complete declared-state equivalence versus unobserved call. Full kinetic energy includes particles, chest, pelvis, shield and boots. No new state/pose target in solver, no historical snapshots, natural-fall, GPU, performance or human-acceptance claim.",
+          "case_count": null,
+          "checks": 10401
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-spine-m2-1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T15:50:18.3724130Z pid=15996 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=7.5"
+      ],
+      "peak_private_mib": 114.1,
+      "peak_working_mib": 153.4,
+      "minimum_available_ram_mib": 1626.0,
+      "files": {
+        "target.json": "3788260e2cef69d22ae8675a45680075a4387cf1b917411952230c3023a986ea",
+        "receipt.json": "5bb3190d78ae3cb3542b3e2dac3bc51b5ffdc87dc7c5a0379082b19e8c3aa6e2",
+        "memory.log": "42f99a573fa0284a8ea5b82a2ece0cbe4c55de85c3289ccd2c6841023b666d21",
+        "engine.log": "93f939dc74a5aed178c5e5aa0d16840fd4b92251953718c035425171970ad073"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "c81dfb76c70559d6a7343b8ae017e3b4de108ecb47496e441e81a366f70a65b1",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Current real armor masses; constitutive-coordinate fixtures with declared capture-axis registration for extension beyond the normal envelope. Actual elastic double-precision chest/pelvis reactions and two resolved force derivatives. Actual full damping with two read-only observations, exact reverse-source proof and complete declared-state equivalence versus unobserved call. Full kinetic energy includes particles, chest, pelvis, shield and boots. No new state/pose target in solver, no historical snapshots, natural-fall, GPU, performance or human-acceptance claim.",
+          "case_count": null,
+          "checks": 10401
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-spine-m2-fuzz1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T15:52:51.4500175Z pid=36784 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=314.9"
+      ],
+      "peak_private_mib": 158.1,
+      "peak_working_mib": 189.6,
+      "minimum_available_ram_mib": 875.0,
+      "files": {
+        "target.json": "a7d4901076db2916b022ed3f8fff6cc684f728aeaae69dbfa5d194c6ba03b352",
+        "receipt.json": "740029e07022674cdc57da50b7aefc5f1bc1fcec8c787e5bd242b477049eb328",
+        "memory.log": "6e09ef7c662fdf23242515625f57c1660262d9694ecba02112799d1527b278e9",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "163dcbff1e5f50e0f69deb483ded4a96c3a1c7255cf6379c7095149fae11d402",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 128,
+          "releases": 103
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-spine-m2-view1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "gpu",
+      "verification_mode": "isolated GPU",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 1,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:00:33.1942894Z pid=45708 jobMiB=1024 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1780 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=17.5"
+      ],
+      "peak_private_mib": 472.9,
+      "peak_working_mib": 545.0,
+      "minimum_available_ram_mib": 1559.0,
+      "files": {
+        "target.json": "abda8ed3af9b1583cda2841a5e44c3e0069429bdc50b50d4f7d93e8a9d06a154",
+        "receipt.json": "1d30d8d57918072519ddedd4bbdad45c769a60ba3cfd60d4623101e176e31191",
+        "memory.log": "d9a5f5bf3f5ca83e08221ff6f3aa91bf8e3b3ffac32aacf6e02fc7e77af33a6d",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "94b6a52d7eb0929bc54d49edd87eb28591ca3aa1851d88ddf4584caff6097bf9",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 4,
+          "releases": 4
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-material-production-pose18",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "gpu",
+      "verification_mode": "isolated GPU",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": true,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 1,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:02:45.5991513Z pid=30732 jobMiB=1024 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1780 timeoutSeconds=90 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=10.3"
+      ],
+      "peak_private_mib": 343.5,
+      "peak_working_mib": 413.0,
+      "minimum_available_ram_mib": 1650.0,
+      "files": {
+        "target.json": "13d5271e76f6e394b12eca4e8036873c380115b4e205f289f707d0fb08125d1d",
+        "receipt.json": "7e67c3ff82874c73e58b3044d7d51dd8ad28c64417748d1599cf7dbcfbbe01b8",
+        "memory.log": "64149fe9d9c7ffcb147d5aa67a59404fbc55735168a4ea9438579ccfef2f4583",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "7711b82c451960d1a05c8a7df569f9f6fcc4c5b334eb3e86be5aeba65fcbbfde",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 1,
+          "releases": 1
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-arm-tangent1",
+      "source_revision": "b7778f47b97e847b08bcac6e09362120d792ed72",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T16:01:51.6000691Z pid=28516 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=1.0"
+      ],
+      "peak_private_mib": null,
+      "peak_working_mib": null,
+      "minimum_available_ram_mib": null,
+      "files": {
+        "target.json": "a4385d408b598c0ac595df4110578482b920d3ef34384769fb5614420a486b2f",
+        "receipt.json": "3b860163619240c2007a5a1f46ca9af448b05107cf11abde64248cb46cd23003",
+        "memory.log": "19fd328f0c9eee924e7cba94c723a3d8a9d6f04a472d6e1962d79f07fb7b9b91",
+        "engine.log": "b1cff143b7fa2cd938bdbdd5b02142d2283df9bfdbdca8244d31a3d65fa0c41c"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "14d2496d141187f96b2908628e566900408e7e2e1ad11e739246ee3da91a0114",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Actual current production captures and one original full _damp_joints call per controlled finite fixture. No solver step, external force, ground lock, contact label injection, candidate or historical trajectory replay. Bone-rate changes are measured and classified, never required to be zero or nonzero for passing. Preserved rigid motion, internal momentum, energy and no positional writes are separate numerical invariants. Does not prove case4 causation, optimal damping, four-second rest, rendering, performance or player acceptance.",
+          "case_count": null,
+          "checks": 1881
+        }
+      ]
+    }
+  ]
+}

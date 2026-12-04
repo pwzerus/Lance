@@ -1,5 +1,12 @@
 # 任务、审查建议与文件认领
 
+### EXPERIENCE-123 续修认领（2026-12-04，a93aab7）
+
+- root继续持有生产与共享交接文件；新增 `game/tests/test_fall_task_fault123.gd`／UID由contact_review制作，root执行。修复旧双落马等待失败后继续发布的问题，正常回归已通过，异常路径待验。
+- physics_review独占新增 `game/tests/test_passive_material123.gd`／UID及 `docs/development/logs/experience123-material-contract/`，先验证实际被动材料曲面和深屈膝交叉梯度，禁止按第49例反解参数；不改生产、不运行引擎。
+- support_trace独占新增 `docs/development/EXPERIENCE123_FALL_PERF_NEXT.md`，只读提出一个可逐轨迹证明等值的落马计算优化；root仍为唯一受保护引擎执行者。
+- 继续后台隔离、资源保护与QA档；不导出、不改c8入口，不以候选局部通过宣布阶段完成。
+
 ## EXPERIENCE-123：异常落姿、攻防公平与帧率（2026-12-03，进行中）
 
 - contact_review 追加独占 `logs/experience123-fairness/C4/` 与 `test_experience123_counter_c4.gd`／UID 与 `test_experience123_grip_controls.gd`／UID：只修 C2 正式基线的握点弧屏幕角误用，不带新身体；先做局部等值、真实构造与自然对冲，沿用 C3 有效输入协议作独立对照。
@@ -1128,3 +1135,11 @@ EXPERIENCE-123 MP2接入准备：root独占game/scripts/core/joust_match.gd，�
 EXPERIENCE-123 C10最小质量登记候选认领：physics_review仅新增logs/experience123-tissue/C10/及test_experience123_c10_mass.gd/UID、test_experience123_c10_fuzz.gd/UID；保留C9世界控制/真实接触，只抽旧Mass的胸胯分割COM、速度、惯量及Rig/Fallen初始原点读取，不搬旧Model或其他参数。先准备构建与自包含432capture专项，待root正式Model冻结后再生成精确来源清单。任何非正惯量须明确失败，不用clamp掩盖。不得改生产、旧候选、原验收门或运行引擎。
 
 EXPERIENCE-123 新正式来源实景对照：support_trace仅新增logs/experience123-mounted-parallel/MP3_live/及game/tests/test_experience123_mounted_live3.gd/UID。复用此前已审查的原Main/Battle/087机械适配与有界只读生命周期观察；on直接实际生产Model，off仅同生产Model的串行_advance_pair123钩子。不沿用旧MP1子类（重复声明生产新增字段），不改画质、输入、AI、结果、重开或采样协议。先准备构建器，待正式Model复验冻结后生成新manifest；root唯一运行隔离GPU。
+
+C10-49静态盆地只读取证：physics_review仅新增logs/experience123-tissue/C10_observer/及test_experience123_c10_snapshot.gd/UID。一次真实几何快照及最多4个子步的髋/膝/脊柱被动限速触发与角修正、两自接触预算，输出上限30KB；须证明观察前后状态、完整原case/trace不变。先证明是否有约束错误，不改材料/轮廓、不强制定姿。root在MP3四跑结束后运行原49后台画面与该观察入口。
+
+C10只读观察容量修正认领：v1实际运行保留原49物理失败，另出现64条容量不足；旧入口与结果保留。physics_review仅新增C10_observer/r2/与test_experience123_c10_snapshot_r2.gd/UID，将容量改为104以覆盖4子步×5扫×5关节，仍保持总30KB硬门、原物理与四子步范围。root复验后才解释观察结论。
+
+线程错误路径续审：root认领game/scripts/visual/impact_fx.gd，旧双落马调度也在wait失败后继续complete_step，与新骑乘路径的已修问题同类。仅补任务ID检查、失败锁定和本游戏进程终止，错误后不调用complete/finish；正常求解与画质不变。使用原test_parallel117正常路径回归，另由静态控制流复核异常边界，不宣称原生失联线程已实际发生。
+
+双落马异常夹具认领：contact_review仅新增game/tests/test_fall_task_fault123.gd/UID，机械派生当前ImpactFX，仅替换add/wait/stop系统调用的诊断边界；反剥离必须精确一致。有限假身体记录prepare/body.step/complete/finish；真实任务安全join后才注入等待错误，禁止把没有真实join的故障伪装可释放。测试失败后再调用锁定、无后置姿态/信号；只覆盖调度边界，不冒称身体自然动作或原生线程失联验收。

@@ -8,6 +8,7 @@ const ShieldArt = preload("res://scripts/visual/shield_art.gd")
 const ShieldGeometry = preload("res://scripts/core/shield_geometry.gd")
 const Model = preload("res://scripts/core/joust_match.gd")
 const Trace117 = preload("res://scripts/core/frame_trace099.gd")
+static var body_task_failed123 = false
 
 var particles: Array = []
 var stains: Array = []
@@ -152,6 +153,7 @@ func falls_settled() -> bool:
 	return true
 
 static func advance_falls117(riders: Array, delta: float, parallel: bool = true) -> void:
+	if body_task_failed123:return
 	var active:Array=[]
 	for rider in riders:
 		if is_instance_valid(rider) and is_instance_valid(rider.visual) and not rider.settled:active.append(rider)
@@ -169,14 +171,26 @@ static func advance_falls117(riders: Array, delta: float, parallel: bool = true)
 			# No frame/yield/scene mutation occurs between launch and join. The
 			# first body is read again only after completion; every task is freed.
 			var job=WorkerThreadPool.add_task(ready[0].body.step.bind(ready[0].STEP_SECONDS))
+			if job<0:
+				_stop_body_task123("Falling body task could not be started")
+				return
 			ready[1].body.step(ready[1].STEP_SECONDS)
 			var status=WorkerThreadPool.wait_for_task_completion(job)
-			if status!=OK:push_error("Body task completion failed: "+str(status))
+			if status!=OK:
+				_stop_body_task123("Body task completion failed: "+str(status))
+				return
 		else:ready[0].body.step(ready[0].STEP_SECONDS)
 		Trace117.measure("fall_solve_pair117",solve_started)
 		for rider in ready:rider.complete_step117()
 	for rider in active:rider.finish_frame117()
 	Trace117.measure("fall_integrate",started)
+
+static func _stop_body_task123(message: String) -> void:
+	body_task_failed123=true
+	push_error(message)
+	# A failed join cannot safely publish poses, emit landing signals or free
+	# a body that its worker may still own. Terminate only this game process.
+	OS.kill(OS.get_process_id())
 
 func _process(delta: float) -> void:
 	if WindowActivity.suspended():

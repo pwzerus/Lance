@@ -1,0 +1,44 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "46bef30ea21c26528bf53e429f655ea908d95e73c43082d944a0328d8191381d",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-fall-task-fault1",
+      "source_revision": "a93aab790785e2e68516f60b745983203697611d",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T14:49:12.2685005Z pid=39660 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=120 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=1.6"
+      ],
+      "peak_private_mib": 153.7,
+      "peak_working_mib": 187.8,
+      "minimum_available_ram_mib": 2350.0,
+      "files": {
+        "target.json": "a1318d9f448adb7a3f5342aea34bb0747e842d8c9784506907afba2693c334b0",
+        "receipt.json": "4f5ac440483361870d6f9cdef6af344631e6cec5f3375af760a0d6cfcb4e9b08",
+        "memory.log": "849f303bc7c2288d67f185d9daa8c7802717364f4c31a85affbae7e1d61150ef",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "a0cf38f78558f35cd2728e80adffd61237fdab81a1df5f5f49210d70307d0a8c",
+          "passed": true,
+          "complete": true,
+          "failures": [],
+          "scope": "Current complete ImpactFX source compiled in memory. Only global class registration, hook binding and add/wait/log/exit API boundaries change; original loops, conditions, static failure latch and callback ordering stay exact. Four finite fake-Actor protocol fixtures use actual independent RefCounted body worker tasks. Simulated wait errors follow successful real joins; failed callbacks never publish/finish and later parallel/serial/single/empty invocations remain frozen. No normal engine/body algorithm is modified.",
+          "case_count": null,
+          "checks": 155
+        }
+      ]
+    }
+  ]
+}

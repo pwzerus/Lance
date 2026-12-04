@@ -1,0 +1,194 @@
+{
+  "schema": "experience123-receipt-index-v1",
+  "audit_sha256": "46bef30ea21c26528bf53e429f655ea908d95e73c43082d944a0328d8191381d",
+  "scope": "Explicit completed run receipts only. Failed candidates remain failed. No aggregate release pass, human acceptance, or final-stage completion is inferred.",
+  "runs": [
+    {
+      "name": "phys115-experience123-c10-view49-1",
+      "source_revision": "a54b75096426b9d96f1c8fdadb6928350a63fd7c",
+      "budget": "gpu",
+      "verification_mode": "isolated GPU",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": true,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 1,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T14:27:49.4427265Z pid=2404 jobMiB=1024 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1780 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=14.2"
+      ],
+      "peak_private_mib": 365.8,
+      "peak_working_mib": 439.5,
+      "minimum_available_ram_mib": 2021.0,
+      "files": {
+        "target.json": "4cc6b4df0af8c8ac692b942384aaa059cce53de0b82975b626e54118026db514",
+        "receipt.json": "0c6f7290a43d427ae5f5a52602aa4646ec17b3cc59e145cdbdd38ffec176d2cf",
+        "memory.log": "7f89fc17d13c24dec505ad21fd82986b70e98f959dd4e20024e5511e0bf97794",
+        "engine.log": "ff5905604145ed20dda068cf71963b205834393fb419d11ebfe94178bd36e0e0"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "01ae105468246530c92d58a66ebecd0da2ac718f2f7dd7c1c7b058b4dd303c32",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 49",
+            "Unsupported shared-body pose: 49"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/C10/manifest.json",
+              "sha256": "732ba3c1a399baa2ec9030510e453d76278d86096cdd55628cbda5328b7b2c44"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/C10/model_C10.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/C10/mounted_C10.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/C10/body_C10.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-c10-snapshot1",
+      "source_revision": "a54b75096426b9d96f1c8fdadb6928350a63fd7c",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T14:30:42.0016265Z pid=39380 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=9.1"
+      ],
+      "peak_private_mib": 157.4,
+      "peak_working_mib": 191.3,
+      "minimum_available_ram_mib": 2266.0,
+      "files": {
+        "target.json": "da9a159638312ee3818287248d0b96f78098338d8204058c2146e4243c2199c8",
+        "receipt.json": "16c8abb668a7b6073850a08d08fb5e00d50f36679c91a38dfc67cadef83e7d05",
+        "memory.log": "d238a8dae9f933b692ddc8efa8a30bdde158c79b40d74f2803857ccb70c21b3f",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "b0aedd034ca086c8a5afab59817924321e90633a62ec4c9a701c92ebfefef86d",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "C10 observer did not record exactly four complete substeps without drops",
+            "Four-second shared-body rest: 49",
+            "Unsupported shared-body pose: 49"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/manifest.json",
+              "sha256": "ebe11649d3921d4392ca7cff2e0c252c59c47af2d5c8266b0ddc3bf3c99705d5"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/model_observed.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/mounted_observed.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/body_observed.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-c10-snapshot2",
+      "source_revision": "a93aab790785e2e68516f60b745983203697611d",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 1,
+      "guardian_exit_zero": false,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": true,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T14:34:37.2936581Z pid=17380 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=180 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=1 seconds=15.7"
+      ],
+      "peak_private_mib": 154.3,
+      "peak_working_mib": 188.7,
+      "minimum_available_ram_mib": 1889.0,
+      "files": {
+        "target.json": "8ba19905b8b052b9f0e6735f95f5f054acf93f22bc5c9e172fa2640fb3e38c94",
+        "receipt.json": "1405546d040f7b8b431868e2ce220cca9193520fa72613e704bcfe90f8cbdaec",
+        "memory.log": "eb26da8f2acb8756a3f36ad395cfa03c25231d1f9cb7720be7396c7647b78f57",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "07565b5f1d57284857000f203c5842bfffcc70a798d00259cd28e33f5e1680a9",
+          "passed": false,
+          "complete": null,
+          "failures": [
+            "Four-second shared-body rest: 49",
+            "Unsupported shared-body pose: 49"
+          ],
+          "scope": "Protected deterministic mounted-body impulse fixtures with campaign gear/lean/aim/guard/stride phase and alternating consciousness; no HP damage or manual launch/forced rest, no rendered or human acceptance.",
+          "case_count": 1,
+          "releases": 1,
+          "candidate": {
+            "label": null,
+            "manifest": {
+              "path": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/r2/manifest.json",
+              "sha256": "fd3fa455136844ce59587b1606dc61e3e47dc33ef5a4870f8c678bf782171fcd"
+            },
+            "model": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/r2/model_observed.gd",
+            "mounted": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/r2/mounted_observed.gd",
+            "body": "E:/GALUMU/docs/development/logs/experience123-tissue/C10_observer/r2/body_observed.gd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "phys115-experience123-fall-pair-guard1",
+      "source_revision": "a93aab790785e2e68516f60b745983203697611d",
+      "budget": "small",
+      "verification_mode": "headless",
+      "exit_code": 0,
+      "guardian_exit_zero": true,
+      "isolated_desktop_closed": false,
+      "unexpected_engine_error": false,
+      "cache_warning_count": 0,
+      "objectdb_exit_warning": false,
+      "start_record": "START utc=2026-12-04T14:37:42.0972097Z pid=39528 jobMiB=512 executable=E:\\GALUMU\\tools\\godot-4.5.1\\Godot_v4.5.1-stable_win64.exe reserveMiB=500 startupMiB=1268 timeoutSeconds=600 longQa122=False requestedRunSeconds=0",
+      "exit_records": [
+        "EXIT code=0 seconds=17.6"
+      ],
+      "peak_private_mib": 165.4,
+      "peak_working_mib": 199.5,
+      "minimum_available_ram_mib": 2285.0,
+      "files": {
+        "target.json": "ec53ca3a349770cc6e53fba9577467463f3262dff706064f35cc052def18170e",
+        "receipt.json": "b4d6d468d5e1dd50619628b78f9d1f7ddbc255937d6cd856ac86d04a7b121f18",
+        "memory.log": "6f7c3bd48ccf9d28cd6b74df9667ef2db1c3fbcbd6f7e9d815d73b9adbff3960",
+        "engine.log": "2b6560eb96b2bf0ee7d4c27ac570f44412326f93a49eb4cbed384ec89f8ab334"
+      },
+      "reports": [
+        {
+          "file": "report.json",
+          "sha256": "e75e84cef659d3c605f2b6972fffa3e5f1bc280084e1cc6dfb0fcd3738a94a36",
+          "passed": true,
+          "complete": null,
+          "failures": [],
+          "scope": "Preserved c5 vs serial split vs worker pair, 30/60/120Hz (shared resting captures 30/120, already grounded so no new first-landing event). Exact vectors/rest/cues and bounded double roundoff. No actual-game FPS or manual acceptance.",
+          "case_count": null
+        }
+      ]
+    }
+  ]
+}

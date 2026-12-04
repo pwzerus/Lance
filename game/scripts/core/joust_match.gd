@@ -75,6 +75,111 @@ const Condition = preload("res://scripts/core/horse_condition.gd")
 const RiderCondition = preload("res://scripts/core/rider_condition.gd")
 const Mounted115 = preload("res://scripts/core/mounted_body115.gd")
 const Rig115 = preload("res://scripts/core/rider_rig115.gd")
+const PairTrace123=preload("res://scripts/core/frame_trace099.gd")
+var pair_dispatches123=0
+var pair_waits123=0
+var pair_completed123=0
+var pair_fallbacks123=0
+var pair_trace_fallbacks123=0
+var pair_cache_fallbacks123=0
+var pair_wait_errors123=0
+var pair_active_task123=-1
+
+func _advance_pair123(delta: float) -> bool:
+	if pair_wait_errors123>0:return false
+	if OS.get_thread_caller_id()!=OS.get_main_thread_id():
+		_stop_pair123("Mounted update must run on the main thread",false)
+		return false
+	if pair_active_task123!=-1 or pair_dispatches123!=pair_waits123 or pair_dispatches123!=pair_completed123:
+		_stop_pair123("Mounted update has an unfinished task",pair_active_task123>=0)
+		return false
+	# No worker is dispatched when the opt-in shared trace dictionaries are active.
+	# No task can outlive this synchronous call or overlap reset/transfer/contacts.
+	var eligible=not PairTrace123.enabled and delta>0.0 and fighters.size()==2 and bodies115.size()==2
+	if eligible:
+		for index in range(2):
+			var rider=bodies115[index]
+			if not bool(fighters[index].get("physics115",false)) or rider==null or rider.body==null or rider.detached or rider.transferred or bool(fighters[index].get("unseated",false)):
+				eligible=false
+	if eligible:
+		var keys123: Array=[]
+		for index in range(2):
+			for stats in [fighters[index].stats,bodies115[index].captured.stats]:
+				Rig115.HeadFit.layout(stats)
+				keys123.append(str(stats.get("helmet_art",""))+"/"+str(stats.get("armor_art","")))
+		# FIFO hits do not refresh age. A later miss can evict an earlier hit
+		# when the 64-entry cache is full. Check ALL keys after prewarming.
+		# Decide serial fallback before any target/velocity input is changed.
+		for key in keys123:
+			if not Rig115.HeadFit._layouts.has(key):eligible=false
+		if not eligible:pair_cache_fallbacks123+=1
+	if not eligible:
+		pair_fallbacks123+=1
+		if PairTrace123.enabled:pair_trace_fallbacks123+=1
+		for index in range(fighters.size()):_advance_body115(index,delta)
+		return true
+	var targets123: Array=[]
+	for index in range(2):
+		var f: Dictionary=fighters[index]
+		var rider=bodies115[index]
+		var targets=physical_targets115(f)
+		if delta>0.0:
+			f.mount_velocity_y=(Vector2(targets.pose.torso_transform.origin).y-Vector2(rider.previous_targets.pose.torso_transform.origin).y)/delta
+		targets123.append(targets)
+		# Initialization, head outlines and boot sample construction stay on main.
+	var task_id=_start_pair_task123(bodies115[0],fighters[0],targets123[0],delta)
+	if task_id<0:
+		_stop_pair123("Mounted task could not be started",false)
+		return false
+	pair_active_task123=task_id
+	pair_dispatches123+=1
+	bodies115[1].advance(fighters[1],targets123[1],delta)
+	var waited=_wait_pair_task123(task_id)
+	pair_waits123+=1
+	if waited!=OK or pair_completed123!=pair_dispatches123:
+		_stop_pair123("Mounted task join failed: code=%d task=%d dispatched=%d completed=%d"%[waited,task_id,pair_dispatches123,pair_completed123],true)
+		return false
+	pair_active_task123=-1
+	# Publish only after both bodies have completed; contacts remain ordered 0/1.
+	for index in range(2):_publish_pair123(index)
+	return true
+
+func _start_pair_task123(rider, value: Dictionary, targets: Dictionary, delta: float) -> int:
+	return WorkerThreadPool.add_task(_worker_pair123.bind(rider,value,targets,delta),false,"Mounted bodies")
+
+func _wait_pair_task123(task_id: int) -> int:
+	return WorkerThreadPool.wait_for_task_completion(task_id)
+
+func _stop_pair123(message: String, dispatched: bool) -> void:
+	pair_wait_errors123+=1
+	push_error(message)
+	# Do not publish, repeat the step, award a result or save after this fault.
+	# An unjoined job may still own the model: ordinary scene disposal is unsafe.
+	# Terminate only this game process on that unrecoverable scheduler failure.
+	if dispatched:OS.kill(OS.get_process_id())
+
+func _worker_pair123(rider, value: Dictionary, targets: Dictionary, delta: float) -> void:
+	rider.advance(value,targets,delta)
+	pair_completed123+=1
+
+func _publish_pair123(index: int) -> void:
+	var f: Dictionary=fighters[index]
+	var rider=bodies115[index]
+	f._body_pose115=rider.snapshot
+	var offset:Vector2=rider.snapshot.seat_offset
+	f.seat_offset=offset.x*int(f.direction)
+	f.seat_velocity=(rider.body.pelvis_v.x-float(f.speed)*int(f.direction))*int(f.direction)
+	# A small shift inside the seat is supported, not a permanent warning.
+	# The old horizontal-only gauge could still show 57% after a rider had
+	# lifted completely clear of both saddle and irons.
+	var lateral115=1.0-smoothstep(8.0,34.0,absf(offset.x))
+	var vertical115=1.0-smoothstep(6.0,24.0,absf(offset.y))
+	f.seat_support=0.0 if rider.detached else minf(lateral115,vertical115)
+	if rider.detached and not bool(f.unseated):
+		f.unseated=true;f.ko=true;f.acted=true;f.boost=false
+		f.seat_exit_pending=true
+		f.seat_exit_reason="impact" if rider.impact_unrecovered else "slip" if bool(f.unconscious) else "seat"
+
 var mode = "arena"
 var phase = "ready"
 var phase_time = 2.6
@@ -585,6 +690,7 @@ static func eased(value: float, target: float, velocity: float, max_speed: float
 	return Vector2(next,velocity)
 
 func step(delta: float) -> void:
+	if pair_wait_errors123>0:return
 	# Capture the initial body at the beginning of this interval. Capturing it
 	# after the first horse movement supplied zero support velocity for that
 	# whole interval, enough to eject a new full-speed fixture at 30Hz.
@@ -668,7 +774,7 @@ func step(delta: float) -> void:
 		fighter.gait_phase += delta*TAU*Gait.frequency(float(fighter.speed))
 		if not bool(fighter.get("physics115",false)):
 			fighter.mount_velocity_y = (hand_position(fighter).y-old_mount_hand.y)/maxf(.00001,delta)
-	for index in range(fighters.size()):_advance_body115(index,delta)
+	if not _advance_pair123(delta):return
 	_consume_seat_exits113()
 	# Gather both candidates BEFORE applying either result, preserving simultaneous hits.
 	var contacts: Array = []
@@ -1082,20 +1188,7 @@ func _advance_body115(index: int, delta: float) -> void:
 	if delta>0.0:
 		f.mount_velocity_y=(Vector2(targets.pose.torso_transform.origin).y-Vector2(rider.previous_targets.pose.torso_transform.origin).y)/delta
 	rider.advance(f,targets,delta)
-	f._body_pose115=rider.snapshot
-	var offset:Vector2=rider.snapshot.seat_offset
-	f.seat_offset=offset.x*int(f.direction)
-	f.seat_velocity=(rider.body.pelvis_v.x-float(f.speed)*int(f.direction))*int(f.direction)
-	# A small shift inside the seat is supported, not a permanent warning.
-	# The old horizontal-only gauge could still show 57% after a rider had
-	# lifted completely clear of both saddle and irons.
-	var lateral115=1.0-smoothstep(8.0,34.0,absf(offset.x))
-	var vertical115=1.0-smoothstep(6.0,24.0,absf(offset.y))
-	f.seat_support=0.0 if rider.detached else minf(lateral115,vertical115)
-	if rider.detached and not bool(f.unseated):
-		f.unseated=true;f.ko=true;f.acted=true;f.boost=false
-		f.seat_exit_pending=true
-		f.seat_exit_reason="impact" if rider.impact_unrecovered else "slip" if bool(f.unconscious) else "seat"
+	_publish_pair123(index)
 
 func take_body115(index: int) -> Dictionary:
 	if index<0 or index>=bodies115.size() or bodies115[index]==null:return {}

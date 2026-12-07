@@ -79,6 +79,11 @@ var playback_paused = false
 var movement_duck = 0.0
 var _music_start_on_resume = false
 var _impact_counters: Dictionary = {}
+const ENTRANCE_PATH = "res://assets/audio/entrance_v124/entrance.wav"
+# Set to off before adding a battle bank: camp music must never briefly play.
+var music_context = "camp"
+var music_fade_remaining = -1.0
+const ENTRANCE_FADE = .65
 
 func _ready() -> void:
 	Mix.ensure_buses()
@@ -106,13 +111,15 @@ func _ready() -> void:
 				if ResourceLoader.exists(path):
 					var stream = load(path)
 					if stream is AudioStreamWAV: shared_streams[cue]=stream
+	if not shared_streams.has("entrance") and ResourceLoader.exists(ENTRANCE_PATH):
+		shared_streams["entrance"] = load(ENTRANCE_PATH)
 	streams = shared_streams
 	music.stream = streams.lute_loop
 	music.volume_db = -16.0
 	add_child(music)
 	music.finished.connect(_loop_music)
 	music.stream_paused = playback_paused
-	if enabled:
+	if enabled and music_context=="camp":
 		if playback_paused:
 			_music_start_on_resume = true
 		else:
@@ -128,17 +135,19 @@ func set_paused(value: bool) -> void:
 		voice.stream_paused = value
 	if not value and _music_start_on_resume:
 		_music_start_on_resume = false
-		if enabled and is_instance_valid(music) and music.stream and not music.has_stream_playback():
+		if enabled and music_context!="off" and is_instance_valid(music) and music.stream and not music.has_stream_playback():
 			music.play()
 
 func set_enabled(value: bool) -> void:
 	enabled = value
 	if not enabled:
 		_music_start_on_resume = false
+		# A missed entrance cue is not replayed halfway through combat.
+		if music_context=="entrance": music_context="off"
 		for voice in voices:
 			voice.stop()
 	if music:
-		if enabled and not music.has_stream_playback():
+		if enabled and music_context=="camp" and music.stream and not music.has_stream_playback():
 			if playback_paused:
 				_music_start_on_resume = true
 			else:
@@ -146,6 +155,39 @@ func set_enabled(value: bool) -> void:
 				music.play()
 		elif not enabled:
 			music.stop()
+
+func set_music_context(context: String) -> void:
+	assert(context in ["camp","entrance","off"])
+	if context==music_context and music and music.has_stream_playback(): return
+	music_context = context
+	music_fade_remaining = -1.0
+	_music_start_on_resume = false
+	if not is_instance_valid(music): return
+	music.stop()
+	if context=="off": return
+	music.stream = streams.get("entrance") if context=="entrance" else streams.lute_loop
+	music.volume_db = -12.0 if context=="entrance" else -16.0
+	if not enabled or not music.stream:
+		if context=="entrance": music_context="off"
+		return
+	music.stream_paused = playback_paused
+	if playback_paused: _music_start_on_resume=true
+	else: music.play()
+
+func fade_entrance() -> void:
+	if music_context=="entrance" and music_fade_remaining<0.0:
+		music_fade_remaining=ENTRANCE_FADE
+
+func advance_music(real_delta: float, contact_duck: float = 0.0) -> void:
+	# The battle supplies wall-clock delta, so hit-stop cannot stretch music.
+	if playback_paused or music_context!="entrance" or not is_instance_valid(music): return
+	if music_fade_remaining>=0.0:
+		music_fade_remaining=maxf(0.0,music_fade_remaining-maxf(0.0,_finite_number(real_delta,0.0)))
+		if music_fade_remaining<=0.0:
+			set_music_context("off")
+			return
+	var gain = music_fade_remaining/ENTRANCE_FADE if music_fade_remaining>=0.0 else 1.0
+	music.volume_db = -12.0+linear_to_db(maxf(.0001,gain))-24.0*clampf(_finite_number(contact_duck,0.0),0.0,1.0)
 
 func set_movement_duck(amount: float) -> void:
 	# The exchange's existing real-time envelope makes room for contact.
@@ -351,13 +393,18 @@ static func _load_impact_stream(cue: String, family: String, kind: String, varia
 	return generated
 
 func _loop_music() -> void:
-	if enabled and is_inside_tree():
+	if music_context=="entrance":
+		set_music_context("off")
+		return
+	if enabled and music_context=="camp" and is_inside_tree():
 		if playback_paused:
 			_music_start_on_resume = true
 		else:
 			music.play()
 
 func stop_all() -> void:
+	music_context = "off"
+	music_fade_remaining = -1.0
 	_music_start_on_resume = false
 	movement_duck = 0.0
 	if music:

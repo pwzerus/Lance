@@ -1,5 +1,13 @@
 # 任务、审查建议与文件认领
 
+## 2026-12-07 FEEL-124：进场音乐与声音生命周期（已验证，释放占用）
+
+有限进场乐、开冲淡出、接触避让及防串营地音乐完成。最终 39 项集成、原音效回归通过；声音 UI 的预期存档故障由人工审查确认。证据见 FEEL124_REVIEW 与 FEEL124_VALIDATION。全部后台、保护开启；无真人听音、无新导出。旧姿态／公平／60FPS任务保持未完成。本轮文件占用释放，以下为认领历史。
+
+追加认领 `docs/development/FEEL124_VALIDATION.json`，保存可随 Git 交付的运行摘要与来源散列。原始失败与运行目录保留，不改通用错误扫描器。
+
+基线 `69cdad5411dd0f5f7534366699eaea261aff5682`，`codex/v0.5`。保留两份 V051 审查文档及 rules_v045_results.json 的既有差异。独占本轮 `game/scripts/visual/sound_bank.gd`、`game/scripts/battle.gd`、`game/scripts/main.gd`、新增 `game/assets/audio/entrance_v124/`、`game/tests/test_entrance124.gd`／UID、`game/tests/generate_entrance124.py`、`docs/development/FEEL124_REVIEW.md` 及共享交接文档（HANDOFF、PROJECT_STATE、WORK_LOG、TASK_BOARD、新交接）。补齐有限进场乐，检查音乐切换、静音、暂停、命中避让和退出；保留现有材质撞击与镜头反馈，不修改物理、画质或保护。后台验证，不接管屏幕。
+
 ## 2026-12-04 限时续验最新状态
 
 剩余26个攻防配置已补齐，R2共50配置/100角色行完整审计通过；实际侧0/侧1胜0/6，平43、未决1，不能称公平通过。当前Body增加保守大腿—胸甲粗筛，不减采样、步长或画质；128个完整case与旧生产精确相同，6000几何对照、正式接触合同及两轮12组逐步等值通过，计算耗时小幅减少约1.6%/2.1%。

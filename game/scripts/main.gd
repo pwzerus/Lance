@@ -799,14 +799,14 @@ func _dismiss_brief() -> void:
 
 func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null) -> void:
 	var trace_started = Trace099.begin()
-	_close_battle()
+	_close_battle(false)
 	active_guide = guide if practice and mode=="arena" else null
 	practice_match = practice
 	current_mode = mode
 	page = "battle"
 	_clear_screen()
 	if sounds:
-		sounds.music.stop()
+		sounds.set_music_context("off")
 	session_id = str(Time.get_ticks_usec())
 	pending_result = {}
 	reward = {}
@@ -859,7 +859,7 @@ func _finish_lesson() -> void:
 	_show_lesson_result()
 	queue_redraw()
 
-func _close_battle() -> void:
+func _close_battle(resume_music: bool = true) -> void:
 	var trace_started = Trace099.begin()
 	if battle:
 		remove_child(battle)
@@ -868,8 +868,8 @@ func _close_battle() -> void:
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if sounds and sounds.enabled and sounds.music and not sounds.music.playing:
-		sounds.music.play()
+	if sounds and sounds.music:
+		sounds.set_music_context("camp" if resume_music else "off")
 	Trace099.end("close_battle",trace_started)
 
 func _on_match_finished(result: Dictionary) -> void:
@@ -1510,7 +1510,7 @@ func show_sound_settings() -> void:
 		_change_setting("sound",value)
 		if is_instance_valid(audio_preview_notice):
 			audio_preview_notice.text = "声音已开启，可点击下方按钮试听。" if value else "声音已关闭；下方试听不会发声。")
-	var rows = [["master_volume","总音量"],["music_volume","营地音乐"],["effects_volume","撞击、马蹄与操作"],["ambience_volume","冲锋风声"]]
+	var rows = [["master_volume","总音量"],["music_volume","营地与进场音乐"],["effects_volume","撞击、马蹄与操作"],["ambience_volume","冲锋风声"]]
 	for i in range(rows.size()):
 		var key: String = rows[i][0]
 		var y = 159.0+i*85.0

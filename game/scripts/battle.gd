@@ -226,8 +226,8 @@ func _build_battle_details() -> void:
 	sight_layer.add_child(impact_grade)
 	sound = SoundBank.new()
 	sound.enabled = GameState.profile.settings.sound
+	sound.music_context = "off"
 	add_child(sound)
-	sound.music.stop()
 	effects.rider_landed.connect(func(impact_speed: float):
 		var cue = sound.landing_cue(impact_speed)
 		if not cue.is_empty():
@@ -248,6 +248,7 @@ func _build_battle_details() -> void:
 func _finish_presentation() -> void:
 	_update_views()
 	presentation_ready = true
+	sound.set_music_context("entrance")
 	queue_redraw() # Restore shadows in the first fully revealed frame.
 	last_visual_time = Time.get_ticks_msec()
 	for rider in riders: rider.set_process(true)
@@ -728,8 +729,10 @@ func _handle_event(event: Dictionary) -> void:
 			contact_until=Time.get_ticks_msec()+2100
 			effects.fall(match_model.fighters[index],int(event.direction),event,riders[index],match_model.take_body115(index))
 		"charge":
+			sound.fade_entrance()
 			sound.play("horn",-10)
 		"end":
+			sound.fade_entrance()
 			terminal_at = Time.get_ticks_msec()
 			# This begins the terminal presentation, not the financial settlement.
 			# A second body may still lose support from the committed exchange.
@@ -766,6 +769,7 @@ func _process_measured099(delta: float) -> void:
 		_advance_exchange(0.0 if contact_first_frame_pending else elapsed)
 		contact_first_frame_pending = false
 		sound.set_movement_duck(float(exchange_state.audio_duck))
+		sound.advance_music(elapsed,float(exchange_state.audio_duck))
 		# Start the short attack beside its visible frame, after any synchronous
 		# result persistence. Keep hit rules and rewards in the physics step.
 		for cue in sound.limit_contact_group(contact_audio):

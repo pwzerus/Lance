@@ -1230,7 +1230,7 @@ func show_armory() -> void:
 	build_queue.enqueue(func():
 		if not info_panel.get_meta("details_ready",false): _update_item_panel())
 	scroll.set_deferred("scroll_vertical",armory_scroll_offset)
-	message_label = UI.label(screen,"收藏解锁不等于史实复原。每件装备保留来源与改编说明。",Vector2(57,744),16,UI.MUTED,830)
+	message_label = UI.label(screen,"",Vector2(57,744),16,UI.MUTED,830)
 	queue_redraw()
 
 func _fill_armory_card(card: Button, item: Dictionary) -> void:
@@ -1253,26 +1253,30 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 		var traits=[float(item.stats.get("speed",1)),float(item.stats.get("stability",1)),float(item.stats.get("endurance",1))]
 		var limits=[Vector2(.90,1.24),Vector2(.88,1.26),Vector2(.88,1.18)]
 		for i in range(3):
-			_small_meter(card,["速度","稳定","耐力"][i],Vector2(65,49+i*13),.12+.88*inverse_lerp(limits[i].x,limits[i].y,traits[i]),130)
+			_small_meter(card,["速度","稳定","耐力"][i],Vector2(65,49+i*13),.12+.88*inverse_lerp(limits[i].x,limits[i].y,traits[i]),"×%.2f" % traits[i])
 	elif item.slot=="shield":
 		period.visible = false
 		var tag = "轻盾" if str(item.stats.get("shield_class","light"))=="light" else "重盾"
 		UI.label(card,tag,Vector2(14,48),13,UI.GOLD)
-		for i in range(3):
-			var values=[float(item.stats.get("shield_speed",1))/1.15,1.0-float(item.stats.get("shield_protection",{}).get("leak",.1))*6,float(item.stats.get("shield_capacity",150))/400]
-			_small_meter(card,["速度","防护","耐久"][i],Vector2(65,49+i*13),values[i],130)
+		var speed=float(item.stats.get("shield_speed",1))
+		var leak=float(item.stats.get("shield_protection",{}).get("leak",.1))
+		var capacity=float(item.stats.get("shield_capacity",150))
+		_small_meter(card,"调盾",Vector2(65,49),speed/1.15,"×%.2f" % speed)
+		_small_meter(card,"漏伤",Vector2(65,62),leak,"%.0f%%" % (leak*100.0))
+		_small_meter(card,"耐久",Vector2(65,75),capacity/400,"%.0f" % capacity)
 	_add_item_icon(card,item,Vector2(236,8),Vector2(152,100),true)
 
-func _small_meter(parent: Control, caption: String, at: Vector2, value: float, width: float=170) -> void:
+func _small_meter(parent: Control, caption: String, at: Vector2, value: float, reading: String) -> void:
 	UI.label(parent,caption,at,11,UI.MUTED,34)
+	UI.label(parent,reading,at+Vector2(94,0),11,UI.INK,58)
 	var back=ColorRect.new()
 	back.position=at+Vector2(35,4)
-	back.size=Vector2(width-35,6)
+	back.size=Vector2(54,6)
 	back.color=Color("22392e")
 	back.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(back)
 	var fill=ColorRect.new()
-	fill.size=Vector2((width-35)*clampf(value,0,1),6)
+	fill.size=Vector2(back.size.x*clampf(value,0,1),6)
 	fill.color=Color("c2a568")
 	fill.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	back.add_child(fill)

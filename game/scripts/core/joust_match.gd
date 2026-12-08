@@ -439,7 +439,7 @@ static func shield_position(fighter: Dictionary) -> Vector2:
 	# Forward bracing raises the left-chest shield; leaning back withdraws
 	# the head, but exposes the abdomen and compromises saddle stability.
 	var guard = float(fighter.get("guard",0.0))
-	var local = Vector2(lerpf(44,55,smoothstep(0,.43,guard))-float(fighter.get("shield_compression",0.0)),lerpf(-4.0,-109.0,guard))
+	var local = Vector2(lerpf(50,Rig115.SHIELD_MIDDLE_X,smoothstep(0,.43,guard))-float(fighter.get("shield_compression",0.0)),lerpf(-4.0,-109.0,guard))
 	# The shield turns around its handle, not independently of the left hand.
 	var grip = Vector2(-10,4)
 	local += grip-grip.rotated(float(fighter.get("shield_twist",0.0)))
@@ -667,13 +667,14 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	var lean_jerk = float(fighter.lean_velocity)-previous_rates.z
 	var jolt = FIDGET_WEIGHT.aim*maxf(0.0,absf(aim_jerk)-FIDGET_FREE.aim*step_time)
 	jolt += FIDGET_WEIGHT.guard*maxf(0.0,absf(float(fighter.guard_rate)-previous_rates.y)-FIDGET_FREE.guard*step_time)
-	jolt += FIDGET_WEIGHT.lean*maxf(0.0,absf(lean_jerk)-FIDGET_FREE.lean*step_time)
+	var reversal_load = smoothstep(.35,1.5,absf(previous_rates.z)) if previous_rates.z*difference<0.0 else 0.0
+	jolt += lerpf(.15,1.0,reversal_load)*FIDGET_WEIGHT.lean*maxf(0.0,absf(lean_jerk)-FIDGET_FREE.lean*step_time)
 	if jolt>0.0:
 		add_fidget(fighter,jolt*lerpf(.7,1.25,pace_load))
 	# Throwing the weight forward leaves the torso behind for a moment;
 	# dropping the lance pulls it forward. Velocity kicks on the sway spring.
 	fighter.sway_velocity = float(fighter.get("sway_velocity",0.0))+(-.16*lean_jerk+.05*aim_jerk*(1.0+float(fighter.get("unsteady",0.0))))*unsteady_scale
-	fighter.seat_velocity = float(fighter.get("seat_velocity",0.0))+(-lean_jerk*9.0+aim_jerk*2.5)*pace_load
+	fighter.seat_velocity = float(fighter.get("seat_velocity",0.0))+(-lean_jerk*lerpf(4.0,9.0,reversal_load)+aim_jerk*2.5)*pace_load
 
 ## Critically damped-ish follower used for lance aim and shield guard:
 ## desired speed shrinks near the target (ease-out) and speed changes at a
@@ -1021,11 +1022,16 @@ func _apply_contact(contact: Dictionary) -> void:
 		# A nearly stationary mount cannot carry the rider through the same
 		# impulse. At full gallop the table's neutral-seat thresholds stay exact.
 		threshold *= lerpf(.88,1.0,smoothstep(.30,1.0,float(defender.speed)/GALLOP_SPEED))
-	defender.balance = maxf(0.0,float(defender.balance)-impulse*(float(tuning.head_balance_loss) if zone=="head" else float(tuning.balance_loss))/seat*(1.0+UNSTEADY_BALANCE_GAIN*unsteady))
+	var seat_impulse = impulse
+	if continuous and zone=="shield" and defender.shield>0:
+		var overload = smoothstep(.95,1.55,impulse/maxf(1.0,threshold))
+		seat_impulse *= lerpf(.42,1.0,maxf(overload,unsteady))
+	contact["seat_impulse"] = seat_impulse
+	defender.balance = maxf(0.0,float(defender.balance)-seat_impulse*(float(tuning.head_balance_loss) if zone=="head" else float(tuning.balance_loss))/seat*(1.0+UNSTEADY_BALANCE_GAIN*unsteady))
 	contact["unsteady"] = unsteady
 	contact["ko_threshold"] = threshold
-	contact["impulse_ratio"] = impulse/maxf(.001,threshold)
-	var condition = RiderCondition.apply_hit(defender,contact,damage,impulse,threshold,mode)
+	contact["impulse_ratio"] = seat_impulse/maxf(.001,threshold)
+	var condition = RiderCondition.apply_hit(defender,contact,damage,seat_impulse,threshold,mode)
 	contact.merge(condition,true)
 	var ko_reason = str(condition.ko_reason)
 	var stress = speed * 0.062 * (1.15 if zone == "shield" else 0.8)
@@ -1072,6 +1078,8 @@ func _apply_contact(contact: Dictionary) -> void:
 	var loading = reaction_strength(contact)
 	if bool(defender.get("physics115",false)):
 		var physical_hit=contact.duplicate(true)
+		var through_seat = smoothstep(.65,1.45,seat_impulse/maxf(1.0,threshold))
+		physical_hit.impulse=seat_impulse*lerpf(.42,1.0,through_seat)
 		physical_hit.direction=int(attacker.direction)
 		var elevation115=float(contact.get("combat_elevation",lance_angle(attacker)))
 		var force_axis115=Vector2(cos(elevation115)*int(attacker.direction),sin(elevation115))
@@ -1080,7 +1088,7 @@ func _apply_contact(contact: Dictionary) -> void:
 		# The hand receives the opposite shaft reaction. The remaining load is
 		# absorbed by shaft flex/fracture and the mounted supports; the two
 		# riders must not both receive the old fixed upward presentation kick.
-		var reaction_hit={"zone":"lance","position":hand_position(attacker),"impulse":impulse*.32,"direction":int(defender.direction),"impulse_axis115":-force_axis115,"source":"weapon_reaction"}
+		var reaction_hit={"zone":"lance","position":hand_position(attacker),"impulse":impulse*(.12 if broke_now else .22),"direction":int(defender.direction),"impulse_axis115":-force_axis115,"source":"weapon_reaction"}
 		bodies115[int(contact.attacker)].queue_hit(reaction_hit)
 		# Preserve the first-hit shaft pose for the break event above, then
 		# carry an intact spent point clear through the same physical angle.

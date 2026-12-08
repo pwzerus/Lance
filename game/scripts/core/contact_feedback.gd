@@ -14,7 +14,7 @@ static func shield_text(event: Dictionary) -> String:
 	var region=str(event.get("shield_region","face"))
 	var part={"center":"盾心","face":"盾面","rim":"盾缘"}.get(region,"盾面")
 	if event.get("glanced",false):return part+"滑开"
-	if float(event.get("balance_left",100))<35 and float(event.get("impulse",0))>=30:return part+"失衡"
+	if float(event.get("balance_left",100))<35 and float(event.get("seat_support",1))<.65 and float(event.get("seat_impulse",event.get("impulse",0)))>=25:return part+"失衡"
 	if float(event.get("impulse",0))>=40:return part+"重击"
 	return part+"挡住"
 

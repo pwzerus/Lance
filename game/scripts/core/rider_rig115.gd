@@ -9,6 +9,7 @@ const Gait = preload("res://scripts/visual/horse_gait.gd")
 const ARM_UPPER = 44.0
 const ARM_LOWER = 46.0
 const LANCE_SHOULDER = Vector2(-25,-64)
+const SHIELD_MIDDLE_X = 68.0
 const SHIELD_SHOULDER = Vector2(25,-64)
 const DETACHED_NECK_LIMIT113 = .34
 const TORSO_OUTLINE = [Vector2(-34,-84),Vector2(34,-84),Vector2(-41,-46),Vector2(41,-46),Vector2(-31,-8),Vector2(31,-8),Vector2(-7,9),Vector2(7,9)]
@@ -113,7 +114,7 @@ static func arms(value: Dictionary, transform: Transform2D, hand_right: Vector2,
 		# Depth belongs to arm draw order, not a shortened physical skeleton.
 		# Mirroring the shoulder with the hand avoids the old belt-level elbow.
 		var projection = 1.0
-		var elbow = arm_elbow(shoulder,hand,ARM_UPPER*projection,ARM_LOWER*projection)
+		var elbow = arm_elbow(shoulder,hand,ARM_UPPER*projection,ARM_LOWER*projection,facing if side=="left" else 0)
 		result[side] = {"shoulder":transform*shoulder,"elbow":transform*elbow,"hand":transform*hand,"projection":projection}
 	return result
 
@@ -269,13 +270,16 @@ static func foot_deform115(point:Vector2, pose:Dictionary) -> Vector2:
 	var weight:float=smoothstep(-.18,0.0,offset.dot(axis.normalized())/axis.length())
 	return Vector2(pose.ankle)+offset.rotated(turn*weight)
 
-static func arm_elbow(shoulder: Vector2, hand: Vector2, upper: float, lower: float) -> Vector2:
+static func arm_elbow(shoulder: Vector2, hand: Vector2, upper: float, lower: float, shield_facing: int = 0) -> Vector2:
 	var ray = hand-shoulder
 	var distance = clampf(ray.length(),absf(upper-lower)+.01,upper+lower-.01)
 	var angle = acos(clampf((upper*upper+distance*distance-lower*lower)/(2*upper*distance),-1,1))
 	var a = shoulder+ray.normalized().rotated(angle)*upper
 	var b = shoulder+ray.normalized().rotated(-angle)*upper
 	# Elbow hangs below the direct reach, on either facing and torso angle.
+	if shield_facing!=0:
+		# Keep one anatomical bend as the shield hand crosses shoulder height.
+		return a if shield_facing>0 else b
 	return a if a.y>b.y else b
 
 static func world_legs(value: Dictionary, seated: Dictionary) -> Dictionary:
@@ -291,11 +295,11 @@ static func shield_rest_reference122(value: Dictionary, pose: Dictionary, shield
 	# Capture coordinates are arbitrary: creating the body with a low guard
 	# must not consume most of the strap's legal angular range. Register its
 	# local neutral relation from the same legal middle-guard arm geometry.
-	# At guard .5 the shared shield centre is (55,-56.5); its rear grip adds
+	# At guard .5 the shared shield centre is (SHIELD_MIDDLE_X,-56.5); its rear grip adds
 	# (-10,4). This is a torso-local anatomical reference, not a world angle.
 	var torso: Transform2D = pose.torso_transform
 	var facing = int(value.direction)
-	var middle_hand = torso*Vector2(45.0*facing,-52.5)
+	var middle_hand = torso*Vector2((SHIELD_MIDDLE_X-10.0)*facing,-52.5)
 	var middle = arms(value,torso,pose.right.hand,middle_hand,pose.shield_center)
 	var middle_axis = torso.x*facing
 	var face_turn = wrapf(middle_axis.angle()-shield_frame.x.angle(),-PI,PI)

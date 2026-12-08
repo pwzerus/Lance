@@ -11,7 +11,7 @@ $target = Join-Path $output 'LanceAndLaurel.exe'
 if (Test-Path -LiteralPath $target) { throw 'Refusing to overwrite an existing release executable. Use a new build folder.' }
 $guard = Join-Path $repo 'Start-MemoryBound.ps1'
 $source = [IO.File]::ReadAllText($guard)
-$match = [regex]::Match($source, "(?s)Add-Type -TypeDefinition @'\r?\n(.*?)\r?\n'@")
+$match = [regex]::Match($source, "(?ms)^Add-Type -TypeDefinition @'\r?\n(.*?)\r?\n'@")
 if (!$match.Success) { throw 'MemoryBound source block was not found; no launcher built.' }
 $generated = Join-Path $output 'MemoryBound.generated.cs'
 [IO.File]::WriteAllText($generated, $match.Groups[1].Value, [Text.UTF8Encoding]::new($false))

@@ -999,6 +999,7 @@ func show_result() -> void:
 	var advice = "八章已完成，可重玩挑战或继续收集装备。" if campaign_complete else report.next_action(contacts,bool(GameState.profile.settings.get("mouse_only",false)),result)
 	var earned_honor122=CampaignHonors122.earned_title(GameState.profile,int(current_level.get("number",0)),reward,won and not practice_match)
 	if not earned_honor122.is_empty():advice="章节荣誉 · "+earned_honor122
+	if advice==explanation: advice=""
 	result_progress = UI.label(panel,advice,Vector2(35,408),15,UI.MUTED,706)
 	result_progress.name="ResultAdvice"
 	result_progress.set_meta("chapter_honor",earned_honor122)
@@ -1374,8 +1375,8 @@ func _update_item_panel() -> void:
 				detail += "自由对战获胜额外声望  +%d   " % value
 	if item.slot=="caparison":
 		detail += "不提供防护"
-	elif item.slot=="armor" or item.slot=="helmet":
-		detail += "防护值用于同类比较，不代表固定减伤百分比；重量影响续航与操控"
+	elif item.slot=="crest":
+		detail += "装饰纹章"
 	elif item.slot=="shield":
 		detail += "实际承压还受命中位置、枪线与速度影响"
 	var comparison = EquipmentComparison.summarize(GameState.items,GameState.profile.equipped,item)
@@ -1406,7 +1407,7 @@ func _update_item_panel() -> void:
 		overview.visible=true
 		scroll.visible=false)
 	compare_button.name = "CompareTab"
-	var details_button = UI.button(info_panel,"详细数值与史料",Rect2(234,242,200,31),func():
+	var details_button = UI.button(info_panel,"装备数值",Rect2(234,242,200,31),func():
 		overview.visible=false
 		scroll.visible=true)
 	details_button.name = "DetailsTab"
@@ -1421,15 +1422,12 @@ func _update_item_panel() -> void:
 	scroll.add_child(paragraphs)
 	var paragraph_queue = preload("res://scripts/ui/build_queue.gd").new()
 	paragraphs.add_child(paragraph_queue)
-	for text_value in [detail,"腿甲花纹只作装饰，不增加防护值。" if item.slot=="armor" else "","制造地："+str(item.manufacture) if item.has("manufacture") else "",str(item.get("use_context","")),"考据："+str(item.source),str(item.historical_note)]:
+	for text_value in [detail,"腿甲花纹只作装饰，不增加防护值。" if item.slot=="armor" else ""]:
 		if str(text_value).is_empty():
 			continue
 		var paragraph_text = str(text_value)
 		var paragraph_color = UI.GOLD if text_value==detail else UI.MUTED
 		paragraph_queue.enqueue(func(): UI.label(paragraphs,paragraph_text,Vector2.ZERO,14,paragraph_color,394))
-	if item.has("source_url"):
-		var source_url = str(item.source_url)
-		UI.button(info_panel,"查看馆藏来源 ↗",Rect2(22,397,202,30),func(): OS.shell_open(source_url))
 	UI.label(info_panel,"数值为游戏平衡设定",Vector2(242,404),12,UI.MUTED,190)
 	var owned = item.id in GameState.profile.owned
 	var era_unlocked = int(GameState.profile.renown)>=Catalogue.required_renown(item)
@@ -1614,7 +1612,7 @@ func show_history() -> void:
 		if not str(entry[3]).is_empty():
 			var url = str(entry[3])
 			UI.button(card,"查阅来源 ↗",Rect2(255,207,150,31),func():OS.shell_open(url))
-	UI.label(screen,"这里是历史启发的游戏，装备数值与奖励属于设计；史料与改编说明见军械库详情。",Vector2(56,750),16,UI.MUTED)
+	UI.label(screen,"这里是历史启发的游戏，装备数值与奖励属于设计；史料与改编说明见本手记。",Vector2(56,750),16,UI.MUTED)
 	queue_redraw()
 
 func show_help(credits: bool = false) -> void:

@@ -42,6 +42,7 @@ func refresh(current: Array, contacts: Array, pass_index: int) -> void:
 	# when an actual meter or contact changes (prevents hidden result churn).
 	var values: Array = [history,arena,pass_number,contacts.size(),minimal113,contact_active113]
 	for f in fighters:
+		values.append(_guard_readout(f))
 		values.append(bool(f.get("broken",false)))
 		for key in ["ko","dead","unseated","unconscious"]:values.append(bool(f.get(key,false)))
 		for key in ["hp","balance","shield","durability","score","stamina","speed","lance_stability","injury"]:
@@ -130,6 +131,7 @@ func _draw() -> void:
 		var f: Dictionary=fighters[i]
 		var x=24.0 if i==0 else 984.0
 		text("你的骑手" if i==0 else "对手",Vector2(x,73),MUTED,15)
+		if i==1: text(_guard_readout(f),Vector2(x+90,73),INK,14)
 		text("生命",Vector2(x,94),INK,15)
 		text("平衡",Vector2(x,116),INK,15)
 		bar(Rect2(x+42,81,384,13),float(f.hp)/100,Color("b85d4c"),i==1)
@@ -160,6 +162,19 @@ static func rider_state113(f: Dictionary) -> String:
 	if float(f.get("injury",0))>.15:return "受创"
 	return ""
 
+static func _guard_readout(f: Dictionary) -> String:
+	if float(f.shield)<=0: return "盾碎"
+	var position=float(f.get("guard",.43))
+	if f.has("_body_pose115"):
+		var pose:Dictionary=f._body_pose115
+		var local:Vector2=Transform2D(pose.pose.torso_transform).affine_inverse()*Vector2(pose.shield_center)
+		position=clampf((-4.0-local.y)/105.0,0.0,1.0)
+	if position<.18:return "护腹"
+	if position<.32:return "胸腹之间"
+	if position<.60:return "护胸"
+	if position<.82:return "头胸之间"
+	return "护头"
+
 func _draw_minimal113() -> void:
 	for i in range(2):
 		var f:Dictionary=fighters[i]
@@ -169,7 +184,10 @@ func _draw_minimal113() -> void:
 		var shield_fraction=float(f.shield)/maxf(1.0,float(f.stats.get("shield_capacity",95)))
 		var shield_state="盾已碎" if shield_fraction<=0 else ("盾将破" if shield_fraction<.35 else ("盾受损" if shield_fraction<.85 else "盾完好"))
 		var weapon="断枪" if f.broken else ("枪受损" if float(f.durability)<float(f.stats.get("durability",100))*.5 else "枪完好")
-		text(weapon+" · "+shield_state,Vector2(x+130,77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
+		if i==1:
+			var balance=float(f.balance)
+			text(_guard_readout(f)+" · "+("失稳" if balance<35 else ("承压" if balance<65 else "坐稳")),Vector2(x+88,77),INK,14)
+		text(weapon+" · "+shield_state,Vector2(x+(235 if i==1 else 130),77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
 		bar(Rect2(x,86,350,10),float(f.hp)/100,Color("b85d4c"),i==1)
 		if contact_active113:
 			var latest:Dictionary={}

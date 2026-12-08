@@ -140,6 +140,15 @@ static func review_cause120(events:Array,mode:String="arena")->String:
 static func next_action(events: Array, mouse_only: bool = false, result: Dictionary = {}) -> String:
 	# Explain resolved contacts across the match. The final contact need not
 	# account for most of the injury, and a shield contact is not a flesh hit.
+	if int(result.get("winner",-1))==0:
+		for i in range(events.size()-1,-1,-1):
+			var hit:Dictionary=events[i]
+			if int(hit.get("defender",-1))==1 and (hit.get("ko",false) or hit.get("type","")=="unseat"):
+				return _terminal_cause(hit)
+		if result.get("reason","")=="score":
+			return "三轮结束，你以 %d 比 %d 的得分获胜。"%[result.player_score,result.enemy_score]
+		if result.has("enemy_hp") and result.get("reason","")!="terminal":
+			return "双方仍在马上，你的累计伤势较轻。"
 	var injury = {"head":0.0,"body":0.0,"flank":0.0}
 	var shield_load = 0.0
 	var unstable_fall = false

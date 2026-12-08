@@ -96,7 +96,7 @@ internal static class Launcher {
                 return 0;
             }
             string commandLine = String.Join(" ", forwarded.ConvertAll(Quote).ToArray());
-            int code = MemoryBound.Run(executable, commandLine, timeout, log, false, false, isolated, false, false);
+            int code = MemoryBound.Run(executable, commandLine, timeout, log, false, false, isolated, false, false, false, false, false);
             if (code != 0 && !quiet) {
                 MessageBox.Show(ExitMessage(code) + "\n\n记录：" + log, "骑枪与桂冠", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

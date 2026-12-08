@@ -1191,7 +1191,7 @@ func _update_hud() -> void:
 	debug_numbers.visible = detailed and not is_finished
 	if debug_numbers.visible:
 		var enemy = match_model.fighters[1]
-		debug_numbers.text = "你 HP %d 平衡 %d  |  对手 HP %d 平衡 %d  |  %s\n伤情 %d%% · 意识 %d · 鞍座支撑 %d%% · 滑移 %.1f · 臂力 %d · 枪稳 %d%% · 盾 %d%%  |  %s" % [roundi(f.hp),roundi(f.balance),roundi(enemy.hp),roundi(enemy.balance),fatigue_label.text,roundi(float(f.get("injury",0))*100),roundi(float(f.get("consciousness",100))),roundi(float(f.get("seat_support",1))*100),float(f.get("seat_offset",0)),roundi(float(f.get("arm",100))),roundi(float(f.lance_stability)*100),roundi(float(f.shield)/maxf(1,float(f.stats.get("shield_capacity",150)))*100),guard_text]
+		debug_numbers.text = "你 HP %d 平衡 %d  |  对手 HP %d 平衡 %d %s  |  %s\n伤情 %d%% · 意识 %d · 鞍座支撑 %d%% · 滑移 %.1f · 臂力 %d · 枪稳 %d%% · 盾 %d%%  |  %s" % [roundi(f.hp),roundi(f.balance),roundi(enemy.hp),roundi(enemy.balance),Status098._guard_readout(enemy),fatigue_label.text,roundi(float(f.get("injury",0))*100),roundi(float(f.get("consciousness",100))),roundi(float(f.get("seat_support",1))*100),float(f.get("seat_offset",0)),roundi(float(f.get("arm",100))),roundi(float(f.lance_stability)*100),roundi(float(f.shield)/maxf(1,float(f.stats.get("shield_capacity",150)))*100),guard_text]
 	tactics_label.visible = false
 	speed_label.visible = detailed
 	# Diagnostic pace shares the lower-right horse gauge.

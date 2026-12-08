@@ -67,11 +67,12 @@ func run() -> void:
 			click(main.info_panel.get_node("DetailsTab"));await settle(.35)
 			check(detail.visible and not overview.visible,"Details tab click not effective")
 			var details=paragraphs(detail.get_child(0))
-			check("考据："+str(item.source) in details,"Historical source missing after tab activation")
-			if not str(item.get("historical_note","")).is_empty():check(item.historical_note in details,"Detailed history missing")
+			check(not details.is_empty(),"Equipment details missing after tab activation")
+			check("考据："+str(item.source) not in details,"Development source exposed on player equipment tab")
+			if not str(item.get("historical_note","")).is_empty():check(item.historical_note not in details,"Development note exposed on equipment tab")
 			detail.scroll_vertical=9999;await settle(.1)
 			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png(folder+"/"+id+"-source.png")
+			root.get_texture().get_image().save_png(folder+"/"+id+"-stats.png")
 			click(main.info_panel.get_node("CompareTab"));await settle(.1)
 			check(overview.visible and not detail.visible,"Compare tab failed to restore")
 			check(JSON.stringify(state.profile)==profile_snapshot,"Inspecting gear mutated player profile")
@@ -91,12 +92,14 @@ func control_travel(stats:Dictionary)->Dictionary:
 	model.phase="charge"
 	model.fighters[0].x=-10000;model.fighters[1].x=10000
 	var f=model.fighters[0]
-	f.aim=-.6;f.aim_rate=0;f.guard=0;f.guard_rate=0;f.speed=200
+	var limits=Model.aim_command_limits123(f)
+	var aim_target=lerpf(limits.x,limits.y,.90)
+	f.aim=lerpf(limits.x,limits.y,.10);f.aim_rate=0;f.guard=0;f.guard_rate=0;f.speed=200
 	var result={"aim_time":-1.0,"guard_time":-1.0}
 	for tick in range(360):
 		f.arm=100.0
-		model.set_controls(0,.5,0,false,1.0/120,1.0)
-		if result.aim_time<0 and absf(f.aim-.5)<.003:result.aim_time=(tick+1)/120.0
+		model.set_controls(0,aim_target,0,false,1.0/120,1.0)
+		if result.aim_time<0 and absf(f.aim-aim_target)<.003:result.aim_time=(tick+1)/120.0
 		if result.guard_time<0 and absf(f.guard-1.0)<.003:result.guard_time=(tick+1)/120.0
 	check(result.aim_time>0 and result.guard_time>0,"Comparison traversal failed to arrive")
 	return result

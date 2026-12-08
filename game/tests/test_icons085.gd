@@ -5,8 +5,7 @@ func settle(seconds: float) -> void:
 	var until=Time.get_ticks_usec()+int(seconds*1000000)
 	while Time.get_ticks_usec()<until: await process_frame
 func prepare_details(main) -> void:
-	# COMM-087 retains provenance behind an explicit tab. Open it before the
-	# original complete-paragraph checks; hidden deferred jobs should NOT run.
+	# Open the numeric details tab before checking its deferred paragraphs.
 	var tab=main.info_panel.get_node_or_null("DetailsTab")
 	if tab!=null:
 		tab.pressed.emit()
@@ -36,9 +35,9 @@ func visible_icons(main) -> Dictionary:
 		for child in detail_scroll.get_child(0).get_children():
 			if child is Label:paragraphs.append(child.text)
 		var item=main.selected_item
-		var expected=2+(1 if item.slot=="armor" else 0)+(1 if item.has("manufacture") else 0)+(1 if not str(item.get("use_context","")).is_empty() else 0)+(1 if not str(item.get("historical_note","")).is_empty() else 0)
-		if paragraphs.size()!=expected:failures.append("Deferred provenance paragraphs missing or duplicated")
-		if not str(item.get("historical_note","")).is_empty() and str(item.historical_note) not in paragraphs:failures.append("Provenance callback captured wrong item/text")
+		var expected=2 if item.slot=="armor" else 1
+		if paragraphs.size()!=expected:failures.append("Deferred stat paragraphs missing or duplicated")
+		if not str(item.get("historical_note","")).is_empty() and str(item.historical_note) in paragraphs:failures.append("Equipment detail exposed development notes")
 
 	return {"visible":count,"loaded":loaded,"frame":Engine.get_process_frames(),"can_draw":DisplayServer.window_can_draw(),"details":details}
 func run() -> void:

@@ -1,5 +1,15 @@
 # 任务、审查建议与文件认领
 
+## GLOBAL-125，2026-12-08，已完成后台复验及 Windows 导出
+
+验收增加 game/tests/test_guard125.gd，覆盖普通盾击的传力、终局提示、双朝向连续抬盾与最后姿态调整。
+半小时复查发现军械库底部残留研发提示，补充 game/tests/test_armory125.gd 验证实际页签、卡面及发布包。c9-r2 独立打包。
+同步 test_compare087.gd、test_icons085.gd 对装备详情的可见文案约定，保留加载、切换和购买状态的原有断言。
+
+追加 game/scripts/battle.gd（详细 HUD 同步盾位）、launcher/Launcher.cs 与 launcher/RELEASE-NOTES-v0.5.0-c9.txt。c8 后保护器新增三个 QA 参数，发布外壳继续使用普通玩家配置。
+
+基线 6288562。全局盾击、姿态、军械库、持盾手臂与 Windows c9。文件为 joust_match.gd、contact_feedback.gd、rider_rig115.gd、combat_report.gd、combat_status098.gd、equipment_comparison.gd、main.gd、project.godot、export_presets.cfg、Play-Latest.cmd、launcher/Build-Launcher.ps1 及本轮交接。原三份他人差异保留。
+
 ## 2026-12-07 FEEL-124：进场音乐与声音生命周期（已验证，释放占用）
 
 有限进场乐、开冲淡出、接触避让及防串营地音乐完成。最终 39 项集成、原音效回归通过；声音 UI 的预期存档故障由人工审查确认。证据见 FEEL124_REVIEW 与 FEEL124_VALIDATION。全部后台、保护开启；无真人听音、无新导出。旧姿态／公平／60FPS任务保持未完成。本轮文件占用释放，以下为认领历史。

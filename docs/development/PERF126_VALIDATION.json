@@ -1,0 +1,342 @@
+{
+  "source": "c3c44398f3d94dacdeeda468a759d0dee35b02a0",
+  "timing": {
+    "c9_long": {
+      "passed": true,
+      "wall_seconds": 1800.002775,
+      "matches": 30,
+      "all": {
+        "fps": 55.9060261028927,
+        "frames": 100631,
+        "p50_ms": 17.059,
+        "p95_ms": 25.006,
+        "p99_ms": 34.83,
+        "max_ms": 293.74,
+        "over_33ms": 1270,
+        "over_50ms": 192,
+        "over_16_7ms": 56037
+      },
+      "charge": {
+        "fps": 55.4622098801096,
+        "frames": 73289,
+        "p50_ms": 17.193,
+        "p95_ms": 25.266,
+        "p99_ms": 34.723,
+        "max_ms": 293.74,
+        "over_33ms": 937,
+        "over_50ms": 144,
+        "over_16_7ms": 41863
+      },
+      "guardian_verified": true
+    },
+    "c10_long": {
+      "passed": true,
+      "wall_seconds": 1800.010868,
+      "matches": 30,
+      "all": {
+        "fps": 59.7101963987243,
+        "frames": 107479,
+        "p50_ms": 16.797,
+        "p95_ms": 19.322,
+        "p99_ms": 21.237,
+        "max_ms": 238.494,
+        "over_33ms": 13,
+        "over_50ms": 4,
+        "over_16_7ms": 57978
+      },
+      "charge": {
+        "fps": 59.6961207864127,
+        "frames": 78855,
+        "p50_ms": 16.808,
+        "p95_ms": 19.141,
+        "p99_ms": 21.106,
+        "max_ms": 238.494,
+        "over_33ms": 11,
+        "over_50ms": 4,
+        "over_16_7ms": 43033
+      },
+      "guardian_verified": true
+    },
+    "c9_trace": {
+      "passed": true,
+      "wall_seconds": 65.005927,
+      "matches": 1,
+      "all": {
+        "fps": 58.6254559605989,
+        "frames": 3811,
+        "p50_ms": 16.989,
+        "p95_ms": 21.842,
+        "p99_ms": 24.758,
+        "max_ms": 41.482,
+        "over_33ms": 1,
+        "over_50ms": 0,
+        "over_16_7ms": 2080
+      },
+      "charge": {
+        "fps": 58.1473577342301,
+        "frames": 2707,
+        "p50_ms": 17.195,
+        "p95_ms": 22.331,
+        "p99_ms": 24.969,
+        "max_ms": 31.346,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_16_7ms": 1534
+      }
+    },
+    "c10_trace": {
+      "passed": true,
+      "wall_seconds": 65.012383,
+      "matches": 1,
+      "all": {
+        "fps": 59.4194822715753,
+        "frames": 3863,
+        "p50_ms": 16.906,
+        "p95_ms": 20.617,
+        "p99_ms": 23.118,
+        "max_ms": 28.343,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_16_7ms": 2093
+      },
+      "charge": {
+        "fps": 59.2196156331193,
+        "frames": 2757,
+        "p50_ms": 17.064,
+        "p95_ms": 20.993,
+        "p99_ms": 23.374,
+        "max_ms": 28.343,
+        "over_33ms": 0,
+        "over_50ms": 0,
+        "over_16_7ms": 1519
+      }
+    }
+  },
+  "campaign": {
+    "c9": {
+      "10": {
+        "summary": {
+          "draws": 1,
+          "losses": 2,
+          "timeouts": 0,
+          "wins": 1
+        },
+        "double_unseats": 1,
+        "seeds": [
+          10701,
+          10702
+        ]
+      },
+      "11": {
+        "summary": {
+          "draws": 1,
+          "losses": 0,
+          "timeouts": 0,
+          "wins": 3
+        },
+        "double_unseats": 1,
+        "seeds": [
+          10701,
+          10702
+        ]
+      },
+      "9": {
+        "summary": {
+          "draws": 0,
+          "losses": 3,
+          "timeouts": 0,
+          "wins": 1
+        },
+        "double_unseats": 0,
+        "seeds": [
+          10701,
+          10702
+        ]
+      }
+    },
+    "c10": {
+      "10": {
+        "summary": {
+          "draws": 1,
+          "losses": 2,
+          "timeouts": 0,
+          "wins": 1
+        },
+        "double_unseats": 1,
+        "seeds": [
+          10701,
+          10702
+        ]
+      },
+      "11": {
+        "summary": {
+          "draws": 1,
+          "losses": 0,
+          "timeouts": 0,
+          "wins": 3
+        },
+        "double_unseats": 1,
+        "seeds": [
+          10701,
+          10702
+        ]
+      },
+      "9": {
+        "summary": {
+          "draws": 0,
+          "losses": 3,
+          "timeouts": 0,
+          "wins": 1
+        },
+        "double_unseats": 0,
+        "seeds": [
+          10701,
+          10702
+        ]
+      }
+    }
+  },
+  "shield": {
+    "arm": [
+      {
+        "maximum_elbow_step": 1.47333681583405,
+        "side": 0
+      },
+      {
+        "maximum_elbow_step": 1.47333681583405,
+        "side": 1
+      }
+    ],
+    "failures": [],
+    "late_head_displacement": 13.5992822647095,
+    "passed": true,
+    "shield": [
+      {
+        "mode": "arena",
+        "transfer": 0.42,
+        "unsteady": 0.0,
+        "wear": 61.6395196255796
+      },
+      {
+        "mode": "arena",
+        "transfer": 1.0,
+        "unsteady": 1.0,
+        "wear": 61.6395196255796
+      },
+      {
+        "mode": "war",
+        "transfer": 0.42,
+        "unsteady": 0.0,
+        "wear": 61.6395196255796
+      },
+      {
+        "mode": "war",
+        "transfer": 1.0,
+        "unsteady": 1.0,
+        "wear": 61.6395196255796
+      }
+    ]
+  },
+  "render": {
+    "approach_frames": 1842,
+    "failures": [],
+    "injected_aim_errors": {
+      "shared": 0.0,
+      "upper": 3.0517578125e-05
+    },
+    "obstructed": {},
+    "passed": true,
+    "passes": 4,
+    "pointer_checks": 1148,
+    "stages": {
+      "far": {
+        "fraction": 1.0,
+        "gap": 4399.99890046296,
+        "heads": [
+          {
+            "lower": "(398.334, 481.1129)",
+            "upper": "(-1974.465, 220.8829)"
+          },
+          {
+            "lower": "(3397.979, 437.3416)",
+            "upper": "(1025.18, 177.1116)"
+          }
+        ]
+      },
+      "joining": {
+        "fraction": 0.656170717788915,
+        "gap": 1433.12831473423,
+        "heads": [
+          {
+            "lower": "(228.9744, 474.6683)",
+            "upper": "(106.7209, 305.9552)"
+          },
+          {
+            "lower": "(1212.279, 431.5856)",
+            "upper": "(1090.758, 262.8404)"
+          }
+        ]
+      },
+      "together": {
+        "fraction": 0.0,
+        "gap": 992.997764507908,
+        "heads": [
+          {
+            "lower": "(348.1895, 397.5153)",
+            "upper": "(385.9842, 427.0604)"
+          },
+          {
+            "lower": "(1129.857, 340.5538)",
+            "upper": "(1110.854, 374.2379)"
+          }
+        ]
+      }
+    }
+  },
+  "trunk": {
+    "checks": 7200,
+    "contacts": 3533,
+    "failures": [],
+    "passed": true,
+    "reference_sha256": "2de5ccdca7506e01c3390c730d76639ce2fa37675fd534a5a5f16a10f6cb147d"
+  },
+  "pck_sha256": "F7A4E8E5BD66120EDF0B6418DCF6035A1B398FD25F66067FAB7FA0148EA1638A",
+  "live_parallel_probe": {
+    "wall_seconds": 480.007048,
+    "matches": 8,
+    "charge": {
+      "fps": 59.5930350780663,
+      "frames": 20903,
+      "max_ms": 34.371,
+      "over_16_7ms": 10884,
+      "over_33ms": 2,
+      "over_50ms": 0,
+      "p50_ms": 16.741,
+      "p95_ms": 19.148,
+      "p99_ms": 21.566
+    },
+    "charge_spikes": [
+      {
+        "gap_ms": 34.42,
+        "pre_to_post_draw_ms": 7.362,
+        "post_to_next_ms": 8.161,
+        "physics_ticks": 3,
+        "split": 0.0
+      },
+      {
+        "gap_ms": 33.385,
+        "pre_to_post_draw_ms": 7.29,
+        "post_to_next_ms": 13.412,
+        "physics_ticks": 4,
+        "split": 0.0
+      },
+      {
+        "gap_ms": 31.582,
+        "pre_to_post_draw_ms": 6.834,
+        "post_to_next_ms": 10.537,
+        "physics_ticks": 3,
+        "split": 0.0
+      }
+    ]
+  }
+}

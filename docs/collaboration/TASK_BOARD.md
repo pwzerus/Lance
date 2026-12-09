@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## PERF-126　Codex，2026-12-09
+
+基线 99987f3。完成 battle.gd、visual/charge_split126.gd、冲锋热点脚本、版本入口及交接。c10 发布包的分屏、合屏与引擎瞄准、第 9–11 关、盾心承压及 30 分钟渲染均已复验。测试另涉及 test_play087.gd、profile_result099.gd、test_split126.gd 与 test_trunk126.gd。[验收与剩余尖峰](handoffs/2026-12-09-PERF-126-Codex.md)
+
 ## GLOBAL-125，2026-12-08，已完成后台复验及 Windows 导出
 
 验收增加 game/tests/test_guard125.gd，覆盖普通盾击的传力、终局提示、双朝向连续抬盾与最后姿态调整。

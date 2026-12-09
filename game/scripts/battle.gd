@@ -82,6 +82,7 @@ var aim_pointer = Vector2(1150,400)
 var pointer_aim = -.08
 var pointer_height120=0.0
 var pointer_height_valid120=false
+var last_mouse_aim127 := Vector2.INF
 var touch_roles: Dictionary = {}
 var touch_origin: Dictionary = {}
 var ai_controller = preload("res://scripts/core/opponent_ai.gd").new()
@@ -1464,7 +1465,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 	if event is InputEventMouseMotion and not paused and not _pointer_over_hud(event.position):
-		_set_pointer_aim(event.position)
+		_set_pointer_aim(event.position,true)
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		ui_pointer_held = event.pressed and _pointer_over_hud(event.position)
 		mouse_held = event.pressed and not paused and not ui_pointer_held
@@ -1490,12 +1491,28 @@ func _guard_at(point: Vector2) -> int:
 			return i
 	return -1
 
-func _set_pointer_aim(point: Vector2) -> void:
+func _set_pointer_aim(point: Vector2, from_mouse: bool=false) -> void:
 	if not match_model or not world:
 		return
 	var mouse = get_canvas_transform().affine_inverse()*point-world.position
-	if charge_split.contains_point(point):
+	var upper := charge_split.contains_point(point) and charge_split.picture.modulate.a>=.5
+	if upper:
 		mouse=charge_split.unproject(point)-world.position
+	if from_mouse and last_mouse_aim127.is_finite() and pointer_height_valid120:
+		# Two camera origins can be hundreds of world units apart at the seam.
+		# Limit a mouse motion to its own world-space travel, also during zoom.
+		var fighter:Dictionary=match_model.fighters[0]
+		var hand_y:=Model.hand_position(fighter).y
+		var bounds:=Model.aim_height_limits123(fighter)*Model.lance_input_length122(fighter)+Vector2.ONE*hand_y
+		var old:=clampf(pointer_height120,bounds.x,bounds.y)
+		var scale_y:=charge_split.world_to_panel.get_scale().y if upper else get_canvas_transform().get_scale().y
+		var dy:float=(point.y-last_mouse_aim127.y)/maxf(.01,scale_y)
+		var candidate:=clampf(mouse.y,bounds.x,bounds.y)
+		if candidate<minf(old,old+dy)-.01 or candidate>maxf(old,old+dy)+.01:
+			mouse.y=clampf(old+dy,bounds.x,bounds.y)
+		else:
+			mouse.y=candidate
+	last_mouse_aim127=point if from_mouse else Vector2.INF
 	var previous = pointer_aim
 	# In a fixed lane duel the readable choice is tip HEIGHT, not how far
 	# horizontally the cursor happens to be from the approaching rider.

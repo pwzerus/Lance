@@ -192,8 +192,17 @@ func _draw_minimal113() -> void:
 		if contact_active113:
 			var latest:Dictionary={}
 			for event in events:
-				if int(event.get("defender",-1))==i:latest=event
-			if not latest.is_empty():figure(Vector2(401 if i==0 else 1040,83),latest,.58)
+				if int(event.get("defender",-1))==i and event.get("type","hit")=="hit" and int(event.get("pass",pass_number))==pass_number:latest=event
+			if not latest.is_empty():
+				figure(Vector2(401 if i==0 else 1040,83),latest,.58)
+				var hp_after:=float(latest.get("defender_hp_after",f.hp))
+				var hp_before:=float(latest.get("defender_hp_before",hp_after))
+				var lost:=maxf(0,hp_before-hp_after)
+				var start:=100.0-hp_before if i==1 else hp_after
+				if lost>0:
+					draw_rect(Rect2(x+1+3.48*start,87,3.48*lost,8),Color("e8af79"))
+				var change:="生命 −%d"%roundi(lost) if lost>=.5 else ("轻伤 <1" if lost>0 else "未损生命")
+				text(change,Vector2(x,114),Color("f0c292"),14)
 	var middle="%d : %d"%[int(fighters[0].get("score",0)),int(fighters[1].get("score",0))] if arena else "实战"
 	var font=UIFactory.theme().default_font
 	text(middle,Vector2(720-font.get_string_size(middle,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)

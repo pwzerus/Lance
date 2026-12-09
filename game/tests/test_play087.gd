@@ -89,6 +89,9 @@ func write_heartbeat122(folder:String,progress:Dictionary,elapsed:float)->bool:
 func run()->void:
 	var folder="";var seconds=420.0;var mode="arena";var difficulty=1;var free_tier=0;var kit="starter";var blood=false
 	var arguments=OS.get_cmdline_user_args()
+	var ride_probe=null
+	if "--ride-probe127" in arguments:
+		ride_probe=preload("ride_probe127.gd").new()
 	var long_qa122="--long-qa122" in arguments
 	var duration_arguments:Array[String]=[]
 	for a in arguments:
@@ -133,6 +136,7 @@ func run()->void:
 	elif kit=="english_late":
 		state.profile.renown=60;state.profile.region=0
 		state.profile.equipped.merge({"armor":"eng_armor_5","helmet":"eng_helmet_5","shield":"eng_shield_5","lance":"eng_lance_stout_5","horse":"horse_grey","caparison":"caparison_wool"},true)
+	if ride_probe:ride_probe.equip(state,kit,0)
 	for id in state.profile.equipped.values():
 		check(not load("res://scripts/core/catalogue.gd").find(state.items,id).is_empty(),"Unknown test loadout item "+str(id))
 		if id not in state.profile.owned:state.profile.owned.append(id)
@@ -155,6 +159,7 @@ func run()->void:
 		var now=Time.get_ticks_usec();var elapsed=(now-start)/1000000.0;var ms=(now-previous)/1000.0;previous=now
 		frame_ms.append(ms)
 		var b=main.battle
+		if ride_probe:ride_probe.observe(b,root)
 		observe_progress122(progress122,b,main.result_visible,now)
 		if long_qa122 and elapsed>=next_heartbeat122:
 			if not write_heartbeat122(folder,progress122,elapsed):
@@ -191,6 +196,9 @@ func run()->void:
 			check(find_replay(main.screen)!=null,"Visible result lacks replay button")
 		if main.result_visible and elapsed-result_at>=1.3:
 			var old=b
+			if ride_probe:
+				rows[-1]["horse127"]=ride_probe.horse
+				ride_probe.equip(state,kit,rows.size())
 			var button=find_replay(main.screen)
 			if button:click(button)
 			check(main.battle!=old,"Replay click did not create the next match")
@@ -215,6 +223,9 @@ func run()->void:
 	var output={"passed":failures.is_empty(),"failures":failures,"mode":mode,"difficulty":difficulty,"free_difficulty":free_tier,"kit":kit,"blood":blood,"wall_seconds":measured_seconds122,"requested_seconds":seconds,"long_qa122":long_qa122,"engine_pid":OS.get_process_id(),"version":ProjectSettings.get_setting("application/config/version"),"executable":OS.get_executable_path(),"equipped":equipped,"matches":rows,"samples":samples,"all_frames":stats(frame_ms),"phases":summaries,"scope":"Actual Main/Battle GPU and normal result/reward/persistence path; production autoplay, varied seeded match/AI, viewport replay clicks, audio mixed but hardware-facing Master muted. No injected damage or OS input; not human win rates."}
 	output.long_qa_schema="longqa122_v2"
 	output.activities=activities122
+	if ride_probe:
+		output.gait127=ride_probe.bins
+		output.mouse_samples127=ride_probe.samples
 	output.harness_sha256_start=harness_start122
 	output.harness_sha256_end=harness_sources122()
 	check(output.harness_sha256_start==output.harness_sha256_end,"QA harness source changed during the run")

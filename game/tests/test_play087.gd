@@ -30,6 +30,16 @@ func stats(values:Array)->Dictionary:
 	return result
 func harness_sources122()->Dictionary:
 	var paths={"Start-MemoryBound.ps1":ProjectSettings.globalize_path("res://../Start-MemoryBound.ps1"),"game/tests/run_phys115.ps1":"res://tests/run_phys115.ps1"}
+	# The package contains gameplay assets only. The protected wrapper supplies
+	# the absolute external QA driver; its checkout owns both executed scripts.
+	var arguments := OS.get_cmdline_args()
+	var driver_index := arguments.find("--script")+1
+	if driver_index>0 and driver_index<arguments.size():
+		var driver := arguments[driver_index].replace("\\","/")
+		if driver.is_absolute_path() and FileAccess.file_exists(driver):
+			var tests_dir := driver.get_base_dir()
+			paths["Start-MemoryBound.ps1"]=tests_dir.get_base_dir().get_base_dir().path_join("Start-MemoryBound.ps1")
+			paths["game/tests/run_phys115.ps1"]=tests_dir.path_join("run_phys115.ps1")
 	var sources={}
 	for path in paths:sources[path]=FileAccess.get_sha256(paths[path]) if FileAccess.file_exists(paths[path]) else ""
 	return sources

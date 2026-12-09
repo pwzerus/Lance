@@ -842,6 +842,19 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	var current_hand = hand_position(attacker)
 	var rendered_angle=lance_render_angle(attacker)
 	var rendered_length=lance_render_length(attacker)
+	# Enclose the entire rotating shaft by its maximum reach around both
+	# hand endpoints. All target centres move linearly during the exact sweep.
+	var reach := maxf(rendered_length,float(attacker.prev_length))+maxf(60.0*float(defender.stats.get("shield_scale",1.0)),30.0)+1.0
+	if int(attacker.direction)>0:
+		var nearest := minf(minf(head_position(defender).x,defender.prev_head.x),minf(body_position(defender).x,defender.prev_body.x))
+		nearest=minf(nearest,minf(flank_position(defender).x,defender.prev_flank.x))
+		nearest=minf(nearest,minf(shield_position(defender).x,defender.prev_shield.x))
+		if maxf(current_hand.x,attacker.prev_hand.x)+reach<nearest:return {}
+	else:
+		var nearest := maxf(maxf(head_position(defender).x,defender.prev_head.x),maxf(body_position(defender).x,defender.prev_body.x))
+		nearest=maxf(nearest,maxf(flank_position(defender).x,defender.prev_flank.x))
+		nearest=maxf(nearest,maxf(shield_position(defender).x,defender.prev_shield.x))
+		if minf(current_hand.x,attacker.prev_hand.x)-reach>nearest:return {}
 	var current_shield_angle = shield_angle(defender)
 	var targets = [
 		{"zone": "head", "center": head_position(defender), "old": defender.prev_head, "radius": 24.0},

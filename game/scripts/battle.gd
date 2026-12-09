@@ -97,6 +97,7 @@ var sound: SoundBank
 var autoplay = false
 var demo_seed = 0
 var camera: Camera2D
+var charge_split := preload("res://scripts/visual/charge_split126.gd").new()
 var speed_label: Label
 var contact_label: Label
 var enemy_contact_label: Label
@@ -296,6 +297,8 @@ func _build_field() -> void:
 	camera.zoom = Vector2.ONE*.28
 	add_child(camera)
 	camera.make_current()
+	add_child(charge_split)
+	charge_split.setup(backdrop.texture)
 	effects = FX.new()
 	effects.z_index = 10
 	effects.blood_enabled = GameState.profile.settings.blood
@@ -344,6 +347,7 @@ func _build_hud() -> void:
 
 func _build_hud_top() -> void:
 	var layer = CanvasLayer.new()
+	layer.layer = 3
 	add_child(layer)
 	hud = Control.new()
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -949,7 +953,24 @@ func _update_camera(real_delta: float, now: int) -> void:
 		var settle = 1.0-smoothstep(.25,1.35,float(match_model.phase_time))
 		var player_screen_x = lerpf(720.0-Model.START_X*.28,270.0,settle)
 		camera.position.x = 720+a+(720-player_screen_x)/camera.zoom.x
+	# Both complete mounts fit horizontally before the upper panel retreats.
+	# Hold the main ground line in the lower half until both are visible.
+	var approaching := before_crossing and terminal_at<=0 and match_model.phase in ["ready","charge"]
+	var split_amount := smoothstep(1100,1650,separation) if approaching else 0.0
+	var screen := get_viewport_rect().size
+	if split_amount>0:
+		var follow := smoothstep(1450,2350,separation)
+		var fit_zoom := minf(RUNUP_ZOOM,(screen.x-210)/(separation+250))
+		var split_zoom := lerpf(fit_zoom,RUNUP_ZOOM,follow)
+		var z := lerpf(camera.zoom.x,split_zoom,split_amount)
+		var combined_x:float = world.position.x+(a+b)*.5
+		var lead_x:float = world.position.x+a+screen.x*.22/z
+		camera.zoom=Vector2.ONE*z
+		camera.position.x=lerpf(camera.position.x,lerpf(combined_x,lead_x,follow),split_amount)
+		var lower_center_y:float = world.position.y+float(match_model.fighters[0].lane_y)-screen.y*.33/z
+		camera.position.y=lerpf(camera.position.y,lower_center_y,split_amount)
 	camera.force_update_scroll()
+	charge_split.frame(split_amount,screen,world.position+Vector2(b,float(match_model.fighters[1].lane_y)),RUNUP_ZOOM,get_canvas_transform(),backdrop)
 
 func _update_scenery115() -> void:
 	# The painted ground starts at 59% of both existing backgrounds. A
@@ -1048,15 +1069,11 @@ func _update_hud() -> void:
 	var detailed = _show_detailed_combat113()
 	hud.visible = not is_finished
 	var phase = match_model.phase
-	runup_panel.visible = phase=="charge" and float(match_model.fighters[1].x)-float(match_model.fighters[0].x)>2000 and not is_finished
-	ready_panel.visible = phase in ["ready","turn"] or (phase=="ended" and not is_finished)
-	callout.visible = not is_finished
-	subcallout.visible = not is_finished
 	var f = match_model.fighters[0]
 	var projection = Cues.project(match_model)
 	var notice = _combat_notice()
 	var show_aim = bool(GameState.profile.settings.get("aim_cues",true))
-	aim_label.text = notice if not notice.is_empty() else (Cues.line_text(projection) if projection.active else _exchange_hint())
+	var aim_text = notice if not notice.is_empty() else (Cues.line_text(projection) if projection.active else _exchange_hint())
 	aim_label.add_theme_color_override("font_color",UI.GOLD if not notice.is_empty() else Cues.COLORS[projection.zone])
 	# Aim assistance is optional; weapon failure and an exhausted arm are
 	# essential state feedback. They must not live only in hidden diagnostics.
@@ -1086,15 +1103,16 @@ func _update_hud() -> void:
 	speed_label.add_theme_color_override("font_color",Color("c2d8ce").lerp(Color("f1bd67"),pace_color))
 	var C = Model.Condition
 	var stamina = float(f.stamina)
-	var rate = -C.urged_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target) if bool(f.boost) and phase=="charge" else (C.rest_rate(f.stats) if phase in ["ready","turn"] else C.recovery_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target))
-	if phase=="ended" or stamina<=0.0 and rate<0.0 or stamina>=100.0 and rate>0.0:
-		rate = 0.0 # Display the clamped change, not impossible gain/loss at a limit.
-	var load_ratio = C.load_kg(f.stats)/maxf(1.0,C.capacity_kg(f.stats))
 	stamina_bar.size = Vector2(468.0*clampf(stamina/100.0,0,1),10)
 	stamina_bar.color = Color("6fae5a") if stamina>=C.TIRED+15 else (Color("d1a64a") if stamina>=C.TIRED else Color("c9573f"))
-	fatigue_label.text = "马力 %d · 全速上限 %d%% · %+.1f/秒 · 负重 %d/%dkg (%d%%)" % [roundi(stamina),roundi(C.gallop_ceiling(stamina)*100.0),rate,roundi(C.load_kg(f.stats)),roundi(C.capacity_kg(f.stats)),roundi(load_ratio*100.0)]
-	if not detailed:
-		fatigue_label.text = "马匹体力 · "+("力竭" if stamina<20 else ("疲惫" if tired else ("吃力" if stamina<80 else "充沛")))
+	if detailed:
+		var rate = -C.urged_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target) if bool(f.boost) and phase=="charge" else (C.rest_rate(f.stats) if phase in ["ready","turn"] else C.recovery_rate(f.stats,float(f.speed),Model.GALLOP_SPEED*speed_multiplier,cruise_target))
+		if phase=="ended" or stamina<=0.0 and rate<0.0 or stamina>=100.0 and rate>0.0:
+			rate = 0.0 # Display the clamped change, not impossible gain/loss at a limit.
+		var load_ratio = C.load_kg(f.stats)/maxf(1.0,C.capacity_kg(f.stats))
+		fatigue_label.text = "马力 %d · 全速上限 %d%% · %+.1f/秒 · 负重 %d/%dkg (%d%%)" % [roundi(stamina),roundi(C.gallop_ceiling(stamina)*100.0),rate,roundi(C.load_kg(f.stats)),roundi(C.capacity_kg(f.stats)),roundi(load_ratio*100.0)]
+	else:
+		fatigue_label.text = "马力"+(" · 力竭" if stamina<20 else (" · 疲惫" if tired else ""))
 	fatigue_label.add_theme_color_override("font_color",UI.INK if stamina>=C.TIRED else Color("f08a6a"))
 	var guard_text = GUARD_NAMES[guard_slot]+" · "+["下身较易暴露","头腹较易暴露","头胸较易暴露"][guard_slot]
 	if absf(float(f.guard)-GUARD_VALUES[guard_slot])>.08:
@@ -1104,40 +1122,40 @@ func _update_hud() -> void:
 	for i in range(guard_buttons.size()):
 		guard_buttons[i].button_pressed = i==guard_slot
 		guard_buttons[i].disabled = float(f.shield)<=0 or is_finished
-	tactics_label.text = "%s　|　枪稳 %d%%　|　平衡 %d%%　|　重心 %d%%　|　盾 %d%%　|　臂力 %d%%" % [guard_text,roundi(float(f.lance_stability)*100),roundi(f.balance),roundi((1.0-float(f.get("unsteady",0.0)))*100),roundi(float(f.shield)/float(f.stats.get("shield_capacity",78.0))*100),roundi(float(f.get("arm",100.0)))]
+	var tactics_text = "%s　|　枪稳 %d%%　|　平衡 %d%%　|　重心 %d%%　|　盾 %d%%　|　臂力 %d%%" % [guard_text,roundi(float(f.lance_stability)*100),roundi(f.balance),roundi((1.0-float(f.get("unsteady",0.0)))*100),roundi(float(f.shield)/float(f.stats.get("shield_capacity",78.0))*100),roundi(float(f.get("arm",100.0)))]
 	if not detailed:
-		tactics_label.text = guard_text
+		tactics_text = guard_text
 		if mode=="war" and float(f.get("head_load",0.0))>=Model.WAR_HEAD_LOAD_LIMIT*.5:
-			tactics_label.text += "　· 头部重创，谨防再中"
-		elif float(f.hp)<35: tactics_label.text += "　· 重伤"
-		elif float(f.hp)<70: tactics_label.text += "　· 受伤"
+			tactics_text += "　· 头部重创，谨防再中"
+		elif float(f.hp)<35: tactics_text += "　· 重伤"
+		elif float(f.hp)<70: tactics_text += "　· 受伤"
 		# FEEL-094: flailing is the one balance problem the player can fix now.
-		if float(f.get("unsteady",0.0))>.45: tactics_label.text += "　· 重心不稳，减少急摆"
-		elif float(f.balance)<40: tactics_label.text += "　· 坐姿失衡"
-		elif not f.broken and float(f.lance_stability)<.65: tactics_label.text += "　· 枪未稳住"
+		if float(f.get("unsteady",0.0))>.45: tactics_text += "　· 重心不稳，减少急摆"
+		elif float(f.balance)<40: tactics_text += "　· 坐姿失衡"
+		elif not f.broken and float(f.lance_stability)<.65: tactics_text += "　· 枪未稳住"
 	if f.broken:
-		tactics_label.text += "　· 枪已断"
+		tactics_text += "　· 枪已断"
 		if mode=="arena" and match_model.pass_number<match_model.MAX_PASSES:
-			tactics_label.text += "，下轮换新枪"
+			tactics_text += "，下轮换新枪"
 		elif mode=="war":
-			tactics_label.text += "，仅余残柄"
+			tactics_text += "，仅余残柄"
 	if float(f.get("arm",100.0))<40.0:
-		tactics_label.text += "　· 手臂酸软"
+		tactics_text += "　· 手臂酸软"
 	if approach_slow:
-		tactics_label.text += "　· 接近放缓"
+		tactics_text += "　· 接近放缓"
 	if not detailed and bool(f.ko):
 		# Once unhorsed, further defensive advice is no longer actionable.
-		tactics_label.text = _terminal_notice113(f)
+		tactics_text = _terminal_notice113(f)
 	tactics_label.modulate = Color(1.3,1.2,.7) if Time.get_ticks_msec()<input_flash_until else Color.WHITE
 	if practice:
 		hint.text = "练习 · 催马%s　调枪%s　防盾%s　俯仰%s" % ["✓" if learned.boost else "·","✓" if learned.aim else "·","✓" if learned.guard else "·","✓" if learned.posture else "·"]
 	if practice_guide:
-		tactics_label.text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
+		tactics_text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
 		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
 		if _practice_coach_waits122(): hint.text="本轮教练收枪 · 下一轮开始练习格挡"
 		if practice_guide.complete(): hint.text = ("专项完成" if practice_guide.first_step>0 else "八项完成")+" · 可查看小结或继续对冲"
 		lesson_result_button.visible = practice_guide.complete() and not is_finished
-		pass_label.visible = not lesson_result_button.visible
+	tactics_label.text=tactics_text
 	var hud_now = pause_started if paused else Time.get_ticks_msec()
 	if not detailed and contact_label.has_meta("diagnostic_notice113"):
 		contact_label.text=""
@@ -1145,8 +1163,6 @@ func _update_hud() -> void:
 		if enemy_contact_label.text.is_empty():contact_until=0
 	contact_label.visible = hud_now<contact_until and phase in ["charge","ended"]
 	enemy_contact_label.visible = contact_label.visible
-	contact_label.position.y = 10
-	enemy_contact_label.position.y = 10
 	contact_panel.visible = contact_label.visible
 	for label in [contact_label,enemy_contact_label]:
 		if label.has_meta("compact_hit") and bool(label.get_meta("display_debug"))!=detailed:
@@ -1156,7 +1172,6 @@ func _update_hud() -> void:
 	if match_model.mode=="arena":
 		# EQUIP-067 tournament scoring: shown beside the pass count.
 		pass_label.text = "%02d/03 · 比分 %d : %d" % [match_model.pass_number,int(match_model.fighters[0].get("score",0)),int(match_model.fighters[1].get("score",0))]
-	intermission.visible = phase in ["ready","turn"]
 	if phase == "ready":
 		callout.text = "准备 · %d" % maxi(1,ceili(match_model.phase_time))
 		callout.modulate.a = 1
@@ -1181,7 +1196,6 @@ func _update_hud() -> void:
 		callout.text = "交锋已定"
 		subcallout.text = ""
 	callout.visible = not is_finished and phase in ["ready","turn","ended"] and not contact_panel.visible
-	subcallout.visible = not is_finished and not contact_panel.visible and not subcallout.text.is_empty()
 	# DEV-113: detailed values require an explicit setting; H only toggles geometry within that mode.
 	status_gauges.visible = not detailed and not is_finished
 	if status_gauges.visible:
@@ -1210,19 +1224,18 @@ func _update_hud() -> void:
 		enemy_contact_label.size = Vector2(350,24)
 		for label in [contact_label,enemy_contact_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		fatigue_label.text = "马力"+(" · 力竭" if stamina<20 else (" · 疲惫" if tired else ""))
 		if not practice_guide:
 			hint.visible=false
-			aim_label.text=notice.get_slice(" · ",0) if not notice.is_empty() else (Cues.line_text(projection) if show_aim and projection.active else "")
+			aim_text=notice.get_slice(" · ",0) if not notice.is_empty() else (Cues.line_text(projection) if show_aim and projection.active else "")
 			if notice.is_empty() and not practice and level.is_empty() and FreeDuel120.difficulty(GameState.profile)<=1:
 				var beginner_gap=absf(float(match_model.fighters[1].x)-float(f.x))
 				if phase=="ready" or (phase=="charge" and beginner_gap>1200):
 					var free_tier=FreeDuel120.difficulty(GameState.profile)
 					var attacks=match_model.pass_number in FreeDuel120.PROFILES[free_tier].attack_passes
-					if not attacks:aim_label.text="对手收枪护头 · 试攻露出的胸腹"
-					else:aim_label.text="末轮对手瞄胸 · 提前护胸稳住身体" if free_tier==0 else "对手开始出枪 · 看枪尖高度提前移盾"
-			if notice.begins_with("鞍座失稳"):aim_label.text="失稳 · 回正身体"
-			aim_label.get_parent().visible=not aim_label.text.is_empty()
+					if not attacks:aim_text="对手收枪护头 · 试攻露出的胸腹"
+					else:aim_text="末轮对手瞄胸 · 提前护胸稳住身体" if free_tier==0 else "对手开始出枪 · 看枪尖高度提前移盾"
+			if notice.begins_with("鞍座失稳"):aim_text="失稳 · 回正身体"
+			aim_label.get_parent().visible=not aim_text.is_empty()
 		# If the notice is absent, the weapon gauges remain readable without
 		# filling the empty centre with repeated control instructions.
 		hud_guard_help113.visible=practice_guide!=null or phase in ["ready","turn"]
@@ -1241,6 +1254,7 @@ func _update_hud() -> void:
 	if practice_guide:
 		hint.text=practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
 		aim_label.get_parent().visible=true
+	aim_label.text=aim_text
 	hud_brand113.visible=detailed
 	hud_context113.position.x=290 if detailed else 24
 	# Two CJK text lines are taller than the original one-line 40px band.
@@ -1256,7 +1270,7 @@ func _update_hud() -> void:
 	ready_panel.size=callout.size
 	ready_panel.visible=callout.visible
 	runup_panel.visible=false
-	if not paused:
+	if not paused and Input.mouse_mode!=Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _terminal_notice113(fighter: Dictionary) -> String:
@@ -1344,11 +1358,17 @@ func _draw_track() -> void:
 	# Both lanes stay distinct and every mark remains fixed to the ground.
 	for lane in [-32.0,32.0]:
 		track.draw_rect(Rect2(-5700,lane+7,11500,28),Color(.36,.31,.22,.30))
+		var dark_marks := PackedVector2Array()
+		var light_marks := PackedVector2Array()
 		for i in range(-74,75):
 			var x = i*78.0
 			var y = lane+16+posmod(i*17,15)
-			track.draw_line(Vector2(x,y),Vector2(x+19+posmod(i*7,21),y),Color(.30,.26,.18,.46),3)
-			track.draw_line(Vector2(x+35,y+7),Vector2(x+43,y+7),Color(.65,.56,.36,.40),2)
+			dark_marks.append(Vector2(x,y))
+			dark_marks.append(Vector2(x+19+posmod(i*7,21),y))
+			light_marks.append(Vector2(x+35,y+7))
+			light_marks.append(Vector2(x+43,y+7))
+		track.draw_multiline(dark_marks,Color(.30,.26,.18,.46),3)
+		track.draw_multiline(light_marks,Color(.65,.56,.36,.40),2)
 	for i in range(-50,51):
 		var x = i*113.0
 		track.draw_polyline(PackedVector2Array([Vector2(x,83),Vector2(x-4,76),Vector2(x+1,80),Vector2(x+4,73)]),Color("777445"),2)
@@ -1474,6 +1494,8 @@ func _set_pointer_aim(point: Vector2) -> void:
 	if not match_model or not world:
 		return
 	var mouse = get_canvas_transform().affine_inverse()*point-world.position
+	if charge_split.contains_point(point):
+		mouse=charge_split.unproject(point)-world.position
 	var previous = pointer_aim
 	# In a fixed lane duel the readable choice is tip HEIGHT, not how far
 	# horizontally the cursor happens to be from the approaching rider.

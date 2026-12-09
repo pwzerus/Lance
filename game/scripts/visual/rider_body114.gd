@@ -1,6 +1,8 @@
 extends RefCounted
 const THIGH_SAMPLES123=[.35,.65,1.0]
 var thigh_hull123=PackedVector2Array()
+var trunk_separating_reference126 := 0
+var trunk_separating_edge126 := -1
 var thigh_normals123=PackedVector2Array()
 var thigh_length123:float=0.0
 var trunk_hull123=PackedVector2Array()
@@ -141,6 +143,7 @@ var bones: Array = []
 var fast_bones115: Array[Bone115] = []
 var joints: Array = []
 var fast_joints115: Array[Joint115] = []
+var previous_flex115 := PackedFloat32Array()
 var posterior_pairs115: Array = []
 var neck0: float = 0.0
 var neck_limit: float = .34
@@ -1555,8 +1558,8 @@ func step(dt: float, support: Dictionary = {}) -> void:
 		trunk_vector123=Vector2.ZERO
 		age += h
 		var previous_spine115: float =spine_flex()
-		var previous_flex115: PackedFloat32Array =PackedFloat32Array()
-		for joint in fast_joints115: previous_flex115.append(_fast_flex115(joint))
+		if previous_flex115.size()!=fast_joints115.size():previous_flex115.resize(fast_joints115.size())
+		for index in range(fast_joints115.size()):previous_flex115[index]=_fast_flex115(fast_joints115[index])
 		# Predict.
 		x_prev = x
 		theta_prev = theta
@@ -1983,6 +1986,7 @@ func _abdominal_contact116(h: float, damp:bool=false) -> void:
 
 
 func _prepare_trunk_contact123()->void:
+	trunk_separating_edge126 = -1
 	# Keep the existing hard outlines. The renderer blends the intervening
 	# y=-45..-8 abdomen: do not fill that bridge with two rigid cut faces.
 	trunk_hull123=Geometry2D.convex_hull(pelvis_corners)
@@ -2004,9 +2008,22 @@ func _trunk_geometry123()->Dictionary:
 	# means no contact, including edge/edge crossings without an inside
 	# vertex. The deepest incident vertex defines the local gap derivative.
 	var chest_frame=Transform2D(theta,x);var hip_frame=Transform2D(pelvis_theta,pelvis_x)
-	var chest=PackedVector2Array();var hip=PackedVector2Array()
-	for point in thigh_hull123:chest.append(chest_frame*point)
-	for point in trunk_hull123:hip.append(hip_frame*point)
+	var chest:PackedVector2Array=chest_frame*thigh_hull123
+	var hip:PackedVector2Array=hip_frame*trunk_hull123
+	# Successive solver sweeps commonly separate on the same face. Test it
+	# against the new vertices. On overlap the original ordering (including
+	# ties between contact features) still decides the exact constraint.
+	if trunk_separating_edge126>=0:
+		var chest_face:=trunk_separating_reference126==0
+		var incident:=hip if chest_face else chest
+		var point:=chest[trunk_separating_edge126] if chest_face else hip[trunk_separating_edge126]
+		var normal:=chest_frame.basis_xform(thigh_normals123[trunk_separating_edge126]) if chest_face else hip_frame.basis_xform(trunk_normals123[trunk_separating_edge126])
+		var separated:=true
+		for vertex in incident:
+			if (vertex-point).dot(normal)<0:
+				separated=false
+				break
+		if separated:return {}
 	var result:Dictionary={};var best=-INF
 	for reference in range(2):
 		var vertices:PackedVector2Array=chest if reference==0 else hip
@@ -2018,7 +2035,10 @@ func _trunk_geometry123()->Dictionary:
 			for i in range(incident.size()):
 				var gap=(incident[i]-vertices[edge]).dot(n)
 				if gap<separation:separation=gap;vertex=i
-			if separation>=0.0:return {}
+			if separation>=0.0:
+				trunk_separating_reference126=reference
+				trunk_separating_edge126=edge
+				return {}
 			if separation>best:
 				best=separation
 				result={"depth":-separation,"normal":n,"point":incident[vertex],"reference":reference,"edge":edge,"vertex":vertex}

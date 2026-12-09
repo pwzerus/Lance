@@ -10,6 +10,7 @@ const ATLAS = preload("res://assets/art/pixel_v03/rider_atlas.png")
 # boot, including its long toe; no per-frame image reads or new textures.
 const BOOT_OUTLINE113 = [Vector2(744,736),Vector2(868,736),Vector2(873,900),Vector2(873,926),Vector2(872,928),Vector2(870,930),Vector2(798,930),Vector2(761,918),Vector2(749,912),Vector2(744,813)]
 static var boot_vertices115=PackedVector2Array()
+static var boot_weights126=PackedFloat32Array()
 static var boot_uv115=PackedVector2Array()
 static var boot_indices115=PackedInt32Array()
 const WindowActivity = preload("res://scripts/core/window_activity.gd")
@@ -660,17 +661,27 @@ func _draw_boot115(pose: Dictionary, tint: Color) -> void:
 	if boot_vertices115.is_empty():
 		var rows=Rig115.BOOT_ROWS115
 		var columns=Rig115.BOOT_COLUMNS115
+		var source_axis := Vector2(-19,114)
+		var across := Vector2(-source_axis.y,source_axis.x).normalized()*.29
 		for y in rows:
 			for x in columns:
-				boot_vertices115.append(Vector2(x,y));boot_uv115.append(Vector2(x,y)/ATLAS.get_size())
+				var offset := Vector2(x,y)-Vector2(823,748)
+				var along := offset.dot(source_axis)/source_axis.length_squared()
+				boot_vertices115.append(Vector2(along,offset.dot(across)))
+				boot_weights126.append(smoothstep(-.18,0.0,along-1.0))
+				boot_uv115.append(Vector2(x,y)/ATLAS.get_size())
 		for row in range(rows.size()-1):
 			for column in range(columns.size()-1):
 				var a=row*columns.size()+column;var b=a+columns.size()
 				boot_indices115.append_array(PackedInt32Array([a,a+1,b+1,a,b+1,b]))
 	var points=PackedVector2Array();points.resize(boot_vertices115.size())
+	var limb:Vector2=pose.ankle-pose.knee
+	var lateral:=Vector2(-limb.y,limb.x).normalized()
+	var turn:float=pose.foot_angle115
 	for index in range(boot_vertices115.size()):
-		var mapped=leg_patch_point113(boot_vertices115[index],Vector2(823,748),Vector2(804,862),pose.knee,pose.ankle,.29)
-		points[index]=Rig115.foot_deform115(mapped,pose)
+		var weights:Vector2=boot_vertices115[index]
+		var offset:=limb*(weights.x-1.0)+lateral*weights.y
+		points[index]=Vector2(pose.ankle)+offset.rotated(turn*boot_weights126[index])
 	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),boot_indices115,points,PackedColorArray([tint]),boot_uv115,PackedInt32Array(),PackedFloat32Array(),ATLAS.get_rid())
 
 func _draw_leg_ornament(pose: Dictionary, tint: Color) -> void:

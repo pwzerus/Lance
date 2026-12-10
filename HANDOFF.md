@@ -1,5 +1,9 @@
 # GALUMU 开发交接入口
 
+## 2026-12-10　HORSE-128
+
+c12 已导出，十匹马共 30 条速度与耐力轨迹、隔离 Windows 包竞技场实景、命中复盘入口与返回均通过。马衣下摆独立受力，远近侧马腿站位有别。[实现与证据](docs/collaboration/handoffs/2026-12-10-HORSE-128-Codex.md)
+
 ## 2026-12-09　INPUT-127　控枪与生命反馈
 
 接手分屏后的输入回归，修正下压反向，复核盾击、身体伤害、初次落马和坐骑负重。[接手记录与数据](docs/collaboration/handoffs/2026-12-09-INPUT-127-Codex.md)

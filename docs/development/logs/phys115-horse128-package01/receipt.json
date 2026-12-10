@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "guardian_exit_zero": true,
+  "isolated_desktop_closed": true,
+  "cache_warning_count": 1,
+  "unexpected_engine_error": false,
+  "reports": [
+    {
+      "passed": true,
+      "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-horse128-package01/results/report.json",
+      "complete": null
+    }
+  ],
+  "long_qa122": false,
+  "timeout_seconds": 190,
+  "engine_pid": 45840,
+  "guardian_seconds": 69.5,
+  "long_qa_completed": false
+}

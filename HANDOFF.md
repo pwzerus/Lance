@@ -2,7 +2,7 @@
 
 ## 2026-12-10　SHOP-130
 
-军械库显示装备实值与用途，起始锁甲独立绘制。源码和无画面商品卡专项已验证；Windows c14 导出与实际画面复验待内存满足保护预算，启动入口仍指向 c13。[接收与验证记录](docs/collaboration/handoffs/2026-12-10-SHOP-130-Codex.md)
+军械库显示装备实值与用途，起始锁甲独立绘制。c14 已导出，删除重复地区说明，Windows 发布包五栏军械库隔离渲染通过，Play-Latest 已指向新版。[接收与验证记录](docs/collaboration/handoffs/2026-12-10-SHOP-130-Codex.md)
 
 ## 2026-12-10　ECON-129
 

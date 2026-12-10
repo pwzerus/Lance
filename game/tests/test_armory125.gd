@@ -67,6 +67,19 @@ func run() -> void:
 				if visible_words(card).contains("×"): break
 				await process_frame
 			check(visible_words(card).contains("×"),slot+" card lacks numeric multiplier")
+		if slot in ["armor","helmet","lance"]:
+			var card: Button = main.armory_cards[main.selected_item.id]
+			var expected: String = {"armor":"重量","helmet":"视野","lance":"调枪"}[slot]
+			for frame in range(120):
+				if visible_words(card).contains(expected): break
+				await process_frame
+			check(visible_words(card).contains(expected),slot+" card missing purchasing stat")
+		if slot=="armor":
+			var art = preload("res://scripts/visual/equipment_art.gd")
+			var starter = {"armor_art":"mail_basic"}
+			var regional = {"armor_art":"eng_armor_1"}
+			check(art.descriptor(starter,"armor").get("image_path","")!=art.descriptor(regional,"armor").get("image_path",""),"starter and surcoat share a descriptor")
+			check(art.equipment_texture(starter,"armor")!=null and art.battle_torso_for(starter,"bend",1)!=null,"starter mail textures missing")
 		await RenderingServer.frame_post_draw
 		check(root.get_texture().get_image().save_png(folder+"/"+slot+".png")==OK,slot+" screenshot")
 		captured[slot]={"comparison":compared,"detail":details}

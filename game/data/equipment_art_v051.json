@@ -1,4 +1,5 @@
 {
+  "mail_basic": {"image_path": "res://assets/art/battle090/armor/mail_basic.png", "source_size": [114, 132], "source_region": [0, 0, 114, 132], "draw_size": [94, 104], "source_sha256": "ef3628234429a69eb3700705bd13c3a6c3e9515ecf0f055746b02b5a03b22c60"},
   "de_armor_0": {
     "image_path": "res://assets/art/pixel_v051/de_armor_0.png",
     "source_size": [1254, 1254],

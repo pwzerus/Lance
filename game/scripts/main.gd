@@ -1238,9 +1238,32 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 	var owned = item.id in GameState.profile.owned
 	var equipped = GameState.profile.equipped.get(item.slot) == item.id
 	# Wider icon well (was 72x88): equipment differences were too small to see.
-	var title = UI.label(card,("◆ " if equipped else "")+str(item.name),Vector2(14,10),17,UI.INK,218)
-	title.max_lines_visible = 2
-	var period=UI.label(card,"%s · %s" % [item.get("historical_window",Catalogue.ERAS[int(item.era)]),item.get("quality_name","旧藏")],Vector2(14,65),14,UI.MUTED,218)
+	var card_name = str(item.name)
+	if item.slot in ["armor","helmet"]:
+		card_name = card_name.trim_prefix(str(item.region)+" · ")
+	var title = UI.label(card,("◆ " if equipped else "")+card_name,Vector2(14,10),17,UI.INK,218)
+	title.tooltip_text = str(item.name)
+	title.max_lines_visible = 1 if item.slot in ["armor","helmet","lance"] else 2
+	if title.max_lines_visible == 1:
+		title.autowrap_mode = TextServer.AUTOWRAP_OFF
+		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var spec: String = item.get("quality_name","旧藏")
+	var stats: Dictionary = item.stats
+	match str(item.slot):
+		"armor":
+			spec = "防护 %d　重量 %.1f kg" % [roundi(float(stats.armor)*100),stats.armor_kg]
+		"helmet":
+			spec = "防护 %d　视野 %d%%" % [roundi(float(stats.helmet)*100),roundi(float(stats.helmet_vision)*100)]
+		"lance":
+			spec = "枪长 %d　调枪 ×%.2f" % [int(stats.get("reach",247)),stats.get("lance_handling",1.0)]
+			var use_case = {"light":"快速改线","long":"远距先手","stout":"重击压盾"}.get(stats.get("lance_type",""),"")
+			if use_case != "":
+				UI.label(card,"%s · 冲击 ×%.2f" % [use_case,stats.get("power",1.0)],Vector2(14,44),14,UI.INK,218)
+	if item.get("shared_form",false):
+		UI.label(card,"%s · 同形制" % item.region,Vector2(14,44),13,UI.MUTED,218)
+	elif item.slot in ["armor","helmet"]:
+		UI.label(card,str(item.region),Vector2(14,44),13,UI.MUTED,218)
+	var period=UI.label(card,spec,Vector2(14,65),14,UI.MUTED,218)
 	period.autowrap_mode=TextServer.AUTOWRAP_OFF
 	period.clip_text=true
 	period.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS

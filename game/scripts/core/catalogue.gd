@@ -114,7 +114,12 @@ static func _apply_history(items: Array) -> void:
 	# Existing starter and old-era purchases remain usable with new matching art.
 	# Only shape/period-compatible legacy matches; unmatched old-era pieces
 	# retain their existing art instead of silently becoming later imports.
-	var aliases = {"mail_basic":"eng_armor_1","mail_eng":"eng_armor_1","mail_fr":"fr_armor_1","mail_de":"de_armor_0","mail_it":"it_armor_1","helm_nasal":"eng_helmet_0","helm_great":"eng_helmet_1","helm_gilt":"fr_helmet_1","armor_e1":"fr_armor_2","helm_e1":"fr_helmet_2","armor_e3":"de_armor_3","helm_e3":"de_helmet_3","armor_e4":"it_armor_5","helm_e4":"it_helmet_5"}
+	var aliases = {"mail_eng":"eng_armor_1","mail_fr":"fr_armor_1","mail_de":"de_armor_0","mail_it":"it_armor_1","helm_nasal":"eng_helmet_0","helm_great":"eng_helmet_1","helm_gilt":"fr_helmet_1","armor_e1":"fr_armor_2","helm_e1":"fr_helmet_2","armor_e3":"de_armor_3","helm_e3":"de_helmet_3","armor_e4":"it_armor_5","helm_e4":"it_helmet_5"}
+	var starter=find(items,"mail_basic")
+	if not starter.is_empty():
+		starter.name="束带短袖锁甲"
+		starter.description="短袖环甲配窄皮带，侧摆开衩，未披罩袍。"
+		starter.stats.armor_art="mail_basic"
 	for item_id in aliases:
 		var old = find(items,item_id)
 		var reference = find(items,aliases[item_id])
@@ -123,6 +128,8 @@ static func _apply_history(items: Array) -> void:
 		var art_key = "armor_art" if old.slot=="armor" else "helmet_art"
 		old.stats[art_key] = reference.stats.get(art_key,aliases[item_id])
 		old["name"] = str(reference.name).split(" · ")[-1]+"（旧藏）"
+		old["shared_form"] = true
+		reference["shared_form"] = true
 		old["description"] = reference.description
 		old["historical_window"] = reference.get("historical_window",ERAS[int(old.era)])
 		old["source"] = reference.source
@@ -134,6 +141,10 @@ static func _apply_history(items: Array) -> void:
 		if item.slot in ["armor","helmet"]:
 			item["legacy"] = not item.has("art_id")
 		if item.slot=="lance":
+			if item.has("lance_type") and item.has("quality"):
+				var types = {"light":"轻杆骑枪","long":"长杆骑枪","stout":"重杆骑枪"}
+				var ranks = ["Ⅰ","Ⅱ","Ⅲ","Ⅳ","Ⅴ","Ⅵ"]
+				item.name = "%s · %s %s" % [item.region,types.get(item.lance_type,"骑枪"),ranks[int(item.quality)]]
 			item.stats["lance_era"] = int(item.era)
 			item.stats["lance_region"] = str(item.region)
 			item.stats["lance_style"] = str(item.stats.get("lance_type","standard"))

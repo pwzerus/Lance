@@ -2,7 +2,7 @@
   "_about": "EQUIP-066 重量表（kg）。来源与推算见 docs/development/EQUIP066_RESEARCH.md。胸甲槽的重量指骑手身上整套躯干与四肢护具（不含头盔与盾），因为画面上骑手穿的是整套。没有原物数据的条目标为游戏估计。",
   "armor": {
     "_basis": "锁甲衫 5.7–10.7 kg（Met 32781/27509/32094）+ 衬甲衣 1.5–4 kg；板片衣甲／布面甲 2.5–10 kg（Cleveland 1921.1250，Met 33710），外加锁甲与衬里；15世纪野战全甲 18–25 kg 含头盔（Met 23205，Met 常见问题）；16世纪野战兼比武甲 20–28 kg（Met 24696 23.7 kg，Met 22973 27.95 kg）。最高级组合甲按野战甲加比武加强件计（大护肩 1.9 kg、护颏 2.1 kg，Met 22754）。",
-    "eng_armor_0": 12.0, "eng_armor_1": 12.5, "eng_armor_2": 18.0, "eng_armor_3": 19.0, "eng_armor_4": 24.0, "eng_armor_5": 27.0,
+    "mail_basic": 12.5, "eng_armor_0": 12.0, "eng_armor_1": 12.5, "eng_armor_2": 18.0, "eng_armor_3": 19.0, "eng_armor_4": 24.0, "eng_armor_5": 27.0,
     "fr_armor_0": 13.0, "fr_armor_1": 13.5, "fr_armor_2": 17.0, "fr_armor_3": 15.5, "fr_armor_4": 24.0, "fr_armor_5": 24.5,
     "de_armor_0": 12.5, "de_armor_1": 13.0, "de_armor_2": 21.0, "de_armor_3": 20.0, "de_armor_4": 23.0, "de_armor_5": 25.0,
     "it_armor_0": 11.5, "it_armor_1": 12.0, "it_armor_2": 16.5, "it_armor_3": 21.0, "it_armor_4": 22.0, "it_armor_5": 25.5,

@@ -1260,9 +1260,7 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 			if use_case != "":
 				UI.label(card,"%s · 冲击 ×%.2f" % [use_case,stats.get("power",1.0)],Vector2(14,44),14,UI.INK,218)
 	if item.get("shared_form",false):
-		UI.label(card,"%s · 同形制" % item.region,Vector2(14,44),13,UI.MUTED,218)
-	elif item.slot in ["armor","helmet"]:
-		UI.label(card,str(item.region),Vector2(14,44),13,UI.MUTED,218)
+		UI.label(card,"新旧藏品共用形制",Vector2(14,44),13,UI.MUTED,218)
 	var period=UI.label(card,spec,Vector2(14,65),14,UI.MUTED,218)
 	period.autowrap_mode=TextServer.AUTOWRAP_OFF
 	period.clip_text=true
@@ -1373,7 +1371,7 @@ func _update_item_panel() -> void:
 	info_panel.visible=true
 	var item = selected_item
 	UI.label(info_panel,item.name,Vector2(22,16),22,UI.GOLD,415)
-	UI.label(info_panel,"%s · %s · %s" % [item.region,item.get("quality_name","旧藏"),item.get("historical_window",Catalogue.ERAS[int(item.era)])],Vector2(22,76),13,UI.MUTED,415)
+	UI.label(info_panel,"%s · %s" % [item.get("quality_name","旧藏"),item.get("historical_window",Catalogue.ERAS[int(item.era)])],Vector2(22,76),13,UI.MUTED,415)
 	UI.label(info_panel,item.description,Vector2(22,112),15,UI.INK,200)
 	_add_item_icon(info_panel,item,Vector2(232,100),Vector2(206,140))
 	var detail = ""

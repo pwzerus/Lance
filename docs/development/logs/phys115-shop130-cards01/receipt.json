@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "guardian_exit_zero": true,
+  "isolated_desktop_closed": false,
+  "cache_warning_count": 0,
+  "unexpected_engine_error": false,
+  "reports": [
+    {
+      "passed": true,
+      "complete": null,
+      "path": "E:\\GALUMU\\docs\\development\\logs\\phys115-shop130-cards01/report.json"
+    }
+  ],
+  "long_qa122": false,
+  "timeout_seconds": 65,
+  "engine_pid": 11120,
+  "guardian_seconds": 1.2,
+  "long_qa_completed": false
+}

@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## SHOP-130　商品辨识
+
+Codex 从 775c6c5 接手，认领 catalogue、main、装备图鉴与出战贴图、发布入口及验收。源码与控件专项完成，正式包待复验。
+
 ## ECON-129　重复游玩、银币购买力与按钮视觉
 
 Codex 接手 3b43bd1，认领 ui/ui_factory.gd、ui/tournament_button.gd、ui/equipment_comparison.gd、main.gd 与 battle.gd 中的选择按钮、专项测试、经济与玩法评审、版本入口及交接。已完成 30 分钟实际对战、六条交易路线、c13 菜单及军械库发布包复验，文件已交出。

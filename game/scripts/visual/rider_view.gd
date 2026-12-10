@@ -125,6 +125,7 @@ func _process_measured106(delta: float) -> void:
 	var reset_cycles = not moving or phase_step<0 or phase_step>=.5
 	var stability = float(fighter.get("stats",{}).get("stability",1.0))
 	var drive = float(fighter.get("motion_drive",0.0))
+	if horse_skin!=null:horse_skin.advance_cloth(delta,speed if moving else 0.0,drive if moving else 0.0,stride_phase)
 	var inertia = Model.seat_inertia(fighter)
 	# ANIM-091: legs and skin share one presentation pose (rule pose + saddle-
 	# pivoted rock/squat/sit, neck, head and tail), so hooves stay on the body.
@@ -386,8 +387,7 @@ func _draw_measured099() -> void:
 		var coat_name = str(fighter.stats.get("horse_coat","bay"))
 		for skin in [horse_skin,far_hind_skin,far_fore_skin]:
 			skin.set_coat(coat_name)
-			# EQUIP-066: the caparison bears the rider's arms.
-			skin.set_caparison(cloth_style,cloth_design)
+		horse_skin.set_caparison(cloth_style,cloth_design)
 		horse_coat_key=coat_key
 	# Independent coat textures carry markings; do not tint the saddle/white socks.
 	var horse_tint = Color(1,1,1,horse_opacity)

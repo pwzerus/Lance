@@ -60,6 +60,19 @@ class ContactDiagram extends Control:
 			for point in shield:points.append(mapping*point)
 			draw_colored_polygon(points,Color("a08348",.8))
 			points.append(points[0]);draw_polyline(points,Color("e8c77f"),2)
+			var center := Vector2.ZERO
+			for vertex in shield:center += mapping*vertex
+			center/=shield.size()
+			var label_at := center
+			for zone in ["head","body","flank"]:
+				if data.get(zone) is Vector2 and center.distance_to(mapping*Vector2(data[zone]))<32:
+					label_at.x=clampf(center.x-42*signf(incoming.x if absf(incoming.x)>.1 else 1.0),16,size.x-16)
+					draw_line(center,label_at,Color("e8c77f"),1.5)
+					break
+			_caption(label_at,"盾")
+		for zone in ["head","body","flank"]:
+			if data.get(zone) is Vector2:
+				_caption(mapping*Vector2(data[zone]), {"head":"头","body":"胸","flank":"腹"}[zone])
 		var hit=mapping*Vector2(data.point)
 		var tail=mapping*(entry-incoming*52)
 		draw_line(tail,hit,Color("f6e1a5"),3)
@@ -68,21 +81,27 @@ class ContactDiagram extends Control:
 		draw_circle(hit,5,Color("dd7059") if not event.get("glanced",false) else Color("8fc3d1"))
 		draw_arc(hit,9,0,TAU,24,Color("fff1d1"),2)
 
+	func _caption(center:Vector2, caption:String)->void:
+		var font=UI.theme().default_font
+		var baseline=center+Vector2(-15,6)
+		draw_string_outline(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,30,17,3,Color("202820"))
+		draw_string(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,30,17,Color("fff3d6"))
+
 func _ready()->void:
 	size=Vector2(1440,810)
 	name="ContactReview120"
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	UI.panel(self,Rect2(Vector2.ZERO,size),Color(.025,.055,.045,.99))
-	UI.label(self,"看清这一枪",Vector2(64,42),36,UI.GOLD)
-	UI.label(self,"记录的是实际首次接触。枪杆随后重叠到身体，不会再结算第二次命中。",Vector2(64,94),18,UI.MUTED,1310)
+	UI.label(self,"命中复盘",Vector2(64,42),36,UI.GOLD)
+	UI.label(self,"箭头表示来枪方向，白环标出枪尖首次接触的位置。每次出枪只结算一次接触。",Vector2(64,94),18,UI.MUTED,1310)
 	for side in range(2):
 		for event in contacts:
 			if event.get("type","hit")=="hit" and int(event.get("attacker",-1))==side:choices[side].append(event)
 		selected[side]=maxi(0,choices[side].size()-1)
 		var card=UI.panel(self,Rect2(64+side*672,146,640,444))
 		cards.append(card)
-		UI.label(card,"你出枪" if side==0 else "对手出枪",Vector2(22,18),26,UI.INK)
+		UI.label(card,"我方攻击" if side==0 else "对手攻击",Vector2(22,18),26,UI.INK)
 		var picker=OptionButton.new()
 		picker.position=Vector2(348,18);picker.size=Vector2(270,40)
 		for event in choices[side]:picker.add_item("第 %d 轮 · %s" % [int(event.get("pass",1)),Cues.contact_name(event)])

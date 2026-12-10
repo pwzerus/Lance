@@ -1082,6 +1082,12 @@ func _update_hud() -> void:
 	hint.visible = (show_aim or practice_guide!=null) and not bool(f.get("ko",false)) and phase!="ended"
 	speed_meter.value = float(f.speed)
 	# HORSE-065: a tired horse can still be urged, but no longer holds the gallop.
+	var pace_caption := "速度"
+	if phase=="charge":
+		var acceleration := float(f.get("acceleration",0.0))
+		if acceleration>45:pace_caption="加速"
+		elif acceleration< -45:pace_caption="减速"
+		else:pace_caption=Rider.Gait.NAMES[Rider.Gait.gait_index(float(f.speed))]
 	var tired = float(f.stamina)<Model.Condition.TIRED
 	# Match the model's equipment/load-adjusted cruise target. A fast horse
 	# cruising normally must not appear to brake forever in the HUD.
@@ -1240,7 +1246,7 @@ func _update_hud() -> void:
 		# If the notice is absent, the weapon gauges remain readable without
 		# filling the empty centre with repeated control instructions.
 		hud_guard_help113.visible=practice_guide!=null or phase in ["ready","turn"]
-		hud_speed_caption113.text="速度"
+		hud_speed_caption113.text=pace_caption
 	else:
 		contact_label.position = Vector2(18,0)
 		contact_label.size = Vector2(690,30)
@@ -1248,7 +1254,7 @@ func _update_hud() -> void:
 		enemy_contact_label.size = Vector2(685,30)
 		for label in [contact_label,enemy_contact_label]: label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		hud_guard_help113.visible=true
-		hud_speed_caption113.text="速度"
+		hud_speed_caption113.text=pace_caption
 	# Lesson instructions are essential in either HUD mode. Turning off aim
 	# assistance must not hide the course inside its shared aim-panel parent.
 	# The hint itself still follows the KO/ended visibility gate above.

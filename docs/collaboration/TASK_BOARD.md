@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## HORSE-128　命中复盘、催马与马衣动态
+
+Codex 接手 f3b027b。认领 contact_review120、main、help_pages、battle、horse_condition、joust_match、equipment_expansion、equipment_comparison、horse_gait、horse_skin、rider_view、impact_fx、相关验收及版本入口。
+
 ## INPUT-127　控枪、伤害反馈及一小时平衡复验
 
 Codex 从 322ae3d 接手，已修正跨窗控枪及生命反馈。c11 发布包完成 69 场一小时后台实景、90 组伤害和 12 组等速步态复验。见本轮 INPUT-127 交接。

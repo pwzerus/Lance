@@ -3758,7 +3758,7 @@
       "stability": 1.02,
       "horse_color": "a87950",
       "horse_quality": 0,
-      "endurance": 1.0
+      "endurance": 1.11
     },
     "description": "均衡的入门坐骑，适合练习起步与分段催马。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
@@ -3781,7 +3781,7 @@
       "stability": 0.91,
       "horse_color": "b7b2a3",
       "horse_quality": 1,
-      "endurance": 1.06
+      "endurance": 1.19
     },
     "description": "轻快而耐跑，骑乘稳定性较低；重甲会加重它的负担。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
@@ -3804,7 +3804,7 @@
       "stability": 1.15,
       "horse_color": "a75c3b",
       "horse_quality": 1,
-      "endurance": 1.18
+      "endurance": 1.27
     },
     "description": "耐力充足、步态稳定，冲刺速度较低。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
@@ -3827,7 +3827,7 @@
       "stability": 0.93,
       "horse_color": "b4aaa0",
       "horse_quality": 2,
-      "endurance": 1.12
+      "endurance": 1.09
     },
     "description": "适合持续奔行的轻快坐骑，稳定性仍逊于重型战骑。",
     "source": "S15 · 骑乘背景；配置为游戏设计",
@@ -3919,7 +3919,7 @@
       "stability": 1.1,
       "horse_color": "745339",
       "horse_quality": 1,
-      "endurance": 1.07
+      "endurance": 1.22
     },
     "description": "步态稳健、耐力适中，适合练习，速度较低。",
     "source": "S15 · 骑乘背景；配置为游戏设计",

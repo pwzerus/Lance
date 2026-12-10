@@ -107,9 +107,9 @@ func break_lance(event: Dictionary, mode: String, equipment: Dictionary = {}) ->
 func dust(point: Vector2, direction: int, pace: float = 0.0) -> void:
 	pace = clampf(pace,0,1)
 	for i in range(1+int(pace*3)):
-		particles.append({"p": point, "v": Vector2(-direction*rng.randf_range(30,75)*(1+pace),-rng.randf_range(12,32)), "life": lerpf(.28,.48,pace),
+		particles.append({"p": point, "v": Vector2(-direction*rng.randf_range(30,75)*(1+1.65*pace),-rng.randf_range(12,32)), "life": lerpf(.28,.48,pace),
 			"color": Color(.70,.59,.39,lerpf(.24,.42,pace)), "size": rng.randf_range(3,6+pace*4), "blood": false, "dust":true,"floor":point.y+2,
-			"trail":pace*pace*18.0,"direction":direction})
+			"trail":pace*pace*30.0,"direction":direction})
 
 func break_shield(fighter: Dictionary, event: Dictionary) -> void:
 	if not bool(event.get("shield_broke",false)):return

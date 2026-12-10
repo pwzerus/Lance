@@ -5,8 +5,8 @@ const WALK_TOUCHDOWN = [0.0,.5,.25,.75]
 const TROT_TOUCHDOWN = [0.0,.5,.5,1.0]
 const CANTER_TOUCHDOWN = [0.0,.28,.28,.58]
 const GALLOP_TOUCHDOWN = [0.0,.14,.39,.53]
-const HIP_POINTS = [Vector2(-93,-150),Vector2(-99,-148),Vector2(66,-136),Vector2(72,-134)]
-const REST_FEET = [Vector2(-113,12),Vector2(-119,12),Vector2(59,12),Vector2(65,12)]
+const HIP_POINTS = [Vector2(-86,-150),Vector2(-99,-148),Vector2(59,-136),Vector2(72,-134)]
+const REST_FEET = [Vector2(-106,12),Vector2(-119,12),Vector2(52,12),Vector2(65,12)]
 const GROUND = 12.0
 # One measured whole-horse rest pose, in saddle/ground game coordinates.
 # Legacy names map shoulder/elbow/carpus/fetlock to hip/proximal/knee/ankle

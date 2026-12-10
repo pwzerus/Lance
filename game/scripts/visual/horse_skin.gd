@@ -278,6 +278,7 @@ func update(body_pose: Dictionary, hind_pose: Dictionary, fore_pose: Dictionary)
 	var trace_started=preload("res://scripts/core/frame_trace099.gd").begin()
 	var rigid_pose: Transform2D = Transform2D(float(body_pose.pitch),Vector2.ZERO)
 	rigid_pose.origin = PIVOT+Vector2(body_pose.offset)-rigid_pose.basis_xform(PIVOT)
+	if caparison!=null:cloth_pose=body_pose
 	var hind: Array[Transform2D] = []
 	var fore: Array[Transform2D] = []
 	if limb_name!="fore":hind=_limb_transforms(HIND,hind_pose)
@@ -368,7 +369,7 @@ func set_coat(key: String) -> void:
 	coat = coat_texture(key)
 
 ## EQUIP-066: caparison cloth painted in the same UV space as the coats
-## (tools/caparison_v066.gd), drawn as a second pass over this same mesh.
+## (tools/caparison_v066.gd). The neck follows its anchor; the skirt hangs free.
 const CAPARISON_DIR = "res://assets/art/caparison066/"
 static var _caparison_cache: Dictionary = {}
 var caparison: Texture2D = null
@@ -389,10 +390,56 @@ static func caparison_texture(style: String, design: String) -> Texture2D:
 	_caparison_cache[name] = texture
 	return texture
 
+# Cloth uses the painted plate's UVs. Only the lower skirt has slack. The
+# saddle and neck are pinned; fore/hind limb skinning never drives the hem.
+var cloth_uv := PackedVector2Array()
+var cloth_points := PackedVector2Array()
+var cloth_indices := PackedInt32Array()
+var cloth_drag := 0.0
+var cloth_velocity := 0.0
+var cloth_weight := 1.0
+var cloth_wave := 0.0
+var cloth_phase := 0.0
+var cloth_pose: Dictionary = {}
+
+func _prepare_cloth()->void:
+	if not cloth_uv.is_empty():return
+	for row in range(7):
+		for col in range(13):
+			var source := Vector2(64+col*104,8+row*111)
+			cloth_uv.append(source/SOURCE_TEXTURE_SIZE)
+			cloth_points.append(Vector2.ZERO)
+			if row<6 and col<12:
+				var i := row*13+col
+				cloth_indices.append_array(PackedInt32Array([i,i+1,i+13,i+1,i+14,i+13]))
+
+func advance_cloth(delta:float, speed:float, drive:float, phase:float)->void:
+	if caparison==null:return
+	cloth_phase=phase
+	cloth_wave=smoothstep(35.0,500.0,speed)
+	var target := (7.5*cloth_wave+3.5*clampf(drive,-1,1))*cloth_weight
+	var remaining := clampf(delta,0,.12)
+	while remaining>.00001:
+		var step := minf(remaining,1.0/120)
+		cloth_velocity+=((target-cloth_drag)*76.0-cloth_velocity*13.0)*step
+		cloth_drag+=cloth_velocity*step
+		remaining-=step
+
+func cloth_offset(source:Vector2)->Vector2:
+	var slack := smoothstep(420,640,source.y)
+	var free_end := lerpf(1.0,.48,smoothstep(320,1130,source.x))
+	var ripple := sin(cloth_phase-(1120-source.x)*.0055)*cloth_wave*cloth_weight
+	return slack*free_end*Vector2(-cloth_drag+1.8*ripple,-.32*cloth_drag+3.8*ripple)
+
 func set_caparison(style: String, design: String) -> void:
 	caparison = caparison_texture(style,design)
+	cloth_weight = 1.2 if style=="linen" else (.68 if style=="velvet" else 1.0)
+	if caparison!=null:_prepare_cloth()
 
 func draw(canvas: CanvasItem, tint: Color) -> void:
 	canvas.draw_mesh(mesh,coat,Transform2D.IDENTITY,tint)
-	if caparison!=null:
-		canvas.draw_mesh(mesh,caparison,Transform2D.IDENTITY,tint)
+	if caparison!=null and not cloth_pose.is_empty():
+		for i in cloth_uv.size():
+			var source := cloth_uv[i]*SOURCE_TEXTURE_SIZE
+			cloth_points[i]=neck_point(source,cloth_pose)+cloth_offset(source)
+		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),cloth_indices,cloth_points,PackedColorArray([tint]),cloth_uv,PackedInt32Array(),PackedFloat32Array(),caparison.get_rid())

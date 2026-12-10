@@ -982,7 +982,7 @@ func show_result() -> void:
 	result_details.name = "ContactSummary"
 	result_debug = false
 	result_detail_scroll.visible = false
-	UI.button(panel,"看这一枪",Rect2(608,18,133,36),func():_show_contact_review120(contacts))
+	UI.button(panel,"命中复盘",Rect2(608,18,133,36),func():_show_contact_review120(contacts))
 	UI.label(panel,"H 查看数据",Vector2(608,550),13,UI.MUTED,125)
 	var reward_text = "银币 +%d · 声望 +%d" % [int(reward.get("coins",0)),int(reward.get("renown",0))]
 	if practice_match:

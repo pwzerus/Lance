@@ -18,7 +18,7 @@ static func summarize(items: Array, equipped: Dictionary, item: Dictionary) -> D
 	var after = Catalogue.stats(items,replacement)
 	var rows: Array[String] = []
 	var changes: Dictionary = {}
-	for key in ["armor","helmet","power","reach","durability","shield_capacity","speed","stability","caparison_renown"]:
+	for key in ["armor","helmet","power","reach","durability","shield_capacity","speed","stability","endurance","caparison_renown"]:
 		changes[key] = direction(float(before.get(key,0)),float(after.get(key,0)))
 	changes.vision=direction(float(before.get("helmet_vision",1)),float(after.get("helmet_vision",1)))
 	changes.fatigue = direction(Condition.drain_rate(before),Condition.drain_rate(after),.05)

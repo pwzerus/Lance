@@ -36,7 +36,7 @@ func play(index:int)->void:
 		main.show_result()
 		for frame in range(8):await process_frame
 		await capture("g%02d_result" % index)
-		var button=find_text120(main.screen,"看这一枪")
+		var button=find_text120(main.screen,"命中复盘")
 		if button==null:failures.append("Result review button absent")
 		else:
 			button.pressed.emit()
@@ -100,11 +100,28 @@ func drive120()->void:
 		elif strategy120=="body":world_point=battle.Model.body_position(enemy)
 		world_point+=Vector2(0,-5 if index120%2==0 else 5)
 		var point=battle.get_canvas_transform()*(world_point+battle.world.position)
+		var split=battle.charge_split
+		var upper:Vector2=split.world_to_panel*(world_point+battle.world.position)+split.picture.position
+		if split.contains_point(upper) and split.picture.modulate.a>=.5:point=upper
 		point.x=clampf(point.x,100,1340)
+		var in_upper:bool=split.contains_point(point) and split.picture.modulate.a>=.5
+		var projected:Vector2=split.unproject(point) if in_upper else battle.get_canvas_transform().affine_inverse()*point
+		var expected_height:float=projected.y-battle.world.position.y
+		# Since INPUT-127 crossing the camera seam cannot teleport the lance.
+		# Intersect the anatomical range with the actual vertical mouse stroke.
+		if battle.last_mouse_aim127.is_finite() and battle.pointer_height_valid120:
+			var hand_y:float=battle.Model.hand_position(player).y
+			var limits:Vector2=battle.Model.aim_height_limits123(player)*battle.Model.lance_input_length122(player)+Vector2.ONE*hand_y
+			var prior:=clampf(battle.pointer_height120,limits.x,limits.y)
+			var scale_y:float=split.world_to_panel.get_scale().y if in_upper else battle.get_canvas_transform().get_scale().y
+			var delta_y:float=(point.y-battle.last_mouse_aim127.y)/scale_y
+			expected_height=clampf(expected_height,limits.x,limits.y)
+			if expected_height<minf(prior,prior+delta_y)-.01 or expected_height>maxf(prior,prior+delta_y)+.01:
+				expected_height=clampf(prior+delta_y,limits.x,limits.y)
 		var motion=InputEventMouseMotion.new();motion.position=root.get_final_transform()*point;motion.relative=Vector2(1,1)
 		Input.parse_input_event(motion)
 		Input.flush_buffered_events()
-		if battle.combat_safe_rect().has_point(point):input_error120=maxf(input_error120,absf(float(battle.pointer_height120)-world_point.y))
+		if battle.combat_safe_rect().has_point(point):input_error120=maxf(input_error120,absf(float(battle.pointer_height120)-expected_height))
 		var y=battle.Model.tip_position(enemy).y
 		var desired_guard=0 if y<battle.Model.body_position(player).y-30 else (2 if y>battle.Model.body_position(player).y+22 else 1)
 		for click in range((desired_guard-battle.guard_slot+3)%3):

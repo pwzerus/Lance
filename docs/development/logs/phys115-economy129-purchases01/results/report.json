@@ -1,0 +1,2122 @@
+{
+  "catalogue": [
+    {
+      "gate": 0,
+      "id": "lance_long",
+      "price": 230,
+      "region": "欧洲共通",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "lance_stout",
+      "price": 330,
+      "region": "欧洲共通",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "horse_grey",
+      "price": 340,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 0,
+      "id": "horse_chestnut",
+      "price": 420,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 0,
+      "id": "crest_chevron",
+      "price": 120,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 0,
+      "id": "crest_cross",
+      "price": 160,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 0,
+      "id": "crest_diamond",
+      "price": 180,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 6,
+      "id": "lance_e1",
+      "price": 510,
+      "region": "工坊配装",
+      "slot": "lance"
+    },
+    {
+      "gate": 6,
+      "id": "horse_e1",
+      "price": 630,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 16,
+      "id": "lance_e2",
+      "price": 700,
+      "region": "工坊配装",
+      "slot": "lance"
+    },
+    {
+      "gate": 16,
+      "id": "horse_e2",
+      "price": 840,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 30,
+      "id": "lance_e3",
+      "price": 890,
+      "region": "工坊配装",
+      "slot": "lance"
+    },
+    {
+      "gate": 30,
+      "id": "horse_e3",
+      "price": 1050,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 48,
+      "id": "lance_e4",
+      "price": 1080,
+      "region": "工坊配装",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "horse_e4",
+      "price": 1260,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 0,
+      "id": "eng_lance_light_0",
+      "price": 90,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "eng_lance_long_0",
+      "price": 125,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "eng_lance_stout_0",
+      "price": 150,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "eng_armor_0",
+      "price": 110,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 0,
+      "id": "eng_helmet_0",
+      "price": 85,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 0,
+      "id": "eng_shield_0",
+      "price": 70,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 3,
+      "id": "eng_lance_light_1",
+      "price": 260,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "eng_lance_long_1",
+      "price": 295,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "eng_lance_stout_1",
+      "price": 320,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "eng_armor_1",
+      "price": 290,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 3,
+      "id": "eng_helmet_1",
+      "price": 240,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 3,
+      "id": "eng_shield_1",
+      "price": 190,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 8,
+      "id": "eng_lance_light_2",
+      "price": 520,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "eng_lance_long_2",
+      "price": 555,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "eng_lance_stout_2",
+      "price": 580,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "eng_armor_2",
+      "price": 620,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 8,
+      "id": "eng_helmet_2",
+      "price": 480,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 8,
+      "id": "eng_shield_2",
+      "price": 380,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 18,
+      "id": "eng_lance_light_3",
+      "price": 800,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "eng_lance_long_3",
+      "price": 835,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "eng_lance_stout_3",
+      "price": 860,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "eng_armor_3",
+      "price": 890,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 18,
+      "id": "eng_helmet_3",
+      "price": 670,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 18,
+      "id": "eng_shield_3",
+      "price": 590,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 32,
+      "id": "eng_lance_light_4",
+      "price": 1120,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "eng_lance_long_4",
+      "price": 1155,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "eng_lance_stout_4",
+      "price": 1180,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "eng_armor_4",
+      "price": 1190,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 32,
+      "id": "eng_helmet_4",
+      "price": 880,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 32,
+      "id": "eng_shield_4",
+      "price": 820,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 52,
+      "id": "eng_lance_light_5",
+      "price": 1480,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "eng_lance_long_5",
+      "price": 1515,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "eng_lance_stout_5",
+      "price": 1540,
+      "region": "英格兰",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "eng_armor_5",
+      "price": 1550,
+      "region": "英格兰",
+      "slot": "armor"
+    },
+    {
+      "gate": 52,
+      "id": "eng_helmet_5",
+      "price": 1120,
+      "region": "英格兰",
+      "slot": "helmet"
+    },
+    {
+      "gate": 52,
+      "id": "eng_shield_5",
+      "price": 1060,
+      "region": "英格兰",
+      "slot": "shield"
+    },
+    {
+      "gate": 0,
+      "id": "fr_lance_light_0",
+      "price": 90,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "fr_lance_long_0",
+      "price": 125,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "fr_lance_stout_0",
+      "price": 150,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "fr_armor_0",
+      "price": 110,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 0,
+      "id": "fr_helmet_0",
+      "price": 85,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 0,
+      "id": "fr_shield_0",
+      "price": 70,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 3,
+      "id": "fr_lance_light_1",
+      "price": 260,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "fr_lance_long_1",
+      "price": 295,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "fr_lance_stout_1",
+      "price": 320,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "fr_armor_1",
+      "price": 290,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 3,
+      "id": "fr_helmet_1",
+      "price": 240,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 3,
+      "id": "fr_shield_1",
+      "price": 190,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 8,
+      "id": "fr_lance_light_2",
+      "price": 520,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "fr_lance_long_2",
+      "price": 555,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "fr_lance_stout_2",
+      "price": 580,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "fr_armor_2",
+      "price": 620,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 8,
+      "id": "fr_helmet_2",
+      "price": 480,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 8,
+      "id": "fr_shield_2",
+      "price": 380,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 18,
+      "id": "fr_lance_light_3",
+      "price": 800,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "fr_lance_long_3",
+      "price": 835,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "fr_lance_stout_3",
+      "price": 860,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "fr_armor_3",
+      "price": 890,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 18,
+      "id": "fr_helmet_3",
+      "price": 670,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 18,
+      "id": "fr_shield_3",
+      "price": 590,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 32,
+      "id": "fr_lance_light_4",
+      "price": 1120,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "fr_lance_long_4",
+      "price": 1155,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "fr_lance_stout_4",
+      "price": 1180,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "fr_armor_4",
+      "price": 1190,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 32,
+      "id": "fr_helmet_4",
+      "price": 880,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 32,
+      "id": "fr_shield_4",
+      "price": 820,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 52,
+      "id": "fr_lance_light_5",
+      "price": 1480,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "fr_lance_long_5",
+      "price": 1515,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "fr_lance_stout_5",
+      "price": 1540,
+      "region": "法兰西",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "fr_armor_5",
+      "price": 1550,
+      "region": "法兰西",
+      "slot": "armor"
+    },
+    {
+      "gate": 52,
+      "id": "fr_helmet_5",
+      "price": 1120,
+      "region": "法兰西",
+      "slot": "helmet"
+    },
+    {
+      "gate": 52,
+      "id": "fr_shield_5",
+      "price": 1060,
+      "region": "法兰西",
+      "slot": "shield"
+    },
+    {
+      "gate": 0,
+      "id": "de_lance_light_0",
+      "price": 90,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "de_lance_long_0",
+      "price": 125,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "de_lance_stout_0",
+      "price": 150,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "de_armor_0",
+      "price": 110,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 0,
+      "id": "de_helmet_0",
+      "price": 85,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 0,
+      "id": "de_shield_0",
+      "price": 70,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 3,
+      "id": "de_lance_light_1",
+      "price": 260,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "de_lance_long_1",
+      "price": 295,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "de_lance_stout_1",
+      "price": 320,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "de_armor_1",
+      "price": 290,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 3,
+      "id": "de_helmet_1",
+      "price": 240,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 3,
+      "id": "de_shield_1",
+      "price": 190,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 8,
+      "id": "de_lance_light_2",
+      "price": 520,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "de_lance_long_2",
+      "price": 555,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "de_lance_stout_2",
+      "price": 580,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "de_armor_2",
+      "price": 620,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 8,
+      "id": "de_helmet_2",
+      "price": 480,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 8,
+      "id": "de_shield_2",
+      "price": 380,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 18,
+      "id": "de_lance_light_3",
+      "price": 800,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "de_lance_long_3",
+      "price": 835,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "de_lance_stout_3",
+      "price": 860,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "de_armor_3",
+      "price": 890,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 18,
+      "id": "de_helmet_3",
+      "price": 670,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 18,
+      "id": "de_shield_3",
+      "price": 590,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 32,
+      "id": "de_lance_light_4",
+      "price": 1120,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "de_lance_long_4",
+      "price": 1155,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "de_lance_stout_4",
+      "price": 1180,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "de_armor_4",
+      "price": 1190,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 32,
+      "id": "de_helmet_4",
+      "price": 880,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 32,
+      "id": "de_shield_4",
+      "price": 820,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 52,
+      "id": "de_lance_light_5",
+      "price": 1480,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "de_lance_long_5",
+      "price": 1515,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "de_lance_stout_5",
+      "price": 1540,
+      "region": "德意志",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "de_armor_5",
+      "price": 1550,
+      "region": "德意志",
+      "slot": "armor"
+    },
+    {
+      "gate": 52,
+      "id": "de_helmet_5",
+      "price": 1120,
+      "region": "德意志",
+      "slot": "helmet"
+    },
+    {
+      "gate": 52,
+      "id": "de_shield_5",
+      "price": 1060,
+      "region": "德意志",
+      "slot": "shield"
+    },
+    {
+      "gate": 0,
+      "id": "it_lance_light_0",
+      "price": 90,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "it_lance_long_0",
+      "price": 125,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "it_lance_stout_0",
+      "price": 150,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 0,
+      "id": "it_armor_0",
+      "price": 110,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 0,
+      "id": "it_helmet_0",
+      "price": 85,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 0,
+      "id": "it_shield_0",
+      "price": 70,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 3,
+      "id": "it_lance_light_1",
+      "price": 260,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "it_lance_long_1",
+      "price": 295,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "it_lance_stout_1",
+      "price": 320,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 3,
+      "id": "it_armor_1",
+      "price": 290,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 3,
+      "id": "it_helmet_1",
+      "price": 240,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 3,
+      "id": "it_shield_1",
+      "price": 190,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 8,
+      "id": "it_lance_light_2",
+      "price": 520,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "it_lance_long_2",
+      "price": 555,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "it_lance_stout_2",
+      "price": 580,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 8,
+      "id": "it_armor_2",
+      "price": 620,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 8,
+      "id": "it_helmet_2",
+      "price": 480,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 8,
+      "id": "it_shield_2",
+      "price": 380,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 18,
+      "id": "it_lance_light_3",
+      "price": 800,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "it_lance_long_3",
+      "price": 835,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "it_lance_stout_3",
+      "price": 860,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 18,
+      "id": "it_armor_3",
+      "price": 890,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 18,
+      "id": "it_helmet_3",
+      "price": 670,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 18,
+      "id": "it_shield_3",
+      "price": 590,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 32,
+      "id": "it_lance_light_4",
+      "price": 1120,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "it_lance_long_4",
+      "price": 1155,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "it_lance_stout_4",
+      "price": 1180,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 32,
+      "id": "it_armor_4",
+      "price": 1190,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 32,
+      "id": "it_helmet_4",
+      "price": 880,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 32,
+      "id": "it_shield_4",
+      "price": 820,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 52,
+      "id": "it_lance_light_5",
+      "price": 1480,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "it_lance_long_5",
+      "price": 1515,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "it_lance_stout_5",
+      "price": 1540,
+      "region": "意大利",
+      "slot": "lance"
+    },
+    {
+      "gate": 52,
+      "id": "it_armor_5",
+      "price": 1550,
+      "region": "意大利",
+      "slot": "armor"
+    },
+    {
+      "gate": 52,
+      "id": "it_helmet_5",
+      "price": 1120,
+      "region": "意大利",
+      "slot": "helmet"
+    },
+    {
+      "gate": 52,
+      "id": "it_shield_5",
+      "price": 1060,
+      "region": "意大利",
+      "slot": "shield"
+    },
+    {
+      "gate": 0,
+      "id": "horse_cob",
+      "price": 220,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 52,
+      "id": "horse_courser",
+      "price": 1430,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 52,
+      "id": "horse_steady",
+      "price": 1430,
+      "region": "欧洲共通",
+      "slot": "horse"
+    },
+    {
+      "gate": 0,
+      "id": "caparison_linen",
+      "price": 90,
+      "region": "欧洲共通",
+      "slot": "caparison"
+    },
+    {
+      "gate": 6,
+      "id": "caparison_wool",
+      "price": 280,
+      "region": "欧洲共通",
+      "slot": "caparison"
+    },
+    {
+      "gate": 30,
+      "id": "caparison_velvet",
+      "price": 640,
+      "region": "欧洲共通",
+      "slot": "caparison"
+    },
+    {
+      "gate": 0,
+      "id": "crest_saltire",
+      "price": 140,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 0,
+      "id": "crest_quarterly",
+      "price": 150,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 0,
+      "id": "crest_pale",
+      "price": 120,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 0,
+      "id": "crest_fess",
+      "price": 120,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 6,
+      "id": "crest_chequy",
+      "price": 220,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 6,
+      "id": "crest_roundels",
+      "price": 200,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 6,
+      "id": "crest_chief",
+      "price": 240,
+      "region": "虚构纹章",
+      "slot": "crest"
+    },
+    {
+      "gate": 16,
+      "id": "crest_fleur",
+      "price": 320,
+      "region": "虚构纹章",
+      "slot": "crest"
+    }
+  ],
+  "errors": [],
+  "first_20_opponents": [
+    {
+      "boss": false,
+      "level": 1,
+      "mode": "arena",
+      "quality": 0,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 2,
+      "mode": "arena",
+      "quality": 0,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 3,
+      "mode": "arena",
+      "quality": 0,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 4,
+      "mode": "arena",
+      "quality": 0,
+      "role": "swift"
+    },
+    {
+      "boss": false,
+      "level": 5,
+      "mode": "arena",
+      "quality": 0,
+      "role": "swift"
+    },
+    {
+      "boss": false,
+      "level": 6,
+      "mode": "arena",
+      "quality": 0,
+      "role": "headhunter"
+    },
+    {
+      "boss": false,
+      "level": 7,
+      "mode": "arena",
+      "quality": 0,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 8,
+      "mode": "arena",
+      "quality": 0,
+      "role": "reach"
+    },
+    {
+      "boss": false,
+      "level": 9,
+      "mode": "arena",
+      "quality": 0,
+      "role": "heavy"
+    },
+    {
+      "boss": true,
+      "level": 10,
+      "mode": "arena",
+      "quality": 0,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 11,
+      "mode": "arena",
+      "quality": 1,
+      "role": "swift"
+    },
+    {
+      "boss": false,
+      "level": 12,
+      "mode": "arena",
+      "quality": 1,
+      "role": "swift"
+    },
+    {
+      "boss": false,
+      "level": 13,
+      "mode": "arena",
+      "quality": 1,
+      "role": "headhunter"
+    },
+    {
+      "boss": false,
+      "level": 14,
+      "mode": "arena",
+      "quality": 1,
+      "role": "balanced"
+    },
+    {
+      "boss": false,
+      "level": 15,
+      "mode": "war",
+      "quality": 1,
+      "role": "reach"
+    },
+    {
+      "boss": false,
+      "level": 16,
+      "mode": "arena",
+      "quality": 1,
+      "role": "heavy"
+    },
+    {
+      "boss": false,
+      "level": 17,
+      "mode": "arena",
+      "quality": 1,
+      "role": "heavy"
+    },
+    {
+      "boss": false,
+      "level": 18,
+      "mode": "arena",
+      "quality": 1,
+      "role": "trickster"
+    },
+    {
+      "boss": false,
+      "level": 19,
+      "mode": "arena",
+      "quality": 1,
+      "role": "balanced"
+    },
+    {
+      "boss": true,
+      "level": 20,
+      "mode": "arena",
+      "quality": 2,
+      "role": "heavy"
+    }
+  ],
+  "observed_matches": 30,
+  "passed": true,
+  "routes": {
+    "campaign_brace": {
+      "checkpoints": [
+        {
+          "balance": 370,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "coins",
+          "owned_new": 1,
+          "renown": 0,
+          "spent": 150,
+          "stats": {
+            "gallop_cost_per_second": 8.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 95.0,
+            "speed": 1.0,
+            "stability": 1.02,
+            "weight_kg": 109.8
+          }
+        },
+        {
+          "balance": 190,
+          "earned": 720,
+          "matches": 5,
+          "next_limit": "renown",
+          "owned_new": 4,
+          "renown": 5,
+          "spent": 1050,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 300.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.7
+          }
+        },
+        {
+          "balance": 1510,
+          "earned": 2040,
+          "matches": 10,
+          "next_limit": "renown",
+          "owned_new": 4,
+          "renown": 12,
+          "spent": 1050,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 300.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.7
+          }
+        },
+        {
+          "balance": 2410,
+          "earned": 5280,
+          "matches": 20,
+          "next_limit": "renown",
+          "owned_new": 7,
+          "renown": 24,
+          "spent": 3390,
+          "stats": {
+            "gallop_cost_per_second": 7.0,
+            "lance_handling": 0.982,
+            "power": 1.165,
+            "reach": 251.0,
+            "shield_capacity": 350.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 118.8
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 1,
+        "renown": 19
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_stout_0",
+          "match": 0,
+          "price": 150
+        },
+        {
+          "id": "horse_chestnut",
+          "match": 1,
+          "price": 420
+        },
+        {
+          "id": "eng_shield_1",
+          "match": 3,
+          "price": 190
+        },
+        {
+          "id": "eng_armor_1",
+          "match": 4,
+          "price": 290
+        },
+        {
+          "id": "eng_shield_3",
+          "match": 16,
+          "price": 590
+        },
+        {
+          "id": "eng_armor_3",
+          "match": 16,
+          "price": 890
+        },
+        {
+          "id": "eng_lance_stout_3",
+          "match": 16,
+          "price": 860
+        }
+      ]
+    },
+    "campaign_reach": {
+      "checkpoints": [
+        {
+          "balance": 55,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "renown",
+          "owned_new": 2,
+          "renown": 0,
+          "spent": 465,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 108.5
+          }
+        },
+        {
+          "balance": 535,
+          "earned": 720,
+          "matches": 5,
+          "next_limit": "renown",
+          "owned_new": 3,
+          "renown": 5,
+          "spent": 705,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 109.3
+          }
+        },
+        {
+          "balance": 300,
+          "earned": 2040,
+          "matches": 10,
+          "next_limit": "coins",
+          "owned_new": 6,
+          "renown": 12,
+          "spent": 2260,
+          "stats": {
+            "gallop_cost_per_second": 9.3,
+            "lance_handling": 0.868,
+            "power": 1.01,
+            "reach": 280.0,
+            "shield_capacity": 120.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 114.5
+          }
+        },
+        {
+          "balance": 2910,
+          "earned": 5280,
+          "matches": 20,
+          "next_limit": "renown",
+          "owned_new": 7,
+          "renown": 24,
+          "spent": 2890,
+          "stats": {
+            "gallop_cost_per_second": 10.4,
+            "lance_handling": 0.868,
+            "power": 1.01,
+            "reach": 280.0,
+            "shield_capacity": 120.0,
+            "speed": 1.1,
+            "stability": 0.93,
+            "weight_kg": 114.5
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 4,
+        "renown": 16
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_long_0",
+          "match": 0,
+          "price": 125
+        },
+        {
+          "id": "horse_grey",
+          "match": 0,
+          "price": 340
+        },
+        {
+          "id": "eng_helmet_1",
+          "match": 3,
+          "price": 240
+        },
+        {
+          "id": "eng_lance_long_2",
+          "match": 8,
+          "price": 555
+        },
+        {
+          "id": "eng_shield_2",
+          "match": 8,
+          "price": 380
+        },
+        {
+          "id": "eng_armor_2",
+          "match": 10,
+          "price": 620
+        },
+        {
+          "id": "horse_e1",
+          "match": 12,
+          "price": 630
+        }
+      ]
+    },
+    "free_brace": {
+      "checkpoints": [
+        {
+          "balance": 370,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "coins",
+          "owned_new": 1,
+          "renown": 0,
+          "spent": 150,
+          "stats": {
+            "gallop_cost_per_second": 8.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 95.0,
+            "speed": 1.0,
+            "stability": 1.02,
+            "weight_kg": 109.8
+          }
+        },
+        {
+          "balance": 370,
+          "earned": 900,
+          "matches": 5,
+          "next_limit": "renown",
+          "owned_new": 4,
+          "renown": 15,
+          "spent": 1050,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 300.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.7
+          }
+        },
+        {
+          "balance": 680,
+          "earned": 1800,
+          "matches": 10,
+          "next_limit": "coins",
+          "owned_new": 5,
+          "renown": 30,
+          "spent": 1640,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 350.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.1
+          }
+        },
+        {
+          "balance": 730,
+          "earned": 3600,
+          "matches": 20,
+          "next_limit": "coins",
+          "owned_new": 7,
+          "renown": 60,
+          "spent": 3390,
+          "stats": {
+            "gallop_cost_per_second": 7.0,
+            "lance_handling": 0.982,
+            "power": 1.165,
+            "reach": 251.0,
+            "shield_capacity": 350.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 118.8
+          }
+        },
+        {
+          "balance": 1100,
+          "earned": 5400,
+          "matches": 30,
+          "next_limit": "complete",
+          "owned_new": 8,
+          "renown": 90,
+          "spent": 4820,
+          "stats": {
+            "gallop_cost_per_second": 10.4,
+            "lance_handling": 0.982,
+            "power": 1.165,
+            "reach": 251.0,
+            "shield_capacity": 350.0,
+            "speed": 1.02,
+            "stability": 1.26,
+            "weight_kg": 118.8
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 18,
+        "complete": 7,
+        "renown": 5
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_stout_0",
+          "match": 0,
+          "price": 150
+        },
+        {
+          "id": "horse_chestnut",
+          "match": 1,
+          "price": 420
+        },
+        {
+          "id": "eng_shield_1",
+          "match": 2,
+          "price": 190
+        },
+        {
+          "id": "eng_armor_1",
+          "match": 3,
+          "price": 290
+        },
+        {
+          "id": "eng_shield_3",
+          "match": 7,
+          "price": 590
+        },
+        {
+          "id": "eng_armor_3",
+          "match": 12,
+          "price": 890
+        },
+        {
+          "id": "eng_lance_stout_3",
+          "match": 16,
+          "price": 860
+        },
+        {
+          "id": "horse_steady",
+          "match": 24,
+          "price": 1430
+        }
+      ]
+    },
+    "free_reach": {
+      "checkpoints": [
+        {
+          "balance": 55,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "renown",
+          "owned_new": 2,
+          "renown": 0,
+          "spent": 465,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 108.5
+          }
+        },
+        {
+          "balance": 160,
+          "earned": 900,
+          "matches": 5,
+          "next_limit": "coins",
+          "owned_new": 4,
+          "renown": 15,
+          "spent": 1260,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.868,
+            "power": 1.01,
+            "reach": 280.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 109.4
+          }
+        },
+        {
+          "balance": 60,
+          "earned": 1800,
+          "matches": 10,
+          "next_limit": "coins",
+          "owned_new": 6,
+          "renown": 30,
+          "spent": 2260,
+          "stats": {
+            "gallop_cost_per_second": 9.3,
+            "lance_handling": 0.868,
+            "power": 1.01,
+            "reach": 280.0,
+            "shield_capacity": 120.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 114.5
+          }
+        },
+        {
+          "balance": 75,
+          "earned": 3600,
+          "matches": 20,
+          "next_limit": "coins",
+          "owned_new": 8,
+          "renown": 60,
+          "spent": 4045,
+          "stats": {
+            "gallop_cost_per_second": 10.4,
+            "lance_handling": 0.896,
+            "power": 1.06,
+            "reach": 284.0,
+            "shield_capacity": 120.0,
+            "speed": 1.1,
+            "stability": 0.93,
+            "weight_kg": 114.5
+          }
+        },
+        {
+          "balance": 1205,
+          "earned": 5400,
+          "matches": 30,
+          "next_limit": "coins",
+          "owned_new": 9,
+          "renown": 90,
+          "spent": 4715,
+          "stats": {
+            "gallop_cost_per_second": 10.4,
+            "lance_handling": 0.896,
+            "power": 1.06,
+            "reach": 284.0,
+            "shield_capacity": 120.0,
+            "speed": 1.1,
+            "stability": 0.93,
+            "weight_kg": 114.5
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 29,
+        "renown": 1
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_long_0",
+          "match": 0,
+          "price": 125
+        },
+        {
+          "id": "horse_grey",
+          "match": 0,
+          "price": 340
+        },
+        {
+          "id": "eng_helmet_1",
+          "match": 2,
+          "price": 240
+        },
+        {
+          "id": "eng_lance_long_2",
+          "match": 5,
+          "price": 555
+        },
+        {
+          "id": "eng_shield_2",
+          "match": 7,
+          "price": 380
+        },
+        {
+          "id": "eng_armor_2",
+          "match": 10,
+          "price": 620
+        },
+        {
+          "id": "horse_e1",
+          "match": 14,
+          "price": 630
+        },
+        {
+          "id": "eng_lance_long_4",
+          "match": 20,
+          "price": 1155
+        },
+        {
+          "id": "eng_helmet_3",
+          "match": 24,
+          "price": 670
+        }
+      ]
+    },
+    "learning_brace": {
+      "checkpoints": [
+        {
+          "balance": 370,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "coins",
+          "owned_new": 1,
+          "renown": 0,
+          "spent": 150,
+          "stats": {
+            "gallop_cost_per_second": 8.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 95.0,
+            "speed": 1.0,
+            "stability": 1.02,
+            "weight_kg": 109.8
+          }
+        },
+        {
+          "balance": 202,
+          "earned": 252,
+          "matches": 5,
+          "next_limit": "renown",
+          "owned_new": 2,
+          "renown": 2,
+          "spent": 570,
+          "stats": {
+            "gallop_cost_per_second": 6.8,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 95.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 109.8
+          }
+        },
+        {
+          "balance": 190,
+          "earned": 720,
+          "matches": 10,
+          "next_limit": "renown",
+          "owned_new": 4,
+          "renown": 5,
+          "spent": 1050,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 300.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.7
+          }
+        },
+        {
+          "balance": 1510,
+          "earned": 2040,
+          "matches": 20,
+          "next_limit": "renown",
+          "owned_new": 4,
+          "renown": 12,
+          "spent": 1050,
+          "stats": {
+            "gallop_cost_per_second": 6.9,
+            "lance_handling": 0.94,
+            "power": 1.09,
+            "reach": 245.0,
+            "shield_capacity": 300.0,
+            "speed": 0.9,
+            "stability": 1.15,
+            "weight_kg": 112.7
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 3,
+        "renown": 17
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_stout_0",
+          "match": 0,
+          "price": 150
+        },
+        {
+          "id": "horse_chestnut",
+          "match": 2,
+          "price": 420
+        },
+        {
+          "id": "eng_shield_1",
+          "match": 6,
+          "price": 190
+        },
+        {
+          "id": "eng_armor_1",
+          "match": 8,
+          "price": 290
+        }
+      ]
+    },
+    "learning_reach": {
+      "checkpoints": [
+        {
+          "balance": 55,
+          "earned": 0,
+          "matches": 0,
+          "next_limit": "renown",
+          "owned_new": 2,
+          "renown": 0,
+          "spent": 465,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 108.5
+          }
+        },
+        {
+          "balance": 307,
+          "earned": 252,
+          "matches": 5,
+          "next_limit": "renown",
+          "owned_new": 2,
+          "renown": 2,
+          "spent": 465,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 108.5
+          }
+        },
+        {
+          "balance": 535,
+          "earned": 720,
+          "matches": 10,
+          "next_limit": "renown",
+          "owned_new": 3,
+          "renown": 5,
+          "spent": 705,
+          "stats": {
+            "gallop_cost_per_second": 9.1,
+            "lance_handling": 0.84,
+            "power": 0.96,
+            "reach": 276.0,
+            "shield_capacity": 95.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 109.3
+          }
+        },
+        {
+          "balance": 300,
+          "earned": 2040,
+          "matches": 20,
+          "next_limit": "coins",
+          "owned_new": 6,
+          "renown": 12,
+          "spent": 2260,
+          "stats": {
+            "gallop_cost_per_second": 9.3,
+            "lance_handling": 0.868,
+            "power": 1.01,
+            "reach": 280.0,
+            "shield_capacity": 120.0,
+            "speed": 1.06,
+            "stability": 0.91,
+            "weight_kg": 114.5
+          }
+        }
+      ],
+      "next_purchase_limit_after_match": {
+        "coins": 5,
+        "renown": 15
+      },
+      "purchases": [
+        {
+          "id": "eng_lance_long_0",
+          "match": 0,
+          "price": 125
+        },
+        {
+          "id": "horse_grey",
+          "match": 0,
+          "price": 340
+        },
+        {
+          "id": "eng_helmet_1",
+          "match": 6,
+          "price": 240
+        },
+        {
+          "id": "eng_lance_long_2",
+          "match": 16,
+          "price": 555
+        },
+        {
+          "id": "eng_shield_2",
+          "match": 16,
+          "price": 380
+        },
+        {
+          "id": "eng_armor_2",
+          "match": 20,
+          "price": 620
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1483 @@
+{
+  "version": "0.5.0-c12",
+  "mode": "arena",
+  "kit": "starter",
+  "free_difficulty": 1,
+  "wall_seconds": 1800.005624,
+  "long_qa_completed": true,
+  "passed": true,
+  "source_sha256": "21d44eb8885cdd3117d9bac5b4b419841ee926df81bf95869e802e3e6ad00846",
+  "pck_sha256": "586DC4150A09813649DAE2AD4487FB90434D7D11D1199132F539D957AFA022D4",
+  "matches": [
+    {
+      "seed": 87000,
+      "seconds": 57.940727,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 7,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 700,
+      "renown": 3,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87097,
+      "seconds": 117.140952,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 880,
+      "renown": 6,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87194,
+      "seconds": 176.550849,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1060,
+      "renown": 9,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87291,
+      "seconds": 235.865827,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 7,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1240,
+      "renown": 12,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87388,
+      "seconds": 295.162107,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1420,
+      "renown": 15,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87485,
+      "seconds": 354.426369,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1600,
+      "renown": 18,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87582,
+      "seconds": 413.597438,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1780,
+      "renown": 21,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87679,
+      "seconds": 472.822327,
+      "result": {
+        "enemy_score": 1,
+        "passes": 3,
+        "player_score": 6,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 1960,
+      "renown": 24,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          true
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87776,
+      "seconds": 532.05743,
+      "result": {
+        "enemy_score": 1,
+        "passes": 3,
+        "player_score": 10,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 2140,
+      "renown": 27,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          true
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87873,
+      "seconds": 591.341118,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 2320,
+      "renown": 30,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 87970,
+      "seconds": 650.588578,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 2500,
+      "renown": 33,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88067,
+      "seconds": 709.862767,
+      "result": {
+        "enemy_score": 2,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 2680,
+      "renown": 36,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          true
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88164,
+      "seconds": 769.125335,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 2860,
+      "renown": 39,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88261,
+      "seconds": 828.423108,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 10,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3040,
+      "renown": 42,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88358,
+      "seconds": 887.623625,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3220,
+      "renown": 45,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88455,
+      "seconds": 946.887442,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3400,
+      "renown": 48,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88552,
+      "seconds": 1006.089431,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3580,
+      "renown": 51,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88649,
+      "seconds": 1065.313485,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 10,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3760,
+      "renown": 54,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88746,
+      "seconds": 1124.603441,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 3940,
+      "renown": 57,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88843,
+      "seconds": 1183.784422,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 4120,
+      "renown": 60,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 88940,
+      "seconds": 1242.993912,
+      "result": {
+        "enemy_score": 2,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 4300,
+      "renown": 63,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89037,
+      "seconds": 1302.258251,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 4480,
+      "renown": 66,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89134,
+      "seconds": 1361.630558,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 4660,
+      "renown": 69,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89231,
+      "seconds": 1420.777763,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 4840,
+      "renown": 72,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89328,
+      "seconds": 1480.03246,
+      "result": {
+        "enemy_score": 2,
+        "passes": 3,
+        "player_score": 8,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5020,
+      "renown": 75,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          true
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89425,
+      "seconds": 1539.268943,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5200,
+      "renown": 78,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89522,
+      "seconds": 1598.589986,
+      "result": {
+        "enemy_score": 5,
+        "passes": 3,
+        "player_score": 10,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5380,
+      "renown": 81,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89619,
+      "seconds": 1657.787556,
+      "result": {
+        "enemy_score": 4,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5560,
+      "renown": 84,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89716,
+      "seconds": 1717.067113,
+      "result": {
+        "enemy_score": 6,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5740,
+      "renown": 87,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    },
+    {
+      "seed": 89813,
+      "seconds": 1776.348082,
+      "result": {
+        "enemy_score": 3,
+        "passes": 3,
+        "player_score": 9,
+        "reason": "score",
+        "winner": 0
+      },
+      "coins": 5920,
+      "renown": 90,
+      "player_hit_zones": {
+        "shield": 1,
+        "head": 2
+      },
+      "contact_sequence": [
+        [
+          0,
+          1,
+          "shield",
+          false
+        ],
+        [
+          1,
+          2,
+          "head",
+          false
+        ],
+        [
+          0,
+          2,
+          "head",
+          false
+        ],
+        [
+          1,
+          3,
+          "shield",
+          false
+        ],
+        [
+          0,
+          3,
+          "head",
+          false
+        ]
+      ]
+    }
+  ]
+}

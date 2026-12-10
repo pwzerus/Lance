@@ -1,0 +1,931 @@
+{
+  "starter": {
+    "seconds": 1800.011016,
+    "render_frames": 107189,
+    "matches": 31,
+    "input_samples": 10679,
+    "falls": [
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 1,
+        "zone": "body",
+        "hp_after": 61.8451987424518,
+        "type": "unseat"
+      }
+    ],
+    "errors": {},
+    "damage": {
+      "flank": {
+        "n": 15,
+        "min": 20.752,
+        "max": 40.3889,
+        "median": 36.7748
+      },
+      "head": {
+        "n": 42,
+        "min": 6.8679,
+        "max": 36.1328,
+        "median": 29.620350000000002
+      },
+      "shield": {
+        "n": 63,
+        "min": 0.6228,
+        "max": 8.0496,
+        "median": 4.0401
+      },
+      "body": {
+        "n": 26,
+        "min": 15.6996,
+        "max": 40.5299,
+        "median": 22.6725
+      }
+    },
+    "gait": {
+      "starter/horse_courser/0": {
+        "frames": 866,
+        "horse_ptp": 0.175,
+        "rider_lag_rms": 0.042,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/100": {
+        "frames": 573,
+        "horse_ptp": 2.384,
+        "rider_lag_rms": 0.172,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/150": {
+        "frames": 562,
+        "horse_ptp": 3.204,
+        "rider_lag_rms": 0.287,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/200": {
+        "frames": 563,
+        "horse_ptp": 4.35,
+        "rider_lag_rms": 0.408,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/250": {
+        "frames": 22934,
+        "horse_ptp": 4.957,
+        "rider_lag_rms": 0.261,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/300": {
+        "frames": 4569,
+        "horse_ptp": 6.478,
+        "rider_lag_rms": 0.325,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/350": {
+        "frames": 1755,
+        "horse_ptp": 6.686,
+        "rider_lag_rms": 0.361,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/400": {
+        "frames": 1603,
+        "horse_ptp": 6.795,
+        "rider_lag_rms": 0.425,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/450": {
+        "frames": 2512,
+        "horse_ptp": 7.389,
+        "rider_lag_rms": 0.441,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/50": {
+        "frames": 561,
+        "horse_ptp": 1.083,
+        "rider_lag_rms": 0.168,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/500": {
+        "frames": 611,
+        "horse_ptp": 7.007,
+        "rider_lag_rms": 0.452,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_courser/550": {
+        "frames": 2688,
+        "horse_ptp": 6.929,
+        "rider_lag_rms": 0.445,
+        "armor_kg": 12.5,
+        "stability": 0.88
+      },
+      "starter/horse_steady/0": {
+        "frames": 929,
+        "horse_ptp": 0.175,
+        "rider_lag_rms": 0.029,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/100": {
+        "frames": 487,
+        "horse_ptp": 2.125,
+        "rider_lag_rms": 0.118,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/150": {
+        "frames": 471,
+        "horse_ptp": 3.316,
+        "rider_lag_rms": 0.221,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/200": {
+        "frames": 488,
+        "horse_ptp": 4.26,
+        "rider_lag_rms": 0.284,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/250": {
+        "frames": 22984,
+        "horse_ptp": 5.538,
+        "rider_lag_rms": 0.278,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/300": {
+        "frames": 6252,
+        "horse_ptp": 6.533,
+        "rider_lag_rms": 0.24,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/350": {
+        "frames": 3709,
+        "horse_ptp": 6.835,
+        "rider_lag_rms": 0.264,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/400": {
+        "frames": 2337,
+        "horse_ptp": 7.049,
+        "rider_lag_rms": 0.306,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/450": {
+        "frames": 935,
+        "horse_ptp": 6.844,
+        "rider_lag_rms": 0.329,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/50": {
+        "frames": 482,
+        "horse_ptp": 1.079,
+        "rider_lag_rms": 0.14,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      },
+      "starter/horse_steady/500": {
+        "frames": 5682,
+        "horse_ptp": 7.08,
+        "rider_lag_rms": 0.32,
+        "armor_kg": 12.5,
+        "stability": 1.26
+      }
+    },
+    "outcomes": [
+      {
+        "horse": "horse_courser",
+        "winner": 0,
+        "matches": 14
+      },
+      {
+        "horse": "horse_courser",
+        "winner": 1,
+        "matches": 1
+      },
+      {
+        "horse": "horse_steady",
+        "winner": 0,
+        "matches": 12
+      },
+      {
+        "horse": "horse_steady",
+        "winner": 1,
+        "matches": 4
+      }
+    ]
+  },
+  "heavy": {
+    "seconds": 1800.005843,
+    "render_frames": 103278,
+    "matches": 38,
+    "input_samples": 10188,
+    "falls": [
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 1,
+        "zone": "body",
+        "hp_after": 58.4807870465433,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 3,
+        "zone": "body",
+        "hp_after": 24.7667441393713,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 1,
+        "zone": "body",
+        "hp_after": 58.4001259643573,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 3,
+        "zone": "head",
+        "hp_after": 29.9173861097057,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 2,
+        "zone": "head",
+        "hp_after": 22.1171196999754,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 1,
+        "zone": "body",
+        "hp_after": 58.4393793407408,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 3,
+        "zone": "head",
+        "hp_after": 19.7780784154671,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 3,
+        "zone": "head",
+        "hp_after": 28.6614231748319,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 3,
+        "zone": "head",
+        "hp_after": 29.5820375652998,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 1,
+        "zone": "body",
+        "hp_after": 57.8762654763328,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_courser",
+        "side": 1,
+        "received": 3,
+        "zone": "head",
+        "hp_after": 33.34532625786,
+        "type": "unseat"
+      },
+      {
+        "horse": "horse_steady",
+        "side": 1,
+        "received": 2,
+        "zone": "head",
+        "hp_after": 23.1530590815611,
+        "type": "unseat"
+      }
+    ],
+    "errors": {},
+    "damage": {
+      "body": {
+        "n": 34,
+        "min": 8.5926,
+        "max": 42.1237,
+        "median": 33.7905
+      },
+      "head": {
+        "n": 38,
+        "min": 7.3556,
+        "max": 50.2429,
+        "median": 33.308099999999996
+      },
+      "shield": {
+        "n": 87,
+        "min": 0.2076,
+        "max": 7.1708,
+        "median": 1.6272
+      },
+      "flank": {
+        "n": 7,
+        "min": 20.2071,
+        "max": 33.3554,
+        "median": 32.6751
+      }
+    },
+    "gait": {
+      "heavy/horse_courser/0": {
+        "frames": 1158,
+        "horse_ptp": 0.175,
+        "rider_lag_rms": 0.047,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/100": {
+        "frames": 832,
+        "horse_ptp": 2.268,
+        "rider_lag_rms": 0.177,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/150": {
+        "frames": 814,
+        "horse_ptp": 3.457,
+        "rider_lag_rms": 0.323,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/200": {
+        "frames": 826,
+        "horse_ptp": 4.298,
+        "rider_lag_rms": 0.403,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/250": {
+        "frames": 27879,
+        "horse_ptp": 4.349,
+        "rider_lag_rms": 0.31,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/300": {
+        "frames": 2239,
+        "horse_ptp": 6.486,
+        "rider_lag_rms": 0.323,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/350": {
+        "frames": 1621,
+        "horse_ptp": 6.172,
+        "rider_lag_rms": 0.371,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/400": {
+        "frames": 3376,
+        "horse_ptp": 6.792,
+        "rider_lag_rms": 0.413,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/450": {
+        "frames": 1214,
+        "horse_ptp": 7.283,
+        "rider_lag_rms": 0.433,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/50": {
+        "frames": 787,
+        "horse_ptp": 1.055,
+        "rider_lag_rms": 0.157,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/500": {
+        "frames": 456,
+        "horse_ptp": 7.02,
+        "rider_lag_rms": 0.419,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_courser/550": {
+        "frames": 2222,
+        "horse_ptp": 7.021,
+        "rider_lag_rms": 0.452,
+        "armor_kg": 25.0,
+        "stability": 0.88
+      },
+      "heavy/horse_steady/0": {
+        "frames": 881,
+        "horse_ptp": 0.175,
+        "rider_lag_rms": 0.03,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/100": {
+        "frames": 459,
+        "horse_ptp": 2.33,
+        "rider_lag_rms": 0.114,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/150": {
+        "frames": 460,
+        "horse_ptp": 3.464,
+        "rider_lag_rms": 0.205,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/200": {
+        "frames": 472,
+        "horse_ptp": 4.37,
+        "rider_lag_rms": 0.286,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/250": {
+        "frames": 14392,
+        "horse_ptp": 5.347,
+        "rider_lag_rms": 0.272,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/300": {
+        "frames": 3844,
+        "horse_ptp": 6.54,
+        "rider_lag_rms": 0.247,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/350": {
+        "frames": 3989,
+        "horse_ptp": 6.798,
+        "rider_lag_rms": 0.261,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/400": {
+        "frames": 2046,
+        "horse_ptp": 7.017,
+        "rider_lag_rms": 0.301,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/450": {
+        "frames": 1794,
+        "horse_ptp": 7.009,
+        "rider_lag_rms": 0.301,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/50": {
+        "frames": 468,
+        "horse_ptp": 1.08,
+        "rider_lag_rms": 0.138,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      },
+      "heavy/horse_steady/500": {
+        "frames": 5574,
+        "horse_ptp": 7.281,
+        "rider_lag_rms": 0.326,
+        "armor_kg": 25.0,
+        "stability": 1.26
+      }
+    },
+    "outcomes": [
+      {
+        "horse": "horse_courser",
+        "winner": 0,
+        "matches": 16
+      },
+      {
+        "horse": "horse_courser",
+        "winner": 1,
+        "matches": 3
+      },
+      {
+        "horse": "horse_steady",
+        "winner": 0,
+        "matches": 17
+      },
+      {
+        "horse": "horse_steady",
+        "winner": 1,
+        "matches": 2
+      }
+    ]
+  },
+  "fixed_speed": {
+    "failures": [],
+    "passed": true,
+    "rows": [
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 2.23539674282074,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0195072293281555,
+        "rider_lag_rms": 0.14792163806307,
+        "speed": 150
+      },
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 4.32976442575455,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0264642238616943,
+        "rider_lag_rms": 0.193070979865392,
+        "speed": 300
+      },
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 6.7999587059021,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0296704769134521,
+        "rider_lag_rms": 0.318022468731907,
+        "speed": 450
+      },
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 2.23539674282074,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0195072293281555,
+        "rider_lag_rms": 0.14792163806307,
+        "speed": 150
+      },
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 4.32976442575455,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0264642238616943,
+        "rider_lag_rms": 0.193070979865392,
+        "speed": 300
+      },
+      {
+        "horse": "horse_steady",
+        "horse_ptp": 6.7999587059021,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0296704769134521,
+        "rider_lag_rms": 0.318022468731907,
+        "speed": 450
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 2.23539674282074,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0195072293281555,
+        "rider_lag_rms": 0.204991184098706,
+        "speed": 150
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 4.32976442575455,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0264642238616943,
+        "rider_lag_rms": 0.267559562311396,
+        "speed": 300
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 6.7999587059021,
+        "kit": "starter",
+        "load_kg": 107.9,
+        "maximum_phase_step": 0.0296704769134521,
+        "rider_lag_rms": 0.440718497176294,
+        "speed": 450
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 2.23539674282074,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0195072293281555,
+        "rider_lag_rms": 0.204991184098706,
+        "speed": 150
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 4.32976442575455,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0264642238616943,
+        "rider_lag_rms": 0.267559562311396,
+        "speed": 300
+      },
+      {
+        "horse": "horse_courser",
+        "horse_ptp": 6.7999587059021,
+        "kit": "heavy",
+        "load_kg": 131.3,
+        "maximum_phase_step": 0.0296704769134521,
+        "rider_lag_rms": 0.440718497176294,
+        "speed": 450
+      }
+    ]
+  },
+  "injury_cases": {
+    "count": 90,
+    "passed": true,
+    "scope": "90 normalized direct-contact configurations: two modes, three armour tiers, three speeds, body/head/flank and shield centre/edge. Stops at first incapacity. No AI, swept geometry or player-incident reproduction claim."
+  },
+  "hud_and_pointer": {
+    "failures": [],
+    "health": {
+      "after": 97.4514569310146,
+      "before": 100.0,
+      "pixel": "e8af79",
+      "zone": "shield"
+    },
+    "rows": [
+      {
+        "cursor_y": 220.0,
+        "height": -250.455902099609,
+        "requested": -0.256612876704667,
+        "shaft": -0.322766959667206,
+        "stage": 0,
+        "tip_y": -270.144683837891
+      },
+      {
+        "cursor_y": 370.0,
+        "height": -104.966194152832,
+        "requested": 0.337669040844851,
+        "shaft": -0.253857105970383,
+        "stage": 1,
+        "tip_y": -250.879760742188
+      },
+      {
+        "cursor_y": 404.0,
+        "height": -96.1093521118164,
+        "requested": 0.337669040844851,
+        "shaft": 0.304659396409988,
+        "stage": 2,
+        "tip_y": -110.564079284668
+      },
+      {
+        "cursor_y": 406.0,
+        "height": -95.2672958374023,
+        "requested": 0.337669040844851,
+        "shaft": 0.373155683279037,
+        "stage": 3,
+        "tip_y": -96.0405883789063
+      },
+      {
+        "cursor_y": 435.0,
+        "height": -95.2475204467773,
+        "requested": 0.337669040844851,
+        "shaft": 0.377418786287308,
+        "stage": 4,
+        "tip_y": -95.18603515625
+      },
+      {
+        "cursor_y": 480.0,
+        "height": -95.3443832397461,
+        "requested": 0.337669040844851,
+        "shaft": 0.377139776945114,
+        "stage": 5,
+        "tip_y": -95.3374786376953
+      },
+      {
+        "cursor_y": 480.0,
+        "height": -95.4563369750977,
+        "requested": 0.337669040844851,
+        "shaft": 0.377159386873245,
+        "stage": 6,
+        "tip_y": -95.4455871582031
+      },
+      {
+        "cursor_y": 420.0,
+        "height": -183.785415649414,
+        "requested": -0.0259421715978978,
+        "shaft": 0.376999020576477,
+        "stage": 7,
+        "tip_y": -95.5707473754883
+      },
+      {
+        "cursor_y": 406.0,
+        "height": -204.373657226563,
+        "requested": -0.086857797125845,
+        "shaft": -0.00305425538681448,
+        "stage": 8,
+        "tip_y": -183.67756652832
+      },
+      {
+        "cursor_y": 404.0,
+        "height": -207.314834594727,
+        "requested": -0.104252138605637,
+        "shaft": -0.0889918059110641,
+        "stage": 9,
+        "tip_y": -203.339065551758
+      },
+      {
+        "cursor_y": 320.0,
+        "height": -330.84423828125,
+        "requested": -0.635643265005689,
+        "shaft": -0.0922751948237419,
+        "stage": 10,
+        "tip_y": -206.747741699219
+      },
+      {
+        "cursor_y": 220.0,
+        "height": -250.455902099609,
+        "requested": -0.25647709615281,
+        "shaft": -0.322683990001678,
+        "stage": 0,
+        "tip_y": -270.154968261719
+      },
+      {
+        "cursor_y": 370.0,
+        "height": -104.912086486816,
+        "requested": 0.337669040844851,
+        "shaft": -0.253640741109848,
+        "stage": 1,
+        "tip_y": -250.768630981445
+      },
+      {
+        "cursor_y": 404.0,
+        "height": -96.0699691772461,
+        "requested": 0.337669040844851,
+        "shaft": 0.305014222860336,
+        "stage": 2,
+        "tip_y": -110.452491760254
+      },
+      {
+        "cursor_y": 406.0,
+        "height": -95.2527389526367,
+        "requested": 0.337669040844851,
+        "shaft": 0.37315845489502,
+        "stage": 3,
+        "tip_y": -96.0254898071289
+      },
+      {
+        "cursor_y": 435.0,
+        "height": -95.254753112793,
+        "requested": 0.337669040844851,
+        "shaft": 0.377419978380203,
+        "stage": 4,
+        "tip_y": -95.1930389404297
+      },
+      {
+        "cursor_y": 480.0,
+        "height": -95.3611068725586,
+        "requested": 0.337669040844851,
+        "shaft": 0.376817882061005,
+        "stage": 5,
+        "tip_y": -95.4171752929688
+      },
+      {
+        "cursor_y": 480.0,
+        "height": -95.461311340332,
+        "requested": 0.337669040844851,
+        "shaft": 0.377113670110703,
+        "stage": 6,
+        "tip_y": -95.4595108032227
+      },
+      {
+        "cursor_y": 420.0,
+        "height": -183.760391235352,
+        "requested": -0.0259421715978978,
+        "shaft": 0.377272367477417,
+        "stage": 7,
+        "tip_y": -95.4922485351563
+      },
+      {
+        "cursor_y": 406.0,
+        "height": -204.3486328125,
+        "requested": -0.0871028642041777,
+        "shaft": -0.00267889420501888,
+        "stage": 8,
+        "tip_y": -183.502365112305
+      },
+      {
+        "cursor_y": 404.0,
+        "height": -207.289810180664,
+        "requested": -0.104526871497221,
+        "shaft": -0.0833366066217422,
+        "stage": 9,
+        "tip_y": -201.839736938477
+      },
+      {
+        "cursor_y": 320.0,
+        "height": -330.819213867188,
+        "requested": -0.635061315753858,
+        "shaft": -0.0925168469548225,
+        "stage": 10,
+        "tip_y": -206.898681640625
+      }
+    ]
+  },
+  "campaign": {
+    "10": {
+      "draws": 1,
+      "losses": 2,
+      "timeouts": 0,
+      "wins": 1,
+      "double_unseats": 1
+    },
+    "11": {
+      "draws": 1,
+      "losses": 0,
+      "timeouts": 0,
+      "wins": 3,
+      "double_unseats": 1
+    },
+    "9": {
+      "draws": 0,
+      "losses": 3,
+      "timeouts": 0,
+      "wins": 1,
+      "double_unseats": 0
+    }
+  },
+  "split_visibility": {
+    "approach_frames": 1646,
+    "failures": [],
+    "injected_aim_errors": {
+      "shared": 0.0,
+      "upper": 3.0517578125e-05
+    },
+    "obstructed": {},
+    "passed": true,
+    "passes": 4,
+    "pointer_checks": 982,
+    "stages": {
+      "far": {
+        "fraction": 1.0,
+        "gap": 4399.98900462963,
+        "heads": [
+          {
+            "lower": "(398.3397, 481.1053)",
+            "upper": "(-1974.453, 220.8753)"
+          },
+          {
+            "lower": "(3397.89, 437.0538)",
+            "upper": "(1025.097, 176.8238)"
+          }
+        ]
+      },
+      "joining": {
+        "fraction": 0.671590309110642,
+        "gap": 1439.07602487242,
+        "heads": [
+          {
+            "lower": "(228.1669, 472.7763)",
+            "upper": "(101.0939, 301.4455)"
+          },
+          {
+            "lower": "(1214.068, 429.5922)",
+            "upper": "(1088.294, 258.2045)"
+          }
+        ]
+      },
+      "together": {
+        "fraction": 0.0,
+        "gap": 998.945474646102,
+        "heads": [
+          {
+            "lower": "(347.0095, 395.5848)",
+            "upper": "(384.5978, 423.5241)"
+          },
+          {
+            "lower": "(1131.035, 339.3851)",
+            "upper": "(1112.711, 371.3323)"
+          }
+        ]
+      }
+    }
+  }
+}

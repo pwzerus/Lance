@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## INPUT-127　控枪、伤害反馈及一小时平衡复验
+
+Codex 从 322ae3d 接手，已修正跨窗控枪及生命反馈。c11 发布包完成 69 场一小时后台实景、90 组伤害和 12 组等速步态复验。见本轮 INPUT-127 交接。
+
 ## PERF-126　Codex，2026-12-09
 
 基线 99987f3。完成 battle.gd、visual/charge_split126.gd、冲锋热点脚本、版本入口及交接。c10 发布包的分屏、合屏与引擎瞄准、第 9–11 关、盾心承压及 30 分钟渲染均已复验。测试另涉及 test_play087.gd、profile_result099.gd、test_split126.gd 与 test_trunk126.gd。[验收与剩余尖峰](handoffs/2026-12-09-PERF-126-Codex.md)

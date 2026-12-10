@@ -514,8 +514,7 @@ func show_match_setup() -> void:
 			show_match_setup())
 		button.toggle_mode = true
 		button.button_pressed = FreeDuel120.difficulty(GameState.profile)==i
-		button.add_theme_stylebox_override("pressed",UI.box(Color("b69a60"),Color("f0d08c"),5))
-		button.add_theme_color_override("font_pressed_color",Color("15221e"))
+		UI.mark_selection(button)
 		UI.label(screen,ai_notes[i],Vector2(64+i*337,604),16,UI.MUTED,306)
 	UI.label(screen,FreeDuel120.description(GameState.items,GameState.profile),Vector2(64,659),17,UI.MUTED,1200)
 	UI.label(screen,"地区线",Vector2(64,722),18,UI.GOLD)
@@ -1417,6 +1416,8 @@ func _update_item_panel() -> void:
 	details_button.name = "DetailsTab"
 	compare_button.toggle_mode=true
 	details_button.toggle_mode=true
+	UI.mark_selection(compare_button)
+	UI.mark_selection(details_button)
 	var detail_tabs = ButtonGroup.new()
 	compare_button.button_group=detail_tabs
 	details_button.button_group=detail_tabs

@@ -27,7 +27,7 @@ static func summarize(items: Array, equipped: Dictionary, item: Dictionary) -> D
 	changes.loaded_speed = direction(float(before.speed)*Condition.load_speed_factor(before),float(after.speed)*Condition.load_speed_factor(after),.003)
 	changes.load = direction(Condition.load_kg(before),Condition.load_kg(after),.01)
 	var same = str(current.get("id",""))==str(item.get("id",""))
-	var fields={"armor":[["armor","胸甲防护",100]],"helmet":[["helmet","头盔防护",100],["helmet_vision","视野值",100]],"shield":[["shield_capacity","盾耐久",1],["shield_speed","换盾倍率",1]],"horse":[["speed","速度倍率",1],["stability","稳定倍率",1],["endurance","耐力倍率",1]],"lance":[["power","冲击倍率",1],["reach","枪长",1],["durability","枪耐久",1]],"caparison":[["caparison_renown","额外声望",1]]}
+	var fields={"armor":[["armor","胸甲防护",100]],"helmet":[["helmet","头盔防护",100],["helmet_vision","视野值",100]],"shield":[["shield_capacity","盾耐久",1],["shield_speed","换盾倍率",1]],"horse":[["speed","速度倍率",1],["stability","稳定倍率",1],["endurance","耐力倍率",1]],"lance":[["reach","枪长",1],["lance_handling","调枪倍率",1],["power","冲击倍率",1],["durability","枪耐久",1]],"caparison":[["caparison_renown","额外声望",1]]}
 	for field in fields.get(slot,[]):
 		if after.has(field[0]):
 			rows.append("%s　%.2f → %.2f"%[field[1],float(before.get(field[0],0))*field[2],float(after[field[0]])*field[2]])

@@ -5,7 +5,10 @@ const INK = Color("e9dfc5")
 const MUTED = Color("a8ad9b")
 const GOLD = Color("c5a568")
 const DARK = Color("15221e")
+const ButtonPlate = preload("res://scripts/ui/tournament_button.gd")
+const BRASS_INK = Color("211d14")
 static var _shared_theme: Theme
+static var _compact_styles: Dictionary = {}
 
 static func theme() -> Theme:
 	if _shared_theme != null:
@@ -28,11 +31,17 @@ static func theme() -> Theme:
 	result.set_color("font_disabled_color", "Button", Color("a8ad9b"))
 	result.set_font_size("font_size", "Button", 19)
 	result.set_constant("outline_size", "Label", 0)
-	result.set_stylebox("normal", "Button", box(Color("25362e"), Color("6c7257"), 5))
-	result.set_stylebox("hover", "Button", box(Color("3a4934"), GOLD, 5))
-	result.set_stylebox("pressed", "Button", box(Color("18271f"), GOLD, 5))
-	result.set_stylebox("disabled", "Button", box(Color("1c2822"), Color("404d40"), 5))
-	result.set_stylebox("focus", "Button", box(Color(0,0,0,0), GOLD, 5))
+	var green={"normal":"green","hover":"green_hover","pressed":"green_down","hover_pressed":"green_down","disabled":"disabled","focus":"focus"}
+	for state in green:
+		var finish=green[state]
+		result.set_stylebox(state, "Button", ButtonPlate.new(finish))
+	result.set_type_variation("BrassAction", "Button")
+	var brass={"normal":"brass","hover":"brass_hover","pressed":"brass_down","hover_pressed":"brass_down"}
+	for state in brass:
+		var finish=brass[state]
+		result.set_stylebox(state, "BrassAction", ButtonPlate.new(finish))
+	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color","font_hover_pressed_color"]:
+		result.set_color(state,"BrassAction",BRASS_INK)
 	result.set_stylebox("panel", "PopupMenu", box(Color("1b2923"), GOLD, 5))
 	result.set_color("font_color", "PopupMenu", INK)
 	result.set_font_size("font_size", "PopupMenu", 18)
@@ -90,21 +99,31 @@ static func button(parent: Node, text: String, rect: Rect2, callback: Callable, 
 	node.position = rect.position
 	node.size = rect.size
 	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	if primary:
-		node.add_theme_stylebox_override("normal", box(Color("a4874e"), Color("e0c586")))
-		node.add_theme_color_override("font_color", Color("18241d"))
-		node.add_theme_color_override("font_hover_color", Color("fff0c7"))
+	if primary:node.theme_type_variation = &"BrassAction"
 	node.pressed.connect(callback)
 	parent.add_child(node)
 	if rect.size.y < 48:
 		node.add_theme_font_size_override("font_size",mini(19,int(rect.size.y*.48)))
-		for state in ["normal","hover","pressed","disabled","focus"]:
-			var style = node.get_theme_stylebox(state).duplicate()
-			style.content_margin_top = 4
-			style.content_margin_bottom = 4
-			node.add_theme_stylebox_override(state,style)
+		for state in ["normal","hover","pressed","hover_pressed","disabled","focus"]:
+			node.add_theme_stylebox_override(state,compact_style(node.get_theme_stylebox(state)))
 		node.set_deferred("size",rect.size)
 	return node
+
+static func compact_style(source: StyleBox)->StyleBox:
+	if not _compact_styles.has(source):
+		var style:StyleBox=source.duplicate()
+		style.content_margin_top=4
+		style.content_margin_bottom=4
+		_compact_styles[source]=style
+	return _compact_styles[source]
+
+static func mark_selection(button: Button)->void:
+	# The selected guard or tab keeps its brass face while hovered.
+	var compact := button.get_theme_stylebox("normal").content_margin_top<6
+	for state in ["pressed","hover_pressed"]:
+		var source := theme().get_stylebox("hover" if state=="hover_pressed" else "normal","BrassAction")
+		button.add_theme_stylebox_override(state,compact_style(source) if compact else source)
+		button.add_theme_color_override("font_"+state+"_color",BRASS_INK)
 
 static func panel(parent: Node, rect: Rect2, fill: Color = Color(.07,.12,.095,.95)) -> Panel:
 	var node = Panel.new()
@@ -151,7 +170,7 @@ static func check(parent: Node, text: String, value: bool, point: Vector2, callb
 	parent.add_child(node)
 	# The inherited button padding otherwise makes a 42px switch 54px high,
 	# covering the explanatory caption and adjacent pause controls.
-	for state in ["normal","hover","pressed","disabled","focus"]:
+	for state in ["normal","hover","pressed","hover_pressed","disabled","focus"]:
 		var style = node.get_theme_stylebox(state).duplicate()
 		style.content_margin_top = 4
 		style.content_margin_bottom = 4

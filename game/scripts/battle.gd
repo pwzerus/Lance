@@ -403,8 +403,7 @@ func _build_hud_bottom() -> void:
 		var button = UI.button(bottom,GUARD_NAMES[i],Rect2(18+i*118,752-720,110,44),func():_select_guard(slot))
 		button.toggle_mode = true
 		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_stylebox_override("pressed",UI.box(Color("b69a60"),Color("f0d08c"),5))
-		button.add_theme_color_override("font_pressed_color",Color("15221e"))
+		UI.mark_selection(button)
 		guard_buttons.append(button)
 	var aim_panel = UI.panel(bottom,Rect2(390,8,510,72),Color(.045,.08,.065,0))
 	aim_label = UI.label(aim_panel,"",Vector2(12,6),18,UI.INK,486)

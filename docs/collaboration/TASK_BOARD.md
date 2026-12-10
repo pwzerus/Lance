@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## ECON-129　重复游玩、银币购买力与按钮视觉
+
+Codex 接手 3b43bd1，认领 ui/ui_factory.gd、ui/tournament_button.gd、ui/equipment_comparison.gd、main.gd 与 battle.gd 中的选择按钮、专项测试、经济与玩法评审、版本入口及交接。核对 c12 的真实奖励流水、前 20 场的可购买装备及两种购物路线，验证新版菜单控件。
+
 ## HORSE-128　命中复盘、催马与马衣动态
 
 Codex 接手 f3b027b。认领 contact_review120、main、help_pages、battle、horse_condition、joust_match、equipment_expansion、equipment_comparison、horse_gait、horse_skin、rider_view、impact_fx、相关验收及版本入口。

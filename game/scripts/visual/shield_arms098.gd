@@ -4,6 +4,8 @@ extends RefCounted
 ## Separate from Heraldry.ARMS: cloth baking must retain the 12 owned families.
 const Family = preload("res://scripts/visual/heraldry.gd")
 const DESIGNS = {
+	"shield_laurel":{"field":"133f35","charge":"ffd474","motif":"laurel","name":"桂冠"},
+	"shield_sun":{"field":"45275e","charge":"ffe18b","motif":"solar","name":"日轮"},
 	"shield_basic":{"field":"314e65","charge":"dfc276","motif":"bend","name":"金斜带"},
 	"eng_shield_0":{"field":"8e3933","charge":"e8dfbd","motif":"billets","name":"三银方"},
 	"eng_shield_1":{"field":"e8dfbd","charge":"8e3933","motif":"crosslet","name":"红阔十字"},
@@ -83,6 +85,21 @@ static func polygons(key: String, overlay: bool=false, facing: int=1) -> Array[P
 			"wheel": result.append(Family._circle(Vector2(0,-6),19,24))
 	else:
 		match motif:
+			"laurel":
+				result.append(Family._star(Vector2(0,-12),13,5))
+				for side in [-1,1]:
+					for i in range(7):
+						var turn = -.16+i*.35
+						var center = Vector2(side*25*sin(turn),22*cos(turn)-5)
+						var tangent = Vector2(side*cos(turn),-sin(turn))
+						var normal = tangent.orthogonal()
+						result.append(PackedVector2Array([center-tangent*6,center+normal*3,center+tangent*6,center-normal*3]))
+			"solar":
+				result.append(Family._circle(Vector2(0,-9),15,16))
+				for i in range(8):
+					var ray = Vector2.from_angle(TAU*i/8)
+					var center = Vector2(0,-9)
+					result.append(PackedVector2Array([center+ray*31,center+ray.rotated(.22)*18,center+ray.rotated(-.22)*18]))
 			"bend","fleur","chequy": result=Family.charge_polygons(motif)
 			"billets":
 				for point in triples: result.append(_rect(point.x-6,point.y-10,12,20))

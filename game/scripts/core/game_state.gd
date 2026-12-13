@@ -2,6 +2,7 @@ extends Node
 
 signal profile_changed
 
+const Journey = preload("res://scripts/core/expedition131.gd")
 const Trace099 = preload("res://scripts/core/frame_trace099.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Appearance = preload("res://scripts/core/character_appearance.gd")
@@ -35,7 +36,7 @@ func _ready() -> void:
 	load_profile()
 
 func default_profile() -> Dictionary:
-	return {"version": 1, "coins": 520, "renown": 0, "wins": 0, "matches": 0, "region": 0,
+	return {"version": 1, "finishes131": true, "journey": {}, "records131": {}, "coins": 520, "renown": 0, "wins": 0, "matches": 0, "region": 0,
 		# LEVEL-092: cleared campaign level numbers (1..80). Older saves load empty.
 		"campaign_cleared": [],
 		"appearance": Appearance.defaults(),
@@ -107,6 +108,12 @@ func sanitize(raw: Dictionary) -> Dictionary:
 	var clean = default_profile()
 	for key in ["coins", "renown", "wins", "matches"]:
 		clean[key] = _safe_integer(raw.get(key), int(clean[key]),0,999999999)
+	clean.journey = Journey.restore(raw.get("journey"),items)
+	var records = raw.get("records131",{})
+	if records is Dictionary:
+		if records.has("best"): clean.records131.best = _safe_integer(records.best,0,0,999999)
+		if records.get("perfect",false)==true: clean.records131.perfect = true
+		if records.get("paid_day") is String: clean.records131.paid_day = records.paid_day
 	clean.region = _safe_integer(raw.get("region"),0,0,3)
 	if raw.get("campaign_cleared") is Array:
 		for value in raw.campaign_cleared:
@@ -120,6 +127,9 @@ func sanitize(raw: Dictionary) -> Dictionary:
 		for item_id in raw.owned:
 			if item_id is String and not Catalogue.find(items, item_id).is_empty() and item_id not in clean.owned:
 				clean.owned.append(item_id)
+	if not raw.has("finishes131"):
+		var credit = Catalogue.migrate_finishes(items,clean.owned)
+		clean.coins = mini(999999999,clean.coins+credit)
 	if raw.get("equipped") is Dictionary:
 		for slot in clean.equipped:
 			var item_id = str(raw.equipped.get(slot, ""))
@@ -266,6 +276,38 @@ func load_slot(slot: int) -> bool:
 	profile_changed.emit()
 	return true
 
+func journey_action(action: String, turn: int, mode: String = "") -> bool:
+	var run = profile.journey
+	var prior = run.duplicate(true)
+	var pending = profile_save_pending
+	var error = profile_save_error
+	if run.get("turn",-1)!=turn: return false
+	if action=="retire" and not run.is_empty():
+		profile.journey = {}
+	elif run.is_empty():
+		var day = Time.get_date_string_from_system(true)
+		var seed_value = day.hash() % 2147483647 if mode=="daily" else randi_range(1,2147483646)
+		profile.journey = Journey.start(mode,action,seed_value,day)
+		if profile.journey.is_empty(): return false
+	elif not Journey.decide(run,action):
+		return false
+	if not save_profile():
+		profile.journey = prior
+		profile_save_pending = pending
+		profile_save_error = error
+		return false
+	profile_changed.emit()
+	return true
+
+func award_journey(session_id: String, outcome: int) -> Dictionary:
+	if session_awarded.has(session_id): return {}
+	var result = Journey.settle(profile,outcome)
+	if result.is_empty(): return {}
+	session_awarded[session_id] = true
+	save_profile()
+	profile_changed.emit()
+	return result
+
 func purchase(item_id: String) -> String:
 	var item = Catalogue.find(items, item_id)
 	if item.is_empty():
@@ -276,14 +318,17 @@ func purchase(item_id: String) -> String:
 		return "尚未解锁这个时代"
 	if int(profile.renown)<Catalogue.required_renown(item):
 		return "需要 %d 声望" % Catalogue.required_renown(item)
-	if int(profile.coins) < int(item.price):
+	if item.get("award_only",false):
+		return "远征十五胜后解锁"
+	var price = Catalogue.purchase_price(profile.owned,item)
+	if int(profile.coins) < price:
 		return "银币不足"
 	var was_pending = profile_save_pending
 	var prior_error = profile_save_error
-	profile.coins -= int(item.price)
+	profile.coins -= price
 	profile.owned.append(item_id)
 	if not save_profile():
-		profile.coins += int(item.price)
+		profile.coins += price
 		profile.owned.erase(item_id)
 		profile_save_pending = was_pending
 		profile_save_error = prior_error

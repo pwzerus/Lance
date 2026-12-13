@@ -36,7 +36,18 @@ static func load_items() -> Array:
 	if crests is Array:
 		items.append_array(crests)
 	_apply_history(items)
+	# Cosmetic awards inherit the existing starter shield, including its collision.
+	for key in ["shield_laurel","shield_sun"]:
+		var prize = find(items,"shield_basic").duplicate(true)
+		prize.id = key
+		prize.name = "桂冠纹盾" if key=="shield_laurel" else "日轮纹盾"
+		prize.price = 0 if key=="shield_laurel" else 1200
+		prize.description = "远征十五胜纪念盾。性能与旧式绘饰盾相同。" if key=="shield_laurel" else "典藏盾纹。性能与旧式绘饰盾相同。"
+		prize["award_only"] = key=="shield_laurel"
+		items.append(prize)
 	for item in items:
+		if item.slot in ["lance","shield"] and item.has("quality") and item.region in REGIONS:
+			item["family"] = str(item.id).split("_",true,1)[1]
 		if item.slot=="shield":
 			# Keep the saved item ID. Only presentation metadata is resolved;
 			# family heraldry remains a separate stat, independent of slot order.
@@ -151,6 +162,29 @@ static func _apply_history(items: Array) -> void:
 		elif item.slot=="armor":
 			# Cosmetic pattern only: no leg protection, hitbox or stat contribution.
 			item.stats["leg_decoration"] = REGIONS.find(str(item.region))+1
+
+# Every owned ID still denotes one wearable paint scheme. The first in
+# its family includes the functional item. Later ones only buy the finish.
+static func purchase_price(owned: Array, item: Dictionary) -> int:
+	if item.has("family"):
+		for region in ["eng","fr","de","it"]:
+			if region+"_"+item.family in owned:
+				return finish_price(item)
+	return int(item.price)
+
+static func finish_price(item: Dictionary) -> int:
+	return roundi(float(item.price)*.30)
+
+static func migrate_finishes(items: Array, owned: Array) -> int:
+	var seen = {}
+	var credit = 0
+	for id in owned:
+		var item = find(items,id)
+		if not item.has("family"): continue
+		if seen.has(item.family):
+			credit += int(item.price)-finish_price(item)
+		seen[item.family] = true
+	return credit
 
 static func required_renown(item: Dictionary) -> int:
 	return maxi(int(item.get("renown",0)),ERA_REQUIREMENTS[unlock_era(item)])

@@ -1,5 +1,8 @@
 extends Node2D
 
+const Journey = preload("res://scripts/core/expedition131.gd")
+const JourneyUI = preload("res://scripts/ui/expedition_ui131.gd")
+var journey_mode = "quest"
 const FreeDuel120 = preload("res://scripts/core/free_duel120.gd")
 const Trace099 = preload("res://scripts/core/frame_trace099.gd")
 const UI = preload("res://scripts/ui/ui_factory.gd")
@@ -270,7 +273,11 @@ func show_home() -> void:
 	UI.button(screen,"练习场",Rect2(364,458,266,72),show_practice_setup)
 	UI.label(screen,"换上你的纹章与装备",Vector2(94,543),16,UI.MUTED)
 	UI.label(screen,"补练实击与格挡" if _needs_combat_refresher122() else "分步上手与自由对冲",Vector2(380,543),16,UI.MUTED)
-	UI.button(screen,"存档 / 继续进度",Rect2(78,600,552,52),show_saves)
+	UI.button(screen,"存档 / 继续进度",Rect2(78,600,266,52),show_saves)
+	var travel = "骑士远征"
+	if not GameState.profile.journey.is_empty():
+		travel = "远征战报" if GameState.profile.journey.stage=="ended" else "继续远征 · %d 胜" % GameState.profile.journey.wins
+	UI.button(screen,travel,Rect2(364,600,266,52),show_journey,true).name="BeginJourney"
 	UI.button(screen,"历史手记",Rect2(78,672,172,46),show_history)
 	UI.button(screen,"设置",Rect2(268,672,172,46),show_settings)
 	UI.button(screen,"保存并退出",Rect2(458,672,172,46),_save_and_exit)
@@ -302,6 +309,7 @@ func show_home() -> void:
 	progress_fill.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	progress.add_child(progress_fill)
 	var honor122=CampaignHonors122.highest_title(GameState.profile)
+	if GameState.profile.records131.get("perfect",false): honor122 = "不败桂冠"
 	var camp_caption122="荣誉 · "+honor122 if not honor122.is_empty() else ("赢得声望，开启新的时代与工坊。" if next_era<Catalogue.ERAS.size() else "每一件收藏，都有它的来处。")
 	var camp_note122=UI.label(champion,camp_caption122,Vector2(22,66),14,UI.GOLD if not honor122.is_empty() else UI.MUTED,562)
 	if not honor122.is_empty():camp_note122.name="HomeChapterHonor"
@@ -487,6 +495,29 @@ func _start_level(number: int) -> void:
 	level_selected = number
 	level_chapter = (number-1)/Campaign.PER_CHAPTER
 	_begin_match(str(current_level.mode))
+
+func show_journey(notice: String = "") -> void:
+	_close_battle()
+	current_level = {}
+	page = "journey"
+	result_visible = false
+	_clear_screen()
+	_header("比武大会")
+	JourneyUI.render(self,GameState,notice)
+	queue_redraw()
+
+func choose_journey(action: String, turn: int) -> void:
+	if page!="journey": return
+	if not GameState.journey_action(action,turn,journey_mode):
+		show_journey("选择未生效，请检查余额或存档空间。")
+		return
+	show_journey()
+
+func fight_journey() -> void:
+	var run = GameState.profile.journey
+	if page!="journey" or run.is_empty() or run.stage!="ready": return
+	current_level = Journey.encounter(GameState.items,run)
+	_start_match("arena")
 
 func show_match_setup() -> void:
 	page = "setup"
@@ -819,14 +850,18 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 		current_level = {}
 	battle.level = current_level
 	battle.autoplay = smoke_mode
-	battle.demo_seed = 271828 if smoke_mode else 0
+	battle.demo_seed = int(current_level.get("journey_seed",271828 if smoke_mode else 0))
 	battle.finished.connect(_on_match_finished)
 	battle.lesson_completed.connect(_on_lesson_completed)
 	battle.lesson_exit_requested.connect(_finish_lesson)
 	battle.exit_requested.connect(func():
 		_close_battle()
 		show_home())
-	battle.replay_requested.connect(func():_start_match(current_mode,practice_match,active_guide))
+	battle.replay_requested.connect(func():
+		if current_level.get("expedition",false):
+			if result_visible: show_journey()
+			return
+		_start_match(current_mode,practice_match,active_guide))
 	add_child(battle)
 	if not ResultPrewarm099.complete:
 		# This CanvasLayer is below Battle's fully opaque preparation layer.
@@ -880,6 +915,8 @@ func _on_match_finished(result: Dictionary) -> void:
 			active_guide.finish_attempt(battle.match_model.fighters[0])
 			if active_guide.complete(): _on_lesson_completed()
 		reward = {"coins":0,"renown":0}
+	elif current_level.get("expedition",false):
+		reward = GameState.award_journey(session_id,outcome)
 	elif not current_level.is_empty():
 		reward = GameState.award_level(session_id,int(current_level.number),outcome)
 	else:
@@ -904,7 +941,7 @@ func _new_equipment_available122(won: bool) -> bool:
 	var after = int(GameState.profile.renown)
 	var before = maxi(0,after-earned)
 	for item in GameState.items:
-		if bool(item.get("legacy",false)) or str(item.id) in GameState.profile.owned: continue
+		if item.get("award_only",false) or bool(item.get("legacy",false)) or str(item.id) in GameState.profile.owned: continue
 		var gate = Catalogue.required_renown(item)
 		if before<gate and gate<=after: return true
 	return false
@@ -931,6 +968,8 @@ func show_result() -> void:
 	var heading = "练习结束，不计奖励" if practice_match else (("竞技场" if current_mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)])
 	if not current_level.is_empty():
 		heading = "第 %d 关 · %s · %s · %s" % [int(current_level.number),"竞技场" if current_mode=="arena" else "实战",str(current_level.opponent),str(current_level.archetype_name)]
+	if current_level.get("expedition",false):
+		heading = "远征第 %d 战 · %s" % [current_level.number,current_level.opponent]
 	UI.label(panel,heading,Vector2(35,22),16,UI.GOLD,520)
 	var campaign_complete = int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
 	var title = "八章挑战完成" if campaign_complete else ("平局" if draw else ("本场获胜" if won else "本场落败"))
@@ -988,6 +1027,11 @@ func show_result() -> void:
 		reward_text = "练习不计奖励"
 	elif not current_level.is_empty():
 		reward_text = (("首次通关 · " if reward.get("first_clear",false) else "重玩 · ")+reward_text) if won else "本关未通过，不计奖励。"
+	if current_level.get("expedition",false):
+		var run = GameState.profile.journey
+		reward_text = "远征银币 +%d" % reward.silver if won else ("平局重赛 · 不扣命" if draw else "失去一条命")
+		reward_text += "　剩余 %d 命" % run.lives
+		if run.stage=="ended": reward_text = "远征结束 · %d 胜 · 永久银币 +%d" % [run.wins,run.payout]
 	var reward_label = UI.label(panel,reward_text,Vector2(35,363),23 if won or current_level.is_empty() else 19,UI.GOLD,706)
 	reward_label.name = "ResultRewards"
 	result_rewards = reward_label
@@ -1004,7 +1048,7 @@ func show_result() -> void:
 	result_progress.set_meta("chapter_honor",earned_honor122)
 	result_progress.set_meta("normal_text",advice)
 	result_progress.set_meta("debug_text",progress)
-	if _new_equipment_available122(won):
+	if not current_level.get("expedition",false) and _new_equipment_available122(won):
 		# Below the navigation row; never replaces two-line advice or honors.
 		# The right-hand H hint and pending-save explanation keep their space.
 		UI.button(panel,"新装备已开放 · 前往军械库",Rect2(35,534,550,30),func():
@@ -1017,6 +1061,15 @@ func show_result() -> void:
 		save_status.name = "PendingRewardSave"
 		UI.button(panel,"重试保存",Rect2(415,534,170,30),func():
 			save_status.text = "本局进度已保存。" if GameState.save_profile() else "仍未保存，请检查磁盘空间或写入权限。")
+	if current_level.get("expedition",false):
+		var stage = GameState.profile.journey.stage
+		var caption = {"pick":"选择战利品","ready":"再次挑战","road":"选择路线","ended":"查看远征战报"}[stage]
+		UI.button(panel,caption,Rect2(35,470,344,56),show_journey,true).name = "NextJourney"
+		UI.button(panel,"返回营地",Rect2(397,470,344,56),func():
+			_close_battle()
+			show_home())
+		Trace099.end("show_result",trace_started)
+		return
 	if not current_level.is_empty():
 		var number = int(current_level.number)
 		if won and number<Campaign.COUNT:
@@ -1089,6 +1142,11 @@ func _show_lesson_result() -> void:
 	UI.button(panel,"返回营地",Rect2(590,486,280,60),func():
 		_close_battle()
 		show_home())
+
+func _finish_priority(item: Dictionary) -> int:
+	if item.id==selected_item.get("id"): return 3
+	if item.id==GameState.profile.equipped.get(item.slot): return 2
+	return 1 if item.id in GameState.profile.owned else 0
 
 func show_armory() -> void:
 	# Family arms are common decoration, not country/period/quality tiers.
@@ -1177,15 +1235,25 @@ func show_armory() -> void:
 	grid.add_theme_constant_override("v_separation",14)
 	scroll.add_child(grid)
 	var filtered: Array = []
+	var families = {}
 	for item in GameState.items:
 		if bool(item.get("legacy",false)) and item.id not in GameState.profile.owned:
 			continue
 		var region_match = family_arms or selected_region==0 or item.region==("欧洲共通" if selected_region==5 else Catalogue.REGIONS[maxi(0,selected_region-1)])
 		var quality_match = family_arms or selected_quality==0 or int(item.get("quality",-1))==selected_quality-1
 		if item.slot == selected_slot and (family_arms or selected_era<0 or int(item.era) == selected_era) and region_match and quality_match:
+			if selected_region==0 and item.has("family"):
+				if families.has(item.family):
+					var index_in_list = families[item.family]
+					var shown = filtered[index_in_list]
+					if _finish_priority(item)>_finish_priority(shown):
+						filtered[index_in_list] = item
+					continue
+				families[item.family] = filtered.size()
 			filtered.append(item)
 	var build_queue = preload("res://scripts/ui/build_queue.gd").new()
 	screen.add_child(build_queue)
+	if not filtered.has(selected_item): selected_item = {}
 	if selected_item.is_empty() and not filtered.is_empty():
 		selected_item = filtered[0]
 	for item in filtered:
@@ -1239,8 +1307,8 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 	var equipped = GameState.profile.equipped.get(item.slot) == item.id
 	# Wider icon well (was 72x88): equipment differences were too small to see.
 	var card_name = str(item.name)
-	if item.slot in ["armor","helmet"]:
-		card_name = card_name.trim_prefix(str(item.region)+" · ")
+	if item.slot in ["armor","helmet"] or item.has("family"):
+		card_name = card_name.trim_prefix(str(item.region)).trim_prefix(" · ").strip_edges()
 	var title = UI.label(card,("◆ " if equipped else "")+card_name,Vector2(14,10),17,UI.INK,218)
 	title.tooltip_text = str(item.name)
 	title.max_lines_visible = 1 if item.slot in ["armor","helmet","lance"] else 2
@@ -1266,7 +1334,13 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 	period.clip_text=true
 	period.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	period.tooltip_text=period.text
-	UI.label(card,"已装备" if equipped else ("已收藏" if owned else ("%d 银币 · 声望 %d" % [item.price,Catalogue.required_renown(item)])),Vector2(14,94),15,UI.GOLD,218)
+	var cost = Catalogue.purchase_price(GameState.profile.owned,item)
+	var price_text = "%d 银币 · 声望 %d" % [cost,Catalogue.required_renown(item)]
+	if cost<int(item.price): price_text = "外观 · %d 银币" % cost
+	if item.get("award_only",false): price_text = "远征十五胜解锁"
+	if owned: price_text = "已装备" if equipped else "已收藏"
+	if item.has("family") and owned: price_text += "  ·  四款外观"
+	UI.label(card,price_text,Vector2(14,94),15,UI.GOLD,218)
 	if item.slot=="horse":
 		period.visible=false
 		UI.label(card,"特性",Vector2(14,48),13,UI.GOLD)
@@ -1372,7 +1446,12 @@ func _update_item_panel() -> void:
 	var item = selected_item
 	UI.label(info_panel,item.name,Vector2(22,16),22,UI.GOLD,415)
 	UI.label(info_panel,"%s · %s" % [item.get("quality_name","旧藏"),item.get("historical_window",Catalogue.ERAS[int(item.era)])],Vector2(22,76),13,UI.MUTED,415)
-	UI.label(info_panel,item.description,Vector2(22,112),15,UI.INK,200)
+	var description = item.description
+	if item.has("family"):
+		description = str(description).split(" 竞技场")[0]+"\n首购含所选外观，其他款仅改变外形。"
+		if item.slot=="shield":
+			description = "盾纹 · "+str(preload("res://scripts/visual/shield_arms098.gd").record(item.id).name)+"\n"+description
+	UI.label(info_panel,description,Vector2(22,105),15,UI.INK,200)
 	_add_item_icon(info_panel,item,Vector2(232,100),Vector2(206,140))
 	var detail = ""
 	for key in item.stats:
@@ -1454,20 +1533,36 @@ func _update_item_panel() -> void:
 		var paragraph_text = str(text_value)
 		var paragraph_color = UI.GOLD if text_value==detail else UI.MUTED
 		paragraph_queue.enqueue(func(): UI.label(paragraphs,paragraph_text,Vector2.ZERO,14,paragraph_color,394))
-	UI.label(info_panel,"数值为游戏平衡设定",Vector2(242,404),12,UI.MUTED,190)
+	if item.has("family"):
+		for region_index in range(4):
+			var variant = Catalogue.find(GameState.items,Campaign.REGION_KEYS[region_index]+"_"+item.family)
+			var caption = Catalogue.REGIONS[region_index]
+			if variant.id in GameState.profile.owned: caption += " ◆"
+			var style = UI.button(info_panel,caption,Rect2(22+region_index*104,394,100,38),func():
+				selected_item = variant
+				if selected_region!=0: selected_region = region_index+1
+				show_armory(),variant.id==item.id)
+			style.add_theme_font_size_override("font_size",14)
+			style.name = "Finish%d" % region_index
+			style.tooltip_text = "预览 · "+variant.name
+	else:
+		UI.label(info_panel,"数值为游戏平衡设定",Vector2(242,404),12,UI.MUTED,190)
 	var owned = item.id in GameState.profile.owned
 	var era_unlocked = int(GameState.profile.renown)>=Catalogue.required_renown(item)
 	var equipped = GameState.profile.equipped.get(item.slot) == item.id
-	var can_afford = int(GameState.profile.coins)>=int(item.price)
-	var action_text = "购买 · %d 银币" % item.price
+	var price = Catalogue.purchase_price(GameState.profile.owned,item)
+	var can_afford = int(GameState.profile.coins)>=price
+	var action_text = ("购买外观 · %d 银币" if price<int(item.price) else "购买 · %d 银币") % price
 	if equipped:
 		action_text = "已装备"
 	elif owned:
 		action_text = "装备"
+	elif item.get("award_only",false):
+		action_text = "远征十五胜解锁"
 	elif not era_unlocked:
 		action_text = "需要 %d 声望" % Catalogue.required_renown(item)
 	elif not can_afford:
-		action_text = "还差 %d 银币" % (int(item.price)-int(GameState.profile.coins))
+		action_text = "还差 %d 银币" % (price-int(GameState.profile.coins))
 	var action = UI.button(info_panel,action_text,Rect2(22,441,412,44),func():
 		if owned:
 			if GameState.equip(item.id):
@@ -1480,7 +1575,8 @@ func _update_item_panel() -> void:
 			show_armory()
 			message_label.text = notice
 			sounds.play("click",-12),true)
-	action.disabled = equipped or (not owned and (not era_unlocked or not can_afford))
+	action.name = "PurchaseOrEquip"
+	action.disabled = equipped or (not owned and (item.get("award_only",false) or not era_unlocked or not can_afford))
 
 func show_settings() -> void:
 	page = "settings"
@@ -1684,6 +1780,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				show_home()
 		elif KEY_R in keys and page == "battle" and result_visible:
+			if current_level.get("expedition",false): return
 			_start_match(current_mode,practice_match,active_guide)
 
 func _run_smoke() -> void:

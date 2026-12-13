@@ -150,6 +150,10 @@ func _ready() -> void:
 	if demo_seed:
 		ai_rng.seed = demo_seed+431
 	var player_stats = GameState.player_stats()
+	if level.has("player_stats"):
+		var appearance = player_stats.appearance
+		player_stats = level.player_stats.duplicate(true)
+		player_stats.appearance = appearance
 	var enemy_stats = FreeDuel120.opponent_stats(GameState.items,GameState.profile,practice)
 	if level.is_empty() and not practice: ai_controller.configure(FreeDuel120.ai_profile(GameState.profile))
 	if not level.is_empty():
@@ -362,6 +366,8 @@ func _build_hud_top() -> void:
 	var title = "跟教练练习" if practice_guide else ("练习场" if practice else (("竞技场" if mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)]))
 	if not level.is_empty():
 		title = str(level.opponent)+"  "+str(level.archetype_name)
+	if level.get("expedition",false):
+		title = "远征 · 第 %d 战　%s　剩余 %d 命" % [level.number,level.opponent,level.lives]
 	hud_context113=UI.label(top,title,Vector2(290,17),17,UI.INK,740)
 	pass_label = UI.label(top,"PASS  01 / 03",Vector2(1065,16),20,UI.GOLD)
 	if practice_guide:
@@ -1563,6 +1569,9 @@ func _toggle_pause() -> void:
 		pause_save_notice = UI.label(pause_panel,"",Vector2(28,238),14,Color("efb566"),454)
 		var resume_button = UI.button(pause_panel,"继续对冲",Rect2(28,270,454,52),_toggle_pause,true)
 		var restart_button = UI.button(pause_panel,"重新比赛",Rect2(28,335,220,48),func():replay_requested.emit())
+		if level.get("expedition",false):
+			restart_button.disabled = true
+			restart_button.text = "远征不可重开"
 		var exit_button = UI.button(pause_panel,"返回营地",Rect2(262,335,220,48),func():exit_requested.emit())
 		UI.label(pause_panel,"关闭详细信息可恢复简洁界面。\n血腥设置只改变画面，不改变伤害或死亡结果。",Vector2(28,412),15,UI.MUTED,454)
 		UI.focus_actions([blood_switch,shake_switch,detail_switch,resume_button,restart_button,exit_button],3)

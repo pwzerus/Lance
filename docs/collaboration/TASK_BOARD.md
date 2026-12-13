@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## EXPEDITION-131　骑士远征与地区外观
+
+Codex 从 08a885b 接手，认领 game_state、main、battle、catalogue、lance_art、shield_arms098、expedition131、expedition_ui131、test_*131、发布入口和交接文档。旧审查与旧测试结果保留。
+
 ## SHOP-130　商品辨识
 
 续办：Codex 认领 main.gd 商品文案、c14 后台导出、五栏复验及启动入口。

@@ -166,6 +166,18 @@ static func _paint(canvas: CanvasItem, stats: Dictionary, map: Callable, start: 
 	var colors = _tinctures(stats)
 	var field: Color = colors[0]
 	var charge: Color = colors[1]
+	# Regional enamel stays visible with any family pennon, including on ash.
+	var region = str(stats.get("lance_region",""))
+	if region in ["英格兰","法兰西","德意志","意大利"]:
+		var paint = Color(str(stats.get("lance_color","416f8e")))
+		var tilt = {"英格兰":0.0,"法兰西":3.0,"德意志":-3.0,"意大利":1.5}[region]
+		for mark in [start,start+34.0,start+68.0]:
+			if mark+18.0>=end: break
+			var width = radius(stats,mark,full_length)*.98
+			_band(canvas,map,mark,mark+14.0,tilt,width,paint)
+			_band(canvas,map,mark+14.0,mark+17.0,tilt,width,GILT if region in ["法兰西","德意志"] else Color("fff0ce"))
+		start = minf(start+88.0,end)
+		if start>=end: return
 	if quality==0:
 		# Bare ash: one long grain line.
 		var grain = PackedVector2Array()

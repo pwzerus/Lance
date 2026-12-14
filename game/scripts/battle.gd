@@ -238,6 +238,8 @@ func _build_battle_details() -> void:
 	sound.music_context = "off"
 	add_child(sound)
 	effects.rider_landed.connect(func(impact_speed: float):
+		if not is_finished and GameState.profile.settings.shake:
+			exchange_director.notify_ground132(impact_speed)
 		var cue = sound.landing_cue(impact_speed)
 		if not cue.is_empty():
 			for limited in sound.limit_contact_group([cue]):
@@ -597,7 +599,7 @@ func _load_camera_impulse(events: Array) -> void:
 
 func _rumble(strength: float, carry: float) -> void:
 	# FEEL-097: controller rumble alongside the camera jolt, same switch.
-	if not GameState.profile.settings.shake:
+	if not GameState.profile.settings.shake or "--test-profile" in OS.get_cmdline_user_args():
 		return
 	for device in Input.get_connected_joypads():
 		Input.start_joy_vibration(device,lerpf(.15,.55,strength),lerpf(.25,1.0,strength)*lerpf(1.0,.8,carry),lerpf(.14,.34,strength))
@@ -817,10 +819,12 @@ func _process_measured099(delta: float) -> void:
 			var pitch_target = lerpf(.80,1.22,pace)*lerpf(1.0,.62,duck)
 			wind.pitch_scale = lerpf(wind.pitch_scale,pitch_target,1-exp(-real_delta*12.0))
 	if camera:
+		var ground_px=exchange_director.advance_ground132(elapsed,GameState.profile.settings.shake and not is_finished)
 		if not GameState.profile.settings.shake:
 			camera.offset = Vector2.ZERO
 		elif not paused:
 			var offset = _contact_camera_offset()
+			offset.y+=ground_px/maxf(.01,camera.zoom.y)
 			camera.offset = _safe_camera_offset(offset)
 		camera.force_update_scroll()
 		_update_scenery115()

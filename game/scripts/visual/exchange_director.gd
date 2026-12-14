@@ -68,7 +68,40 @@ var _impact_release = IMPACT_RELEASE_LIGHT
 var _ko = false
 var _pending: Dictionary = {}
 
+# Screen-space dirt impact. The normal load has already been measured on
+# the body. A scrape or scrape chatter cannot restart the primary hit stop.
+const GROUND_DURATION132=.26
+var ground_age132:=GROUND_DURATION132
+var ground_load132:=0.0
+var pending_ground132:=0.0
+
+func notify_ground132(speed:float)->void:
+	if _paused or not is_finite(speed):return
+	var load=smoothstep(145.0,590.0,speed)
+	if ground_age132<.14 and load<=ground_load132*1.4:return
+	pending_ground132=maxf(pending_ground132,load)
+
+func advance_ground132(delta:float,enabled:bool)->float:
+	if not enabled:
+		ground_age132=GROUND_DURATION132
+		ground_load132=0.0
+		pending_ground132=0.0
+		return 0.0
+	if not _paused:
+		if pending_ground132>0.0:
+			ground_load132=pending_ground132
+			ground_age132=0.0
+			pending_ground132=0.0
+		else:
+			ground_age132=minf(GROUND_DURATION132,ground_age132+maxf(0.0,delta))
+	if ground_age132>=GROUND_DURATION132:return 0.0
+	# One downward compression and a short rebound. Both falls in a frame
+	# share a single peak. The HUD and pointer projection stay independent.
+	var phase=ground_age132/GROUND_DURATION132
+	return 9.5*ground_load132*cos(phase*PI*1.65)*exp(-2.7*phase)*(1.0-smoothstep(.62,1.0,phase))
+
 func reset(pass_id: int = 1) -> void:
+	advance_ground132(0.0,false)
 	_state = "runup"
 	_pass_id = pass_id
 	_paused = false

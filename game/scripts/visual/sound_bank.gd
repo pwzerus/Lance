@@ -306,7 +306,13 @@ func impact_cue(event: Dictionary, defender_stats: Dictionary) -> Dictionary:
 	# fuller. The existing pooled voices / group limiter still cap total level.
 	if zone=="shield" and kind=="glance":strength=maxf(strength,clampf(_finite_number(event.get("speed"),0.0)/900.0,0,1)*.55)
 	var pitch: float = lerpf(1.02,.91,strength)+[0.0,-.012,.014][variant]
-	if zone=="shield":pitch*=1.12 if kind=="glance" else .88
+	if zone=="shield":
+		# Same wood core, but less of the face resonates on an off-centre
+		# strike. Preserve the distinct scrape sample and the group budget.
+		var edge=clampf(_finite_number(event.get("eccentricity"),0.0),0.0,1.0)
+		pitch*=1.12 if kind=="glance" else .88
+		pitch*=lerpf(1.0,1.13,smoothstep(.30,.93,edge))
+		if defender_stats.get("shield_class","")=="heavy":pitch*=.94
 	if zone=="flank":
 		pitch *= .95 # Same actual armour, more damped lower-torso resonance.
 	if kind=="glance":

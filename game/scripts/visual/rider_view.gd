@@ -131,17 +131,17 @@ func _process_measured106(delta: float) -> void:
 	# pivoted rock/squat/sit, neck, head and tail), so hooves stay on the body.
 	var leg_body = Gait.visual(Gait.body(stride_phase,speed,moving,stability,drive,Condition.fatigue(float(fighter.get("stamina",100.0))),inertia),stride_phase,speed,moving,drive,inertia,clock,float(fighter.get("unsteady",0.0)),float(fighter.get("reaction_horse",0.0)))
 	visual_pose = leg_body
+	var facing = int(fighter.get("direction",1))
+	var blend = Gait.weights(speed)
+	var cadence = maxf(.1,Gait.frequency(speed))
 	for index in range(4):
-		var leg_pose = Gait.leg(index,stride_phase,speed,moving,stability,INF,Vector2.INF,drive,-1,-1,leg_body)
-		var facing = int(fighter.get("direction",1))
-		var cycle = float(leg_pose.cycle)
+		var cycle = Gait.leg_cycle(index,stride_phase,blend)
 		if cycles_initialized and moving and phase_step>=0 and phase_step<.5:
 			# Retiming towards a new footfall pattern must never rewind a
 			# leg or cut its swing short when walk/trot/canter weights change.
 			var expected = fposmod(float(last_cycles[index])+phase_step,1)
 			var error = wrapf(cycle-expected,-.5,.5)
 			cycle = fposmod(expected+clampf(error,-phase_step*.25,phase_step*.25),1)
-			leg_pose = Gait.leg(index,stride_phase,speed,moving,stability,INF,Vector2.INF,drive,-1,cycle,leg_body)
 		if cycle<float(last_cycles[index])-.5 or reset_cycles:
 			planted_feet[index] = INF
 			early_release[index] = false
@@ -149,34 +149,40 @@ func _process_measured106(delta: float) -> void:
 			if reset_cycles:
 				last_feet[index] = Vector2.INF
 				previous_contacts[index] = false
-		if moving and leg_pose.contact and not early_release[index]:
+		var leg_pose: Dictionary
+		# Once in swing the trajectory below supplies the only foot target.
+		# At touchdown we still solve the unanchored chain before pinning it:
+		# the foreleg may have run out of reach and need an early release.
+		var in_swing = moving and early_release[index] and swing_starts[index].is_finite() and not is_finite(planted_feet[index])
+		if not in_swing:
+			leg_pose = Gait.leg(index,stride_phase,speed,moving,stability,INF,Vector2.INF,drive,-1,cycle,leg_body)
+		if moving and not early_release[index] and leg_pose.contact:
 			if not is_finite(planted_feet[index]):
 				planted_feet[index] = position.x+leg_pose.foot.x*facing
 			leg_pose = Gait.leg(index,stride_phase,speed,true,stability,(planted_feet[index]-position.x)*facing,Vector2.INF,drive,-1,cycle,leg_body)
 			if not leg_pose.contact:
 				early_release[index] = true
 				release_cycles[index] = cycle
-		if moving and (not leg_pose.contact or early_release[index]):
+		if moving and (early_release[index] or not leg_pose.contact):
 			if is_finite(planted_feet[index]) or not swing_starts[index].is_finite():
 				swing_starts[index] = last_feet[index] if last_feet[index].is_finite() else Vector2(position.x+leg_pose.foot.x*facing,leg_pose.foot.y)
 				release_cycles[index] = cycle if leg_pose.nominal_contact else minf(cycle,float(leg_pose.duty))
-				swing_durations[index] = maxf(.08,(1-cycle)/maxf(.1,Gait.frequency(speed)))
+				swing_durations[index] = maxf(.08,(1-cycle)/cadence)
 			# Once lifted, finish the swing. A slower gait's longer duty must
 			# not replant a hoof halfway through the air on the following tick.
 			early_release[index] = true
 			planted_feet[index] = INF
-			var progress = float(leg_pose.swing)
-			if early_release[index]:
-				progress = clampf((cycle-float(release_cycles[index]))/maxf(.01,1.0-float(release_cycles[index])),0,1)
-			var target_x = Gait.rest_foot(index).x+float(leg_pose.reach)
-			var trajectory = Gait._swing_point(leg_pose.front,progress,float(leg_pose.reach),float(leg_pose.lift),Gait.weights(speed).z+Gait.weights(speed).w)
-			var protraction = (trajectory.x+float(leg_pose.reach))/maxf(1,2.0*float(leg_pose.reach))
+			var progress = clampf((cycle-float(release_cycles[index]))/maxf(.01,1.0-float(release_cycles[index])),0,1)
+			var reach = maxf(0,speed)/cadence*Gait.leg_duty(index,blend)*.5
+			var target_x = Gait.rest_foot(index).x+reach
+			var trajectory = Gait._swing_point(index>=2,progress,reach,Gait.leg_lift(index>=2,blend,speed),blend.z+blend.w)
+			var protraction = (trajectory.x+reach)/maxf(1,2.0*reach)
 			# Aim the swing at where the body WILL be at landing. Chasing the
 			# body's current position made every step stall then whip forward.
 			# Recompute remaining time from the current continuous cycle. A
 			# duration captured near standstill can be >3s; after acceleration
 			# it predicted a landing far beyond reach, then whipped back late.
-			var remaining_travel = speed*(1-cycle)/maxf(.1,Gait.frequency(speed))
+			var remaining_travel = speed*(1-cycle)/cadence
 			var landing_x = position.x+(target_x+remaining_travel)*facing
 			var foot = Vector2((lerpf(swing_starts[index].x,landing_x,protraction)-position.x)*facing,lerpf(swing_starts[index].y,Gait.GROUND,progress)+trajectory.y)
 			leg_pose = Gait.leg(index,stride_phase,speed,true,stability,INF,foot,drive,progress,cycle,leg_body)

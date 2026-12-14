@@ -1,8 +1,9 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$Label,
-    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak')][string]$Suite,
+    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak','posture','balance','gait','impacts','tactics')][string]$Suite,
     [ValidatePattern('^c[0-9]+$')][string]$Candidate,
     [ValidateRange(1,12)][int]$Cycles=1,
+    [ValidateRange(0,64)][int]$StartIndex=0,
     [ValidateRange(60,480)][int]$Seconds=150,
     [ValidateRange(0,60)][int]$WaitMinutes=6
 )
@@ -29,6 +30,7 @@ function Invoke-CoreTrial {
     if(!$Render){
         $parameters='--headless '+$parameters
         $flags=@{HeadlessDiagnostics=$true;LeanHeadlessStartup123=$true}
+        if($Driver -eq 'impact117'){$parameters=$parameters.Replace("--folder=`"$dir`" ",'')}
     }
     $limit=[DateTime]::UtcNow.AddMinutes($WaitMinutes)
     while($true){
@@ -49,13 +51,13 @@ function Invoke-CoreTrial {
     if(!$reports){throw "No report for $Name"}
     foreach($file in $reports){
         $result=Get-Content -LiteralPath $file -Raw -Encoding utf8 | ConvertFrom-Json
-        if($null -eq $result -or $result.passed -eq $false -or $result.failures.Count -gt 0){throw "Inspect $file"}
+        if($null -eq $result -or $result.passed -eq $false -or $result.failures.Count -gt 0 -or $result.complete -eq $false){throw "Inspect $file"}
     }
     $receipt="$(Get-Date -Format o) $Name OK"
     Add-Content -LiteralPath "$root/verified.txt" -Value $receipt
     Write-Output $receipt
 }
-for($i=0;$i -lt $Cycles;$i++){
+for($i=$StartIndex;$i -lt $StartIndex+$Cycles;$i++){
     switch($Suite){
         inputs {
             Invoke-CoreTrial "$i-touch" touch132 $false
@@ -71,6 +73,26 @@ for($i=0;$i -lt $Cycles;$i++){
         controls {
             Invoke-CoreTrial "$i-touch" touch132 $true
             Invoke-CoreTrial "$i-mouse" input127 $true "--seconds=$Seconds --free-tier=1" ($Seconds+70)
+        }
+        gait {
+            Invoke-CoreTrial "$i-gait" gait127 $false
+            Invoke-CoreTrial "$i-ride" ride128 $false '' 500
+        }
+        posture {
+            Invoke-CoreTrial "$i-pose" posture132 $false "--first=$($i*32) --count=32" 560
+        }
+        impacts {
+            Invoke-CoreTrial "$i-impact" impact117 $false "--first=$($i*12) --count=12" 500
+        }
+        balance {
+            $mode=@('arena','war')[$i%2]
+            $first=122000+6*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$mode" strategy122 $false "--strategies=sustained --mode=$mode --phase-pairs=alternating --cases=6 --first-seed=$first" 580
+        }
+        tactics {
+            $mode=@('arena','war')[$i%2]
+            $first=123000+6*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$mode" strategy122 $false "--strategies=cruise,late,early_release --mode=$mode --phase-pairs=alternating --cases=6 --first-seed=$first" 580
         }
         perf {
             foreach($kit in @('starter','heavy','steady','french_light','italian_plate','english_late')){

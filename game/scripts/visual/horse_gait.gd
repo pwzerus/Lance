@@ -261,6 +261,23 @@ static func _swing_point(front: bool, t: float, reach: float, lift: float, run: 
  var lift_weight = smoothstep(0,apex,progress) if progress<apex else 1.0-smoothstep(apex,1.0,progress)
  return Vector2(lerpf(-reach,reach,delivered),-lift*lift_weight)
 
+# The stride clock and toe trajectory are independent of the joint solve.
+# Retiming and committed swings must be able to read them without running IK.
+static func leg_cycle(index:int, phase:float, w:Vector4) -> float:
+ var touchdown = WALK_TOUCHDOWN[index]*w.x+TROT_TOUCHDOWN[index]*w.y+CANTER_TOUCHDOWN[index]*w.z+GALLOP_TOUCHDOWN[index]*w.w
+ return fposmod(phase/TAU-touchdown,1)
+
+const CANTER_DUTY = [.30,.28,.28,.32]
+const GALLOP_DUTY = [.20,.22,.22,.26]
+
+static func leg_duty(index:int, w:Vector4) -> float:
+ return .68*w.x+.41*w.y+CANTER_DUTY[index]*w.z+GALLOP_DUTY[index]*w.w
+
+static func leg_lift(front:bool, w:Vector4, speed:float) -> float:
+ # Hind hooves fold up close (hock and fetlock flex) rather than being flung
+ # high behind: lower hind lift than the forelegs (HORSE-065).
+ return (15*w.x+(25 if front else 21)*w.y+(33 if front else 27)*w.z+(38 if front else 30)*w.w)*smoothstep(0,85,speed)
+
 static func leg(index: int, phase: float, speed: float, moving: bool, stability: float = 1.0, planted_x: float = INF, override_foot: Vector2 = Vector2.INF, drive: float = 0.0, actual_swing: float = -1.0, cycle_override: float = -1.0, body_pose: Dictionary = {}) -> Dictionary:
  # A renderer may reuse the same pose across its four leg solves this frame.
  # No persistent cache: rules/tests that modify a fighter still get fresh data.
@@ -268,17 +285,10 @@ static func leg(index: int, phase: float, speed: float, moving: bool, stability:
  var hip: Vector2 = Vector2(-18,-168)+(HIP_POINTS[index]-Vector2(-18,-168)).rotated(pose.pitch)+pose.offset
  var front = index>=2
  var w = weights(speed)
- var touchdown = WALK_TOUCHDOWN[index]*w.x+TROT_TOUCHDOWN[index]*w.y+CANTER_TOUCHDOWN[index]*w.z+GALLOP_TOUCHDOWN[index]*w.w
- var cycle = fposmod(phase/TAU-touchdown,1)
- if cycle_override>=0:
-  cycle = fposmod(cycle_override,1.0)
- var canter_duty = [.30,.28,.28,.32][index]
- var gallop_duty = [.20,.22,.22,.26][index]
- var duty = .68*w.x+.41*w.y+canter_duty*w.z+gallop_duty*w.w
+ var cycle = fposmod(cycle_override,1.0) if cycle_override>=0 else leg_cycle(index,phase,w)
+ var duty = leg_duty(index,w)
  var reach = maxf(0,speed)/maxf(.1,frequency(speed))*duty*.5
- # Hind hooves fold up close (hock and fetlock flex) rather than being flung
- # high behind: lower hind lift than the forelegs (HORSE-065).
- var lift = (15*w.x+(25 if front else 21)*w.y+(33 if front else 27)*w.z+(38 if front else 30)*w.w)*smoothstep(0,85,speed)
+ var lift = leg_lift(front,w,speed)
  var foot = rest_foot(index)
  var nominal_contact = not moving or cycle<duty
  var contact = nominal_contact
@@ -438,9 +448,8 @@ static func leg(index: int, phase: float, speed: float, moving: bool, stability:
 
 static func touchdown_indices(previous_phase: float, current_phase: float, speed: float) -> Array[int]:
  var result: Array[int] = []
+ var w=weights(speed)
  for i in range(4):
-  var previous = leg(i,previous_phase,speed,true)
-  var current = leg(i,current_phase,speed,true)
-  if current.cycle<previous.cycle:
+  if leg_cycle(i,current_phase,w)<leg_cycle(i,previous_phase,w):
    result.append(i)
  return result

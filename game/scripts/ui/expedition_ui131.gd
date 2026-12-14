@@ -14,13 +14,21 @@ static func render(main, state, notice: String) -> void:
 	if run.is_empty():
 		lobby(main,state)
 	else:
-		var count = "%d 胜" % run.wins if mode=="endless" else "%d / 15 胜" % run.wins
+		var progress = int(run.wins)
+		var count = "%d / 15 胜" % run.wins
+		if mode=="endless":
+			if run.stage!="ended" or progress%15!=0:
+				progress %= 15
+			else:
+				progress = mini(15,progress)
+			var base = int(run.wins)-progress
+			count = "累计 %d 胜　·　第 %d–%d 关" % [run.wins,base+1,base+15]
 		UI.label(parent,"%s　　剩余 %d 命　　远征银币 %d" % [count,run.lives,run.silver],Vector2(360,121),21,UI.GOLD)
 		for i in range(15):
 			var bar = ColorRect.new()
 			bar.position = Vector2(64+i*88,181)
 			bar.size = Vector2(79,9 if i%5==4 else 5)
-			bar.color = UI.GOLD if i<int(run.wins) else Color("45584a")
+			bar.color = UI.GOLD if i<progress else Color("45584a")
 			parent.add_child(bar)
 		match run.stage:
 			"ready": briefing(main,state,run)
@@ -56,7 +64,7 @@ static func lobby(main,state) -> void:
 		i += 1
 	var hint = "第五、十、十五胜需击败冠军。十五胜夺取桂冠纹盾，全程无败另获 300 银币和称号。"
 	if main.journey_mode=="daily":
-		hint = "每日共用对手与选项。按 UTC 日期结算，每日首次完成可领银币。"
+		hint = "每日共用对手与选项。至少一胜才结算银币，每天限领一次。按 UTC 日期重置。"
 		if state.profile.records131.get("paid_day","")==Time.get_date_string_from_system(true): hint = "今日已结算，再次挑战可练习，不再发放银币。"
 	elif main.journey_mode=="endless":
 		hint = "三条命耗尽时结算。每五胜一位冠军，银币按前十五胜计。个人纪录　%d 胜" % state.profile.records131.get("best",0)

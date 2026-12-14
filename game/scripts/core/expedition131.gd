@@ -83,7 +83,7 @@ static func restore(raw: Variant, items: Array) -> Dictionary:
 	var run = start(raw.mode,raw.kit,1,raw.day)
 	for key in ["seed","wins","lives","losses","silver","turn","reroll","payout"]:
 		var value = raw.get(key)
-		if not (value is int or value is float) or not is_finite(value) or value<0 or value>2147483647: return {}
+		if not (value is int or value is float) or not is_finite(value) or value<0 or value>2147483647 or int(value)!=value: return {}
 		run[key] = int(value)
 	if run.lives>3 or run.reroll>1 or (run.lives==0 and raw.stage!="ended"): return {}
 	if run.lives+run.losses<3 or (raw.stage!="ended" and run.payout>0): return {}
@@ -173,14 +173,27 @@ static func stats(items: Array, run: Dictionary) -> Dictionary:
 		result[field] = minf(result[field],caps[field])
 	return result
 
+# The final campaign level is a champion. Capping all late opponents at 80
+# made an entire endless season identical, with only the prefix changing.
+static func _late_rival(run: Dictionary, n: int) -> int:
+	var offset := int(run.seed)%18
+	if n%5==0:
+		return [70,80,60][(offset+int(n/5.0))%3]
+	# Walk the two veteran brackets in a seeded, coprime stride. A wager
+	# raises the bracket, keeping the rival's place in the rotation.
+	var position := (offset+5*(n-31))%18
+	return (71 if run.elite or position>=9 else 61)+position%9
+
 static func encounter(items: Array, run: Dictionary) -> Dictionary:
 	var n = int(run.wins)+1
 	var boss = n%5==0
 	var base = [1,3,6,8,10,12,15,18,23,30,32,36,41,45,50]
 	var number = base[n-1] if n<=15 else mini(80,50+(n-15)*2)
-	if not boss:
-		number = clampi(number+rng_for(run,7).randi_range(0,2)+(5 if run.elite else 0),1,80)
-		if number%10==0 and number<80: number -= 1
+	if n>30:
+		number = _late_rival(run,n)
+	elif not boss:
+		number = clampi(number+rng_for(run,7).randi_range(0,2)+(5 if run.elite else 0),1,79)
+		if number%10==0: number -= 1
 	var level = Campaign.level(items,number).duplicate(true)
 	level["expedition"] = true
 	level["player_stats"] = stats(items,run)
@@ -291,7 +304,7 @@ static func settle(profile: Dictionary, outcome: int) -> Dictionary:
 		var payout = payout_for(run,profile.records131,run.wins)
 		if run.wins>=15 and run.losses==0:
 			profile.records131["perfect"] = true
-		if run.mode=="daily":
+		if run.mode=="daily" and payout>0:
 			profile.records131.paid_day = run.day
 		run.payout = payout
 		award.coins = payout

@@ -116,6 +116,26 @@ func pages() -> void:
 	main.show_armory()
 	await wait_ui(30)
 	await capture("prize")
+	var late=Journey.start("endless","stout",83219,"2026-12-14")
+	state.profile.journey=late
+	for n in range(1,54):
+		Journey.settle(state.profile,1)
+		if late.stage=="pick":
+			check(Journey.decide(late,Journey.offers(late)[0]),"late choice")
+		check(Journey.decide(late,"ride"),"late continue")
+		if n in [15,31,53]:
+			main.show_journey()
+			await wait_ui()
+			var bars=0
+			var gold=0
+			for child in main.screen.get_children():
+				if child is ColorRect and child.position.y==181:
+					bars+=1
+					if child.color.is_equal_approx(main.UI.GOLD): gold+=1
+			check(bars==15 and gold==n%15,"late progress "+str(n))
+			await capture("endless-"+str(n))
+	main.JourneyUI.inventory(main,state,late)
+	await capture("all-perks")
 
 func run() -> void:
 	for arg in OS.get_cmdline_user_args():

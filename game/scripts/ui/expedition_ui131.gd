@@ -54,12 +54,12 @@ static func lobby(main,state) -> void:
 			main.journey_mode = mode
 			main.show_journey(),mode==main.journey_mode).name="Mode_"+mode
 		i += 1
-	var hint = "十五胜夺得桂冠纹盾。每五战迎战冠军，全程无败另获 300 银币和称号。"
+	var hint = "第五、十、十五胜需击败冠军。十五胜夺取桂冠纹盾，全程无败另获 300 银币和称号。"
 	if main.journey_mode=="daily":
 		hint = "每日共用对手与选项。按 UTC 日期结算，每日首次完成可领银币。"
 		if state.profile.records131.get("paid_day","")==Time.get_date_string_from_system(true): hint = "今日已结算，再次挑战可练习，不再发放银币。"
 	elif main.journey_mode=="endless":
-		hint = "三条命耗尽时结算。每五战迎战冠军，银币按前十五胜计。个人纪录　%d 胜" % state.profile.records131.get("best",0)
+		hint = "三条命耗尽时结算。每五胜一位冠军，银币按前十五胜计。个人纪录　%d 胜" % state.profile.records131.get("best",0)
 	UI.label(parent,hint,Vector2(66,210),21,UI.INK,1300)
 	i = 0
 	for key in Journey.KITS:
@@ -75,11 +75,17 @@ static func briefing(main,state,run: Dictionary) -> void:
 	var level = Journey.encounter(state.items,run)
 	var parent = main.screen
 	var panel = UI.panel(parent,Rect2(64,230,632,428),Color(.045,.085,.065,.97))
-	UI.label(panel,"第 %d 战　 / 　%s" % [level.number,level.archetype_name],Vector2(30,28),19,UI.GOLD,555)
+	UI.label(panel,"第 %d 关　 / 　%s" % [level.number,level.archetype_name],Vector2(30,28),19,UI.GOLD,555)
 	UI.label(panel,level.opponent,Vector2(30,78),32,UI.INK,562)
 	UI.label(panel,Campaign.ai_label(level.ai),Vector2(30,151),18,UI.MUTED)
 	UI.separator(panel,Vector2(30,199),564)
 	UI.label(panel,level.hint,Vector2(30,222),19,UI.INK,565)
+	var next = Journey.payout_for(run,state.profile.records131,run.wins+1)
+	var forecast = "再胜一场，远征结算可获 %d 永久银币" % next
+	if next==0: forecast="今日奖励已结算　·　练习挑战"
+	elif run.mode=="endless" and run.wins>=15: forecast="结算奖励已达上限　·　%d 永久银币" % next
+	elif run.mode!="endless" and run.wins==14 and run.losses==0: forecast+="（含不败奖励）"
+	UI.label(panel,forecast,Vector2(30,296),16,UI.GOLD,565)
 	UI.button(panel,"进入比武场",Rect2(30,335,572,59),main.fight_journey,true).name="FightJourney"
 	var enemy = Catalogue.stats(state.items,level.equipment)
 	enemy.appearance = level.appearance
@@ -103,6 +109,9 @@ static func rewards(main,run: Dictionary) -> void:
 		i += 1
 	var reset = UI.button(parent,"刷新 · 60 远征银币" if run.reroll==0 else "本轮已刷新",Rect2(1080,208,297,48),func():main.choose_journey("reroll",run.turn))
 	reset.disabled = run.silver<60 or run.reroll!=0
+	if run.cards.size()>Journey.CARDS.size()-6:
+		reset.disabled = true
+		reset.text = "剩余增益不足以刷新"
 
 static func trade_text(state,run: Dictionary,option: Dictionary) -> String:
 	var item = Catalogue.find(state.items,option.item)

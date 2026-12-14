@@ -141,6 +141,5 @@ func run() -> void:
 	var file=FileAccess.open(folder+"/report.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"captures":captured.size()}))
 	file.close()
-	main.queue_free()
-	await process_frame
-	quit(0 if failures.is_empty() else 1)
+	await main._shutdown_and_quit()
+	if not failures.is_empty(): quit(1)

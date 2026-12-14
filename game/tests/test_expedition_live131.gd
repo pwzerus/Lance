@@ -136,7 +136,6 @@ func run() -> void:
 				main.choose_journey("retire",run_state.turn)
 	if rows.is_empty():failures.append("no completed match")
 	checkpoint(true)
-	main._close_battle()
-	main.queue_free()
-	await process_frame
-	quit(0 if failures.is_empty() else 1)
+	# Use the actual shutdown path so the mixer can release looping audio.
+	await main._shutdown_and_quit()
+	if not failures.is_empty(): quit(1)

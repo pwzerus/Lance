@@ -3,6 +3,7 @@ const Model = preload("res://scripts/core/joust_match.gd")
 const Brain = preload("res://scripts/core/opponent_ai.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Journey = preload("res://scripts/core/expedition131.gd")
+const JourneyUI = preload("res://scripts/ui/expedition_ui131.gd")
 const DT = 1.0/60.0
 var state
 var folder = ""
@@ -10,6 +11,9 @@ var batch = 0
 var seconds = 0
 var failures = []
 var results = []
+var skill = 0
+var deliberate = false
+var seed_batch = 0
 var started = 0
 var last_progress = 0
 
@@ -18,6 +22,62 @@ func _initialize() -> void:
 
 func check(ok: bool, key: String) -> void:
 	if not ok and not key in failures: failures.append(key)
+
+func audit_variants() -> void:
+	var stats_by_family = {}
+	for item in state.items:
+		if not item.has("family"): continue
+		var attributes = {}
+		var fields = ["durability","power","reach","lance_handling","lance_kg","lance_type"] if item.slot=="lance" else ["shield_capacity","shield_speed","shield_kg","shield_shape","shield_class","shield_protection","shield_scale","shield_quality"]
+		for key in fields: attributes[key] = item.stats.get(key)
+		attributes.price = item.price
+		attributes.renown = Catalogue.required_renown(item)
+		if stats_by_family.has(item.family):
+			check(attributes==stats_by_family[item.family],"regional gameplay delta "+item.id)
+		else:
+			stats_by_family[item.family] = attributes
+		# Every region can be the first purchase, not just catalogue order.
+		for region in Journey.Campaign.REGION_KEYS:
+			var owned = [region+"_"+item.family]
+			check(Catalogue.purchase_price(owned,item)==Catalogue.finish_price(item),"first region "+region)
+	check(stats_by_family.size()==24,"family coverage")
+
+func audit_limits() -> void:
+	var demo = Journey.start("endless","long",715,"2026-12-12")
+	demo.cards = Journey.CARDS.keys().slice(0,43)
+	demo.wins = 44
+	demo.stage = "pick"
+	check(not Journey.decide(demo,"reroll") and demo.silver==150,"charged with too few offers")
+	for key in ["wins","lives","payout","reroll"]:
+		var invalid = demo.duplicate(true)
+		invalid[key] = {"wins":0,"lives":0,"payout":70,"reroll":2}[key]
+		check(Journey.restore(invalid,state.items).is_empty(),"accepted corrupted "+key)
+	var daily = Journey.start("daily","stout",1200,"2026-12-12")
+	var records = {"paid_day":"2026-12-12"}
+	check(Journey.payout_for(daily,records,15)==0,"paid day forecast")
+	check(Journey.payout_for(daily,{},15)==1000,"perfect forecast")
+	daily.losses = 1
+	check(Journey.payout_for(daily,{},15)==700,"normal forecast")
+	check(Journey.payout_for(demo,{},50)==700,"endless forecast cap")
+	var trade = Journey.start("quest","light",42,"2026-12-12")
+	trade.stage = "road"
+	trade.wins = 2
+	trade.silver = 0
+	var original = JSON.stringify(trade)
+	check(not Journey.decide(trade,"trade") and JSON.stringify(trade)==original,"overspend")
+	trade.silver = 500
+	trade.cards = ["vault","bargain"]
+	var offer = Journey.road(trade)[1]
+	check(offer.id=="trade" and offer.cost==85,"stacked discount "+str(offer.cost))
+	check(Journey.decide(trade,"trade") and trade.gear[offer.slot]==offer.item and trade.silver==500-offer.cost,"trade")
+	# Actual merchant copy at entry and late gear tiers, without instantiating
+	# a window, textures, rider or battle view.
+	for suffix in ["1","5"]:
+		for slot in ["armor","helmet","lance","shield","horse"]:
+			var stem = "lance_light" if slot=="lance" else slot
+			var item = "horse_courser" if slot=="horse" else "fr_"+stem+"_"+suffix
+			var text = JourneyUI.trade_text(state,trade,{"slot":slot,"item":item})
+			check(text.contains("→") and text.contains(Catalogue.find(state.items,item).name),"trade preview "+item)
 
 func transact() -> void:
 	var legacy = state.default_profile()
@@ -60,6 +120,8 @@ func transact() -> void:
 	var choices=Journey.offers(state.profile.journey)
 	check(state.save_slot(1),"manual write")
 	check(state.journey_action("reroll",state.profile.journey.turn),"refresh")
+	for pick in Journey.offers(state.profile.journey):
+		check(pick not in choices,"no repeats after paid refresh")
 	check(not state.journey_action("reroll",state.profile.journey.turn),"double refresh")
 	check(state.load_slot(1) and choices==Journey.offers(state.profile.journey),"manual restore")
 	var snapshot=JSON.stringify(state.profile)
@@ -88,6 +150,12 @@ func simulate() -> void:
 			if run_state.stage=="ended":break
 			if run_state.stage=="pick":
 				var picks=Journey.offers(run_state)
+				if n<15:
+					check(picks.size()==3,"three distinct rewards")
+					for candidate in picks:
+						var others=picks.duplicate()
+						others.erase(candidate)
+						check(Journey._distinct_choice(candidate,others),"dominated reward")
 				if picks.is_empty():
 					failures.append("empty choices")
 					return
@@ -113,9 +181,38 @@ func simulate() -> void:
 			check(profile.coins==1520,"daily duplicate")
 	check(seen.size()==48,"perk coverage")
 
+# Compare a rider who plans the route with the rotating-choice baseline.
+# No extra stats, hidden information, free transactions or altered outcomes.
+func survival_card(expedition: Dictionary, cards: Array) -> String:
+	var first = str(cards[0])
+	var best = -INF
+	for key in cards:
+		var modifiers = Journey.CARDS[key][2]
+		var value = 0.0
+		for field in modifiers:
+			var weight = {"armor":2.6,"helmet":2.4,"stability":1.7,"shield_capacity":.85,"endurance":.55,
+				"shield_handling":.6,"speed":.7,"power":1.4,"durability":.32,"lance_handling":.7,
+				"cash":.0006 if expedition.silver<140 else .0001,"discount":.22}.get(field,0.0)
+			value += modifiers[field]*weight
+		if key=="last" and expedition.lives>1: value*=.18
+		if value>best:
+			first = key
+			best = value
+	return first
+
+func survival_route(expedition: Dictionary, options: Array) -> Dictionary:
+	for key in ["heal","gift","trade","remount"]:
+		for option in options:
+			if option.id!=key or option.cost>expedition.silver: continue
+			if key=="trade" and expedition.lives<3 and expedition.silver-option.cost<65: continue
+			if key=="remount" and expedition.silver-option.cost<140: continue
+			return option
+	return options[0]
+
 func save(done: bool) -> void:
 	var file=FileAccess.open(folder+("/report.json" if done else "/heartbeat.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"passed":done and failures.is_empty(),"failures":failures,"wall_seconds":(Time.get_ticks_msec()-started)*.001,"matches":results.size(),"rows":results}))
+	file.store_string(JSON.stringify({"passed":done and failures.is_empty(),"failures":failures,"wall_seconds":(Time.get_ticks_msec()-started)*.001,"matches":results.size(),"rows":results,
+		"skill":skill,"mode":Journey.MODES.keys()[batch%3],"seed_batch":seed_batch,"choices":"survival" if deliberate else "rotate"}))
 	file.close()
 
 func run() -> void:
@@ -131,6 +228,13 @@ func run() -> void:
 	state.save_path=folder+"/qa_profile.json"
 	state.backup_path=folder+"/qa_backup.json"
 	started=Time.get_ticks_msec()
+	# Nine source seeds cover all mode/skill pairs. The second block reuses
+	# their opponent pools and combat seeds but changes the between-fight policy.
+	deliberate=batch>=22 and batch<=30
+	seed_batch=batch-9 if deliberate else batch
+	skill=(batch+int(batch/3.0))%3
+	audit_variants()
+	audit_limits()
 	if batch%6==0 or seconds==0:
 		transact()
 		simulate()
@@ -139,12 +243,12 @@ func run() -> void:
 	while failures.is_empty() and Time.get_ticks_msec()-started<seconds*1000:
 		if profile.journey.is_empty() or profile.journey.stage=="ended":
 			var start_kit = Journey.KITS.keys()[(batch+series)%3]
-			profile.journey=Journey.start(Journey.MODES.keys()[batch%3],start_kit,23131+batch*1000+series,"2026-12-12")
+			profile.journey=Journey.start(Journey.MODES.keys()[batch%3],start_kit,23131+seed_batch*1000+series,"2026-12-12")
 			series+=1
 		var expedition=profile.journey
 		var level=Journey.encounter(state.items,expedition)
 		var opposing=Catalogue.stats(state.items,level.equipment)
-		var seed_value=30000+batch*1000+results.size()
+		var seed_value=30000+seed_batch*1000+results.size()
 		var model=Model.new("arena",level.player_stats,opposing,seed_value)
 		var player=Brain.new()
 		var opponent=Brain.new()
@@ -153,21 +257,32 @@ func run() -> void:
 		rng.seed=seed_value+431
 		var ticks=0
 		while model.phase!="ended" and ticks<7200:
-			player.update(model,0,batch%3,DT,rng)
+			player.update(model,0,skill,DT,rng)
 			opponent.update(model,1,1,DT,rng)
 			model.step(DT)
 			model.drain_events()
 			ticks+=1
 		check(model.phase=="ended","stalled battle")
 		var outcome=int(model.result.get("winner",-1))
+		var previous_lives=expedition.lives
+		var previous_coins=profile.coins
 		Journey.settle(profile,1 if outcome==0 else (-1 if outcome==1 else 0))
-		results.append([expedition.kit,level.number,outcome,expedition.lives,expedition.payout,ticks])
+		check(expedition.lives==previous_lives-int(outcome==1),"life delta")
+		check(expedition.wins==level.number-1+int(outcome==0),"victory delta")
+		check(profile.coins-previous_coins==expedition.payout,"payout mismatch")
+		var entry=[expedition.kit,level.number,outcome,expedition.lives,expedition.payout,ticks,series,"",""]
+		results.append(entry)
 		if expedition.stage=="pick":
 			var choices=Journey.offers(expedition)
-			check(Journey.decide(expedition,choices[(batch+series+results.size())%choices.size()]),"choice")
+			entry[7]=survival_card(expedition,choices) if deliberate else choices[(batch+series+results.size())%choices.size()]
+			check(Journey.decide(expedition,entry[7]),"choice")
 		if expedition.stage=="road":
-			var route=Journey.road(expedition)[(batch+results.size())%3]
-			if not Journey.decide(expedition,route.id):check(Journey.decide(expedition,"ride"),"fallback")
+			var options=Journey.road(expedition)
+			var route=survival_route(expedition,options) if deliberate else options[(batch+results.size())%3]
+			entry[8]=route.id
+			if not Journey.decide(expedition,route.id):
+				entry[8]="ride"
+				check(Journey.decide(expedition,"ride"),"fallback")
 		check(JSON.stringify(Journey.restore(expedition,state.items))==JSON.stringify(expedition),"resume after combat")
 		if Time.get_ticks_msec()-last_progress>20000:
 			save(false)

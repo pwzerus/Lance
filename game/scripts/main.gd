@@ -969,9 +969,9 @@ func show_result() -> void:
 	if not current_level.is_empty():
 		heading = "第 %d 关 · %s · %s · %s" % [int(current_level.number),"竞技场" if current_mode=="arena" else "实战",str(current_level.opponent),str(current_level.archetype_name)]
 	if current_level.get("expedition",false):
-		heading = "远征第 %d 战 · %s" % [current_level.number,current_level.opponent]
+		heading = "远征第 %d 关 · %s" % [current_level.number,current_level.opponent]
 	UI.label(panel,heading,Vector2(35,22),16,UI.GOLD,520)
-	var campaign_complete = int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
+	var campaign_complete = not current_level.get("expedition",false) and int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
 	var title = "八章挑战完成" if campaign_complete else ("平局" if draw else ("本场获胜" if won else "本场落败"))
 	UI.label(panel,title,Vector2(35,62),42,UI.INK).name="ResultTitle"
 	if current_mode=="arena":

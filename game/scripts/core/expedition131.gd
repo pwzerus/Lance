@@ -86,6 +86,10 @@ static func restore(raw: Variant, items: Array) -> Dictionary:
 		if not (value is int or value is float) or not is_finite(value) or value<0 or value>2147483647: return {}
 		run[key] = int(value)
 	if run.lives>3 or run.reroll>1 or (run.lives==0 and raw.stage!="ended"): return {}
+	if run.lives+run.losses<3 or (raw.stage!="ended" and run.payout>0): return {}
+	if raw.stage=="pick" and (run.wins==0 or run.wins!=raw.cards.size()+1): return {}
+	if raw.stage=="road" and run.wins==0: return {}
+	if raw.stage in ["ready","road"] and raw.cards.size()!=mini(run.wins,CARDS.size()): return {}
 	if raw.stage=="pick" and raw.cards.size()>=CARDS.size(): return {}
 	if raw.stage=="ended" and run.lives>0 and (raw.mode=="endless" or run.wins!=15): return {}
 	if run.wins<raw.cards.size() or run.wins>1000000: return {}
@@ -106,9 +110,30 @@ static func rng_for(run: Dictionary, offset: int) -> RandomNumberGenerator:
 	rng.seed = int(run.seed)+int(run.wins)*7919+offset
 	return rng
 
+static func _dominates(a: Dictionary, b: Dictionary) -> bool:
+	for field in a:
+		if a[field]<b.get(field,0): return false
+	for field in b:
+		if a.get(field,0)<b[field]: return false
+	return true
+
+static func _distinct_choice(key: String, picks: Array) -> bool:
+	# Last stand has a life requirement, so its nominal bonus is conditional.
+	if key=="last": return true
+	var candidate = CARDS[key][2]
+	for other in picks:
+		if other=="last": continue
+		var previous = CARDS[other][2]
+		if _dominates(previous,candidate) or _dominates(candidate,previous): return false
+	return true
+
 static func offers(run: Dictionary) -> Array:
 	var rng = rng_for(run,53+int(run.reroll))
 	var pool = CARDS.keys().filter(func(key):return key not in run.cards)
+	if run.reroll==1 and pool.size()>=6:
+		var original = run.duplicate()
+		original.reroll = 0
+		for old in offers(original): pool.erase(old)
 	var picks = []
 	for i in range(3):
 		if pool.is_empty(): break
@@ -116,8 +141,14 @@ static func offers(run: Dictionary) -> Array:
 		var rank = 2 if roll<.055 else (1 if roll<.32 else 0)
 		if i==0 and int(run.wins)%5==0: rank = 2
 		elif i==0 and run.elite: rank = maxi(1,rank)
-		var choices = pool.filter(func(key):return rank_of(key)==rank)
-		if choices.is_empty(): choices = pool
+		var distinct = pool.filter(func(key):return _distinct_choice(key,picks))
+		if distinct.is_empty(): distinct = pool
+		var choices = distinct.filter(func(key):return rank_of(key)==rank)
+		# Late in an endless run one rarity can be exhausted before the
+		# others. Preserve an elite's promised rare-or-better first pick.
+		if choices.is_empty() and i==0 and (run.elite or int(run.wins)%5==0):
+			choices = distinct.filter(func(key):return rank_of(key)>=1)
+		if choices.is_empty(): choices = distinct
 		var key = choices[rng.randi_range(0,choices.size()-1)]
 		pool.erase(key)
 		picks.append(key)
@@ -175,7 +206,9 @@ static func road(run: Dictionary) -> Array:
 	var type = "lance_"+run.kit if offer_slot=="lance" else offer_slot
 	var gear_id = "%s_%s_%d" % [region,type,tier]
 	var discount = (15 if "bargain" in run.cards else 0)+(20 if "vault" in run.cards else 0)
-	var cost = roundi((110+20*tier)*(1.0-discount*.01))
+	# Multiply by the integer percentage first. Subtracting 35 * .01
+	# from 1 put 130 * 65% just below the half-coin rounding boundary.
+	var cost = roundi((110+20*tier)*(100-discount)/100.0)
 	if offer_slot.is_empty():
 		options.append({"id":"gift","name":"商会分红","text":"每件行装均达本档，领取 90 远征银币。","cost":0})
 	else:
@@ -188,12 +221,15 @@ static func road(run: Dictionary) -> Array:
 		if horse==run.gear.horse: horse="horse_courser" if horse!="horse_courser" else "horse_steady"
 		options.append({"id":"remount","name":"皇家马厩","text":"本次远征更换坐骑","slot":"horse","item":horse,"cost":cost})
 	else:
-		options.append({"id":"elite","name":"贵族的赌约","text":"下一战迎战精英，胜后赏金翻倍，至少一项稀有增益","cost":0})
+		var elite_text = "挑战精英，获胜时远征银币翻倍"
+		if CARDS.keys().any(func(key):return rank_of(key)>=1 and key not in run.cards):
+			elite_text += "，首选含稀有或传奇增益"
+		options.append({"id":"elite","name":"贵族的赌约","text":elite_text,"cost":0})
 	return options
 
 static func decide(run: Dictionary, action: String) -> bool:
 	if run.stage=="pick":
-		if action=="reroll" and run.reroll==0 and run.silver>=60:
+		if action=="reroll" and run.reroll==0 and run.silver>=60 and run.cards.size()<=CARDS.size()-6:
 			run.silver -= 60
 			run.reroll = 1
 		elif action in offers(run):
@@ -222,6 +258,12 @@ static func decide(run: Dictionary, action: String) -> bool:
 	run.turn += 1
 	return true
 
+static func payout_for(run: Dictionary, records: Dictionary, wins: int) -> int:
+	if run.mode=="daily" and run.day==records.get("paid_day",""): return 0
+	var reward = REWARDS[mini(15,wins)]
+	if run.mode!="endless" and wins>=15 and run.losses==0: reward+=300
+	return reward
+
 static func settle(profile: Dictionary, outcome: int) -> Dictionary:
 	var run = profile.journey
 	if run.is_empty() or run.stage!="ready": return {}
@@ -243,12 +285,10 @@ static func settle(profile: Dictionary, outcome: int) -> Dictionary:
 		profile.owned.append("shield_laurel")
 	if run.lives==0 or (run.wins>=15 and run.mode!="endless"):
 		run.stage = "ended"
-		var payout = REWARDS[mini(15,run.wins)]
+		var payout = payout_for(run,profile.records131,run.wins)
 		if run.wins>=15 and run.losses==0:
-			payout += 300
 			profile.records131["perfect"] = true
 		if run.mode=="daily":
-			if run.day==profile.records131.get("paid_day",""): payout = 0
 			profile.records131.paid_day = run.day
 		run.payout = payout
 		award.coins = payout

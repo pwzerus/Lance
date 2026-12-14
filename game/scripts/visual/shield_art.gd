@@ -63,6 +63,19 @@ static func geometry(shape: String, design: String, scale: float, facing: int) -
 			if triangles.is_empty(): push_error("Invalid shield device geometry: "+design+"/"+part)
 			indices.append(triangles)
 		result[part+"_triangles"]=indices
+	# Mounted shields always use the same local projection. Store those
+	# vertices alongside the clipped geometry, never keyed by recoil, wear
+	# or colour. The armoury still draws from the original flat polygons.
+	var view:Dictionary={}
+	for part in ["outer","face","dots"]:
+		view[part]=_mapped(result[part],Vector2.ZERO,true,Vector2.ZERO)
+	for part in ["charges","overlays","details","planks","diaper","bands"]:
+		var pieces:Array[PackedVector2Array]=[]
+		for piece in result[part]:
+			pieces.append(_mapped(piece,Vector2.ZERO,true,Vector2.ZERO))
+		view[part]=pieces
+	view.make_read_only()
+	result.mounted132=view
 	result.make_read_only()
 	if _geometry.size()>=MAX_GEOMETRY: _geometry.erase(_geometry.keys()[0])
 	_geometry[key]=result
@@ -87,6 +100,13 @@ static func _mapped(points: PackedVector2Array, center: Vector2, projected: bool
 		result.append(center+_map(point,projected)+shift)
 	return result
 
+static func _place132(points:PackedVector2Array,center:Vector2,shift:Vector2)->PackedVector2Array:
+	if center==Vector2.ZERO:
+		return points if shift==Vector2.ZERO else Transform2D(0.0,shift)*points
+	if shift==Vector2.ZERO:return Transform2D(0.0,center)*points
+	# Keep the same addition order at arbitrary icon positions.
+	return _mapped(points,center,false,shift)
+
 static func draw(canvas: CanvasItem, stats: Dictionary, center: Vector2, projected: bool, tint: Color = Color.WHITE, recoil: float = 0.0, scale: float = 1.0, facing: int = 1, condition: float = 1.0) -> void:
 	scale *= float(stats.get("shield_scale",1.0))
 	var shape = str(stats.get("shield_shape","kite"))
@@ -106,9 +126,9 @@ static func draw(canvas: CanvasItem, stats: Dictionary, center: Vector2, project
 		# groups distinguish the plate from the lower tier's exposed planks.
 		field = field.lerp(Color("76888b"),.58)
 	var shift = Vector2(-2.5,0)*recoil
-	var face_local: PackedVector2Array = prepared.face
-	var outer = _mapped(prepared.outer,center,projected,Vector2.ZERO)
-	var inner = _mapped(face_local,center,projected,shift)
+	var local:Dictionary=prepared.mounted132 if projected else prepared
+	var outer = _place132(local.outer,center,Vector2.ZERO)
+	var inner = _place132(local.face,center,shift)
 	canvas.draw_colored_polygon(outer,Color("292b25"))
 	canvas.draw_colored_polygon(inner,field*tint)
 	if heavy and tier==3:
@@ -116,42 +136,42 @@ static func draw(canvas: CanvasItem, stats: Dictionary, center: Vector2, project
 		canvas.draw_polyline(_mapped(_scaled(sheen,scale),center,projected,shift),field.lightened(.34)*tint,maxf(1,2*scale))
 	if (light and tier==1) or heavy or (not light and quality<=1):
 		# Painted planks show through on the cheap shields only.
-		for piece in prepared.planks:
-			canvas.draw_polyline(_mapped(piece,center,projected,shift),field.darkened(.16)*tint,maxf(1.0,1.2*scale))
+		for piece in local.planks:
+			canvas.draw_polyline(_place132(piece,center,shift),field.darkened(.16)*tint,maxf(1.0,1.2*scale))
 	if (light and tier>=2) or (not light and not heavy and quality>=2):
 		var lattice = field.darkened(.16) if field.get_luminance()>.35 else field.lightened(.14)
-		for piece in prepared.diaper:
-			canvas.draw_polyline(_mapped(piece,center,projected,shift),lattice*tint,maxf(1.0,1.0*scale))
+		for piece in local.diaper:
+			canvas.draw_polyline(_place132(piece,center,shift),lattice*tint,maxf(1.0,1.0*scale))
 		if quality>=4:
 			var dot = Color("e8c862") if quality>=5 else field.lightened(.30)
-			for point in prepared.dots:
-				canvas.draw_rect(Rect2(center+_map(point,projected)+shift-Vector2(1,1)*scale,Vector2(2,2)*scale),dot*tint)
+			for point in local.dots:
+				canvas.draw_rect(Rect2(center+point+shift-Vector2(1,1)*scale,Vector2(2,2)*scale),dot*tint)
 	if has_arms:
-		for i in range(prepared.charges.size()):
-			var piece: PackedVector2Array=prepared.charges[i]
-			var mapped = _mapped(piece,center,projected,shift)
+		for i in range(local.charges.size()):
+			var piece: PackedVector2Array=local.charges[i]
+			var mapped = _place132(piece,center,shift)
 			RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),prepared.charges_triangles[i],mapped,PackedColorArray([charge_color*tint]))
 			var edge = mapped.duplicate()
 			edge.append(mapped[0])
 			canvas.draw_polyline(edge,Color(0,0,0,.42)*tint,maxf(1.0,1.1*scale))
-		for i in range(prepared.overlays.size()):
-			var piece: PackedVector2Array=prepared.overlays[i]
-			var mapped = _mapped(piece,center,projected,shift)
+		for i in range(local.overlays.size()):
+			var piece: PackedVector2Array=local.overlays[i]
+			var mapped = _place132(piece,center,shift)
 			RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),prepared.overlays_triangles[i],mapped,PackedColorArray([field*tint]))
-		for i in range(prepared.details.size()):
-			RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),prepared.details_triangles[i],_mapped(prepared.details[i],center,projected,shift),PackedColorArray([charge_color*tint]))
+		for i in range(local.details.size()):
+			RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),prepared.details_triangles[i],_place132(local.details[i],center,shift),PackedColorArray([charge_color*tint]))
 	if heavy:
 		# Reinforced transverse strips and rivets distinguish construction,
 		# not just colour. Top iron-faced shields retain hammered pixel groups.
-		for band in prepared.bands:
-			var mapped=_mapped(band,center,projected,shift)
+		for band in local.bands:
+			var mapped=_place132(band,center,shift)
 			canvas.draw_polyline(mapped,Color("222d2c")*tint,6.0*scale)
 			canvas.draw_polyline(mapped,Color("778783")*tint,3.0*scale)
 			for end in [mapped[0],mapped[-1]]:
 				canvas.draw_rect(Rect2(end-Vector2.ONE*1.4*scale,Vector2.ONE*2.8*scale),Color("cad0be")*tint)
 		if tier==3:
-			for point in prepared.dots:
-				canvas.draw_rect(Rect2(center+_map(point,projected)+shift,Vector2(2,1)*scale),Color(.8,.85,.8,.22)*tint)
+			for point in local.dots:
+				canvas.draw_rect(Rect2(center+point+shift,Vector2(2,1)*scale),Color(.8,.85,.8,.22)*tint)
 	if quality>=5:
 		# Thin gilt fillet inside the rim; decoration, not a heraldic bordure.
 		var fillet = _mapped(_scaled(outline,.80*scale),center,projected,shift)

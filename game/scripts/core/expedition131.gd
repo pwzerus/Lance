@@ -193,6 +193,9 @@ static func encounter(items: Array, run: Dictionary) -> Dictionary:
 	level.opponent = ("冠军 · " if boss else ("精英 · " if run.elite else ""))+opponent_name
 	return level
 
+static func purse_for(victory: int, elite: bool) -> int:
+	return (120 if victory%5==0 else 75)*(2 if elite else 1)
+
 static func road(run: Dictionary) -> Array:
 	var step = int(run.wins)
 	var rng = rng_for(run,103)
@@ -221,10 +224,10 @@ static func road(run: Dictionary) -> Array:
 		if horse==run.gear.horse: horse="horse_courser" if horse!="horse_courser" else "horse_steady"
 		options.append({"id":"remount","name":"皇家马厩","text":"本次远征更换坐骑","slot":"horse","item":horse,"cost":cost})
 	else:
-		var elite_text = "挑战精英，获胜时远征银币翻倍"
+		var elite_text = "落败扣一命，重赛仍须迎战精英。\n获胜得 %d 远征银币" % purse_for(step+1,true)
 		if CARDS.keys().any(func(key):return rank_of(key)>=1 and key not in run.cards):
-			elite_text += "，首选含稀有或传奇增益"
-		options.append({"id":"elite","name":"贵族的赌约","text":elite_text,"cost":0})
+			elite_text += "\n首组必有稀有或传奇增益"
+		options.append({"id":"elite","name":"精英挑战 · 贵族的赌约","text":elite_text,"cost":0})
 	return options
 
 static func decide(run: Dictionary, action: String) -> bool:
@@ -271,7 +274,7 @@ static func settle(profile: Dictionary, outcome: int) -> Dictionary:
 	run.turn += 1
 	if outcome>0:
 		run.wins += 1
-		award.silver = (120 if run.wins%5==0 else 75)*(2 if run.elite else 1)
+		award.silver = purse_for(run.wins,run.elite)
 		run.silver += award.silver
 		run.reroll = 0
 		run.stage = "pick" if run.cards.size()<CARDS.size() else "road"

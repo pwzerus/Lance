@@ -143,8 +143,14 @@ static func crossroads(main,state,run: Dictionary) -> void:
 		if option.has("item"):
 			duplicate = option.item==run.gear[option.slot]
 			details = trade_text(state,run,option)
-		var panel = card(parent,i,"第 %d 站" % run.wins,option.name,details)
+		var heading = "第 %d 站" % run.wins
+		if option.id=="elite":
+			var risk = run.duplicate()
+			risk.elite = true
+			heading = "高风险　·　" + Journey.encounter(state.items,risk).archetype_name
+		var panel = card(parent,i,heading,option.name,details)
 		var caption = "前往" if option.cost==0 else "支付 %d 远征银币" % option.cost
+		if option.id=="elite": caption = "接受赌约"
 		if duplicate: caption = "已装备"
 		elif option.cost>run.silver: caption = "还差 %d 远征银币" % (option.cost-run.silver)
 		choice(main,panel,caption,option.id,run.turn).disabled = duplicate or option.cost>run.silver

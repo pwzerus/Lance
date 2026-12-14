@@ -78,6 +78,26 @@ func audit_limits() -> void:
 			var item = "horse_courser" if slot=="horse" else "fr_"+stem+"_"+suffix
 			var text = JourneyUI.trade_text(state,trade,{"slot":slot,"item":item})
 			check(text.contains("→") and text.contains(Catalogue.find(state.items,item).name),"trade preview "+item)
+	for key in range(100):
+		var profile = state.default_profile()
+		profile.journey = Journey.start("quest","light",key,"2026-12-12")
+		var route = profile.journey
+		Journey.settle(profile,1)
+		check(Journey.decide(route,Journey.offers(route)[0]),"setup wager")
+		var offer3 = Journey.road(route)[2]
+		if offer3.id!="elite": continue
+		var preview = route.duplicate()
+		preview.elite = true
+		var predicted = Journey.encounter(state.items,preview)
+		check(not route.elite and Journey.decide(route,"elite"),"accept wager")
+		Journey.settle(profile,-1)
+		var retry = Journey.encounter(state.items,route)
+		check(retry.opponent==predicted.opponent and retry.equipment==predicted.equipment and route.lives==2 and route.elite,"wager retry")
+		var receipt=Journey.settle(profile,1)
+		check(receipt.silver==150 and offer3.text.contains(str(receipt.silver)) and profile.coins==520,"wager purse")
+		check(Journey.rank_of(Journey.offers(route)[0])>=1,"wager rarity")
+		return
+	check(false,"no early wager")
 
 func transact() -> void:
 	var legacy = state.default_profile()

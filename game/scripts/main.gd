@@ -1610,7 +1610,7 @@ func show_settings() -> void:
 	UI.button(screen,"音量与材质试听",Rect2(1105,150,235,45),show_sound_settings)
 	var posture_controls = "滚轮上下　倾身；中键回正" if bool(GameState.profile.settings.mouse_only) else "W / S　　 前倾支撑 / 后仰避头"
 	UI.label(screen,"移动鼠标　瞄准；大幅改向会失稳\n左键 / 空格　按住催马，松开减速\n1 / 2 / 3　护头 / 护胸 / 护腹（右键循环）\n"+posture_controls+"\nEsc　　　 暂停；结算后返回营地\nR 重开　　F11 全屏\nH　　　　结算详情",Vector2(844,219),22,UI.INK,510)
-	UI.label(screen,"默认使用简洁战斗界面。需要查看数值时，\n开启下方“详细战斗信息”。",Vector2(844,468),17,UI.MUTED,510)
+	UI.label(screen,"触屏　左侧按住催马，上下倾身，向右滑收速\n　　　右侧上下调枪，轻触底栏切换盾位",Vector2(844,468),17,UI.MUTED,510)
 	# ART-090: closed helmets narrow the view during the charge.
 	UI.check(screen,"闭面头盔遮挡视野（眼缝效果）",bool(GameState.profile.settings.get("helmet_view",true)),Vector2(844,544),func(value):_change_setting("helmet_view",value))
 	UI.check(screen,"接近时放缓与命中慢动作",GameState.profile.settings.slow_motion,Vector2(844,600),func(value):_change_setting("slow_motion",value))

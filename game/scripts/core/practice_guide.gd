@@ -138,7 +138,7 @@ func block_feedback() -> String:
 	if block_failure=="unbraced": return "盾接住了，但未提前前倾；下一轮练习支撑。"
 	return ""
 
-func instruction(mouse_only: bool = false, coach_waiting: bool = false) -> String:
+func instruction(mouse_only: bool = false, coach_waiting: bool = false, touch: bool = false) -> String:
 	if complete(): return "练习完成 · 已完成攻防练习，可返回营地挑战竞技场。"
 	var text = [
 		"按住左键或空格，等马匹逐步提速。",
@@ -150,6 +150,13 @@ func instruction(mouse_only: bool = false, coach_waiting: bool = false) -> Strin
 		"教练护头：把枪线压到露出的胸腹，提前稳住，完成一次实击。",
 		"教练瞄胸：点击「护胸」，滚轮向上前倾支撑，挡住来枪。" if mouse_only else "教练瞄胸：按 2 护胸，同时按住 W 前倾支撑，挡住来枪。"
 	][step]
+	if touch:
+		match step:
+			0: text="按住赛道左侧催马，等坐骑提速。"
+			2: text="在右侧上下滑动调枪，再停手稳住枪线。"
+			3: text="轻触「护头」，等盾牌抬到头部。"
+			4: text="在左侧向上滑动前倾，松手回正。"
+			7: text="轻触「护胸」，再在左侧上滑前倾，挡住来枪。"
 	if step==1 and peak_speed<cruise+55.0: text = "先再次催马提速，再松手感受收速。"
 	if step==7 and coach_waiting: text="本轮教练收枪；下一轮开始瞄胸出枪，提前护胸并前倾支撑。"
 	if step==7 and not block_feedback().is_empty(): text=block_feedback()

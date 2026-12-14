@@ -76,15 +76,18 @@ var impact_frequency = 6.5
 var impact_grade: Control
 var noise = FastNoiseLite.new()
 var wheel_lean = 0.0
-var touch_lean = 0.0
-var touch_aim = Vector2.ZERO
+var touch132 = preload("res://scripts/core/duel_touch132.gd").new()
+var using_touch132 := false
+var touch_lean: float:
+	get: return touch132.lean
+var touch_aim: Vector2:
+	get: return touch132.aim
 var aim_pointer = Vector2(1150,400)
 var pointer_aim = -.08
 var pointer_height120=0.0
 var pointer_height_valid120=false
 var last_mouse_aim127 := Vector2.INF
-var touch_roles: Dictionary = {}
-var touch_origin: Dictionary = {}
+var touch_roles: Dictionary = touch132.roles
 var ai_controller = preload("res://scripts/core/opponent_ai.gd").new()
 var ai_zone = "body"
 var ai_lean = .18
@@ -506,11 +509,11 @@ func _physics_measured106(delta: float) -> void:
 		lean = wheel_lean
 	else:
 		lean = float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN))
-	if touch_roles.values().has("lean"):
+	if touch_roles.find_key("lean")!=null:
 		lean = touch_lean
 	if absf(lean)>.3:
 		learned.posture = true
-	var boost = (not ui_pointer_held and (mouse_held or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))) or Input.is_physical_key_pressed(KEY_SPACE) or touch_roles.values().has("boost")
+	var boost = _boost_requested132()
 	if boost: learned.boost = true
 	if autoplay:
 		var target = Model.head_position(match_model.fighters[1])
@@ -798,6 +801,7 @@ func _process_measured099(delta: float) -> void:
 		# snapping or body removal when the wall-clock presentation budget ends.
 		if terminal_at > 0 and now-terminal_at>1800 and not bool(exchange_state.impact_active) and (effects.falls_settled() or now-terminal_at>3600) and not is_finished:
 			is_finished = true
+			_clear_touch()
 			Engine.time_scale = 1.0
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			finished.emit(match_model.result.duplicate(true))
@@ -1162,7 +1166,7 @@ func _update_hud() -> void:
 	if practice:
 		hint.text = "练习 · 催马%s　调枪%s　防盾%s　俯仰%s" % ["✓" if learned.boost else "·","✓" if learned.aim else "·","✓" if learned.guard else "·","✓" if learned.posture else "·"]
 	if practice_guide:
-		tactics_text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
+		tactics_text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122(),using_touch132)
 		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
 		if _practice_coach_waits122(): hint.text="本轮教练收枪 · 下一轮开始练习格挡"
 		if practice_guide.complete(): hint.text = ("专项完成" if practice_guide.first_step>0 else "八项完成")+" · 可查看小结或继续对冲"
@@ -1264,8 +1268,13 @@ func _update_hud() -> void:
 	# assistance must not hide the course inside its shared aim-panel parent.
 	# The hint itself still follows the KO/ended visibility gate above.
 	if practice_guide:
-		hint.text=practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122())
+		hint.text=practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122(),using_touch132)
 		aim_label.get_parent().visible=true
+	if using_touch132:
+		hud_guard_help113.visible=false
+		if not practice_guide and not detailed and notice.is_empty() and phase=="ready":
+			aim_text="左按催马，右滑收速　·　右侧上下调枪"
+			aim_label.get_parent().visible=true
 	aim_label.text=aim_text
 	hud_brand113.visible=detailed
 	hud_context113.position.x=290 if detailed else 24
@@ -1438,43 +1447,65 @@ func _unhandled_input(event: InputEvent) -> void:
 			wheel_lean = clampf(wheel_lean - .33,-1,1)
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			wheel_lean = 0
-	if event is InputEventScreenTouch:
-		if event.pressed and not event.canceled:
-			if _pointer_over_hud(event.position):
-				return
-			var role = "lean" if event.position.x < 720 else ("boost" if touch_roles.values().has("aim") else "aim")
-			touch_roles[event.index] = role
-			touch_origin[event.index] = event.position
-			if role == "aim":
-				touch_aim = event.position
-				_set_pointer_aim(event.position)
-		else:
-			if touch_roles.get(event.index) == "lean":
-				touch_lean = 0
-			if touch_roles.get(event.index) == "aim":
-				touch_aim = Vector2.ZERO
-			touch_roles.erase(event.index)
-			touch_origin.erase(event.index)
-	elif event is InputEventScreenDrag:
-		if touch_roles.get(event.index) == "lean":
-			touch_lean = clampf((Vector2(touch_origin[event.index]).y-event.position.y)/100,-1,1)
-		elif touch_roles.get(event.index) == "aim":
-			touch_aim = event.position
-			_set_pointer_aim(event.position)
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_handle_touch132(event)
 
-func _input(event: InputEvent) -> void:
-	if not presentation_ready or is_finished: return
-	# Godot supplies viewport coordinates after stretch/DPI conversion. Keep
-	# aiming on this event path rather than polling an OS cursor every tick;
-	# it also supports deterministic replay and injected input verification.
-	if event is InputEventMouseMotion or event is InputEventMouseButton:
-		aim_pointer = event.position
-	if event is InputEventScreenTouch and event.pressed and not event.canceled:
+func _boost_requested132() -> bool:
+	# Godot may mirror the aiming finger as left mouse button.
+	var mouse_boost: bool = not ui_pointer_held and (mouse_held or (not using_touch132 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)))
+	return mouse_boost or Input.is_physical_key_pressed(KEY_SPACE) or touch132.boosting()
+
+func _touch_layout132(active: bool) -> void:
+	if active==using_touch132: return
+	using_touch132=active
+	last_mouse_aim127=Vector2.INF
+	for button in guard_buttons:
+		button.position.y=6 if active else 32
+		button.size.y=78 if active else 44
+	hud_guard_help113.visible=not active
+
+func _handle_touch132(event: InputEvent) -> bool:
+	if paused or is_finished: return false
+	if event is InputEventScreenTouch:
+		if not event.pressed or event.canceled:
+			if not touch_roles.has(event.index): return false
+			touch132.release(event.index)
+			return true
+		_touch_layout132(true)
 		var slot = _guard_at(event.position)
 		if slot>=0:
 			_select_guard(slot)
-			get_viewport().set_input_as_handled()
+			return true
+		if _pointer_over_hud(event.position): return false
+		if touch132.press(event.index,event.position,720.0) and touch132.boosting():
+			input_flash_until=Time.get_ticks_msec()+350
+		return true
+	if event is InputEventScreenDrag and touch_roles.has(event.index):
+		var dy: float = touch132.drag(event.index,event.position)
+		if not is_zero_approx(dy):
+			var fighter: Dictionary=match_model.fighters[0]
+			var hand_y:=Model.hand_position(fighter).y
+			var reach:=Model.lance_input_length122(fighter)
+			var bounds:=Model.aim_height_limits123(fighter)*reach+Vector2.ONE*hand_y
+			var base:float=pointer_height120 if pointer_height_valid120 else hand_y+sin(pointer_aim)*reach
+			# Relative travel means a new finger or a camera merge never snaps
+			# the tip. Clamp before moving, so reversing works at either stop.
+			_target_height132(clampf(clampf(base,bounds.x,bounds.y)+dy,bounds.x,bounds.y))
+		return true
+	return false
+
+func _input(event: InputEvent) -> void:
+	if not presentation_ready or is_finished: return
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		# Keep ownership through the HUD, including cancel and release.
+		if _handle_touch132(event): get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		if event.device==InputEvent.DEVICE_ID_EMULATION:
 			return
+		if touch_roles.is_empty() and not paused:
+			_touch_layout132(false)
+		aim_pointer = event.position
 	if event is InputEventMouseMotion and not paused and not _pointer_over_hud(event.position):
 		_set_pointer_aim(event.position,true)
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
@@ -1524,11 +1555,14 @@ func _set_pointer_aim(point: Vector2, from_mouse: bool=false) -> void:
 		else:
 			mouse.y=candidate
 	last_mouse_aim127=point if from_mouse else Vector2.INF
+	_target_height132(mouse.y)
+
+func _target_height132(height: float) -> void:
 	var previous = pointer_aim
 	# In a fixed lane duel the readable choice is tip HEIGHT, not how far
 	# horizontally the cursor happens to be from the approaching rider.
-	pointer_aim = Model.aim_for_height122(match_model.fighters[0],mouse.y)
-	pointer_height120=mouse.y
+	pointer_aim = Model.aim_for_height122(match_model.fighters[0],height)
+	pointer_height120=height
 	pointer_height_valid120=true
 	if absf(pointer_aim-previous)>.025:
 		learned.aim = true
@@ -1602,10 +1636,8 @@ func _clear_touch() -> void:
 	spur_left = 0
 	mouse_held = false
 	ui_pointer_held = false
-	touch_roles.clear()
-	touch_origin.clear()
-	touch_lean = 0.0
-	touch_aim = Vector2.ZERO
+	touch132.clear()
+	last_mouse_aim127=Vector2.INF
 
 func _on_focus_lost() -> void:
 	if not is_inside_tree():

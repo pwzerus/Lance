@@ -1,0 +1,643 @@
+{
+  "task": "EXPEDITION-131",
+  "engine": "Godot 4.5.1",
+  "scope": "Cumulative headless QA across revisions, elapsed inside verified batches only. Times include fixtures. Local folders relative to repo root.",
+  "verified": {
+    "seconds": 11139.199,
+    "matches": 1043,
+    "wins": 687,
+    "losses": 353,
+    "draws": 3,
+    "reached_15": 7,
+    "batches": 25,
+    "private_mib_peak": 110.1
+  },
+  "rotating_13_to_21": {
+    "seconds": 4913.272,
+    "matches": 448,
+    "wins": 293,
+    "losses": 154,
+    "draws": 1,
+    "reached_15": 2,
+    "batches": 9,
+    "private_mib_peak": 95.4
+  },
+  "planned_22_to_30": {
+    "seconds": 4928.299,
+    "matches": 500,
+    "wins": 333,
+    "losses": 165,
+    "draws": 2,
+    "reached_15": 5,
+    "batches": 9,
+    "private_mib_peak": 92.1
+  },
+  "excluded_with_report": [
+    "logs/exp131-series-d/10",
+    "logs/exp131-series-f/13"
+  ],
+  "runs": [
+    {
+      "folder": "logs/exp131-series-c-resume1/4",
+      "report_sha256": "9edbbd41c8a656b2218f6502ebdc12df7a2f4d5599b977c7f7b2b023952e4208",
+      "private_mib_peak": 109.5,
+      "batch": 4,
+      "seconds": 122.144,
+      "matches": 13,
+      "wins": 9,
+      "losses": 4,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 5,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-c-resume4/5",
+      "report_sha256": "dbbf36b8d6a6896fbf8b13ae2d3ae5847c07e4a5d0b0c45eed9ee16fcd036314",
+      "private_mib_peak": 110.1,
+      "batch": 5,
+      "seconds": 122.587,
+      "matches": 13,
+      "wins": 8,
+      "losses": 5,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 9,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-c-resume4/6",
+      "report_sha256": "a2ccefa078d737ac0b6ee7dbcd49b5bde3a2c86b2615bd8d8b1c26b7d01a636e",
+      "private_mib_peak": 91.0,
+      "batch": 6,
+      "seconds": 132.551,
+      "matches": 7,
+      "wins": 4,
+      "losses": 3,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 3,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-c-resume4/7",
+      "report_sha256": "36468fec0addd16721eeadecb07ad5c6e95f13ada640a2d0042f1e161895ca4c",
+      "private_mib_peak": 90.4,
+      "batch": 7,
+      "seconds": 120.002,
+      "matches": 9,
+      "wins": 5,
+      "losses": 4,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 5,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-c-resume4/8",
+      "report_sha256": "84138c7b68c12ea2465215b2f81cbf9daa546ae23d686df4a6b656e4fbac2fe9",
+      "private_mib_peak": 89.2,
+      "batch": 8,
+      "seconds": 121.331,
+      "matches": 9,
+      "wins": 5,
+      "losses": 4,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 4,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-c-resume4/9",
+      "report_sha256": "f695691e351c58b67cdf4f42ce95ff315e5d3e3375226577a86abde2b578debb",
+      "private_mib_peak": 89.5,
+      "batch": 9,
+      "seconds": 126.74,
+      "matches": 9,
+      "wins": 7,
+      "losses": 2,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 7,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-f/12",
+      "report_sha256": "f5bf6d21b708d5cfe39adc252637db7e7985c4ecd3749260c8b78b8b7d088082",
+      "private_mib_peak": 91.1,
+      "batch": 12,
+      "seconds": 552.273,
+      "matches": 35,
+      "wins": 23,
+      "losses": 12,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 13,
+      "mode": null,
+      "skill": null
+    },
+    {
+      "folder": "logs/exp131-series-g-resume1/13",
+      "report_sha256": "907b2d601a6d0a2c0258c6b6ddf8778a1e8621592a9803970fef0f686ecbe945",
+      "private_mib_peak": 89.8,
+      "batch": 13,
+      "seconds": 542.95,
+      "matches": 47,
+      "wins": 28,
+      "losses": 19,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 8,
+      "mode": "daily",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume7/14",
+      "report_sha256": "095f63ae0a994f05d4288d29a9edef267314363da9e299bcb0869b54b810549e",
+      "private_mib_peak": 91.0,
+      "batch": 14,
+      "seconds": 552.728,
+      "matches": 43,
+      "wins": 26,
+      "losses": 16,
+      "draws": 1,
+      "reached_15": 0,
+      "highest_round": 13,
+      "mode": "endless",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume7/15",
+      "report_sha256": "a5fb2c881eaf36d5fd7f50b787594abcb0deeeb984c40ab5f67ec065babfa71a",
+      "private_mib_peak": 89.5,
+      "batch": 15,
+      "seconds": 544.504,
+      "matches": 52,
+      "wins": 39,
+      "losses": 13,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 14,
+      "mode": "quest",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume7/16",
+      "report_sha256": "b270da3e3df1c9bbed43b5c40abd132e4d79a6189a9c0b637be762092369795d",
+      "private_mib_peak": 91.0,
+      "batch": 16,
+      "seconds": 551.877,
+      "matches": 41,
+      "wins": 25,
+      "losses": 16,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 10,
+      "mode": "daily",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume8/17",
+      "report_sha256": "3fdece1484f2efec7412219745fa4ebc4ca387f205211db05a28cd51092087b6",
+      "private_mib_peak": 89.3,
+      "batch": 17,
+      "seconds": 540.414,
+      "matches": 52,
+      "wins": 33,
+      "losses": 19,
+      "draws": 0,
+      "reached_15": 1,
+      "highest_round": 26,
+      "mode": "endless",
+      "skill": 1
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/18",
+      "report_sha256": "3462adbc3f2f424ea752ec66b370b43a275e3cc55ec19205c3904cafe0eecb5c",
+      "private_mib_peak": 95.4,
+      "batch": 18,
+      "seconds": 541.206,
+      "matches": 45,
+      "wins": 28,
+      "losses": 17,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 8,
+      "mode": "quest",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/19",
+      "report_sha256": "4849410bd6115c2a16e0bdb8a8b4d6c5ff0c6dc7ec04e42bbd63a0f17bd87078",
+      "private_mib_peak": 94.2,
+      "batch": 19,
+      "seconds": 542.624,
+      "matches": 55,
+      "wins": 39,
+      "losses": 16,
+      "draws": 0,
+      "reached_15": 1,
+      "highest_round": 15,
+      "mode": "daily",
+      "skill": 1
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/20",
+      "report_sha256": "4ff6e309c6372550664b3e508684347dc772b84269574a2abd16cb982ae6fd09",
+      "private_mib_peak": 89.5,
+      "batch": 20,
+      "seconds": 544.45,
+      "matches": 63,
+      "wins": 41,
+      "losses": 22,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 13,
+      "mode": "endless",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/21",
+      "report_sha256": "db0ba9eb09a6a1e92bd5abe7234a10262fb86cc02361af20629767d8d7c767c8",
+      "private_mib_peak": 89.8,
+      "batch": 21,
+      "seconds": 552.519,
+      "matches": 50,
+      "wins": 34,
+      "losses": 16,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 15,
+      "mode": "quest",
+      "skill": 1
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/22",
+      "report_sha256": "8cb71416853eca2b3c17baf0a13281950cc8a0789ed94061e8dfa5addc681bee",
+      "private_mib_peak": 89.4,
+      "batch": 22,
+      "seconds": 541.391,
+      "matches": 43,
+      "wins": 25,
+      "losses": 18,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 13,
+      "mode": "daily",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/23",
+      "report_sha256": "299940e726eddc087cee200c4402aa50bcb0d8b48312cfdeb2e1400dc57bd233",
+      "private_mib_peak": 90.5,
+      "batch": 23,
+      "seconds": 549.489,
+      "matches": 38,
+      "wins": 24,
+      "losses": 14,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 9,
+      "mode": "endless",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/24",
+      "report_sha256": "97795d5f9df8c636212d01f98ae3e601850fe6ba240249096ea81fc229b6a3b6",
+      "private_mib_peak": 92.1,
+      "batch": 24,
+      "seconds": 553.156,
+      "matches": 53,
+      "wins": 36,
+      "losses": 17,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 11,
+      "mode": "quest",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/25",
+      "report_sha256": "eacda9d77d75e0ed64b8a9936845b8f58ee33be830bcbb99c7ae01156dd0c159",
+      "private_mib_peak": 89.2,
+      "batch": 25,
+      "seconds": 548.773,
+      "matches": 39,
+      "wins": 25,
+      "losses": 14,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 9,
+      "mode": "daily",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/26",
+      "report_sha256": "758f6b7e56eadd60673c4fcc7ba3696ab41a525b7f3a632b5fcb14104be59499",
+      "private_mib_peak": 90.9,
+      "batch": 26,
+      "seconds": 549.239,
+      "matches": 57,
+      "wins": 43,
+      "losses": 14,
+      "draws": 0,
+      "reached_15": 2,
+      "highest_round": 24,
+      "mode": "endless",
+      "skill": 1
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/27",
+      "report_sha256": "cc0dc2b03d0f6e00e0f3fd25a938043123edda81748336b9357dd2e5d3f7d16c",
+      "private_mib_peak": 90.0,
+      "batch": 27,
+      "seconds": 548.509,
+      "matches": 40,
+      "wins": 27,
+      "losses": 13,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 11,
+      "mode": "quest",
+      "skill": 0
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/28",
+      "report_sha256": "2cdb425fffd39af22a276441377795eaa2cce866a1ca2eb47a5033fde039e002",
+      "private_mib_peak": 90.8,
+      "batch": 28,
+      "seconds": 542.714,
+      "matches": 56,
+      "wins": 42,
+      "losses": 13,
+      "draws": 1,
+      "reached_15": 1,
+      "highest_round": 15,
+      "mode": "daily",
+      "skill": 1
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/29",
+      "report_sha256": "778796a2eabba3b7a4c12bbf29fe950a7375a2741ad293b61415c9f1a640f38d",
+      "private_mib_peak": 90.2,
+      "batch": 29,
+      "seconds": 549.112,
+      "matches": 84,
+      "wins": 49,
+      "losses": 35,
+      "draws": 0,
+      "reached_15": 0,
+      "highest_round": 13,
+      "mode": "endless",
+      "skill": 2
+    },
+    {
+      "folder": "logs/exp131-series-g-resume11/30",
+      "report_sha256": "d416a9b063e4645fbcf3378c32fad89eebfcabbbb06d93009554deb9d73894be",
+      "private_mib_peak": 91.4,
+      "batch": 30,
+      "seconds": 545.916,
+      "matches": 90,
+      "wins": 62,
+      "losses": 27,
+      "draws": 1,
+      "reached_15": 2,
+      "highest_round": 15,
+      "mode": "quest",
+      "skill": 1
+    }
+  ],
+  "separate": {
+    "ui03": {
+      "folder": "logs/exp131-ui03",
+      "report_sha256": "f50db562d337a265cab2b05e0ed6971af5a69b28e08560317ed6384694483051",
+      "private_mib_peak": 687.9,
+      "report": {
+        "captures": 24,
+        "failures": [],
+        "passed": true
+      }
+    },
+    "layout01": {
+      "folder": "logs/exp131-layout01",
+      "report_sha256": "bd5e7ef5e7978aa74c4b4fb66d12b71b1df49645b604b4cec05aa0cf977c4465",
+      "private_mib_peak": 116.9,
+      "report": {
+        "failures": [],
+        "pages": 138,
+        "passed": true,
+        "wagers": 23
+      }
+    },
+    "gate01": {
+      "folder": "logs/exp131-gate01",
+      "report_sha256": "72a080cb02e827c084b5455133df31872328437fd043ff1ddb83d442f24ee10b",
+      "private_mib_peak": 92.8,
+      "wins_original": 11,
+      "wins_change_once": 9,
+      "fields": [
+        "kit",
+        "opponent",
+        "policy",
+        "seed",
+        "original_winner",
+        "change_once_winner"
+      ],
+      "report": {
+        "failures": [],
+        "matches": 36,
+        "pairs": 18,
+        "passed": true,
+        "rows": [
+          [
+            "light",
+            "理查「坚盾」",
+            0,
+            77040,
+            0,
+            0
+          ],
+          [
+            "long",
+            "理查「坚盾」",
+            0,
+            77041,
+            1,
+            0
+          ],
+          [
+            "stout",
+            "理查「坚盾」",
+            0,
+            77042,
+            0,
+            1
+          ],
+          [
+            "light",
+            "理查「坚盾」",
+            1,
+            77043,
+            0,
+            0
+          ],
+          [
+            "long",
+            "理查「坚盾」",
+            1,
+            77044,
+            1,
+            1
+          ],
+          [
+            "stout",
+            "理查「坚盾」",
+            1,
+            77045,
+            0,
+            1
+          ],
+          [
+            "light",
+            "约翰「远矛」",
+            0,
+            77046,
+            1,
+            0
+          ],
+          [
+            "long",
+            "约翰「远矛」",
+            0,
+            77047,
+            0,
+            0
+          ],
+          [
+            "stout",
+            "约翰「远矛」",
+            0,
+            77048,
+            1,
+            0
+          ],
+          [
+            "light",
+            "约翰「远矛」",
+            1,
+            77049,
+            0,
+            1
+          ],
+          [
+            "long",
+            "约翰「远矛」",
+            1,
+            77050,
+            0,
+            1
+          ],
+          [
+            "stout",
+            "约翰「远矛」",
+            1,
+            77051,
+            0,
+            1
+          ],
+          [
+            "light",
+            "亨利「橡木」",
+            0,
+            77052,
+            1,
+            1
+          ],
+          [
+            "long",
+            "亨利「橡木」",
+            0,
+            77053,
+            1,
+            0
+          ],
+          [
+            "stout",
+            "亨利「橡木」",
+            0,
+            77054,
+            0,
+            1
+          ],
+          [
+            "light",
+            "亨利「橡木」",
+            1,
+            77055,
+            0,
+            0
+          ],
+          [
+            "long",
+            "亨利「橡木」",
+            1,
+            77056,
+            0,
+            0
+          ],
+          [
+            "stout",
+            "亨利「橡木」",
+            1,
+            77057,
+            1,
+            1
+          ]
+        ],
+        "wall_seconds": 147.225
+      }
+    },
+    "exit01": {
+      "folder": "logs/exp131-exit01",
+      "report_sha256": "9c16ba3ee64107b7f4c1f2063b0da86cba8ade4f9f82f83aeca9228a507f660c",
+      "private_mib_peak": 219.3,
+      "report": {
+        "passed": true,
+        "stage": "ready",
+        "version": "0.6.0-c1"
+      }
+    },
+    "exit02": {
+      "folder": "logs/exp131-exit02",
+      "report_sha256": "9c16ba3ee64107b7f4c1f2063b0da86cba8ade4f9f82f83aeca9228a507f660c",
+      "private_mib_peak": 220.6,
+      "report": {
+        "passed": true,
+        "stage": "ready",
+        "version": "0.6.0-c1"
+      }
+    },
+    "final03": {
+      "folder": "logs/exp131-final03",
+      "report_sha256": "83ad76218c4d10c8cb497979ebe9e96273a245ce7e708a96a0db42b5f62a13b4",
+      "private_mib_peak": 89.8,
+      "report": {
+        "choices": "rotate",
+        "failures": [],
+        "matches": 0,
+        "mode": "quest",
+        "passed": true,
+        "rows": [],
+        "seed_batch": 0,
+        "skill": 0,
+        "wall_seconds": 4.549
+      }
+    }
+  }
+}

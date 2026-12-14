@@ -4,6 +4,8 @@
 
 Codex 从 08a885b 接手，认领 game_state、main、battle、catalogue、lance_art、shield_arms098、expedition131、expedition_ui131、test_*131、发布入口和交接文档。旧审查与旧测试结果保留。
 
+已完成三小时低内存验证。批次摘要在本次交接的同名 JSON，补测第十三关的配对赛另列。等待最终画面复测和 Windows 包验证，Play-Latest 暂留 c14。
+
 ## SHOP-130　商品辨识
 
 续办：Codex 认领 main.gd 商品文案、c14 后台导出、五栏复验及启动入口。

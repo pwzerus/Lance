@@ -1,5 +1,9 @@
 # GALUMU 开发交接入口
 
+## 2026-12-14　EXPEDITION-131
+
+codex/v0.6 已接入骑士远征和地区外观。低内存对战累计 3 小时 5 分 39 秒，1,043 场。源码 c91ad21 已核对远端。用户选择先做低内存检查，最终渲染和 Windows 导出待办，启动入口仍为 c14。[交接与证据](docs/collaboration/handoffs/2026-12-14-EXPEDITION-131-Codex.md)
+
 ## 2026-12-10　SHOP-130
 
 军械库显示装备实值与用途，起始锁甲独立绘制。c14 已导出，删除重复地区说明，Windows 发布包五栏军械库隔离渲染通过，Play-Latest 已指向新版。[接收与验证记录](docs/collaboration/handoffs/2026-12-10-SHOP-130-Codex.md)

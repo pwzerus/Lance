@@ -1,4 +1,4 @@
-"""Archive an already verified PHYS-115 bundle; preserve every older candidate.
+"""Archive an already verified Windows bundle; preserve every older candidate.
 
 No engine launch, no deletion. Streaming copies/hashes keep memory bounded.
 """
@@ -28,11 +28,18 @@ def main():
     builds = (repo / "builds").resolve()
     bundle = Path(args.bundle).resolve()
     assert bundle.parent == builds
-    assert re.fullmatch(r"LanceAndLaurel-v0\.5\.0-c[1-9][0-9]*", bundle.name)
+    if not __debug__:
+        raise RuntimeError("Run without -O so all archive checks execute")
+    assert re.fullmatch(r"LanceAndLaurel-v0\.[56]\.0-c[1-9][0-9]*", bundle.name)
+    expedition = bundle.name.startswith("LanceAndLaurel-v0.6.")
     evidence = Path(args.evidence).resolve()
-    assert evidence.is_relative_to(repo / "docs" / "development" / "logs")
+    if expedition:
+        assert evidence.parent == builds / (bundle.name + "-packaging-evidence")
+    else:
+        assert evidence.is_relative_to(repo / "docs" / "development" / "logs")
     assert not evidence.exists()
     manifest = json.loads((bundle / "build-manifest.json").read_text(encoding="utf-8-sig"))
+    assert bundle.name == "LanceAndLaurel-v" + manifest["version"]
     for item in manifest["files"]:
         path = (bundle / item["path"]).resolve()
         assert path.is_relative_to(bundle) and path.is_file()
@@ -42,6 +49,8 @@ def main():
     assert actual == expected
     archive = builds / (bundle.name + ".zip")
     relocation = builds / ("PHYS115 便携验证 " + manifest["version"]) / bundle.name
+    if expedition:
+        relocation = evidence / "便携验证 Windows" / bundle.name
     assert not archive.exists() and not relocation.exists()
     evidence.mkdir(parents=True)
     with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED, compresslevel=6) as output:
@@ -49,6 +58,7 @@ def main():
             output.write(bundle / name, bundle.name + "/" + name)
     relocation.mkdir(parents=True)
     with zipfile.ZipFile(archive) as source:
+        assert source.namelist() == [bundle.name + "/" + name for name in sorted(actual)]
         assert source.testzip() is None
         for name in source.namelist():
             relative = Path(name).relative_to(bundle.name)

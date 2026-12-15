@@ -21,8 +21,16 @@ func run()->void:
 	var skin=load("res://scripts/visual/horse_skin.gd")
 	# FEEL-093 added eight family crests after the original 186-item fixture.
 	# Check each slot and unique IDs so a duplicate cannot hide a missing item.
-	check(state.items.size()==194,"Unexpected merged catalogue count")
+	var expedition = expected.begins_with("0.6.")
+	check(state.items.size()==(196 if expedition else 194),"Unexpected merged catalogue count")
 	var expected_slots={"armor":33,"helmet":31,"lance":79,"horse":10,"crest":12,"shield":25,"caparison":4}
+	if expedition:
+		expected_slots.shield=27
+		for id in ["shield_laurel","shield_sun"]:
+			var prize=catalogue.find(state.items,id)
+			check(prize.get("slot","")=="shield" and prize.get("award_only",false)==(id=="shield_laurel"),"Reward or cosmetic missing: "+id)
+		for path in ["res://tests/test_progress132.gd","res://tests/test_ladder132.gd","res://tests/run_core132.ps1"]:
+			check(not FileAccess.file_exists(path) and not ResourceLoader.exists(path),"Developer content in PCK: "+path)
 	var actual_slots={};var item_ids={}
 	for item in state.items:
 		check(not item_ids.has(str(item.id)),"Duplicate packed item: "+str(item.id))
@@ -57,6 +65,8 @@ func run()->void:
 		for design in ["bend","bend_l","chevron","cross","diamond"]:
 			var texture=skin.caparison_texture(style,design)
 			check(texture!=null and texture.get_width()>0,"Missing horse cloth "+style+design)
+			if expected=="0.6.0-c3":
+				check(skin._caparison_cache.size()<=4,"Cloth atlas cache exceeded c3 limit")
 	var executable=OS.get_executable_path()
 	var package=executable.get_base_dir().get_base_dir()
 	check(FileAccess.get_file_as_string(package+"/licenses/GODOT-LICENSE.txt")==Engine.get_license_text(),"Bundled engine license differs from running engine")

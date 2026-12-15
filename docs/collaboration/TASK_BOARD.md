@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## FEEL-133　冲锋速度、正面受力与持盾覆盖（本轮交付，文件释放）
+
+已交出 v0.6.0-c4。受控冲击、移动对冲与发布包渲染已复验，实机外放与真人手感待验。复验方法及遗留风险见 [交接](handoffs/2026-12-15-FEEL-133-Codex.md)。以下为原认领范围。
+
+Codex 从 codex/v0.6 的 66509b5 接手，认领 game/scripts/battle.gd、core/{joust_match,horse_condition,mounted_body115,shield_geometry,contact_feedback}.gd、visual/{charge_split126,exchange_director,impact_fx,rider_view,rider_body114,sound_bank,horse_gait}.gd、game/tests/test_*133.gd 与对应 UID。按实测修改。另认领 game/project.godot、game/export_presets.cfg、Play-Latest.cmd、launcher/RELEASE-NOTES-v0.6.0-c4.txt、协作与设计记录。保留 c3、用户存档及已有工作区差异。仅后台、保护开启。
+
 ## CORE-132　Windows 第一阶段验收与打磨（本轮交付，文件释放）
 
 2026-12-15，Windows c3 运行时 670345a，后续启动和复验 c36b146 已核对远端。本轮认领均释放。遗留性能、姿态和对照清单见[交接](handoffs/2026-12-14-CORE-132-Codex.md) · [复验及问题](../development/CORE132_VALIDATION.md)。

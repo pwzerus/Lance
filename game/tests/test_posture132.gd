@@ -9,12 +9,14 @@ var rows=[]
 var render=false
 var items=[]
 var captures=0
+var diagnostics=false
 
 func run() -> void:
 	var first=0
 	var count=64
 	var selected=[]
 	for arg in OS.get_cmdline_user_args():
+		if arg=="--diagnostics":diagnostics=true
 		if arg.begins_with("--folder="):folder=arg.trim_prefix("--folder=")
 		if arg.begins_with("--first="):first=int(arg.trim_prefix("--first="))
 		if arg.begins_with("--count="):count=clampi(int(arg.trim_prefix("--count=")),1,128)
@@ -102,7 +104,15 @@ func scenario(id: int) -> void:
 	var max_strain=0.0
 	var first_ground=-1.0
 	var delta_at_transfer=0.0
-	for tick in range(900):
+	# Give a late release the same six seconds of observation as an early
+	# release. The mounted search and four-second acceptance stay unchanged.
+	if diagnostics:
+		row.seat=[]
+		row.landing=[]
+		row.lean=f.lean
+		row.phase=f.gait_phase
+	for tick in range(1620):
+		if actor==null and tick>=900:break
 		if tick==144 and actor==null:
 			var physical=model.bodies115[0]
 			impulse={"zone":zone,"position":point_for(physical.body,zone,id%3==0),"direction":-facing,
@@ -116,6 +126,10 @@ func scenario(id: int) -> void:
 		if actor==null:
 			model._advance_body115(0,DT)
 			var rider=model.bodies115[0]
+			if diagnostics and tick%6==0:
+				var b=rider.body
+				var d=b.pelvis_x-rider.last_support.saddle+Vector2(0,10)
+				row.seat.append([tick,d.x,d.y,b.pelvis_v.x-f.speed*facing,b.pelvis_v.y,b.support_contacts115.keys()])
 			if not rider.detached:continue
 			if tick<144:failures.append("early %d"%id)
 			var old_body=rider.body
@@ -129,6 +143,7 @@ func scenario(id: int) -> void:
 			for j in range(Body.COUNT):
 				delta_at_transfer=maxf(delta_at_transfer,maxf(old_pos[j].distance_to(old_body.p[j]),old_vel[j].distance_to(old_body.vel[j])))
 			row.detached=true
+			row.detach_tick=tick
 			row.transfer=delta_at_transfer
 			row.takeoff_x=actor.position.x
 			if render:await capture(actor,stage,id,"takeoff")
@@ -137,6 +152,22 @@ func scenario(id: int) -> void:
 			actor.advance(DT)
 			usec+=Time.get_ticks_usec()-start
 			steps+=1
+			if diagnostics and steps%12==0:
+				var b=actor.body
+				var drift=0.0
+				var vertex=-1
+				for before in actor.settle_samples114:
+					for after in actor.settle_samples114:
+						for k in range(mini(before.size(),after.size())):
+							var distance=before[k].distance_to(after[k])
+							if distance>drift:
+								drift=distance
+								vertex=k
+				row.landing.append({"age":snappedf(actor.age,.01),"angle":snappedf(b.theta,.01),
+					"pelvis":snappedf(b.pelvis_theta,.01),"high":snappedf(b.ground-b.x.y,.1),
+					"arm":snappedf(b.flex("left_upper"),.01),"shield":snappedf(b.shield_theta115,.01),
+					"roll":snappedf(b.shield_roll,.01),"vertex":vertex,"travel":snappedf(drift,.01),
+					"contacts":b.contacts.keys()})
 			if actor.grounded and not row.has("first_ground"):
 				first_ground=actor.position.x
 				row.first_ground=actor.age
@@ -153,6 +184,11 @@ func scenario(id: int) -> void:
 		row.unsupported=actor._unsupported_leg115()
 		row.floor_travel=absf(actor.position.x-first_ground)
 		row.pose=read_pose(actor)
+		if diagnostics:
+			row.flex={}
+			for part in ["near_hip","far_hip","near_knee","far_knee","left_upper","right_upper","left_elbow","right_elbow"]:
+				row.flex[part]=snappedf(actor.body.flex(part),.01)
+			row.flex.spine=actor.body.spine_flex()
 		row.step_usec=usec/maxf(1,steps)
 		if not actor.settled or actor.age>4.00001:failures.append("late %d"%id)
 		if row.unsupported or row.gap>14:failures.append("unsupported %d"%id)

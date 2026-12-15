@@ -385,6 +385,7 @@ func configure_feet115() -> void:
 			"inertia":maxf(100.0,1.2*radius_squared/maxf(total,1.0)*.55),"centre":centre/maxf(total,1.0)}
 		SkinRig115.ensure_boot_skin115()
 		data.skin_offsets115=PackedVector2Array()
+		data.erase("broad132")
 		data.skin_weights115=PackedFloat64Array()
 		for source in SkinRig115._boot_skin_sources115:
 			var offset:Vector2=SkinRig115.leg_patch_point113(source,Vector2(823,748),Vector2(804,862),p[data.a],p[data.b],.29*facing)-p[data.b]
@@ -764,10 +765,13 @@ func _deep_hip_compression123(hip:Joint115,h:float,damp:bool=false)->void:
 		p[knee.child]=p[knee.child]+ankle_g*impulse*inv_mass[knee.child]
 
 func _joint_rates115(previous: PackedFloat32Array, h: float) -> void:
+	var yield_ratio:float=1.12 if not mounted_torso_control122 and not conscious else 1.0
 	for index in range(fast_joints115.size()):
 		var joint: Joint115 = fast_joints115[index]
 		var change: float =wrap_angle(_fast_flex115(joint)-previous[index])
-		var maximum: float =joint.maximum_rate*h
+		# Loss of bracing frees a little passive limb travel on impact.
+		# This cannot speed up a mounted input or the neck/spine.
+		var maximum:float=joint.maximum_rate*h*yield_ratio
 		if absf(change)>maximum:
 			_project_angle115(joint,clampf(change,-maximum,maximum)-change)
 
@@ -1096,7 +1100,14 @@ func _point_contact(index: int, lift: float, part: String) -> void:
 	if depth<=0.0: return
 	if collect_ground_feedback117:_ground_feedback117(part,q+Vector2(0,lift),prev[index]+Vector2(0,lift),1.0/inv_mass[index])
 	q.y -= depth
-	q.x -= clampf(q.x-prev[index].x,-FRICTION*depth,FRICTION*depth)
+	# Relaxed gloves slide instead of forming a rigid third support. A
+	# conscious rider can brace on a hand until weight reaches the pelvis;
+	# any remaining arm tone still resists the slide. Knees are unchanged.
+	var grip132:float=FRICTION
+	if not mounted_torso_control122 and (not conscious or pelvis_contact115) and index<=HAND_R:
+		var passive132:float=0.05 if index==HAND_R or index==HAND_L else 0.11
+		grip132=lerpf(passive132,FRICTION,clampf(tone*4.0,0.0,1.0))
+	q.x -= clampf(q.x-prev[index].x,-grip132*depth,grip132*depth)
 	p[index] = q
 	touching[index] = 1
 	_record(part)
@@ -1196,7 +1207,8 @@ func _extension_contact(key: String, part: String) -> void:
 	# F1: friction follows this material point after the normal projection.
 	point = _extension_point(data,false,chosen)
 	travel = point.x-previous_point.x
-	var grip: float = SHIELD_FRICTION if key=="shield" else FRICTION
+	var grip:float=SHIELD_FRICTION if key=="shield" else FRICTION
+	if key=="shield" and not conscious and not mounted_torso_control122:grip=.10
 	_push_extension115(data,point,Vector2.RIGHT,-travel,grip*normal_impulse,chosen_weight)
 	if rolling and support_right116>support_left116:
 		# A shield lying across a finite patch of dirt is not a frictionless
@@ -1231,22 +1243,64 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 	var finish:Vector2=p[data.b]
 	var turn:float=(finish-p[data.a]).angle()-float(data.angle0)
 	var delta:float=wrap_angle(float(feet115[data.foot115].angle)-turn)
+	# Keep a local certificate for the samples far above the floor. A vertex
+	# at radius r moves at most r*(|dTurn|+|dDelta|) while its weight is
+	# within [0,1]. Barycentric magnitudes are accounted for below.
+	# A stale certificate only triggers a full scan, never a held contact.
+	var height:float=finish.y-ground
+	var cache:Dictionary=data.get("broad132",{})
+	var refresh:bool=cache.is_empty()
+	if not refresh:
+		var travel:float=absf(height-cache.height)+cache.radius*(absf(turn-cache.turn)+absf(delta-cache.delta))
+		# The support patch includes points 0.15 px above ground. Leave
+		# another 0.05 px for roundoff on local (camera-independent) Y.
+		refresh=travel>1.30 or absf(finish.y)>65536.0 or absf(ground)>65536.0
+	var selected_ids:PackedInt32Array
+	var active_vertices:PackedInt32Array
 	skin_vertices216.resize(offsets.size())
-	for index in range(offsets.size()):
-		skin_vertices216[index]=offsets[index].rotated(turn+delta*vertex_weights[index])
+	if refresh:
+		if cache.is_empty():
+			var radius132:=0.0
+			for index in range(indices.size()):
+				var v132:Vector3i=indices[index]
+				var w132:Vector3=barycentric[index]
+				radius132=maxf(radius132,absf(w132.x)*offsets[v132.x].length()+absf(w132.y)*offsets[v132.y].length()+absf(w132.z)*offsets[v132.z].length())
+			cache={"radius":radius132+.01}
+			data.broad132=cache
+		cache.height=height
+		cache.turn=turn
+		cache.delta=delta
+		for index in range(offsets.size()):
+			skin_vertices216[index]=offsets[index].rotated(turn+delta*vertex_weights[index])
+	else:
+		selected_ids=cache.samples
+		if selected_ids.is_empty():return
+		active_vertices=cache.vertices
+		for index in active_vertices:
+			skin_vertices216[index]=offsets[index].rotated(turn+delta*vertex_weights[index])
 	var depth=0.0;var selected=-1;var point=Vector2.ZERO
 	var support_left:float=INF;var support_right:float=-INF;var selected_weight:float=0.0
-	for index in range(indices.size()):
+	var scan_count:int=indices.size() if refresh else selected_ids.size()
+	for i132 in range(scan_count):
+		var index:int=i132 if refresh else selected_ids[i132]
 		var ids:Vector3i=indices[index];var w:Vector3=barycentric[index]
 		var candidate:Vector2=finish
 		if w.x!=0.0:candidate+=skin_vertices216[ids.x]*w.x
 		if w.y!=0.0:candidate+=skin_vertices216[ids.y]*w.y
 		if w.z!=0.0:candidate+=skin_vertices216[ids.z]*w.z
+		if refresh and candidate.y>=ground-1.50:
+			selected_ids.append(index)
+			if w.x!=0.0 and not active_vertices.has(ids.x):active_vertices.append(ids.x)
+			if w.y!=0.0 and not active_vertices.has(ids.y):active_vertices.append(ids.y)
+			if w.z!=0.0 and not active_vertices.has(ids.z):active_vertices.append(ids.z)
 		var ankle_weight:float=sample_ankle[index]
 		if ankle_weight>.5 and candidate.y>=ground-.15:
 			support_left=minf(support_left,candidate.x);support_right=maxf(support_right,candidate.x)
 		if candidate.y-ground>depth:
 			depth=candidate.y-ground;selected=index;point=candidate;selected_weight=ankle_weight
+	if refresh:
+		cache.samples=selected_ids
+		cache.vertices=active_vertices
 	if selected<0:return
 	var shin:Vector2=finish-p[data.a]
 	var cuff_fraction:float=(point-p[data.a]).dot(shin)/maxf(shin.length_squared(),.001)
@@ -1297,6 +1351,10 @@ func _foot_skin_contact115(data: Dictionary, part: String) -> void:
 	# drops smoothly; faster soil/cloth drag returns toward the old cap.
 	# These are game-unit material coefficients, not measured leather data.
 	var boot_grip:float=minf(FRICTION,.18+(FRICTION-.18)*exp(-pow(slip_speed/5.0,2))+.0007*slip_speed)
+	if not conscious and not mounted_torso_control122:
+		# A limp boot skids under glancing load. Full sole traction
+		# returns as the trunk takes weight and the slide dies out.
+		boot_grip*=lerpf(.5,1.0,smoothstep(0.0,1.0,rest))
 	_push_extension115(data,point,Vector2.RIGHT,tangent_travel,boot_grip*impulse,0.0,foot_lever)
 	if selected_weight>.5 and support_right>support_left:
 		# The sole's finite contact patch resists rolling, just as the shield
@@ -1514,6 +1572,7 @@ func _damp_joints(h: float) -> void:
 	for pair in posterior_pairs115:
 		_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h,true)
 		_leg_tissue117(pair,-.70,1.0,2.15,1800000.0,h,true)
+	_split_tissue132(h,true)
 	_abdominal_contact116(h,true)
 	_trunk_contact123(h,true)
 	_damp_neck116(h)
@@ -1606,6 +1665,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			for joint in fast_joints115: _solve_joint(joint,h/iterations)
 			_posterior_tissue115(h/iterations)
 			_anterior_tissue115(h/iterations)
+			_split_tissue132(h/iterations)
 			_abdominal_contact116(h/iterations)
 			_trunk_contact123(h/iterations)
 			_shield_joint115(h/iterations)
@@ -1811,6 +1871,24 @@ func _mounted_contacts115(support: Dictionary, h: float, alpha: float, motor_h: 
 		var response:float=1.0+16000000.0*brace_step+1300000.0*brace_step/h
 		var torque:float=clampf((-16000000.0*turn-1300000.0*angular_rate)/response,-float(support.brace_torque),float(support.brace_torque))
 		pelvis_theta+=torque*brace_step
+	# A conscious rider can squeeze the saddle between the thighs while
+	# briefly out of the seat during suspension. Resist only excess pitch;
+	# the hips can still translate and lose contact, without a vertical pull.
+	if upright and absf(pelvis_x.x-saddle.x)<26.0 and absf(pelvis_x.y-saddle.y+10.0)<18.0:
+		var grip:float=float(support.get("thigh_grip132",0.0))
+		if grip>0.0:
+			var turn:float=wrap_angle(hip_down_axis().angle()-PI*.5-float(support.get("pelvis_angle",0.0)))
+			var excess:float=absf(turn)-.22
+			if excess>0.0:
+				var outward:float=signf(turn)
+				var rate:float=outward*wrap_angle(pelvis_theta-pelvis_theta_prev)/h
+				var brace_step:float=h*motor_h/pelvis_inertia
+				var limit:float=5200000.0*grip
+				var k:float=32000000.0
+				var c:float=2.0*sqrt(k*pelvis_inertia)
+				var response:float=1.0+k*brace_step+c*brace_step/h
+				var torque:float=clampf((k*excess+c*rate)/response,0.0,limit)
+				pelvis_theta-=outward*torque*brace_step
 	for side in ["near","far"]:
 		var index: int =ANKLE_N if side=="near" else ANKLE_F
 		var knee: int =KNEE_N if side=="near" else KNEE_F
@@ -2100,3 +2178,43 @@ func _damp_neck116(h:float) -> void:
 	v+=root_g*impulse/mass
 	omega+=turn*impulse/inertia
 	vel[HEAD]=vel[HEAD]+g*impulse*inv_mass[HEAD]
+
+# Leg separation loads passive tissue across the pelvis. Compare relative
+# flexion only. There is no target inclination or world-space rest pose.
+func _split_tissue132(dt:float,damp:bool=false)->void:
+	# In flight an awake rider can still deliberately separate the legs.
+	# Once loaded on the pelvis (or limp), extreme separation loads both
+	# hips, even when the far thigh is outside the frontal armour hull.
+	if mounted_torso_control122 or (conscious and not pelvis_contact115):return
+	var near_hip:Joint115=fast_joints115[4]
+	var far_hip:Joint115=fast_joints115[6]
+	var flex_gap:float=_fast_flex115(near_hip)-_fast_flex115(far_hip)
+	var strain:float=absf(flex_gap)-1.15
+	if strain<=0.0:return
+	var root_n:Vector2=_joint_anchor115(near_hip)
+	var root_f:Vector2=_joint_anchor115(far_hip)
+	var a:Vector2=p[KNEE_N]-root_n
+	var b:Vector2=p[KNEE_F]-root_f
+	var side:float=facing*signf(flex_gap)
+	var gn:Vector2=side*Vector2(a.y,-a.x)/maxf(a.length_squared(),.001)
+	var gf:Vector2=side*Vector2(-b.y,b.x)/maxf(b.length_squared(),.001)
+	var gp:Vector2=-gn-gf
+	var spin:float=-(root_n-pelvis_x).cross(gn)-(root_f-pelvis_x).cross(gf)
+	var w:float=gn.length_squared()*inv_mass[KNEE_N]+gf.length_squared()*inv_mass[KNEE_F]+gp.length_squared()/pelvis_mass+spin*spin/pelvis_inertia
+	if w<.000000001:return
+	var k:float=3000000.0
+	var cap:float=1800000.0
+	if damp:
+		var rate:float=gn.dot(vel[KNEE_N])+gf.dot(vel[KNEE_F])+gp.dot(pelvis_v)+spin*pelvis_omega
+		var tangent:float=2.0*k*strain if k*strain*strain<cap else 0.0
+		var impulse:float=-rate*(1.0-exp(-2.0*sqrt(tangent*w)*dt))/w
+		vel[KNEE_N]=vel[KNEE_N]+gn*impulse*inv_mass[KNEE_N]
+		vel[KNEE_F]=vel[KNEE_F]+gf*impulse*inv_mass[KNEE_F]
+		pelvis_v+=gp*impulse/pelvis_mass
+		pelvis_omega+=spin*impulse/pelvis_inertia
+	else:
+		var impulse:float=-minf(strain/w,minf(cap,k*strain*strain)*dt*motor_step115)
+		p[KNEE_N]=p[KNEE_N]+gn*impulse*inv_mass[KNEE_N]
+		p[KNEE_F]=p[KNEE_F]+gf*impulse*inv_mass[KNEE_F]
+		pelvis_x+=gp*impulse/pelvis_mass
+		pelvis_theta+=spin*impulse/pelvis_inertia

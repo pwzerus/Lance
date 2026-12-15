@@ -117,6 +117,9 @@ func _support(targets: Dictionary, before: Dictionary, value: Dictionary) -> Dic
 	var rein=Vector2(targets.pose.torso_transform.origin)+Vector2(96*body.facing,-20)
 	var rein_old=Vector2(before.pose.torso_transform.origin)+Vector2(96*body.facing,-20)
 	return {"saddle":centre,"saddle_previous":old,"seat_points":seat_points,"width":31.0,"friction":.95,
+		# Active grip is unavailable to a stunned rider and yields immediately
+		# on impulse. Normal saddle geometry and stirrups still decide release.
+		"thigh_grip132":(1.0-clampf(float(value.get("seat_strain",0)),0,1)) if body.conscious and not impact_unrecovered else 0.0,
 		"pelvis_angle":float(targets.get("lean",value.get("lean",0.0)))*.14*body.facing,
 		"brace_torque":3000000.0*(1.0-float(value.get("injury",0.0))*.35)*(1.0-float(value.get("seat_strain",0.0))*.95) if body.conscious else 0.0,
 		"feet":{"near":Vector2(targets.legs.near.stirrup)-Vector2(9*body.facing,11),"far":Vector2(targets.legs.far.stirrup)-Vector2(9*body.facing,11)},

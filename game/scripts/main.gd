@@ -416,6 +416,44 @@ func _cancel_character() -> void:
 	appearance_draft.clear()
 	show_home()
 
+func _opening_line132(ai: Dictionary) -> String:
+	# Read only published lesson information. Neither a live observation nor
+	# the final target of a feint belongs on the briefing card.
+	var lesson = str(ai.get("attack_lesson",""))
+	if lesson not in ["fixed","show_line","change_once"]: return ""
+	if lesson=="change_once" and 1 in ai.get("lesson_change_passes",[1,2,3]):
+		return "首轮可能变线"
+	var lines: Array = ai.get("lesson_lines",[])
+	if lines.is_empty(): return ""
+	var line = lines[posmod(int(ai.get("lesson_offset",0)),lines.size())]
+	return {"head":"首轮高枪　提前护头","body":"首轮平枪　提前护胸","flank":"首轮低枪　提前护腹"}.get(line,"")
+
+func _level_card132(card:Panel, number:int, unlocked:bool) -> void:
+	# The entire card is one target. Its labels remain mouse-transparent.
+	var pick=UI.button(card,"选择" if unlocked else "",Rect2(Vector2.ZERO,card.size),func():
+		if level_selected==number or not GameState.campaign_unlocked(number):return
+		level_selected=number
+		show_levels(level_chapter))
+	pick.name="SelectLevel"+str(number)
+	pick.alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	pick.add_theme_font_size_override("font_size",16)
+	var selected=number==level_selected
+	for visual in ["normal","hover","pressed","disabled","focus"]:
+		var active=visual in ["hover","pressed","focus"]
+		var border=UI.GOLD if selected or active else Color("566047")
+		var fill=Color("23392e") if active and visual!="focus" else Color.TRANSPARENT
+		var style=UI.box(fill,border)
+		style.set_border_width_all(3 if selected else (2 if active else 1))
+		style.content_margin_top=117
+		style.content_margin_bottom=9
+		pick.add_theme_stylebox_override(visual,style)
+	pick.add_theme_color_override("font_color",UI.GOLD if selected else UI.INK)
+	pick.disabled=not unlocked
+	if not unlocked:
+		pick.focus_mode=Control.FOCUS_NONE
+		pick.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		pick.mouse_default_cursor_shape=Control.CURSOR_ARROW
+
 func show_levels(chapter: int = -1, notice: String = "") -> void:
 	# LEVEL-092: eight chapters of ten levels. Level n opens when n-1 is cleared.
 	page = "levels"
@@ -438,7 +476,7 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 		var target = c
 		var first = c*Campaign.PER_CHAPTER+1
 		var tab_caption122=("✓" if c in completed122 else str(c+1))+"　"+str(Campaign.CHAPTERS[c])
-		var tab = UI.button(screen,tab_caption122,Rect2(60+c*166,180,160,40),func():show_levels(target),c==level_chapter)
+		var tab = UI.button(screen,tab_caption122,Rect2(60+c*166,176,160,51),func():show_levels(target),c==level_chapter)
 		tab.name="ChapterTab%d" % (c+1)
 		if c in completed122:tab.tooltip_text=CampaignHonors122.title(c)
 		tab.add_theme_font_size_override("font_size",14)
@@ -451,6 +489,7 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 		var unlocked = GameState.campaign_unlocked(number)
 		var done = number in cleared
 		var card = UI.panel(screen,Rect2(60+(i%5)*266,234+(i/5)*176,254,164),Color(.10,.16,.12,.96) if number==level_selected else Color(.045,.085,.065,.94))
+		_level_card132(card,number,unlocked)
 		UI.label(card,("第 %d 关" % number)+("（冠军）" if bool(level.boss) else ""),Vector2(14,8),18,UI.GOLD)
 		UI.label(card,"已通过" if done else ("可挑战" if unlocked else "未解锁"),Vector2(170,10),14,Color("9bd28a") if done else (UI.INK if unlocked else UI.MUTED))
 		UI.label(card,str(level.opponent) if unlocked else "？？？",Vector2(14,38),17,UI.INK if unlocked else UI.MUTED,226)
@@ -459,14 +498,14 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 		UI.label(card,"%s · %s" % [grade,Campaign.ai_label(level.ai)],Vector2(14,90),13,UI.MUTED,226)
 		var purse = int(level.reward_coins) if not done else Campaign.replay_coins(number,bool(level.boss))
 		UI.label(card,("重玩 %d 银币" if done else "奖励 %d 银币") % purse,Vector2(14,126),15,UI.GOLD,130)
-		var pick = UI.button(card,"选择" if unlocked else "未解锁",Rect2(150,118,92,36),func():
-			level_selected = number
-			show_levels(level_chapter))
-		pick.add_theme_font_size_override("font_size",14)
-		pick.disabled = not unlocked
 	var selected: Dictionary = levels[level_selected-1]
 	var detail = UI.panel(screen,Rect2(60,594,1320,190),Color(.045,.085,.065,.98))
-	UI.label(detail,"第 %d 关 · %s" % [int(selected.number),str(selected.opponent)],Vector2(22,12),24,UI.GOLD,800)
+	UI.label(detail,"第 %d 关 · %s" % [int(selected.number),str(selected.opponent)],Vector2(22,12),24,UI.GOLD,508)
+	var opening=_opening_line132(selected.ai)
+	var format_name="实战" if selected.mode=="war" else "竞技场"
+	var briefing=UI.label(detail,format_name+("　·　"+opening if not opening.is_empty() else ""),Vector2(542,16),20,Color("efb566") if selected.mode=="war" else UI.INK,375)
+	briefing.name="OpeningRead"
+	briefing.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	UI.label(detail,"%s，来自%s" % [selected.archetype_name,selected.region],Vector2(22,50),17,UI.INK,860)
 	var kit: Array = []
 	for slot in ["armor","helmet","shield","lance","horse"]:
@@ -482,7 +521,7 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	var go = UI.button(detail,"出战",Rect2(960,40,330,70),func():_start_level(int(selected.number)),true)
 	go.add_theme_font_size_override("font_size",26)
 	go.disabled = not GameState.campaign_unlocked(int(selected.number))
-	UI.button(detail,"练习前倾与防盾" if int(selected.number)>=6 and int(selected.number)<=10 else "进入练习场",Rect2(960,124,330,43),show_practice_setup)
+	UI.button(detail,"练习前倾与防盾" if int(selected.number)>=6 and int(selected.number)<=10 else "进入练习场",Rect2(960,119,330,58),show_practice_setup)
 	message_label = UI.label(screen,notice,Vector2(64,790),14,Color("efb566"),1300)
 	_queue_opponent_assets(Catalogue.stats(GameState.items,selected.equipment))
 	queue_redraw()
@@ -643,6 +682,10 @@ func _queue_opponent_assets(level_opponent: Dictionary = {}) -> void:
 	var preparation = preload("res://scripts/ui/build_queue.gd").new()
 	preparation.name = "OpponentArtPreparation"
 	screen.add_child(preparation)
+	# Wait for the selection to persist across a rapid sequence of taps.
+	# Replacing this page discards its pending work. The match can still
+	# start immediately with the normal on-demand loaders.
+	if page=="levels":preparation.first_frame+=8
 	var design = str(opponent.get("heraldry","bend"))
 	# ART-090: the battle uses the baked battle sprites (opponent faces left).
 	preparation.enqueue(func(): Art.battle_torso_for(opponent,design,-1))

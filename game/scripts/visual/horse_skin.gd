@@ -371,6 +371,7 @@ func set_coat(key: String) -> void:
 ## EQUIP-066: caparison cloth painted in the same UV space as the coats
 ## (tools/caparison_v066.gd). The neck follows its anchor; the skirt hangs free.
 const CAPARISON_DIR = "res://assets/art/caparison066/"
+const CLOTH_LIMIT132 = 4
 static var _caparison_cache: Dictionary = {}
 var caparison: Texture2D = null
 
@@ -379,11 +380,17 @@ static func caparison_texture(style: String, design: String) -> Texture2D:
 		return null
 	var name = "%s_%s" % [style,design]
 	if _caparison_cache.has(name):
-		return _caparison_cache[name]
+		# Retain recently accessed designs. Active skins own a strong
+		# reference, so eviction never removes a cloth that is on screen.
+		var hit:Texture2D=_caparison_cache[name]
+		_caparison_cache.erase(name)
+		_caparison_cache[name]=hit
+		return hit
 	var path = CAPARISON_DIR+name+".png"
 	if not ResourceLoader.exists(path):
-		_caparison_cache[name] = null
 		return null
+	while _caparison_cache.size()>=CLOTH_LIMIT132:
+		_caparison_cache.erase(_caparison_cache.keys()[0])
 	var texture = CanvasTexture.new()
 	texture.diffuse_texture = load(path) as Texture2D
 	texture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

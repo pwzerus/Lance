@@ -118,22 +118,17 @@ func _advance_pair123(delta: float) -> bool:
 		if PairTrace123.enabled:pair_trace_fallbacks123+=1
 		for index in range(fighters.size()):_advance_body115(index,delta)
 		return true
-	var targets123: Array=[]
-	for index in range(2):
-		var f: Dictionary=fighters[index]
-		var rider=bodies115[index]
-		var targets=physical_targets115(f,rider.in_stride134())
-		if delta>0.0:
-			f.mount_velocity_y=(Vector2(targets.pose.torso_transform.origin).y-Vector2(rider.previous_targets.pose.torso_transform.origin).y)/delta
-		targets123.append(targets)
-		# Initialization, head outlines and boot sample construction stay on main.
-	var task_id=_start_pair_task123(bodies115[0],fighters[0],targets123[0],delta)
+	# Both target builders stay on the main thread. Once side 0 has its
+	# own targets, that body can solve while side 1 samples its own gait.
+	# Neither publishes before the join, so contact order stays identical.
+	var first_targets=_pair_target135(0,delta)
+	var task_id=_start_pair_task123(bodies115[0],fighters[0],first_targets,delta)
 	if task_id<0:
 		_stop_pair123("Mounted task could not be started",false)
 		return false
 	pair_active_task123=task_id
 	pair_dispatches123+=1
-	bodies115[1].advance(fighters[1],targets123[1],delta)
+	bodies115[1].advance(fighters[1],_pair_target135(1,delta),delta)
 	var waited=_wait_pair_task123(task_id)
 	pair_waits123+=1
 	if waited!=OK or pair_completed123!=pair_dispatches123:
@@ -143,6 +138,14 @@ func _advance_pair123(delta: float) -> bool:
 	# Publish only after both bodies have completed; contacts remain ordered 0/1.
 	for index in range(2):_publish_pair123(index)
 	return true
+
+func _pair_target135(index:int,delta:float)->Dictionary:
+	var f:Dictionary=fighters[index]
+	var rider=bodies115[index]
+	var targets=physical_targets115(f,rider.in_stride134())
+	if delta>0.0:
+		f.mount_velocity_y=(Vector2(targets.pose.torso_transform.origin).y-Vector2(rider.previous_targets.pose.torso_transform.origin).y)/delta
+	return targets
 
 func _start_pair_task123(rider, value: Dictionary, targets: Dictionary, delta: float) -> int:
 	return WorkerThreadPool.add_task(_worker_pair123.bind(rider,value,targets,delta),false,"Mounted bodies")
@@ -1234,7 +1237,10 @@ func advance_terminal_pose113(delta: float) -> void:
 		advance_reaction(fighter,delta)
 		release_drive_pose(fighter,delta)
 		advance_unsteady(fighter,delta,false)
-	for index in range(fighters.size()):_advance_body115(index,delta)
+	if bodies115.size()==2 and bodies115[0]!=null and bodies115[1]!=null and not bodies115[0].transferred and not bodies115[1].transferred and OS.get_thread_caller_id()==OS.get_main_thread_id():
+		if not _advance_pair123(delta):return
+	else:
+		for index in range(fighters.size()):_advance_body115(index,delta)
 	_consume_seat_exits113()
 
 static func physical_targets115(fighter: Dictionary, in_stride_frame:bool=false) -> Dictionary:

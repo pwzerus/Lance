@@ -87,9 +87,9 @@ func _watch_guard135(seen: Dictionary, contact_time: float, unshielded: bool) ->
 	consecutive135 = consecutive135+1 if line==watched_line135 else 1
 	watched_line135 = line
 	if contact_time>3.4 or consecutive135<2:return
-	# The first chapter keeps its clearly announced opening. In chapter two
-	# a long high line can draw the shield up, leaving the lower lane open.
-	if line==0 and float(profile.get("training",0.0))<.4:
+	# The first chapter keeps its clearly announced shield line. Once
+	# the shield is gone, even the champion may lean away from a high line.
+	if line==0 and (unshielded or float(profile.get("training",0.0))<.4):
 		chosen_guard135=0
 		evade135=unshielded
 		read_locked135=true

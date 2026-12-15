@@ -33,6 +33,8 @@ func run()->void:
 		check(high==private_change,"private commands changed decisions "+str(n))
 		check(flash.guard==low.guard,"brief high feint got an instant response")
 		check(high.guard==1.0,"held high never covered "+str(n))
+		if n==10:
+			check(observe(cfg,0,false,true).withdrawn and not high.withdrawn,"champion left unprotected")
 		if n==11:
 			check(low.guard!=high.guard and high.change>1.6,"no delayed read")
 			check(high.moved and high.late_held,"defence skipped motion or tracked the last input")

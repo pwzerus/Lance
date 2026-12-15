@@ -3,7 +3,7 @@ extends RefCounted
 ## Campaign profiles and shared damage, motion and break rules are unchanged.
 const Catalogue=preload("res://scripts/core/catalogue.gd")
 const NAMES=["入门","简单","中等","高级"]
-const NOTES=["前两轮只防守，末轮慢速出枪；基础轻枪。","首轮只防守，后两轮缓速出枪。","相近装备，判断空当，提前高低变线。","可用装备中高一档，反应更快，会变招。"]
+const NOTES=["前两轮防守，末轮攻胸","首轮防守，次轮攻头，末轮攻胸","每轮出枪，后两轮可能变线","反应迅速，主动变线试探"]
 const PROFILES=[
 	{"skill":0.0,"awareness":0.0,"training":.85,"pressure_ease":1.0,"aggression":.25,"feint":false,"attack_lesson":"fixed","lesson_lines":["body","body","body"],"attack_passes":[3]},
 	{"skill":.30,"awareness":.30,"training":.45,"pressure_ease":.88,"aggression":.45,"feint":false,"attack_lesson":"fixed","lesson_lines":["body","head","body"],"attack_passes":[2,3]},
@@ -35,4 +35,4 @@ static func opponent_stats(items:Array,profile:Dictionary,practice:bool=false)->
 	return Catalogue.opponent_stats(items,0 if practice else opponent_era(items,profile))
 static func description(items:Array,profile:Dictionary)->String:
 	var tier=difficulty(profile)
-	return NAMES[tier]+" · "+Catalogue.ERAS[opponent_era(items,profile)]+" 装备 · 双方使用相同伤害与损坏规则"
+	return "对手装备  "+Catalogue.ERAS[opponent_era(items,profile)]+"    ·    "+("基础轻枪" if tier==0 else ("不超过已解锁年代" if tier==3 else "随当前装备调整"))

@@ -523,36 +523,63 @@ func show_match_setup() -> void:
 	page = "setup"
 	current_level = {}
 	_clear_screen()
-	_header("选择对手与赛制")
-	UI.label(screen,"选择你的交锋",Vector2(60,115),38,UI.INK)
-	UI.button(screen,"返回营地",Rect2(1208,105,175,48),show_home)
-	var descriptions = ["比武不致死，每轮换新枪。\n最多三次对冲，落马可提前决胜。","重击与连续头伤可致命，头盔可救命\n断枪跨轮保留，收藏不会丢失。","熟悉催马、枪线和三档盾位\n对手按轮次换盾，不计胜负奖励。"]
+	_header("选择赛制与对手")
+	UI.label(screen,"自由对战",Vector2(60,105),38,UI.INK)
+	UI.button(screen,"返回营地",Rect2(1208,98,175,60),show_home)
+	var descriptions = ["三轮比武，落马可提前决胜。\n每轮换枪，骑手不会阵亡。","重击可能致命，护甲可减轻损伤。\n断枪沿用至本场结束，装备保留。","分步练习催马、瞄准和换盾。\n也可自由对冲，不计胜负与奖励。"]
 	for i in range(3):
-		var card = UI.panel(screen,Rect2(60+i*449,200,430,260))
+		var card = UI.panel(screen,Rect2(60+i*449,183,430,260))
 		UI.label(card,["竞技场","实战","练习场"][i],Vector2(24,22),30,UI.GOLD)
 		UI.label(card,descriptions[i],Vector2(24,83),19,UI.INK,382)
 		var selected = i
-		UI.button(card,["进入竞技场","进入实战","开始练习"][i],Rect2(24,182,382,54),func():
+		UI.button(card,["进入竞技场","进入实战","开始练习"][i],Rect2(24,172,382,66),func():
 			if selected==2: show_practice_setup()
 			else: _begin_match("war" if selected==1 else "arena"),i==0)
-	UI.label(screen,"对手难度",Vector2(64,494),22,UI.GOLD)
+	UI.label(screen,"对手难度",Vector2(64,467),23,UI.GOLD)
+	var kit_info=UI.label(screen,FreeDuel120.description(GameState.items,GameState.profile),Vector2(440,471),18,UI.INK,944)
+	kit_info.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	var tier_group=ButtonGroup.new()
 	var ai_names = FreeDuel120.NAMES
 	var ai_notes = FreeDuel120.NOTES
 	for i in range(4):
 		var difficulty = i
-		var button = UI.button(screen,ai_names[i],Rect2(60+i*337,539,318,49),func():
+		# Keep focus and the original button alive when choosing a tier. One
+		# generous target includes the description, even on a small screen.
+		var button = UI.button(screen,ai_names[i],Rect2(60+i*337,516,318,111),func():
+			if FreeDuel120.difficulty(GameState.profile)==difficulty:return
 			GameState.set_setting("free_difficulty",difficulty)
-			show_match_setup())
+			kit_info.text=FreeDuel120.description(GameState.items,GameState.profile)
+			if is_instance_valid(message_label):
+				message_label.text="设置尚未保存，回营地后可重试。" if not GameState.save_error.is_empty() else "")
+		button.name="FreeTier"+str(i)
 		button.toggle_mode = true
+		button.button_group=tier_group
 		button.button_pressed = FreeDuel120.difficulty(GameState.profile)==i
 		UI.mark_selection(button)
-		UI.label(screen,ai_notes[i],Vector2(64+i*337,604),16,UI.MUTED,306)
-	UI.label(screen,FreeDuel120.description(GameState.items,GameState.profile),Vector2(64,659),17,UI.MUTED,1200)
-	UI.label(screen,"地区线",Vector2(64,722),18,UI.GOLD)
+		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_font_size_override("font_size",24)
+		for visual in ["normal","hover","pressed","hover_pressed"]:
+			var style=button.get_theme_stylebox(visual).duplicate()
+			style.content_margin_left=20
+			style.content_margin_top=6
+			style.content_margin_bottom=54
+			button.add_theme_stylebox_override(visual,style)
+		var note=UI.label(button,ai_notes[i],Vector2(20,63),17,UI.BRASS_INK if button.button_pressed else UI.INK,280)
+		button.toggled.connect(func(on):note.add_theme_color_override("font_color",UI.BRASS_INK if on else UI.INK))
+		for step in range(4):
+			var bar=ColorRect.new()
+			bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			bar.size=Vector2(8,7+step*5)
+			bar.position=Vector2(247+step*13,41-bar.size.y)
+			bar.color=UI.BRASS_INK if button.button_pressed else UI.GOLD
+			bar.modulate.a=1.0 if step<=i else .26
+			button.add_child(bar)
+			button.toggled.connect(func(on):bar.color=UI.BRASS_INK if on else UI.GOLD)
+	UI.label(screen,"外观地区",Vector2(64,687),19,UI.GOLD)
 	var region = OptionButton.new()
 	region.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	region.position = Vector2(165,709)
-	region.size = Vector2(250,47)
+	region.position = Vector2(178,671)
+	region.size = Vector2(250,60)
 	for name_value in Catalogue.REGIONS:
 		region.add_item(name_value)
 	region.selected = int(GameState.profile.region)
@@ -563,7 +590,7 @@ func show_match_setup() -> void:
 			message_label.text = "地区设置已应用，但暂未保存；回营地可重试保存。" if not GameState.save_error.is_empty() else ""
 			message_label.tooltip_text = GameState.save_error)
 	screen.add_child(region)
-	UI.label(screen,"地区选择只影响装饰偏好，已购装备仍可使用。",Vector2(450,722),17,UI.MUTED,820)
+	UI.label(screen,"仅影响装饰偏好，不改变装备属性。",Vector2(456,688),18,UI.MUTED,820)
 	message_label = UI.label(screen,"设置已应用，但暂未保存；回营地可重试保存。" if not GameState.save_error.is_empty() else "",Vector2(64,772),14,Color("efb566"),1300)
 	_queue_opponent_assets()
 	queue_redraw()
@@ -582,9 +609,9 @@ func show_practice_setup() -> void:
 	page = "practice_setup"
 	current_level = {}
 	_clear_screen()
-	_header("先练习催马、瞄准和防盾")
-	UI.label(screen,"从容上马，再迎向对手",Vector2(60,116),38,UI.INK)
-	UI.button(screen,"返回营地",Rect2(1208,105,175,48),show_home)
+	_header("催马、瞄准与格挡")
+	UI.label(screen,"练习场",Vector2(60,116),38,UI.INK)
+	UI.button(screen,"返回营地",Rect2(1208,105,175,60),show_home)
 	var guided = UI.panel(screen,Rect2(60,220,648,326))
 	UI.label(guided,"分步上马练习",Vector2(28,24),31,UI.GOLD)
 	var refresher = _needs_combat_refresher122()
@@ -601,8 +628,9 @@ func show_practice_setup() -> void:
 	UI.label(free,"自由对冲练习",Vector2(28,24),31,UI.GOLD)
 	UI.label(free,"完整的三轮对冲，对手会出枪并按轮次换盾。\n适合比较不同装备，练习提前瞄准和最后防守。",Vector2(28,88),21,UI.INK,592)
 	UI.button(free,"进入自由练习",Rect2(28,234,592,62),func():_begin_match("arena",true))
-	UI.label(screen,"两种练习都不计胜负奖励，不消耗银币或装备。随时按 Esc 暂停并返回营地。",Vector2(64,594),21,UI.MUTED,1290)
-	UI.label(screen,"枪盾仍需要时间移动；练习进度按真实速度、姿态和接触判断，不会自动命中。",Vector2(64,650),18,UI.MUTED,1290)
+	UI.label(screen,"练习不计胜负，不消耗银币或装备。按 Esc 可暂停。",Vector2(64,589),21,UI.MUTED,1290)
+	UI.label(screen,"鼠标　按住左键催马，上下移动瞄准。提前调整枪线和盾位。",Vector2(64,650),19,UI.INK,1290)
+	UI.label(screen,"触屏　左侧按住催马，上下滑动倾身，向右滑收速。右侧上下调枪，轻触底栏换盾位。",Vector2(64,700),19,UI.INK,1290)
 	_queue_opponent_assets()
 	queue_redraw()
 

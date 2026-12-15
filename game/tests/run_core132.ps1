@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$Label,
-    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak','posture','balance','gait','impacts','tactics')][string]$Suite,
+    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak','posture','balance','gait','impacts','tactics','ladder','campaign','stride','trace','seat','reference','crossed')][string]$Suite,
     [ValidatePattern('^c[0-9]+$')][string]$Candidate,
     [ValidateRange(1,12)][int]$Cycles=1,
     [ValidateRange(0,64)][int]$StartIndex=0,
@@ -80,6 +80,36 @@ for($i=$StartIndex;$i -lt $StartIndex+$Cycles;$i++){
         }
         posture {
             Invoke-CoreTrial "$i-pose" posture132 $false "--first=$($i*32) --count=32" 560
+        }
+        stride {
+            Invoke-CoreTrial "$i-step" stride132 $true "--full --offset=$i --limit=1" 480
+        }
+        seat {
+            Invoke-CoreTrial "$i-seat" seat132 $false "--first=$($i*60) --count=60" 500
+        }
+        ladder {
+            $mode=@('arena','war')[$i%2]
+            $first=2*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$mode" ladder132 $false "--mode=$mode --first=$first --count=2" 580
+        }
+        campaign {
+            $levels=@('1,2,3,4','9,10,11','22,23,24,25')[$i%3]
+            $first=2*[int][Math]::Floor($i/3)
+            Invoke-CoreTrial "$i-level" ladder132 $false "--levels=$levels --first=$first --count=2" 580
+        }
+        reference {
+            $gear=@('light','heavy')[$i%2]
+            $first=2*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$gear" ladder132 $false "--levels=23,24,25,26 --gear=$gear --first=$first --count=2" 580
+        }
+        crossed {
+            $mode=@('arena','war')[$i%2]
+            $first=132900+3*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$mode" strategy122 $false "--strategies=sustained --mode=$mode --phase-pairs=both --cases=3 --first-seed=$first" 580
+        }
+        trace {
+            $mode=@('arena','war')[$i%2]
+            Invoke-CoreTrial "$i-$mode" timeline132 $true "--kit=heavy --mode=$mode --seconds=$Seconds --free-tier=2 --trace099 --capture-render" ($Seconds+75)
         }
         impacts {
             Invoke-CoreTrial "$i-impact" impact117 $false "--first=$($i*12) --count=12" 500

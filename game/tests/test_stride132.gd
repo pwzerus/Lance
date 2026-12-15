@@ -69,8 +69,12 @@ func measure(horse: String, heavy: bool) -> void:
 		var rider=Rider.new()
 		rider.fighter=f
 		rider.moving=true
+		var lane=Node2D.new()
+		stage.add_child(lane)
+		lane.add_child(rider)
+		# Godot enables _process on entering the tree. Drive exactly one
+		# pose per sample even when yielding to capture a rendered frame.
 		rider.set_process(false)
-		stage.add_child(rider)
 		views.append(rider)
 	var digest=HashingContext.new()
 	digest.start(HashingContext.HASH_SHA256)
@@ -124,10 +128,12 @@ func measure(horse: String, heavy: bool) -> void:
 				feet[i][j]=foot
 				is_down[i][j]=pose.contact
 			if render:
-				rider.position=Vector2(235+485*i,442)
+				rider.get_parent().position=Vector2(235+485*i,442)-rider.position
 		if render and tick in [0,90,120,180,240,300,360,396,402,426,480,540,600,720,780,840]:
+			var sample=[views[0].clock,views[1].clock]
 			await process_frame
 			await RenderingServer.frame_post_draw
+			if sample!=[views[0].clock,views[1].clock]:failures.append("unscheduled step")
 			if root.get_texture().get_image().save_png(folder+"/%s-%d-%03d.png"%[horse,int(heavy),tick])!=OK:failures.append("capture")
 			captures+=1
 	if max_planted>.01 or contacts<20:failures.append([horse,heavy,"support",max_planted,contacts])

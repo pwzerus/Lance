@@ -4,6 +4,7 @@ param(
     [ValidateRange(0,2100)][int]$TimeoutSeconds = 60,
     [string]$MemoryLog = '',
     [switch]$InspectOnly,
+    [switch]$CompactWindowsExport134,
     [switch]$LeanHeadlessStartup123,
     [switch]$LeanRenderStartup123,
     [switch]$MemoryMap,
@@ -181,7 +182,13 @@ public static class MemoryBound {
     public static string InspectSelfMap() {
         using (var current = System.Diagnostics.Process.GetCurrentProcess()) { return Map(current.Handle); }
     }
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123) {
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134) {
+        // Only the measured, finite, headless Windows release job may opt in.
+        // Never combine it with diagnostic or lean-startup allowances.
+        if (compactExport134 && (seconds < 1 || seconds > 600 || headlessDiagnostics || geometryDiagnostics ||
+            renderDiagnostics || isolatedDesktop || longQa122 || leanHeadlessStartup123 || leanRenderStartup123 ||
+            !System.Text.RegularExpressions.Regex.IsMatch(arguments, @"\A--headless --path [^\s""]+ --log-file [^\s""]+ --export-release ""Windows Desktop"" [^\s""]+\.exe -- --test-profile\z")))
+            throw new ArgumentException("Compact export requires only the bounded headless Windows release command.");
         if ((headlessDiagnostics ? 1 : 0) + (geometryDiagnostics ? 1 : 0) + (renderDiagnostics ? 1 : 0) > 1)
             throw new ArgumentException("Choose only one diagnostic memory profile.");
         // The long path already validated exact Windows tokens, including
@@ -208,7 +215,9 @@ public static class MemoryBound {
         // launch overhead. The old flat 4 GiB gate blocked even measured
         // 0.6-0.75 GiB runs; this does NOT increase the child's Job limit.
         const ulong mib = 1024UL*1024UL;
-        ulong childMiB = geometryDiagnostics ? 256UL : ((headlessDiagnostics || renderDiagnostics) ? 512UL : 1024UL);
+        // Recent Windows export peaks: 623-625 MiB. Tighten the OS job cap
+        // and early-stop threshold, retaining both reserves and commit check.
+        ulong childMiB = compactExport134 ? 736UL : geometryDiagnostics ? 256UL : ((headlessDiagnostics || renderDiagnostics) ? 512UL : 1024UL);
         const ulong systemReserveMiB = 500UL;
         ulong startupReserve = (systemReserveMiB+childMiB+256UL)*mib;
         if (leanHeadlessStartup123) {
@@ -223,8 +232,9 @@ public static class MemoryBound {
                 throw new ArgumentException("Lean render startup is explicit isolated finite QA only.");
             startupReserve = (childMiB+256UL)*mib;
         }
-        if (memory.AvailablePhysical < startupReserve || memory.AvailablePageFile < (childMiB+256UL)*mib)
-            throw new InvalidOperationException(String.Format("Insufficient launch budget: need {0} MiB available RAM and {1} MiB available commit.", startupReserve/mib, childMiB+256UL));
+        ulong commitMiB = compactExport134 ? 1280UL : childMiB+256UL;
+        if (memory.AvailablePhysical < startupReserve || memory.AvailablePageFile < commitMiB*mib)
+            throw new InvalidOperationException(String.Format("Insufficient launch budget: need {0} MiB available RAM and {1} MiB available commit.", startupReserve/mib, commitMiB));
         using (var single = new System.Threading.Mutex(false, @"Local\GALUMU.MemoryBound")) {
         if (!single.WaitOne(0)) throw new InvalidOperationException("Another GALUMU game/test is running. Close it before starting another.");
         try {
@@ -255,7 +265,7 @@ public static class MemoryBound {
             string previous = Environment.GetEnvironmentVariable("GALUMU_MEMORY_BOUND");
             string previousLongQa122 = Environment.GetEnvironmentVariable("GALUMU_LONG_QA122");
             try {
-                Environment.SetEnvironmentVariable("GALUMU_MEMORY_BOUND", "1024");
+                Environment.SetEnvironmentVariable("GALUMU_MEMORY_BOUND", compactExport134 ? "736" : "1024");
                 Environment.SetEnvironmentVariable("GALUMU_LONG_QA122", longQa122 ? "1" : null);
                 Check(CreateProcess(app, new StringBuilder("\"" + app + "\" " + arguments),
                     IntPtr.Zero, IntPtr.Zero, false, 0x08004004, IntPtr.Zero,
@@ -300,7 +310,7 @@ public static class MemoryBound {
                     }
                     // End a runaway before allocation failures can flood logs or spin.
                     Check(GlobalMemoryStatusEx(ref memory));
-                    if ((ulong)privateBytes > (geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL))*mib || memory.AvailablePhysical < systemReserveMiB*mib || memory.AvailablePageFile < 512UL*mib) {
+                    if ((ulong)privateBytes > (compactExport134 ? 680UL : geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL))*mib || memory.AvailablePhysical < systemReserveMiB*mib || memory.AvailablePageFile < 512UL*mib) {
                         string reason = "STOP memory budget exceeded, RAM reserve below 500 MiB, or available commit below 512 MiB";
                         Console.WriteLine(reason);
                         Log(log, reason);
@@ -333,4 +343,4 @@ if ($InspectOnly) {
     if ($MemoryMap) { [MemoryBound]::InspectSelfMap() }
     exit 0
 }
-exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122, $LeanHeadlessStartup123, $LeanRenderStartup123)
+exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122, $LeanHeadlessStartup123, $LeanRenderStartup123, $CompactWindowsExport134)

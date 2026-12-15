@@ -19,6 +19,10 @@ var debris: Array = []
 var shield_fragments113: Array = []
 var rng = RandomNumberGenerator.new()
 var far_dust: Node2D
+var terminal_rider135
+var single_clock135:=false
+var terminal_jobs135:=0
+var terminal_joins135:=0
 
 func _ready() -> void:
 	rng.randomize()
@@ -160,6 +164,62 @@ func falls_settled() -> bool:
 			return false
 	return true
 
+# A single dismount used to serialize the two most expensive solves:
+# four airborne / grounded substeps and the other rider's saddle. Run
+# independent bodies together, with exactly one time source per rider.
+# No job survives this call, and only the detached RefCounted is passed
+# to the worker. All Node, rendering and event work stays on the main thread.
+func advance_terminal135(model, delta:float)->void:
+	if body_task_failed123:return
+	if (bodies.size()!=1 and terminal_rider135==null) or not is_instance_valid(bodies[0]) or not bodies[0].shared115 or bodies[0].settled or delta<=0.0:
+		model.advance_terminal_pose113(delta)
+		return
+	var rider=bodies[0]
+	if terminal_rider135==null:
+		if not rider.begin_frame117(delta):
+			model.advance_terminal_pose113(delta)
+			return
+		terminal_rider135=rider
+		single_clock135=true
+	else:
+		rider.step_remainder+=clampf(delta,0.0,.25)
+	if not rider.needs_step117():
+		model.advance_terminal_pose113(delta)
+		return
+	rider.prepare_step117()
+	var job135=WorkerThreadPool.add_task(rider.body.step.bind(rider.STEP_SECONDS))
+	if job135<0:
+		# No job was started, so the same prepared step is safe to run here.
+		rider.body.step(rider.STEP_SECONDS)
+		model.advance_terminal_pose113(delta)
+	else:
+		terminal_jobs135+=1
+		model.advance_terminal_pose113(delta)
+		if WorkerThreadPool.wait_for_task_completion(job135)!=OK:
+			_stop_body_task123("Terminal body join failed")
+			return
+		terminal_joins135+=1
+	rider.complete_step117()
+	while rider.needs_step117():
+		rider.prepare_step117()
+		rider.body.step(rider.STEP_SECONDS)
+		rider.complete_step117()
+
+func _present_falls135(delta:float)->void:
+	if terminal_rider135==null:
+		# A presentation with zero physics ticks must not add a second
+		# clock to a body that already advances in the fixed loop.
+		if single_clock135 and bodies.size()==1:return
+		advance_falls117(bodies,delta)
+		return
+	# All fixed ticks are complete. Emit the strongest landing cue and
+	# interpolate once. A second ejection can have arrived during the tick.
+	var done=terminal_rider135
+	terminal_rider135=null
+	done.finish_frame117()
+	for other in bodies:
+		if other!=done and is_instance_valid(other):other.advance(delta)
+
 static func advance_falls117(riders: Array, delta: float, parallel: bool = true) -> void:
 	if body_task_failed123:return
 	var active:Array=[]
@@ -224,7 +284,7 @@ func _process(delta: float) -> void:
 			particle.p.y = particle.floor
 			particle.v *= exp(-17.0*delta)
 	particles = particles.filter(func(p): return p.life > 0.0)
-	advance_falls117(bodies,delta)
+	_present_falls135(delta)
 	if far_dust:
 		far_dust.queue_redraw()
 	queue_redraw()

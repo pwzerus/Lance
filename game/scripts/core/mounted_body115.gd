@@ -109,19 +109,21 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 	# A coarse callback may contain several fixed steps. Its control targets
 	# must progress with the same interpolation as the saddle, not jump to the
 	# final lean/guard on the first substep.
-	value=value.duplicate()
-	for key in ["lean","guard","aim"]:value[key]=targets.get(key,value.get(key,0.0))
+	# Only the head, brace and shield need a substep view. The rest of the
+	# fighter (including the previous pose) stays read-only in the worker.
+	var motor={"direction":body.facing,"stats":value.stats,"lean":targets.get("lean",value.get("lean",0.0)),
+		"slump":value.get("slump",0.0),"reaction_neck":value.get("reaction_neck",0.0),"shield_twist":value.get("shield_twist",0.0)}
 	var pose: Dictionary=targets.pose
 	var down=Transform2D(pose.torso_transform).basis_xform(Vector2.DOWN)
-	var desired_hip=float(value.get("lean",0.0))*.14*body.facing
+	var desired_hip=float(motor.lean)*.14*body.facing
 	var result={"spine":body.facing*wrapf(down.angle()-PI*.5-desired_hip,-PI,PI),"neck":0.0}
 	result.torso_world_angle122=down.angle()
 	var head_fit=Rig.HeadFit.layout(value.stats)
 	var collar=Vector2(float(head_fit.collar.center[0])*body.facing,float(head_fit.collar.center[1])+2.0)
-	var target_head=Rig.head_transform(pose,value,float(targets.get("gait_pitch",0.0)))*Rect2(head_fit.helmet).get_center()
+	var target_head=Rig.head_transform(pose,motor,float(targets.get("gait_pitch",0.0)))*Rect2(head_fit.helmet).get_center()
 	var desired_root_turn=Transform2D(pose.torso_transform).get_rotation()-Transform2D(captured.pose.torso_transform).get_rotation()
 	result.neck=wrapf((target_head-Transform2D(pose.torso_transform)*collar).angle()-desired_root_turn-body.neck0,-PI,PI)
-	var desired_shield=Rig.shield_pose_transform(pose,value)
+	var desired_shield=Rig.shield_pose_transform(pose,motor)
 	var wanted_turn=wrapf(desired_shield.x.angle()-Transform2D(captured.shield_frame).x.angle(),-PI,PI)
 	var arm_turn=wrapf((Vector2(pose.left.hand)-Vector2(pose.left.elbow)).angle()-float(body.extensions.shield.angle0),-PI,PI)
 	result.shield_relative=wrapf(wanted_turn-arm_turn,-PI,PI)
@@ -162,7 +164,7 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 			if zone=="flank":
 				# A heavy low contact can take the weight off the stirrups.
 				# Soften the leg drives briefly, without releasing any contact.
-				var yield_amount=waist_yield133(value)
+				var yield_amount=waist_yield133(motor)
 				for side in ["near","far"]:
 					result[side+"_hip_tone"]*=1.0-.75*yield_amount
 					result[side+"_knee_tone"]*=1.0-.56*yield_amount
@@ -257,9 +259,6 @@ func _deliver(dt: float) -> void:
 func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 	if transferred:return
 	if body==null:initialize(value,targets)
-	if not lane_capture134.is_empty():
-		value=value.duplicate()
-		value.direction=1
 	if not shield_broken and float(value.get("shield",0.0))<=0.0:_break_shield115(value)
 	# Engine.time_scale also shrinks physics callback dt. Do not solve contacts
 	# on those tiny values: float32 world coordinates then turn one ULP of
@@ -314,7 +313,10 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 		current_snapshot.lance_projection_aim122=clearance_projection_aim122 if lance_clearance122 else float(current.aim)
 	previous_targets=targets
 	var interpolate_started115=Trace115.begin()
-	snapshot=Rig.interpolate115(previous_snapshot,current_snapshot,accumulator/STEP,value).duplicate(true)
+	# The interpolation owns its returned frame; the solver endpoints
+	# themselves must never be transformed in place.
+	var display={"direction":body.facing,"stats":value.stats}
+	snapshot=Rig.interpolate115(previous_snapshot,current_snapshot,accumulator/STEP,display,true)
 	Trace115.measure("mounted_interpolate115",interpolate_started115)
 	snapshot.supported=body.support_contacts115.duplicate()
 	snapshot.detached=detached

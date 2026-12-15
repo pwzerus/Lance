@@ -421,11 +421,11 @@ static func translate_frame115(frame: Dictionary, offset: Vector2) -> void:
 	frame.pelvis_frame.origin+=offset
 	for index in range(frame.points.size()):frame.points[index]+=offset
 
-static func interpolate115(a: Dictionary, b: Dictionary, weight: float, value: Dictionary) -> Dictionary:
+static func interpolate115(a: Dictionary, b: Dictionary, weight: float, value: Dictionary, writable: bool = false) -> Dictionary:
 	# Interpolate directions, not endpoint positions: bone lengths and grip
 	# attachments remain exact between fixed game-time solver ticks.
-	if a.is_empty() or weight>=.999999:return b
-	if weight<=.000001:return a
+	if a.is_empty() or weight>=.999999:return b.duplicate(true) if writable else b
+	if weight<=.000001:return a.duplicate(true) if writable else a
 	var result=b.duplicate(true)
 	var pose:Dictionary=result.pose
 	var ta:Transform2D=a.pose.torso_transform

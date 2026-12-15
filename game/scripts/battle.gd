@@ -498,7 +498,7 @@ func _physics_measured106(delta: float) -> void:
 	if match_model.phase=="ended":
 		# A terminal state can be queued outside step() (e.g. a scripted end).
 		# Stop controls, but still deliver the pending result exactly once.
-		match_model.advance_terminal_pose113(delta)
+		effects.advance_terminal135(match_model,delta)
 		_consume_events(match_model.drain_events())
 		_update_views()
 		return
@@ -813,6 +813,7 @@ func _process_measured099(delta: float) -> void:
 		# snapping or body removal when the wall-clock presentation budget ends.
 		if terminal_at > 0 and now-terminal_at>1800 and not bool(exchange_state.impact_active) and (effects.falls_settled() or now-terminal_at>3600) and not is_finished:
 			is_finished = true
+			effects.single_clock135=false
 			_clear_touch()
 			Engine.time_scale = 1.0
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

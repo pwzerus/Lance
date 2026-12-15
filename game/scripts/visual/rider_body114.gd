@@ -1,19 +1,21 @@
 extends RefCounted
 const THIGH_SAMPLES123=[.35,.65,1.0]
-var thigh_hull123=PackedVector2Array()
+var thigh_hull123:=PackedVector2Array()
+var chest_max_y135:float
+var chest_radius135:float
 var trunk_separating_reference126 := 0
 var trunk_separating_edge126 := -1
-var thigh_normals123=PackedVector2Array()
+var thigh_normals123:=PackedVector2Array()
 var thigh_length123:float=0.0
-var trunk_hull123=PackedVector2Array()
-var trunk_normals123=PackedVector2Array()
+var trunk_hull123:=PackedVector2Array()
+var trunk_normals123:=PackedVector2Array()
 var trunk_length123:float=0.0
 var trunk_impulse123:float=0.0
 var trunk_vector123=Vector2.ZERO
 var thigh_normal_impulse123:float=0.0
 var thigh_normal_vector123=Vector2.ZERO
 var latest_ground_contact123:Dictionary={}
-var skin_vertices216=PackedVector2Array()
+var skin_vertices216:=PackedVector2Array()
 var mounted_torso_control122=false
 ## PHYS-114 body extended by PHYS-115 to riding and loss of saddle support.
 ## Chest and pelvis are rigid bodies joined at the waist; nine mass points
@@ -2029,6 +2031,13 @@ func _prepare_thigh_contact123()->void:
 	var signed_area=0.0
 	for index in range(thigh_hull123.size()):signed_area+=thigh_hull123[index].cross(thigh_hull123[(index+1)%thigh_hull123.size()])
 	if signed_area<0.0:thigh_hull123.reverse()
+	# Immutable in chest-local space for the lifetime of this capture.
+	chest_max_y135=-INF
+	var radius2:=0.0
+	for vertex in thigh_hull123:
+		chest_max_y135=maxf(chest_max_y135,vertex.y)
+		radius2=maxf(radius2,vertex.length_squared())
+	chest_radius135=sqrt(radius2)
 	thigh_normals123.clear()
 	for index in range(thigh_hull123.size()):
 		var edge=thigh_hull123[(index+1)%thigh_hull123.size()]-thigh_hull123[index]
@@ -2061,14 +2070,18 @@ func _thigh_geometry123()->Dictionary:
 	# Only the near leg shares this plane. The far leg's projected overlap
 	# is not a physical collision. One deepest sample shares one force budget.
 	if thigh_hull123.is_empty():return {}
-	var hip=anchor("hip_n");var knee:Vector2=p[KNEE_N]
+	var hip:Vector2=anchor("hip_n");var knee:Vector2=p[KNEE_N]
 	# Conservative capsule/circle rejection only. The exact sampled surface
 	# remains unchanged whenever contact is possible; no reduced sampling.
-	var hull_radius2=0.0
-	for vertex in thigh_hull123:hull_radius2=maxf(hull_radius2,vertex.length_squared())
-	var axis=knee-hip
-	var broad_fraction=clampf((x-hip).dot(axis)/maxf(axis.length_squared(),.000001),0.0,1.0)
-	var bound=sqrt(hull_radius2)+float(radius[KNEE_N])+1.0
+	# The three sample centres are collinear. If even the uppermost
+	# projection of the sampled segment is below the local armour bounds,
+	# no sample can reach any edge. Keep a margin for float32 rounding.
+	var lower_limit:=chest_max_y135+float(radius[KNEE_N])+1.0
+	var first:=hip.lerp(knee,THIGH_SAMPLES123[0])
+	if minf((first-x).rotated(-theta).y,(knee-x).rotated(-theta).y)>lower_limit:return {}
+	var axis:=knee-hip
+	var broad_fraction:=clampf((x-hip).dot(axis)/maxf(axis.length_squared(),.000001),0.0,1.0)
+	var bound:=chest_radius135+float(radius[KNEE_N])+1.0
 	if x.distance_squared_to(hip+axis*broad_fraction)>bound*bound:return {}
 	var result:Dictionary={};var deepest=0.0
 	for fraction in THIGH_SAMPLES123:
@@ -2152,7 +2165,7 @@ func _trunk_geometry123()->Dictionary:
 	# Convex SAT over both sets of faces. A nonnegative separating face
 	# means no contact, including edge/edge crossings without an inside
 	# vertex. The deepest incident vertex defines the local gap derivative.
-	var chest_frame=Transform2D(theta,x);var hip_frame=Transform2D(pelvis_theta,pelvis_x)
+	var chest_frame:=Transform2D(theta,x);var hip_frame:=Transform2D(pelvis_theta,pelvis_x)
 	var chest:PackedVector2Array=chest_frame*thigh_hull123
 	var hip:PackedVector2Array=hip_frame*trunk_hull123
 	# Successive solver sweeps commonly separate on the same face. Test it
@@ -2176,9 +2189,9 @@ func _trunk_geometry123()->Dictionary:
 		var normals:PackedVector2Array=thigh_normals123 if reference==0 else trunk_normals123
 		var frame:Transform2D=chest_frame if reference==0 else hip_frame
 		for edge in range(vertices.size()):
-			var n=frame.basis_xform(normals[edge]);var separation=INF;var vertex=-1
+			var n:=frame.basis_xform(normals[edge]);var separation:=INF;var vertex:=-1
 			for i in range(incident.size()):
-				var gap=(incident[i]-vertices[edge]).dot(n)
+				var gap:=(incident[i]-vertices[edge]).dot(n)
 				if gap<separation:separation=gap;vertex=i
 			if separation>=0.0:
 				trunk_separating_reference126=reference

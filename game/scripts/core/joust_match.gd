@@ -428,7 +428,9 @@ static func head_position(fighter: Dictionary) -> Vector2:
 
 static func hand_position(fighter: Dictionary) -> Vector2:
 	if fighter.has("_body_pose115"):return fighter._body_pose115.hand
-	var angle = pose_angle(fighter)
+	return _hand_at135(fighter,pose_angle(fighter),rider_origin(fighter))
+
+static func _hand_at135(fighter:Dictionary,angle:float,origin:Vector2)->Vector2:
 	var ray = Vector2(cos(float(fighter.aim))*int(fighter.direction),sin(float(fighter.aim)))
 	# ANIM-105: lifting a couched lance also lifts its grip/forearm. Follow the
 	# actual eased aim, never the input target, so the arm cannot teleport.
@@ -438,10 +440,13 @@ static func hand_position(fighter: Dictionary) -> Vector2:
 	var relative_aim = physical_aim134(float(fighter.aim),depth)-angle
 	var neutral = -.08
 	var grip = Vector2(48,-53)+18.0*Vector2(cos(relative_aim)-cos(neutral),sin(relative_aim)-sin(neutral))
-	return rider_origin(fighter)+grip.rotated(angle)*Vector2(int(fighter.direction),1)-ray*float(fighter.get("lance_compression",0.0))
+	return origin+grip.rotated(angle)*Vector2(int(fighter.direction),1)-ray*float(fighter.get("lance_compression",0.0))
 
 static func shield_position(fighter: Dictionary) -> Vector2:
 	if fighter.has("_body_pose115"):return fighter._body_pose115.shield_center
+	return _shield_at135(fighter,pose_angle(fighter),rider_origin(fighter))
+
+static func _shield_at135(fighter:Dictionary,angle:float,origin:Vector2)->Vector2:
 	# Forward bracing raises the left-chest shield; leaning back withdraws
 	# the head, but exposes the abdomen and compromises saddle stability.
 	var guard = float(fighter.get("guard",0.0))
@@ -452,7 +457,7 @@ static func shield_position(fighter: Dictionary) -> Vector2:
 	# The shield turns around its handle, not independently of the left hand.
 	var grip = Vector2(-10,4)
 	local += grip-grip.rotated(float(fighter.get("shield_twist",0.0)))
-	return rider_origin(fighter)+local.rotated(pose_angle(fighter))*Vector2(int(fighter.direction),1)
+	return origin+local.rotated(angle)*Vector2(int(fighter.direction),1)
 
 static func shield_angle(fighter: Dictionary) -> float:
 	if fighter.has("_body_pose115"):
@@ -1257,9 +1262,15 @@ static func physical_targets115(fighter: Dictionary, in_stride_frame:bool=false)
 	var world=Vector2(float(desired.x),float(desired.get("lane_y",0.0)))
 	var saddle=HIP+Vector2(visual.offset)
 	var origin=world+saddle*Vector2(facing,1)
+	# These anchors use one identical stride sample. Retain the original
+	# addition order, including the offset to the visible saddle.
 	var old_origin=rider_origin(desired)
 	var shift=origin-old_origin
-	var pose=Rig115.arms(desired,Transform2D(pose_angle(desired)*facing,origin),hand_position(desired)+shift,shield_grip(desired)+shift,shield_position(desired)+shift)
+	var angle=pose_angle(desired)
+	var hand=_hand_at135(desired,angle,old_origin)
+	var center=_shield_at135(desired,angle,old_origin)
+	var shield_frame=Transform2D(Vector2(facing,0),Vector2.DOWN,center)*Transform2D(angle,Vector2.ZERO)
+	var pose=Rig115.arms(desired,Transform2D(angle*facing,origin),hand+shift,shield_frame*Vector2(-10,4)+shift,center+shift)
 	var legs=Rig115.world_legs(desired,Rig115.seated_legs(desired,visual,saddle,saddle,seat_inertia(desired),0.0,true))
 	var crest=PackedVector2Array()
 	for point in HorseSurface113.crest_points(visual):crest.append(world+point*Vector2(facing,1))

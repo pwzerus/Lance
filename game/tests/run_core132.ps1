@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9-]+$')][string]$Label,
-    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak','posture','balance','gait','impacts','tactics','ladder','campaign','stride','trace','seat','reference','crossed')][string]$Suite,
+    [Parameter(Mandatory)][ValidateSet('inputs','journey','perf','controls','soak','posture','balance','gait','impacts','tactics','ladder','campaign','stride','trace','seat','reference','crossed','tracking','slots')][string]$Suite,
     [ValidatePattern('^c[0-9]+$')][string]$Candidate,
     [ValidateRange(1,12)][int]$Cycles=1,
     [ValidateRange(0,64)][int]$StartIndex=0,
@@ -102,6 +102,18 @@ for($i=$StartIndex;$i -lt $StartIndex+$Cycles;$i++){
             $first=2*[int][Math]::Floor($i/2)
             Invoke-CoreTrial "$i-$gear" ladder132 $false "--levels=23,24,25,26 --gear=$gear --first=$first --count=2" 580
         }
+        tracking {
+            $kit=@('starter','french_light')[$i%2]
+            $first=6*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$kit" ladder132 $false "--mode=arena --kit=$kit --tiers=2 --first=$first --count=6" 490
+        }
+        slots {
+            $slot=@('full','shield','horse','lance','armor','helmet','caparison')[$i%7]
+            $first=12*[int][Math]::Floor($i/7)
+            $options="--mode=arena --kit=french_light --tiers=2 --first=$first --count=12"
+            if($slot -ne 'full'){$options+=" --revert-slot=$slot"}
+            Invoke-CoreTrial "$i-$slot" ladder132 $false $options 490
+        }
         crossed {
             $mode=@('arena','war')[$i%2]
             $first=132900+3*[int][Math]::Floor($i/2)
@@ -121,8 +133,10 @@ for($i=$StartIndex;$i -lt $StartIndex+$Cycles;$i++){
         }
         tactics {
             $mode=@('arena','war')[$i%2]
-            $first=123000+6*[int][Math]::Floor($i/2)
-            Invoke-CoreTrial "$i-$mode" strategy122 $false "--strategies=cruise,late,early_release --mode=$mode --phase-pairs=alternating --cases=6 --first-seed=$first" 580
+            # 3 seeds x 3 policies x both sides per bounded process. Four
+            # batches cover each mode with both equipment weight strata.
+            $first=123000+3*[int][Math]::Floor($i/2)
+            Invoke-CoreTrial "$i-$mode" strategy122 $false "--strategies=cruise,late,early_release --mode=$mode --phase-pairs=alternating --cases=3 --first-seed=$first" 580
         }
         perf {
             foreach($kit in @('starter','heavy','steady','french_light','italian_plate','english_late')){

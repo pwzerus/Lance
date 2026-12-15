@@ -1,5 +1,6 @@
 extends SceneTree
-## Same starter kit and delayed, fallible player inputs at each free tier.
+## Delayed, fallible inputs at each free tier. Optionally change one slot
+## of the observed heavy-shield loadout while keeping the same seed sequence.
 ## Real controls, AI, hits, damage, saddle release and results. No rendering,
 ## forced outcomes, post-hit overrides, or extrapolation to human win rates.
 const Model=preload("res://scripts/core/joust_match.gd")
@@ -17,6 +18,9 @@ var count=4
 var state
 var start_ms=0
 var reference_line=""
+var free_kit="starter"
+var revert_slot=""
+const KIT_SLOTS=["armor","helmet","lance","shield","horse","caparison"]
 
 func _initialize()->void:
 	call_deferred("run")
@@ -28,6 +32,8 @@ func run()->void:
 		if arg.begins_with("--report="):path=arg.trim_prefix("--report=")
 		if arg.begins_with("--mode="):selected_mode=arg.trim_prefix("--mode=")
 		if arg.begins_with("--gear="):reference_line=arg.trim_prefix("--gear=")
+		if arg.begins_with("--kit="):free_kit=arg.trim_prefix("--kit=")
+		if arg.begins_with("--revert-slot="):revert_slot=arg.trim_prefix("--revert-slot=")
 		if arg.begins_with("--first="):first=int(arg.trim_prefix("--first="))
 		if arg.begins_with("--count="):count=clampi(int(arg.trim_prefix("--count=")),1,24)
 		if arg.begins_with("--tiers="):
@@ -36,6 +42,12 @@ func run()->void:
 		if arg.begins_with("--levels="):
 			for n in arg.trim_prefix("--levels=").split(","):levels.append(clampi(int(n),1,80))
 	state=root.get_node("GameState")
+	if not revert_slot.is_empty() and (free_kit!="french_light" or revert_slot not in KIT_SLOTS):
+		quit(2)
+		return
+	if free_kit not in ["starter","french_light"] or (free_kit!="starter" and not levels.is_empty()):
+		quit(2)
+		return
 	if path.is_empty() or FileAccess.file_exists(path) or not state.save_path.contains("qa_") or OS.get_environment("GALUMU_MEMORY_BOUND").is_empty() or selected_mode not in ["arena","war"] or reference_line not in ["","light","heavy"] or (not reference_line.is_empty() and levels.is_empty()):
 		quit(2)
 		return
@@ -64,13 +76,31 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 	var ai=AI.new()
 	var mode=selected_mode
 	var enemy_kit:Dictionary
+	var full_era=-1
+	var enemy_era=-1
 	if campaign:
 		var level=Campaign.level(state.items,option)
 		enemy_kit=Catalogue.stats(state.items,level.equipment)
 		ai.configure(level.ai)
 		mode=level.mode
 	else:
+		# Match the observed release-run outlier, now with delayed aim,
+		# chest/low targets and guard changes rather than perfect tracking.
+		if free_kit=="french_light":
+			profile.renown=16
+			profile.region=1
+			profile.equipped.merge({"armor":"fr_armor_1","helmet":"fr_helmet_1","shield":"fr_shield_1",
+				"lance":"fr_lance_long_1","horse":"horse_cob","caparison":"caparison_linen"},true)
 		profile.settings.free_difficulty=option
+		full_era=Free.opponent_era(state.items,profile)
+		if not revert_slot.is_empty():
+			var original = profile.equipped[revert_slot]
+			profile.equipped[revert_slot]=state.default_profile().equipped[revert_slot]
+			if original==profile.equipped[revert_slot] or Catalogue.find(state.items,original).is_empty():
+				failures.append("invalid comparison slot "+revert_slot)
+		# Do not lock or replace the opponent manually. Flag changes to
+		# matchmaking in the report so they are not counted as pure gear effects.
+		enemy_era=Free.opponent_era(state.items,profile)
 		enemy_kit=Free.opponent_stats(state.items,profile)
 		ai.configure(Free.ai_profile(profile))
 	var seed_value=132000+n
@@ -132,7 +162,8 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 		for hit in hits:
 			if hit.type=="hit" and hit.side==1 and hit.pass_id not in Free.PROFILES[option].attack_passes:
 				failures.append("early AI attack "+str([option,n,hit.pass_id]))
-	return {"seed":seed_value,"option":option,"campaign":campaign,"mode":mode,"gear":reference_line,"winner":winner,"passes":m.pass_number,
+	return {"seed":seed_value,"option":option,"campaign":campaign,"mode":mode,"gear":reference_line,"kit":free_kit,"winner":winner,"passes":m.pass_number,
+		"reverted":revert_slot,"full_kit_opponent_era":full_era,"opponent_era":enemy_era,"opponent_shield_capacity":enemy_kit.shield_capacity,
 		"strategy":strategy,"responsive":assisted,"unseated":[player.get("unseated",false),enemy.get("unseated",false)],"hp":[player.hp,enemy.hp],
 		"shield":[player.shield,enemy.shield],"hits":hits,"actions":actions,"seconds":(Time.get_ticks_msec()-started)*.001}
 

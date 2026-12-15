@@ -439,7 +439,10 @@ static func shield_position(fighter: Dictionary) -> Vector2:
 	# Forward bracing raises the left-chest shield; leaning back withdraws
 	# the head, but exposes the abdomen and compromises saddle stability.
 	var guard = float(fighter.get("guard",0.0))
-	var local = Vector2(lerpf(50,Rig115.SHIELD_MIDDLE_X,smoothstep(0,.43,guard))-float(fighter.get("shield_compression",0.0)),lerpf(-4.0,-109.0,guard))
+	# Centre the chest guard above the belt. Preserve the high and low
+	# end stops and blend through them on the actual arm, not an input flag.
+	var height = lerpf(-4.0,-109.0,guard)-10.5*smoothstep(0,.43,guard)*(1.0-smoothstep(.43,1,guard))
+	var local = Vector2(lerpf(50,Rig115.SHIELD_MIDDLE_X,smoothstep(0,.43,guard))-float(fighter.get("shield_compression",0.0)),height)
 	# The shield turns around its handle, not independently of the left hand.
 	var grip = Vector2(-10,4)
 	local += grip-grip.rotated(float(fighter.get("shield_twist",0.0)))
@@ -905,6 +908,21 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	if found.zone=="shield":
 		event.contact_local = sweep.contact_local
 		event.merge(Shield.contact_region(sweep.contact_local,sweep.local_incoming,str(defender.stats.get("shield_shape","kite")),float(defender.stats.get("shield_scale",1.0))))
+	elif found.zone in ["body","flank"]:
+		# The two broad body circles overlap near the belt. Contact time and
+		# position MUST stay on the earliest sweep, but the lip of the larger
+		# chest circle is not an anatomical edge. Resolve the load on the
+		# moving trunk axis, with round ends above the chest/below the belt.
+		var chest:Vector2=event.contact_geometry.body
+		var waist:Vector2=event.contact_geometry.flank
+		var along=waist-chest
+		var u=clampf((Vector2(sweep.point)-chest).dot(along)/maxf(.001,along.length_squared()),0,1)
+		var normal=Vector2(sweep.point)-chest.lerp(waist,u)
+		if along.length_squared()>1.0:
+			event.zone="flank" if u>=.50 else "body"
+			event.trunk_progress133=u
+		var incoming=tip_velocity-target_velocity
+		event.trunk_incidence133=clampf(-incoming.normalized().dot(normal.normalized()),0,1)
 	elif found.zone=="head":
 		# Outward normal at the actual entry point, with target translation at
 		# the same sweep fraction. Do not use screen position or merely aim height.
@@ -971,6 +989,15 @@ func _apply_contact(contact: Dictionary) -> void:
 	elif zone in ["body","flank"]:
 		damage *= 1.0 - float(defender.stats.get("armor", 0.10))*armor_effect
 		impulse *= 1.28 if zone=="flank" else 1.18
+		# Reward a committed, square contact only. A late swing, a broken
+		# shaft or a fast opponent alone cannot supply a full charge.
+		if continuous and not attacker.broken and contact.has("trunk_incidence133"):
+			var square=smoothstep(.52,.94,float(contact.trunk_incidence133))
+			var rush=smoothstep(.52,.94,float(attacker.speed)/GALLOP_SPEED)*smoothstep(.42,.85,speed/float(tuning.full_closing_speed))
+			var load133=rush*square*smoothstep(.45,.92,support)*alignment
+			contact["direct_load133"]=load133
+			damage*=1.0+load133*(.43 if zone=="flank" else .21)
+			impulse*=1.0+load133*(.12 if zone=="flank" else .045)
 	else:
 		if continuous:
 			var transfer = shield_transfer(float(contact.get("eccentricity",0.0)),float(contact.get("combat_elevation",lance_angle(attacker))),shield_angle(defender))
@@ -1038,7 +1065,13 @@ func _apply_contact(contact: Dictionary) -> void:
 	var seat_impulse = impulse
 	if continuous and zone=="shield" and defender.shield>0:
 		var overload = smoothstep(.95,1.55,impulse/maxf(1.0,threshold))
-		seat_impulse *= lerpf(.42,1.0,maxf(overload,unsteady))
+		# Worn shields and a yielding guard pass more of a direct load to
+		# the seat. Deflections and a well-braced fresh block remain useful.
+		var wear=1.0-clampf(shield_before/maxf(1.0,float(defender.stats.get("shield_capacity",95.0))),0,1)
+		var brace_loss=1.0-smoothstep(.02,.48,float(defender.lean))
+		var pressure=smoothstep(.60,1.0,float(contact.get("shield_transfer",0.0)))*smoothstep(.44,.96,impulse/maxf(1.0,threshold))
+		var carry=.42+pressure*(.09*brace_loss+.24*wear)
+		seat_impulse *= lerpf(carry,1.0,maxf(overload,unsteady))
 	contact["seat_impulse"] = seat_impulse
 	defender.balance = maxf(0.0,float(defender.balance)-seat_impulse*(float(tuning.head_balance_loss) if zone=="head" else float(tuning.balance_loss))/seat*(1.0+UNSTEADY_BALANCE_GAIN*unsteady))
 	contact["unsteady"] = unsteady
@@ -1092,7 +1125,11 @@ func _apply_contact(contact: Dictionary) -> void:
 	if bool(defender.get("physics115",false)):
 		var physical_hit=contact.duplicate(true)
 		var through_seat = smoothstep(.65,1.45,seat_impulse/maxf(1.0,threshold))
-		physical_hit.impulse=seat_impulse*lerpf(.42,1.0,through_seat)
+		var fraction=lerpf(.42,1.0,through_seat)
+		if zone in ["body","flank"]:
+			fraction=lerpf(fraction,1.0,.66*float(contact.get("direct_load133",0.0)))
+		physical_hit.impulse=seat_impulse*fraction
+		contact["body_load133"]=physical_hit.impulse
 		physical_hit.direction=int(attacker.direction)
 		var elevation115=float(contact.get("combat_elevation",lance_angle(attacker)))
 		var force_axis115=Vector2(cos(elevation115)*int(attacker.direction),sin(elevation115))

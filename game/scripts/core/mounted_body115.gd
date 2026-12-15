@@ -109,19 +109,48 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 	result.left_elbow_tone=result.left_upper_tone
 	result.right_upper_tone=result.left_upper_tone
 	result.right_elbow_tone=result.left_upper_tone
+	# First let the impulse displace the rider, then fold around a low hit
+	# or recoil from a chest hit. Muscles recover through the finite solver.
+	if impact_unrecovered and impact_age<.58 and not last_hit.is_empty():
+		var zone=str(last_hit.get("zone",""))
+		var load133=smoothstep(10.0,65.0,float(last_hit.get("impulse",0.0)))
+		var recoil=load133*(1.0-smoothstep(.12,.56,impact_age))
+		if zone in ["body","flank","shield"]:
+			var bend=.52 if zone=="flank" else (-.36 if zone=="body" else -.26)
+			var target=bend*recoil*smoothstep(.02,.115,impact_age)
+			result.spine_tone*=1.0-.65*recoil*(1.0-smoothstep(.03,.14,impact_age))
+			result.spine+=target
+			result.torso_world_angle122+=target*body.facing
+			if zone=="flank":
+				# A heavy low contact can take the weight off the stirrups.
+				# Soften the leg drives briefly, without releasing any contact.
+				var yield_amount=waist_yield133(value)
+				for side in ["near","far"]:
+					result[side+"_hip_tone"]*=1.0-.75*yield_amount
+					result[side+"_knee_tone"]*=1.0-.56*yield_amount
+			if zone=="shield":
+				result.left_elbow_tone*=1.0-.48*recoil
+				result.left_upper_tone*=1.0-.36*recoil
 	body.set_muscles(1.0,result)
+
+func waist_yield133(value:Dictionary)->float:
+	if not impact_unrecovered or impact_age>=.36 or last_hit.get("zone","")!="flank":return 0.0
+	var push=smoothstep(48.0,96.0,float(last_hit.get("impulse",0)))
+	var brace=smoothstep(0.0,.50,float(value.get("lean",0.0)))
+	return push*(1.0-.50*brace)*(1.0-smoothstep(.09,.36,impact_age))
 
 func _support(targets: Dictionary, before: Dictionary, value: Dictionary) -> Dictionary:
 	var centre=(Vector2(targets.legs.near.hip)+Vector2(targets.legs.far.hip))*.5+Vector2(0,10)
 	var old=(Vector2(before.legs.near.hip)+Vector2(before.legs.far.hip))*.5+Vector2(0,10)
 	var rein=Vector2(targets.pose.torso_transform.origin)+Vector2(96*body.facing,-20)
 	var rein_old=Vector2(before.pose.torso_transform.origin)+Vector2(96*body.facing,-20)
-	return {"saddle":centre,"saddle_previous":old,"seat_points":seat_points,"width":31.0,"friction":.95,
+	var slip=waist_yield133(value)
+	return {"saddle":centre,"saddle_previous":old,"seat_points":seat_points,"width":31.0,"friction":.95-.52*slip,
 		# Active grip is unavailable to a stunned rider and yields immediately
 		# on impulse. Normal saddle geometry and stirrups still decide release.
 		"thigh_grip132":(1.0-clampf(float(value.get("seat_strain",0)),0,1)) if body.conscious and not impact_unrecovered else 0.0,
 		"pelvis_angle":float(targets.get("lean",value.get("lean",0.0)))*.14*body.facing,
-		"brace_torque":3000000.0*(1.0-float(value.get("injury",0.0))*.35)*(1.0-float(value.get("seat_strain",0.0))*.95) if body.conscious else 0.0,
+		"brace_torque":3000000.0*(1.0-.68*slip)*(1.0-float(value.get("injury",0.0))*.35)*(1.0-float(value.get("seat_strain",0.0))*.95) if body.conscious else 0.0,
 		"feet":{"near":Vector2(targets.legs.near.stirrup)-Vector2(9*body.facing,11),"far":Vector2(targets.legs.far.stirrup)-Vector2(9*body.facing,11)},
 		"feet_previous":{"near":Vector2(before.legs.near.stirrup)-Vector2(9*body.facing,11),"far":Vector2(before.legs.far.stirrup)-Vector2(9*body.facing,11)},
 		"rein":rein,"rein_previous":rein_old,"rein_length":108.0,"rein_force":10000.0,

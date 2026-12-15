@@ -1807,8 +1807,13 @@ func apply_impulse115(part: String, point: Vector2, impulse: Vector2) -> void:
 	elif part=="lance":
 		_impulse_segment115(ELBOW_R,HAND_R,point,impulse)
 	elif part=="flank":
-		pelvis_v+=impulse/pelvis_mass
-		pelvis_omega+=(point-pelvis_x).cross(impulse)/pelvis_inertia
+		# A low hit loads both sides of the waist joint. Apply the two
+		# shares at the same contact point to preserve net force and torque.
+		var upper=impulse*.36
+		pelvis_v+=(impulse-upper)/pelvis_mass
+		pelvis_omega+=(point-pelvis_x).cross(impulse-upper)/pelvis_inertia
+		v+=upper/mass
+		omega+=(point-x).cross(upper)/inertia
 	else:
 		v+=impulse/mass
 		omega+=(point-x).cross(impulse)/inertia

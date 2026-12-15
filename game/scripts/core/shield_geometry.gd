@@ -9,7 +9,9 @@ static func outline(shape: String = "kite") -> PackedVector2Array:
 	return PackedVector2Array([Vector2(-31,-46),Vector2(29,-48),Vector2(36,-29),Vector2(21,24),Vector2(0,51),Vector2(-28,17)])
 
 static func project(point: Vector2) -> Vector2:
-	return Vector2(point.x*.62+point.y*.13,point.y)
+	# A carried shield is foreshortened in the battle view. Art, review,
+	# the attached body and the sweep all use this same projection.
+	return Vector2(point.x*.62+point.y*.13,point.y*.75)
 
 static func polygon(shape: String = "kite", scale: float = 1.0) -> PackedVector2Array:
 	var result = PackedVector2Array()

@@ -1,5 +1,25 @@
 # 任务、审查建议与文件认领
 
+## CORE-132　Windows 第一阶段验收与打磨（本轮交付，文件释放）
+
+2026-12-15，Windows c3 运行时 670345a，后续启动和复验 c36b146 已核对远端。本轮认领均释放。遗留性能、姿态和对照清单见[交接](handoffs/2026-12-14-CORE-132-Codex.md) · [复验及问题](../development/CORE132_VALIDATION.md)。
+
+补充认领 docs/collaboration/handoffs/2026-12-14-CORE-132-Codex.json，记录本地复验批次和报告散列，不上传存档、截图和发布包。
+
+补充认领 game/tests/test_bundle087.gd 与 game/tests/package_phys115.py。复用旧版包校验流程，保留旧版清单断言，新增 v0.6 发行资产与便携压缩包检查，解压副本留在本地测试日志目录。
+
+补充认领 game/scripts/visual/horse_skin.gd，快速翻阅选关的预载与马衣图集驻留对照。test_setup132.gd 扫描 80 关，test_stride132.gd 校正截图时的步态坐标和手动更新。保留原图、采样和保护器。
+
+补充认领 game/scripts/core/free_duel120.gd 与 game/tests/test_setup132.gd，明确自由对战各档出枪节奏和实际装备，检查全卡点击和不同视口。沿用四档设置与共享战斗规则。
+
+补充认领 game/scripts/visual/shield_art.gd、game/tests/test_shields132.gd。盾面先比对投影、左右手、破损和反冲画面，再看性能收益。
+
+补充认领 game/scripts/core/duel_touch132.gd、practice_guide.gd 和 game/tests/test_progress132.gd、test_touch132.gd。触屏只接引擎事件与 HUD，不修改 Windows 默认按键。
+
+首轮远征和触屏已交 2aa47de、78ab271。动作性能诊断补充认领 game/scripts/visual/{rider_body114,fallen_rider,horse_gait,rider_view,exchange_director,impact_fx,sound_bank}.gd，game/scripts/core/{rider_rig115,mounted_body115}.gd，game/tests/test_posture132.gd、test_timeline132.gd、test_*132.gd 与同名 UID。预留 docs/development/CORE132_VALIDATION.md 和 docs/collaboration/handoffs/2026-12-14-CORE-132-Codex.md。保留现有物理步、约束采样、画质和原始证据，候选须先做对照。
+
+Codex 2026-12-14 14:24 EST 从 codex/v0.6 cb90661 接手，至次日 02:24 EST 预留 12 小时。认领 game/scripts 下 main.gd、battle.gd、core/{expedition131,game_state,opponent_ai,joust_match,horse_condition}.gd、ui/{expedition_ui131,help_pages,combat_status098,ui_factory}.gd、动作和声音的具体脚本依诊断补记，game/tests 下 test_*132.gd、run_*132.ps1、test_expedition_ui131.gd，以及 project.godot、export_presets.cfg、Play-Latest.cmd、launcher 玩家说明、发布说明与协作文档。保留旧审查、旧结果、已有未跟踪文件和旧包。先核对远征界面和关闭，再修稳定性、马匹落马、声音与命中反馈、AI 和操作，按触屏兼容原则检查 Windows。无广告和内购。仅后台，保护开启，隔离存档及桌面。
+
 ## EXPEDITION-131　骑士远征与地区外观
 
 Codex 从 08a885b 接手，认领 game_state、main、battle、catalogue、lance_art、shield_arms098、expedition131、expedition_ui131、test_*131、发布入口和交接文档。旧审查与旧测试结果保留。

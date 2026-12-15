@@ -1,0 +1,248 @@
+{
+  "task": "CORE-132",
+  "branch": "codex/v0.6",
+  "baseline": "cb90661849a566d3c4e243f87b488c3c80ccebfe",
+  "package_source": "670345af9bfa9c290f8af454dcc4a9fd9b76a9ca",
+  "version": "0.6.0-c3",
+  "pck_sha256": "0173eb6b4b21ca1c73e2eb2cf8194148cbafabc0a541508452b1abd72f49468b",
+  "zip_sha256": "77c149fd85d32219a0a8f99c86774c4ce7dc1b5c1693409aee9b5370bdc947ea",
+  "scope": "Local QA receipts only. Counts refer to array lengths per driver. Flags preserve failed pose thresholds. See docs/development/CORE132_VALIDATION.md for test contexts and excluded runs. No user data or binary payload.",
+  "evidence": {
+    "seat-final": {
+      "counts": {
+        "rows": 120
+      },
+      "sha256": {
+        "logs/core132-seat-final/0-seat/report.json": "52ed0c87a41dff56b9c6488ccb2da67eb0054ba7e05bce427cbf4f32764989b4",
+        "logs/core132-seat-final/1-seat/report.json": "9f984f4fbb63f076947bedd8e5a46c262a0a5e5ab0666bd1c1ed5f373d311541"
+      }
+    },
+    "finalpose0": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-finalpose0/report.json": "4554032e516a6de830ce18cd048781443df80f3c6758e62f70166fef53e0a51c"
+      }
+    },
+    "finalpose1": {
+      "counts": {
+        "flagged": 1
+      },
+      "sha256": {
+        "logs/core132-finalpose1/report.json": "42b6fe501527d413528ec0e680770cde7c644bee5706b2187ba07ea42a41795f"
+      }
+    },
+    "impacts-a": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-impacts-a/0-impact-report.json": "317723aaa1da6033df857c277addd4c5e6b17322ed379afe088bb10b12fef110",
+        "logs/core132-impacts-a/1-impact-report.json": "738a605a929d3ff09c374702813730943d19cb8dbea00084cfb6b51c412f13eb",
+        "logs/core132-impacts-a/2-impact-report.json": "5662df5ba7baef5759047a2871634f5848b68989edd6dedeb9c6516e6dcd9253",
+        "logs/core132-impacts-a/3-impact-report.json": "0edbe3a52a812c20662a9e1af046417b70f3923443421447e14ecab23cbebe4a",
+        "logs/core132-impacts-a/4-impact-report.json": "aa407ec78b14c33b2f82e0a93fbd48ddf28614c20001706eb18430ae391d1d37",
+        "logs/core132-impacts-a/5-impact-report.json": "555f960d3ba8dd9f219a48f4af9d57337fe1f36ea0fbe2ba338ab43d4131de94"
+      }
+    },
+    "stride-c": {
+      "counts": {
+        "rows": 20
+      },
+      "sha256": {
+        "logs/core132-stride-c/0-step/report.json": "d5b04f0861218249ca0786cbb0605638d00add11f4945d7a7e35708926973e6f",
+        "logs/core132-stride-c/1-step/report.json": "558d62be33b2d4fea26892d995f5539f79d7436df36f726fc9540d94aec765a2",
+        "logs/core132-stride-c/2-step/report.json": "28263229837d19e1f6bb0cf4fcbcecfb2219a249f888ee87c170c66b3657c61e",
+        "logs/core132-stride-c/3-step/report.json": "55de592985633fbdb04a2beea433320291bafb2ec6db8d3162e239f87cf8a17b",
+        "logs/core132-stride-c/4-step/report.json": "484f13edbc49934fb023aacb3663e776b6e64a7d0f211496daeab131e4d8b355",
+        "logs/core132-stride-c/5-step/report.json": "bb371a0c97723de485d437d13546b9ebca3be5dd69e80b7e14cc849ce19a5651",
+        "logs/core132-stride-c/6-step/report.json": "3d9b0a14f7627712db34c1b0ce60724cef7020dca05e12127a8ee4dd7878fe22",
+        "logs/core132-stride-c/7-step/report.json": "36f8f4d1aec2332c70cfd10741e822866477623930e4cebd129473e0aa6cb2b3",
+        "logs/core132-stride-c/8-step/report.json": "fa8f768491d94c92e7a85e2ecf9ff0c9b726872b9fe449d115982bfd2f60ae42",
+        "logs/core132-stride-c/9-step/report.json": "f85a3a698009b3496d8a84c082ce6af614a8c5988f6faa36453c299a8cb5266f"
+      }
+    },
+    "levelsC": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-levelsC/report.json": "cfdebd862c395ee916e84f16848d1a554781a49b70b963669a3882c4a296e143"
+      }
+    },
+    "wardrobeB": {
+      "counts": {
+        "rows": 244
+      },
+      "sha256": {
+        "logs/core132-wardrobeB/report.json": "5860154455f88057a4c8e212840b9e10a2d22e0eb97637130f525ed2cdb990a5"
+      }
+    },
+    "c3-inventory": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-c3-inventory/report.json": "2aee475d4a7d85349e7054232e8ea140f8e3a409cc6138f780c8d12068fba138"
+      }
+    },
+    "c3-profile": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-c3-profile-report.json": "580a851c30e3c13ae7c092c69900138bb6f161fded4daec3a13ed17406fec132"
+      }
+    },
+    "c3-setup": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-c3-setup/report.json": "cfdebd862c395ee916e84f16848d1a554781a49b70b963669a3882c4a296e143"
+      }
+    },
+    "c3-journey": {
+      "counts": {
+        "rows": 6
+      },
+      "sha256": {
+        "logs/core132-c3-journey/0-live/report.json": "59ac80f58d518fcc8256d6a4d36d9d484ac302fc6a60be1d171bc5eb2784ad0e",
+        "logs/core132-c3-journey/0-store/report.json": "f91f6e3406560dc21d9f0652b0d7aec7ef90527227ea03bbc68e08ca5a0898d7",
+        "logs/core132-c3-journey/0-touch/report.json": "dc10cef881b8d7b78f78bf9e9e8a58a392449704ea916990c3e00ae5973fc9b1"
+      }
+    },
+    "c3-controls": {
+      "counts": {
+        "rows": 42,
+        "matches": 3
+      },
+      "sha256": {
+        "logs/core132-c3-controls/0-mouse/input127.json": "0efbcccf03ad69ac36de1aa8f45908d6d075180431a2d7dc47b5626a00a83ee7",
+        "logs/core132-c3-controls/0-mouse/report.json": "09ba36f0f8230b0b8549747e7d91da75624169121104bce429b392e1ed30565e",
+        "logs/core132-c3-controls/0-touch/report.json": "dc10cef881b8d7b78f78bf9e9e8a58a392449704ea916990c3e00ae5973fc9b1"
+      }
+    },
+    "c3-trace": {
+      "counts": {
+        "matches": 5
+      },
+      "sha256": {
+        "logs/core132-c3-trace/report.json": "7c75b3306520fd5437fea726592f37b687480a8a0e6f6c57b4db45aad948ccb6"
+      }
+    },
+    "c3-long": {
+      "counts": {
+        "matches": 56
+      },
+      "sha256": {
+        "logs/core132-c3-long/report.json": "83f416c0ba87175ae5689bf5358feaa5c577a43c4035246e154801eafab4c192"
+      }
+    },
+    "c3-matrix": {
+      "counts": {
+        "matches": 84
+      },
+      "sha256": {
+        "logs/core132-c3-matrix/0-arena-starter/report.json": "fd9c5c3ef444767e722c75df66a78874cc18a07ad6cc4fa5033e8d0d8c8bdb36",
+        "logs/core132-c3-matrix/1-war-heavy/report.json": "e8b42027176c9e8eff7ced2c62a7df7316b3b42bd5b203c9c3e606b78f13c2bd",
+        "logs/core132-c3-matrix/2-arena-steady/report.json": "8a7973fb7fb5311bb56762fd098e65dbc7ec70efc6d9f454fc00d95569f1f1d6",
+        "logs/core132-c3-matrix/3-war-french_light/report.json": "900e0044f449cb10f69c6c1e78ae1e2c10daf186948704bac9646833289321a2",
+        "logs/core132-c3-matrix/4-arena-italian_plate/report.json": "de39d1f8adde19ddc6f725f0ac05d6e3b8e6e7f8b03abd6ed3d1f24e93e7a6c1",
+        "logs/core132-c3-matrix/5-war-english_late/report.json": "bcb876dd731e47b789d796362f9821744bc22cd06db96ec87d3ab1c8f24337be",
+        "logs/core132-c3-matrix/6-arena-starter/report.json": "345825960512e4a08dffae2eec1ec71879b07bcdfe16e0b07f03b664516f3f07",
+        "logs/core132-c3-matrix/7-war-heavy/report.json": "4eb78e82929b33a06dac82be6216a1bfce977b7f77e233079e9c26fa0cf8d751"
+      }
+    },
+    "c3-perf-b": {
+      "counts": {
+        "matches": 78
+      },
+      "sha256": {
+        "logs/core132-c3-perf-b/2-english_late/report.json": "32a29b0882847d2627f6420cde5b3eccb9183e6ac9ab16b135d946bea96a7c8f",
+        "logs/core132-c3-perf-b/2-french_light/report.json": "b817b5b146b99507eb0313c0873a451f221a59911fc5ff9269ff8df7933bbbe8",
+        "logs/core132-c3-perf-b/2-heavy/report.json": "dcb523fbab557b0b9ca654dc49af6dba7d3fcd00b818fd46338d6ece0b4b17c5",
+        "logs/core132-c3-perf-b/2-italian_plate/report.json": "da8335c49ac9dddc8f19a6749ecc162848439a217e7fbdc89594bd8916c7772a",
+        "logs/core132-c3-perf-b/2-starter/report.json": "28742f2d9ed2b955d022aa001f164ad8a07d32eea8449b1ce19351146f845019",
+        "logs/core132-c3-perf-b/2-steady/report.json": "d3f059dc6f7a45e4d0ebb35a2b6bf70ffdba0916e23fbe5ec8f8bc4656c6c4ad"
+      }
+    },
+    "thumbB": {
+      "counts": {
+        "matches": 10
+      },
+      "sha256": {
+        "logs/core132-thumbB/report.json": "85866ced2af9a96c7991a4059df70bfabaf6610712c9cc69b529d641342f4fd0"
+      }
+    },
+    "thumbC": {
+      "counts": {
+        "matches": 3
+      },
+      "sha256": {
+        "logs/core132-thumbC/report.json": "efd712bf35b48f33fa63e46974e3cb9b351f7722975398058b7240659f5354ea"
+      }
+    },
+    "thumbD": {
+      "counts": {
+        "matches": 2
+      },
+      "sha256": {
+        "logs/core132-thumbD/report.json": "31b2e269468dfb033632c0ae875e00378565a2db7de1cee4974c1cee763bb59e"
+      }
+    },
+    "legacy-c14": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-legacy-c14/report.json": "913dbabb394929e489741a8598490d3b14f6c6bcb97749184b49b78067ae1e1f"
+      }
+    },
+    "upgrade-c3": {
+      "counts": {},
+      "sha256": {
+        "logs/core132-upgrade-c3/report.json": "06ef2d4e863a266a2eb8fefa72580d0eed5835a22caa19a007d2a10f215239c8"
+      }
+    },
+    "c3-tracking": {
+      "counts": {
+        "rows": 48
+      },
+      "sha256": {
+        "logs/core132-c3-tracking/0-starter-report.json": "bddcf474bd3abcab85a3a3beaf402193a5c4dfbab73560dbfa6d2f67bc548ea2",
+        "logs/core132-c3-tracking/1-french_light-report.json": "1e886c973b1ba4f6d54e9ec42b0a271d54c6e060209f8c27705b1284a2f5ca74",
+        "logs/core132-c3-tracking/2-starter-report.json": "68d9d11e33bd47b96d83d92673f9d715679db21e2ef8199cc6f8f5bdd6a0fd26",
+        "logs/core132-c3-tracking/3-french_light-report.json": "cc5dc97d38032d0427c32989ca71b376a8b4f9657afe9cbed16cbb59e2cb4167",
+        "logs/core132-c3-tracking/4-starter-report.json": "a7f16e5f57e65d4756bf5193cd77dc8610082de20ce85e5ce871a7716f4effa7",
+        "logs/core132-c3-tracking/5-french_light-report.json": "26c8169de2313a9a9dfead67d262cff104a4bd88617f99646d81ed7930899bc0",
+        "logs/core132-c3-tracking/6-starter-report.json": "475d363d4e11bd34e496e7b00fdf4ee0cab64af973c87960cee0fd83a9261bbc",
+        "logs/core132-c3-tracking/7-french_light-report.json": "eaffad052896487b1eb4eef67305abd21ca67523511931eb0239a7b7117502c2"
+      }
+    },
+    "c3-tactics": {
+      "counts": {
+        "rows": 144
+      },
+      "sha256": {
+        "logs/core132-c3-tactics/0-arena-report.json": "f44c8677d7db48dc406b89380581c682da0b41d47fd4c00c768855e6be955420",
+        "logs/core132-c3-tactics/1-war-report.json": "4f2effa521d315b0aef1a79dc23359d74eca5e42098c750445fc547016e0f0d6",
+        "logs/core132-c3-tactics/2-arena-report.json": "01574a5b1082dbc91790a39e597528a64807194bee1e9dbabcea94ef5fd5880b",
+        "logs/core132-c3-tactics/3-war-report.json": "147c98fa9e701a246f701c72bb7170dcbf3446f857f51868e1615b922c8b8de0",
+        "logs/core132-c3-tactics/4-arena-report.json": "b1898007c39983edf506682c585697c3a5ce607d2e8bfa10115012a684d68c30",
+        "logs/core132-c3-tactics/5-war-report.json": "031c4b8c4a777f061847e9ce6b94fa8ec33b8d99fd0534396fced4754de46361",
+        "logs/core132-c3-tactics/6-arena-report.json": "605a17191e251dc2224100180577346a9925ed4f134410f97c540348d75ded5e",
+        "logs/core132-c3-tactics/7-war-report.json": "7d3b5a70415aa994049a93e576e720e9f81f846ee243c0199a30f29b7ad2ee16"
+      }
+    },
+    "c3-slots": {
+      "counts": {
+        "rows": 84
+      },
+      "sha256": {
+        "logs/core132-c3-slots/0-full-report.json": "dd32f125c994ae9abc24d37c2a72879838f5d688c76d32f62b34ab72d9623129",
+        "logs/core132-c3-slots/1-shield-report.json": "5548a3d4dfce34f049aef71d1103e3951542c9f01b3f832c90182b07337fe30c",
+        "logs/core132-c3-slots/2-horse-report.json": "0d0d6bc321ca7ea201a26a1261eacc0e2cdcb43b1fe967835e1c6d866a4aa173",
+        "logs/core132-c3-slots/3-lance-report.json": "8be1fbb15a61d1a8b6d1e571fcb8a6e3fee987cc8c6050b51433ec9fa02b36c6",
+        "logs/core132-c3-slots/4-armor-report.json": "7e22132a465ab6481a0d4bad4c93f014e615a1a9131bb8fadc4b350c3ff11bce",
+        "logs/core132-c3-slots/5-helmet-report.json": "e625a37eab6a9c1b7270d4dd1d52a3bc5655920c9d85bb5b597367491dd1b060",
+        "logs/core132-c3-slots/6-caparison-report.json": "03618d3021f76b1257665c261a4182bb15531f7405cce1a00450b840782e078c"
+      }
+    },
+    "c3-long-arena": {
+      "counts": {
+        "matches": 50
+      },
+      "sha256": {
+        "logs/core132-c3-long-arena/report.json": "dd2ac91e837e1bf4780149ce08e785c6c1ae36e58630ffb5c4d75be03854dfd8"
+      }
+    }
+  }
+}

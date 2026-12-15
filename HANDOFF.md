@@ -1,5 +1,11 @@
 # GALUMU 开发交接入口
 
+## 2026-12-15　CORE-132　Windows 第一阶段已交付
+
+codex/v0.6，Windows v0.6.0-c3 的运行时代码 670345a，启动入口与后续测试截至 c36b146 已核对远端。Play-Latest.cmd 指向 c3 外层保护启动器。三命远征、地区收藏与旧档补差已在实际包复验。新增双指操作，处理快速翻关、鞍座支撑与落地反馈。
+
+性能计时共 268 场。仍需关注重甲落马帧率、少数昏迷姿态、起步相位和尾段催马。全程后台，未接管屏幕，未验证真人或手机。未接广告和内购。下一位请先看[交接](docs/collaboration/handoffs/2026-12-14-CORE-132-Codex.md)与[数据及复现条件](docs/development/CORE132_VALIDATION.md)。
+
 ## 2026-12-14　EXPEDITION-131
 
 codex/v0.6 已接入骑士远征和地区外观。低内存对战累计 3 小时 5 分 39 秒，1,043 场。源码 c91ad21 已核对远端。用户选择先做低内存检查，最终渲染和 Windows 导出待办，启动入口仍为 c14。[交接与证据](docs/collaboration/handoffs/2026-12-14-EXPEDITION-131-Codex.md)

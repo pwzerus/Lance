@@ -182,7 +182,7 @@ public static class MemoryBound {
     public static string InspectSelfMap() {
         using (var current = System.Diagnostics.Process.GetCurrentProcess()) { return Map(current.Handle); }
     }
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134) {
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134 = false) {
         // Only the measured, finite, headless Windows release job may opt in.
         // Never combine it with diagnostic or lean-startup allowances.
         if (compactExport134 && (seconds < 1 || seconds > 600 || headlessDiagnostics || geometryDiagnostics ||

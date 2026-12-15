@@ -85,10 +85,10 @@ func run()->void:
 
 func command122(elevation:float,depth:float)->float:
 	# Forward encoding supplies DIFFERENT screen aims for the SAME physical ray.
-	var vertical=sin(elevation)+depth*cos(elevation)
+	var vertical=sin(elevation)+depth
 	check122(absf(vertical)<1.0,"Fixture physical ray cannot project")
 	var command=asin(clampf(vertical,-1.0,1.0))
-	check122(command>=-.68 and command<=.58,"Fixture screen command outside production limits")
+	check122(command>=asin(sin(-.68)+depth) and command<=asin(sin(.58)+depth),"Fixture screen command outside production limits")
 	return command
 
 func normalize_pose122(pose:Dictionary,facing:int)->Dictionary:
@@ -110,8 +110,8 @@ func ray122(fighter:Dictionary,elevation:float,command:float)->Dictionary:
 	# Explicit command ray isolates projection from the physical arm's subsequent recoil.
 	var sample=fighter.duplicate();sample.erase("_body_pose115");sample.aim=command
 	var projected:Vector2=Model122.lance_projected_vector120(sample,command)
-	var physical=Vector2(projected.x,projected.y-depth*projected.x)
 	var expected_length=66.0 if bool(fighter.broken) else float(fighter.stats.reach)
+	var physical=Vector2(projected.x,projected.y-depth*expected_length)
 	check122(absf(wrapf(physical.angle()-elevation,-PI,PI))<ANGLE_TOLERANCE122,"Projection changed physical ray elevation")
 	check122(absf(physical.length()-expected_length)<POSITION_TOLERANCE122,"Projection changed physical ray length")
 	return {"command":command,"depth":depth,"projected":vector122(projected),"physical":vector122(physical),"physical_angle":physical.angle(),"physical_length":physical.length(),"expected_length":expected_length}
@@ -134,7 +134,7 @@ func pair122(kit:String,stats:Dictionary,lean:float,elevation:float,broken:bool)
 		var body=mounted.body
 		check122(mounted.get_script().resource_path=="res://scripts/core/mounted_body115.gd","L changed mounted-body implementation")
 		check122(body.get_script().resource_path=="res://scripts/visual/rider_body114.gd","L changed physical body implementation")
-		var initial=normalize_pose122(mounted.previous_targets.pose,facing)
+		var initial=normalize_pose122(mounted.previous_targets.pose,body.facing)
 		for anatomical in ["left","right"]:
 			var target_arm:Dictionary=mounted.previous_targets.pose[anatomical]
 			var elbow_index=body.ELBOW_L if anatomical=="left" else body.ELBOW_R
@@ -154,7 +154,7 @@ func pair122(kit:String,stats:Dictionary,lean:float,elevation:float,broken:bool)
 			f.pose_clock113=float(tick+1)*DT122
 			f.x=speed*facing*float(tick+1)*DT122
 			model._advance_body115(side,DT122)
-			observed.dynamic_targets.append(normalize_pose122(mounted.previous_targets.pose,facing))
+			observed.dynamic_targets.append(normalize_pose122(mounted.previous_targets.pose,body.facing))
 			for index in range(4):check122(body.bones[index][2]==registered[index],"Dynamic targets recaptured bone lengths")
 			var shaft=float(mounted.shaft_aim)
 			check122(absf(wrapf(shaft-previous_shaft,-PI,PI))<=6.0*DT122+.00001,"Physical shaft exceeded its original finite rate")
@@ -163,7 +163,7 @@ func pair122(kit:String,stats:Dictionary,lean:float,elevation:float,broken:bool)
 			check122(Vector2(snapshot.hand).distance_to(Vector2(snapshot.pose.right.hand))<POSITION_TOLERANCE122,"Snapshot lance hand detached")
 			check122(Model122.hand_position(f).distance_to(Vector2(snapshot.hand))<POSITION_TOLERANCE122,"Production collision hand differs from selected shared body")
 			var actual_vector:Vector2=Model122.lance_projected_vector120(f,Model122.lance_angle(f))
-			var actual_physical=Vector2(actual_vector.x,actual_vector.y-depth*actual_vector.x)
+			var actual_physical=Vector2(actual_vector.x,actual_vector.y-depth*(66.0 if broken else float(stats.reach)))
 			var tip=Model122.tip_position(f)
 			check122(tip.distance_to(Vector2(snapshot.hand)+actual_vector*Vector2(facing,1))<POSITION_TOLERANCE122,"Projected tip differs from shared hand and shaft")
 			check122(absf(actual_physical.length()-(66.0 if broken else float(stats.reach)))<POSITION_TOLERANCE122,"Actual shaft changed physical length")

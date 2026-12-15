@@ -1022,6 +1022,63 @@ func _total_inertia(centre: Vector2) -> float:
 		total += (p[i]-centre).length_squared()/inv_mass[i]
 	return maxf(total,1.0)
 
+## Convert the live mounted body from forward-local space to its world
+## lane once at release. No reconstruction, reset, or recapture of motion.
+func place_in_lane134(t:Transform2D)->void:
+	var basis=Transform2D(t.x,t.y,Vector2.ZERO)
+	facing=int(t.x.x)
+	ground+=t.origin.y
+	x=t*x
+	x_prev=t*x_prev
+	chest_initial123=t*chest_initial123
+	pelvis_x=t*pelvis_x
+	pelvis_prev=t*pelvis_prev
+	pelvis_initial=t*pelvis_initial
+	last_x=t*last_x
+	p=t*p
+	prev=t*prev
+	if facing==1:return
+	vel=basis*vel
+	v.x=-v.x
+	pelvis_v.x=-pelvis_v.x
+	down0.x=-down0.x
+	pelvis_down0.x=-pelvis_down0.x
+	waist_chest.x=-waist_chest.x
+	waist_pelvis.x=-waist_pelvis.x
+	brace_direction.x=-brace_direction.x
+	trunk_drift.x=-trunk_drift.x
+	shield_axis0.x=-shield_axis0.x
+	shield_centre115.x=-shield_centre115.x
+	for key in ["theta","theta_prev","omega","pelvis_theta","pelvis_theta_prev","pelvis_omega",
+			"shield_theta115","shield_previous115","shield_strap_previous115","shield_rest_reference122",
+			"shield_omega115","last_theta","guide_angle","trunk_spin"]:
+		set(key,-float(get(key)))
+	neck0=wrap_angle(PI-neck0)
+	corners=basis*corners
+	pelvis_corners=basis*pelvis_corners
+	for map in [anchors,pelvis_anchors]:
+		for key in map:map[key]=basis*Vector2(map[key])
+	# The hot solver stores copies of root offsets. Reflect these too,
+	# or the first airborne constraint pulls the limb to the opposite hip.
+	for bone in fast_bones115:
+		if bone.rooted:bone.local=basis*bone.local
+	for joint in fast_joints115:joint.local=basis*joint.local
+	for key in extensions:
+		var e:Dictionary=extensions[key]
+		e.angle0=wrap_angle(PI-float(e.angle0))
+		e.offsets=basis*e.offsets
+		e.basis_x=basis*e.basis_x
+		e.basis_y=basis*e.basis_y
+		if e.has("axis115"):e.axis115=basis*e.axis115
+		if e.has("skin_offsets115"):e.skin_offsets115=basis*e.skin_offsets115
+		e.erase("broad132")
+	for key in feet115:
+		var foot:Dictionary=feet115[key]
+		foot.centre=basis*foot.centre
+		for field in ["angle","previous","omega","relative_previous"]:foot[field]=-float(foot[field])
+	_prepare_thigh_contact123()
+	_prepare_trunk_contact123()
+
 func translate(offset: Vector2) -> void:
 	# Positional correction of the whole body without changing any velocity.
 	x += offset
@@ -1854,12 +1911,17 @@ func _support_rigid115(pelvic: bool, local: Vector2, current: Vector2, previous:
 	_root_impulse115(pelvic,axis,r.cross(axis),tangent,false)
 	support_contacts115[tag]=true
 
+func seat_facing134()->bool:
+	# Beyond 60 degrees the side of the pelvis faces the horse. A
+	# single rotated hip corner can no longer act as a full saddle.
+	return hip_down_axis().dot(Vector2.DOWN)>.50
+
 func _mounted_contacts115(support: Dictionary, h: float, alpha: float, motor_h: float) -> void:
 	var saddle_before: Vector2=support.saddle_previous
 	var saddle_now: Vector2=support.saddle
 	var saddle: Vector2 =saddle_before.lerp(saddle_now,alpha)
 	var old: Vector2 =saddle_before.lerp(saddle_now,maxf(0.0,alpha-1.0/SUBSTEPS))
-	var upright: bool =hip_down_axis().dot(Vector2.DOWN)>.25
+	var upright: bool =seat_facing134()
 	if upright:
 		for local in support.seat_points:
 			_support_rigid115(true,local,saddle,old,float(support.width),float(support.friction),"saddle")

@@ -469,6 +469,8 @@ static func interpolate115(a: Dictionary, b: Dictionary, weight: float, value: D
 		result.legs.near.knee,result.legs.near.ankle,result.legs.far.knee,result.legs.far.ankle,
 		head_transform(pose,value)*Rect2(HeadFit.layout(value.stats).helmet).get_center()])
 	if a.has("lance_aim") and b.has("lance_aim"):result.lance_aim=lerp_angle(float(a.lance_aim),float(b.lance_aim),weight)
+	if a.has("lance_projection_aim122") and b.has("lance_projection_aim122"):
+		result.lance_projection_aim122=lerp_angle(float(a.lance_projection_aim122),float(b.lance_projection_aim122),weight)
 	return result
 
 static func _interpolate_bone115(a: Vector2, b: Vector2, weight: float) -> Vector2:

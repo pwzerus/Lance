@@ -34,6 +34,43 @@ var last_support: Dictionary={}
 var last_hit: Dictionary={}
 var accumulator=0.0
 var shield_broken=false
+# Only the mounted integrator runs in stride space. Public contact positions,
+# visible poses and the body passed to the fall always use world coordinates.
+var lane_capture134:Dictionary={}
+var lane_frame134=Transform2D.IDENTITY
+var facing134=1
+
+func initialize_lane134(value: Dictionary, local: Dictionary, world: Dictionary) -> void:
+	facing134=int(value.direction)
+	lane_frame134=Transform2D(Vector2(facing134,0),Vector2.DOWN,Vector2(0,value.lane_y))
+	lane_capture134=Rig.capture(value,world.pose,world.legs,float(world.gait_pitch))
+	var mounted=value.duplicate()
+	mounted.direction=1
+	mounted.lane_y=0.0
+	initialize(mounted,local)
+	snapshot=_world_frame134(snapshot.duplicate(true))
+
+func _world_frame134(frame:Dictionary)->Dictionary:
+	var t=lane_frame134
+	var inverse_basis=Transform2D(t.x,t.y,Vector2.ZERO)
+	var pose:Dictionary=frame.pose
+	pose.torso_transform=t*pose.torso_transform*inverse_basis
+	pose.head_base_transform=inverse_basis*pose.head_base_transform*inverse_basis
+	pose.head_rotation*=facing134
+	pose.pelvis_deform=inverse_basis*pose.pelvis_deform*inverse_basis
+	frame.pelvis_frame=t*frame.pelvis_frame*inverse_basis
+	frame.shield_transform=t*frame.shield_transform
+	pose.shield_transform=frame.shield_transform
+	for side in ["left","right"]:
+		for key in ["shoulder","elbow","hand"]:pose[side][key]=t*pose[side][key]
+	for side in ["near","far"]:
+		for key in ["hip","knee","ankle","foot","bar","stirrup"]:frame.legs[side][key]=t*frame.legs[side][key]
+	for key in ["head","body","flank","rider_origin","hand","shield_center","shield_grip"]:frame[key]=t*frame[key]
+	pose.shield_center=frame.shield_center
+	pose.shield_grip=frame.shield_grip
+	frame.points=t*frame.points
+	if frame.has("seat_offset"):frame.seat_offset.x*=facing134
+	return frame
 
 func initialize(value: Dictionary, targets: Dictionary) -> void:
 	captured=Rig.capture(value,targets.pose,targets.legs,float(targets.get("gait_pitch",0.0)))
@@ -56,6 +93,7 @@ func initialize(value: Dictionary, targets: Dictionary) -> void:
 	clearance_velocity122=0.0
 	clearance_projection_aim122=shaft_aim
 	snapshot.lance_aim=shaft_aim
+	snapshot.lance_projection_aim122=shaft_aim
 	previous_snapshot=snapshot
 	current_snapshot=snapshot
 
@@ -135,9 +173,31 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 
 func waist_yield133(value:Dictionary)->float:
 	if not impact_unrecovered or impact_age>=.36 or last_hit.get("zone","")!="flank":return 0.0
-	var push=smoothstep(48.0,96.0,float(last_hit.get("impulse",0)))
+	# At the upper end the previous fixed grip floor could haul a fully
+	# displaced hip back over the cantle. Unweight the legs further for
+	# a hard direct load, retaining friction, bounded torque and bracing.
+	var force=float(last_hit.get("impulse",0))
+	var push=smoothstep(48.0,96.0,force)+.24*smoothstep(78.0,104.0,force)
 	var brace=smoothstep(0.0,.50,float(value.get("lean",0.0)))
 	return push*(1.0-.50*brace)*(1.0-smoothstep(.09,.36,impact_age))
+
+func _grip134(value:Dictionary)->float:
+	if not body.conscious:return 0.0
+	var grip=1.0-clampf(float(value.get("seat_strain",0)),0,1)
+	if not impact_unrecovered:return grip
+	if last_hit.get("zone","") not in ["shield","lance"]:
+		# Small glancing contacts do not fully relax a conscious rider.
+		var lose=smoothstep(4.0,15.0,float(last_hit.get("impulse",0)))
+		# Support can return before the torso has fully unwound. The
+		# solver checks hip angle and saddle bounds at each substep,
+		# including the brief suspension between hoof contacts.
+		# Stronger loads take longer to recover from. Do not let the
+		# rebound cancel a still-developing full-speed displacement.
+		var delay=.38*smoothstep(84.0,104.0,float(last_hit.get("impulse",0)))
+		var regain=smoothstep(.36+delay,.70+delay,impact_age)
+		return grip*(1.0-lose*(1.0-regain))
+	var yield_amount=smoothstep(10.0,46.0,float(last_hit.get("impulse",0.0)))
+	return grip*(1.0-yield_amount*(1.0-smoothstep(.20,.74,impact_age)))
 
 func _support(targets: Dictionary, before: Dictionary, value: Dictionary) -> Dictionary:
 	var centre=(Vector2(targets.legs.near.hip)+Vector2(targets.legs.far.hip))*.5+Vector2(0,10)
@@ -146,9 +206,9 @@ func _support(targets: Dictionary, before: Dictionary, value: Dictionary) -> Dic
 	var rein_old=Vector2(before.pose.torso_transform.origin)+Vector2(96*body.facing,-20)
 	var slip=waist_yield133(value)
 	return {"saddle":centre,"saddle_previous":old,"seat_points":seat_points,"width":31.0,"friction":.95-.52*slip,
-		# Active grip is unavailable to a stunned rider and yields immediately
-		# on impulse. Normal saddle geometry and stirrups still decide release.
-		"thigh_grip132":(1.0-clampf(float(value.get("seat_strain",0)),0,1)) if body.conscious and not impact_unrecovered else 0.0,
+		# Keep active support under small recoil; the same contact solver
+		# still has to find the saddle and stirrups. No forced reattachment.
+		"thigh_grip132":_grip134(value),
 		"pelvis_angle":float(targets.get("lean",value.get("lean",0.0)))*.14*body.facing,
 		"brace_torque":3000000.0*(1.0-.68*slip)*(1.0-float(value.get("injury",0.0))*.35)*(1.0-float(value.get("seat_strain",0.0))*.95) if body.conscious else 0.0,
 		"feet":{"near":Vector2(targets.legs.near.stirrup)-Vector2(9*body.facing,11),"far":Vector2(targets.legs.far.stirrup)-Vector2(9*body.facing,11)},
@@ -162,13 +222,18 @@ func queue_hit(event: Dictionary, scale: float = 1.0) -> void:
 	var part=str(event.get("zone","body"))
 	if part not in ["head","body","flank","shield","lance"]:part="body"
 	var base=body.p[Body.HAND_L] if part=="shield" else body.p[Body.HEAD] if part=="head" else body.p[Body.HAND_R] if part=="lance" else body.pelvis_x if part=="flank" else body.x
-	var point: Vector2=event.get("position",base)
-	var direction: Vector2=event.get("impulse_axis115",Vector2(float(event.get("direction",-body.facing)),-.055))
+	var point: Vector2=event.get("position",lane_frame134*base)
+	var direction: Vector2=event.get("impulse_axis115",Vector2(float(event.get("direction",-body.facing*facing134)),-.055))
+	point=lane_frame134.affine_inverse()*point
+	# A world-space contact has one more float32 rounding on the far
+	# lane. Resolve the lever at 1/1024 of a world pixel, never the pose.
+	var lever=(point-base).snapped(Vector2.ONE/1024.0)
+	direction.x*=facing134
 	if direction.length_squared()<.000001:direction=Vector2(-body.facing,0)
 	direction=direction.normalized()
 	var magnitude=maxf(0.0,float(event.get("impulse",0.0)))*IMPULSE_SCALE*scale
 	if pending.size()<4:
-		pending.append({"part":part,"offset":point-base,"impulse":direction*magnitude,"remaining":CONTACT_TIME})
+		pending.append({"part":part,"offset":lever,"impulse":direction*magnitude,"remaining":CONTACT_TIME})
 	if magnitude>0.0:
 		# In a simultaneous exchange a smaller recoil through one's own lance
 		# must not replace the head/chest blow that is already moving the rider.
@@ -192,6 +257,9 @@ func _deliver(dt: float) -> void:
 func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 	if transferred:return
 	if body==null:initialize(value,targets)
+	if not lane_capture134.is_empty():
+		value=value.duplicate()
+		value.direction=1
 	if not shield_broken and float(value.get("shield",0.0))<=0.0:_break_shield115(value)
 	# Engine.time_scale also shrinks physics callback dt. Do not solve contacts
 	# on those tiny values: float32 world coordinates then turn one ULP of
@@ -221,7 +289,10 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 			var offset=body.pelvis_x-centre
 			var seat=body.support_contacts115.has("saddle")
 			var iron=body.support_contacts115.has("near") or body.support_contacts115.has("far")
-			var outside=absf(offset.x)>34.0 or offset.y < -24.0 or offset.y>22.0
+			# The saddle cannot catch a pelvis rotated clear of its support
+			# face, even when the centre still projects over the horse.
+			# Require the same sustained loss of saddle AND stirrup contact.
+			var outside=absf(offset.x)>34.0 or offset.y < -24.0 or offset.y>22.0 or not body.seat_facing134()
 			unsupported_time=unsupported_time+h if outside and not seat and not iron else maxf(0.0,unsupported_time-h*2.0)
 			if unsupported_time>=.055:detached=true
 			# A delayed physical fall is still attributed to the blow until the
@@ -238,7 +309,9 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 		Trace115.measure("mounted_pose115",pose_started115)
 		_advance_lance115(value,current,h)
 		current_snapshot.lance_aim=shaft_aim
-		if lance_clearance122:current_snapshot.lance_projection_aim122=clearance_projection_aim122
+		# The displayed shaft lags one solver snapshot. Using the next
+		# input to unproject it can move just one tip across the shield rim.
+		current_snapshot.lance_projection_aim122=clearance_projection_aim122 if lance_clearance122 else float(current.aim)
 	previous_targets=targets
 	var interpolate_started115=Trace115.begin()
 	snapshot=Rig.interpolate115(previous_snapshot,current_snapshot,accumulator/STEP,value).duplicate(true)
@@ -250,6 +323,7 @@ func advance(value: Dictionary, targets: Dictionary, dt: float) -> void:
 	# can move relative to them rather than dragging the saddle endpoints.
 	for side in ["near","far"]:
 		for key in ["bar","stirrup"]:snapshot.legs[side][key]=targets.legs[side][key]
+	if not lane_capture134.is_empty():_world_frame134(snapshot)
 
 func begin_lance_clearance122(contact: Dictionary, command_aim: float) -> void:
 	# The spent, intact lance is carried clear after the first real contact.
@@ -260,9 +334,7 @@ func begin_lance_clearance122(contact: Dictionary, command_aim: float) -> void:
 	# The oblique lane projection depends on the command as well as the
 	# wrist. Keep its reference at contact so later cursor movement cannot
 	# drag an already spent shaft independently of the finite recovery motor.
-	clearance_projection_aim122=command_aim
-	for frame in [snapshot,previous_snapshot,current_snapshot]:
-		frame.lance_projection_aim122=clearance_projection_aim122
+	clearance_projection_aim122=float(current_snapshot.get("lance_projection_aim122",command_aim))
 	# A lower shield-edge deflection continues below its contact; otherwise
 	# the rider lifts the spent point above the opponent during the pass.
 	var lower_edge=contact.get("zone","")=="shield" and bool(contact.get("glanced",false)) and float(contact.get("clearance_height122",0.0))>6.0
@@ -337,6 +409,26 @@ func _interpolate_targets(a: Dictionary, b: Dictionary, weight: float) -> Dictio
 		for key in ["hip","knee","ankle","foot","bar","stirrup"]:
 			result.legs[side][key]=Vector2(a.legs[side][key]).lerp(b.legs[side][key],weight)
 	return result
+
+func in_stride134()->bool:
+	return not lane_capture134.is_empty()
+
+func release_to_world134(world:Dictionary)->void:
+	if detached and in_stride134():
+		# Remap exactly once, preserving the live object's momentum,
+		# independent shield and foot angles, and remaining contact time.
+		body.place_in_lane134(lane_frame134)
+		previous_snapshot=_world_frame134(previous_snapshot.duplicate(true))
+		current_snapshot=_world_frame134(current_snapshot.duplicate(true))
+		captured=lane_capture134
+		for hit in pending:
+			hit.offset.x*=facing134
+			hit.impulse.x*=facing134
+		lane_capture134={}
+		lane_frame134=Transform2D.IDENTITY
+		facing134=1
+		previous_targets=world
+		simulated_targets=world
 
 func take_body() -> Dictionary:
 	if not detached or transferred or body==null:return {}

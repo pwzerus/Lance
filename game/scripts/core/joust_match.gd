@@ -122,7 +122,7 @@ func _advance_pair123(delta: float) -> bool:
 	for index in range(2):
 		var f: Dictionary=fighters[index]
 		var rider=bodies115[index]
-		var targets=physical_targets115(f)
+		var targets=physical_targets115(f,rider.in_stride134())
 		if delta>0.0:
 			f.mount_velocity_y=(Vector2(targets.pose.torso_transform.origin).y-Vector2(rider.previous_targets.pose.torso_transform.origin).y)/delta
 		targets123.append(targets)
@@ -165,10 +165,14 @@ func _worker_pair123(rider, value: Dictionary, targets: Dictionary, delta: float
 func _publish_pair123(index: int) -> void:
 	var f: Dictionary=fighters[index]
 	var rider=bodies115[index]
+	# Publish a world body at detachment, before any consumer sees an
+	# unseat event. This also covers simulations with no visual taker.
+	if rider.detached and rider.in_stride134():
+		rider.release_to_world134(physical_targets115(f))
 	f._body_pose115=rider.snapshot
 	var offset:Vector2=rider.snapshot.seat_offset
 	f.seat_offset=offset.x*int(f.direction)
-	f.seat_velocity=(rider.body.pelvis_v.x-float(f.speed)*int(f.direction))*int(f.direction)
+	f.seat_velocity=rider.body.pelvis_v.x*rider.body.facing-float(f.speed)
 	# A small shift inside the seat is supported, not a permanent warning.
 	# The old horizontal-only gauge could still show 57% after a rider had
 	# lifted completely clear of both saddle and irons.
@@ -220,7 +224,7 @@ func _make_fighter(x: float, direction: int, stats: Dictionary) -> Dictionary:
 	fighter.physics115=true
 	# Both lanes carry the lance at the same physical elevation; aim is projected.
 	var depth:float=-2.0*float(fighter.lane_y)/lance_input_length122(fighter)
-	fighter.aim=asin(clampf(sin(-.08)+depth*cos(-.08),-1.0,1.0))
+	fighter.aim=asin(clampf(sin(-.08)+depth,-1.0,1.0))
 	return fighter
 
 func _reset_positions() -> void:
@@ -243,7 +247,9 @@ func _reset_positions() -> void:
 		fighter.acted = false
 		fighter.surge = 0.0
 		fighter.boost = false
-		fighter.gait_phase = 0.0 if i==0 else 1.1
+		# Slot and lane are presentation choices. Equal mounts start on
+		# the same lead, then evolve independently with speed and fatigue.
+		fighter.gait_phase=0.0
 		fighter.gait_moving = false
 		fighter.reaction_neck = 0.0
 		fighter.reaction_neck_velocity = 0.0
@@ -429,7 +435,7 @@ static func hand_position(fighter: Dictionary) -> Vector2:
 	# A short arc preserves the couched shoulder and neutral grip while the
 	# same anchor continues to drive the visible hand, lance and swept hits.
 	var depth = -2.0*float(fighter.get("lane_y",0.0))/maxf(1.0,float(fighter.stats.get("reach",247.0)))
-	var relative_aim = asin(clampf(sin(float(fighter.aim))/sqrt(1.0+depth*depth),-1.0,1.0))-atan(depth)-angle
+	var relative_aim = physical_aim134(float(fighter.aim),depth)-angle
 	var neutral = -.08
 	var grip = Vector2(48,-53)+18.0*Vector2(cos(relative_aim)-cos(neutral),sin(relative_aim)-sin(neutral))
 	return rider_origin(fighter)+grip.rotated(angle)*Vector2(int(fighter.direction),1)-ray*float(fighter.get("lance_compression",0.0))
@@ -534,9 +540,12 @@ static func lance_input_length122(fighter: Dictionary) -> float:
 
 # EXPERIENCE-123 candidate: anatomical limits are physical elevation, not lane-dependent screen angle.
 # Both input gates share the pure forward projection; no hand/tip/body sampling here.
+static func physical_aim134(command:float,depth:float)->float:
+	return asin(clampf(sin(command)-depth,-1.0,1.0))
+
 static func aim_height_limits123(fighter: Dictionary) -> Vector2:
 	var depth=-2.0*float(fighter.get("lane_y",0.0))/lance_input_length122(fighter)
-	return Vector2(clampf(sin(-.68)+depth*cos(-.68),-1.0,1.0),clampf(sin(.58)+depth*cos(.58),-1.0,1.0))
+	return Vector2(clampf(sin(-.68)+depth,-1.0,1.0),clampf(sin(.58)+depth,-1.0,1.0))
 
 static func aim_command_limits123(fighter: Dictionary) -> Vector2:
 	var limits=aim_height_limits123(fighter)
@@ -549,7 +558,11 @@ static func aim_for_height122(fighter: Dictionary, height: float) -> float:
 	# a large arm movement. Collision and drawing still use lance_length.
 	var reference_length=lance_input_length122(fighter)
 	var limits=aim_height_limits123(fighter)
-	return asin(clampf((height-hand_position(fighter).y)/reference_length,limits.x,limits.y))
+	# Read hand and pointer heights on the same subpixel grid. A far
+	# lane translation otherwise changes the last float32 bit and can
+	# feed a different target back to the arm on every tracking update.
+	var rise=snappedf(height,1.0/64.0)-snappedf(hand_position(fighter).y,1.0/64.0)
+	return asin(clampf(rise/reference_length,limits.x,limits.y))
 
 static func lance_angle(fighter: Dictionary) -> float:
 	return float(fighter._body_pose115.get("lance_aim",fighter.aim)) if fighter.has("_body_pose115") else float(fighter.aim)
@@ -560,12 +573,15 @@ static func lance_projected_vector120(fighter:Dictionary, angle:float)->Vector2:
 	# The depth offset scales along the shaft, so a broken stub is collinear.
 	var length=lance_length(fighter)
 	var depth=-2.0*float(fighter.get("lane_y",0.0))/maxf(1.0,float(fighter.stats.get("reach",247.0)))
-	# Inverse the fixed oblique projection for the commanded height, then
+	# Project the full tip to the opposite lane. Multiplying lane depth
+	# by cos(pitch) makes the same world target require different arm
+	# motion on either side. Scale depth only by the surviving length.
+	# Invert the fixed projection for the commanded height, then
 	# let the physical wrist rotate continuously in that plane. Taking a
 	# positive square root of reach would flip a recoiling shaft at vertical.
 	var commanded=float(fighter.get("_body_pose115",{}).get("lance_projection_aim122",fighter.get("aim",angle)))
-	var physical=asin(clampf(sin(commanded)/sqrt(1.0+depth*depth),-1.0,1.0))-atan(depth)+(angle-commanded)
-	return Vector2(cos(physical),sin(physical)+depth*cos(physical))*length
+	var physical=physical_aim134(commanded,depth)+(angle-commanded)
+	return Vector2(cos(physical),sin(physical)+depth)*length
 
 static func lance_render_angle(fighter:Dictionary)->float:
 	var angle=lance_angle(fighter)
@@ -616,18 +632,24 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	# lean, instead of starting and stopping at full speed in one frame.
 	var aim_max = (.95 if committed else 2.2)*lerpf(1.0,.75,pace_load)*float(fighter.stats.get("lance_handling",1.0))*agility*arm_factor
 	var limits=aim_command_limits123(fighter)
-	var aim_motion = eased(previous_aim,clampf(aim,limits.x,limits.y),float(fighter.get("aim_rate",0.0)),aim_max,delta)
-	fighter.aim = aim_motion.x
-	fighter.aim_rate = aim_motion.y
-	fighter.aim_velocity = absf(float(fighter.aim)-previous_aim)/maxf(delta,.00001)
+	# Ease the actual arm rotation, not the lane-dependent screen angle.
+	# Matched movements must cost the same stamina and reach the same
+	# physical elevation together. UI and drawing still use projected aim.
+	var depth=-2.0*float(fighter.get("lane_y",0.0))/lance_input_length122(fighter)
+	var before=snappedf(physical_aim134(previous_aim,depth),.000001)
+	var requested=snappedf(physical_aim134(clampf(aim,limits.x,limits.y),depth),.00001)
+	var aim_motion=eased(before,requested,float(fighter.get("aim_rate",0.0)),aim_max,delta)
+	fighter.aim=asin(clampf(sin(aim_motion.x)+depth,-1,1))
+	fighter.aim_rate=aim_motion.y
+	fighter.aim_velocity=absf(aim_motion.x-before)/maxf(delta,.00001)
 	var movement = float(fighter.aim_velocity)
 	# Holding a relative angle OR compensating for the horse's vertical
 	# travel is a stable carry. Only the remaining intentional redirection
 	# pays the feint cost; otherwise the stronger gait punishes bracing.
-	var signed_turn = (float(fighter.aim)-previous_aim)/maxf(delta,.00001)
+	var signed_turn=(aim_motion.x-before)/maxf(delta,.00001)
 	# Use the same height-to-angle reference as input after a fracture. A
 	# short physical stub does not turn normal saddle compensation into a feint.
-	var mount_compensation = float(fighter.get("mount_velocity_y",0.0))/maxf(40,cos(float(fighter.aim))*lance_input_length122(fighter))
+	var mount_compensation = float(fighter.get("mount_velocity_y",0.0))/maxf(40,cos(aim_motion.x)*lance_input_length122(fighter))
 	movement = minf(movement,absf(signed_turn+mount_compensation))
 	# Small corrections are free. Large late redirects sacrifice the support
 	# behind the lance; the player keeps control instead of hitting an input lock.
@@ -886,7 +908,8 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	# the visible shaft/sweep/contact point untouched, so aiming stays exact.
 	var visual_angle = lerpf(float(attacker.prev_aim),rendered_angle,float(sweep.fraction))
 	var depth_slope=-2.0*float(attacker.get("lane_y",0.0))/maxf(1.0,float(attacker.stats.get("reach",247.0)))
-	var elevation=atan2(sin(visual_angle)-depth_slope*cos(visual_angle),cos(visual_angle))
+	var visual_length=lerpf(float(attacker.prev_length),rendered_length,float(sweep.fraction))
+	var elevation=atan2(sin(visual_angle)*visual_length-depth_slope*lance_length(attacker),cos(visual_angle)*visual_length)
 	var shaft = Vector2(cos(elevation)*int(attacker.direction),sin(elevation))
 	# Rotation contributes to the swept hit and incidence below. Its velocity
 	# is perpendicular to the real shaft, so it cannot create axial thrust.
@@ -968,6 +991,7 @@ func _apply_contact(contact: Dictionary) -> void:
 	var head_angle_factor = 1.0
 	var unarmoured_head_damage = 0.0
 	var shield_before = float(defender.shield)
+	var shield_cost134=0.0
 	if zone == "head":
 		unarmoured_head_damage = damage*1.38*1.32
 		if continuous:
@@ -1005,7 +1029,8 @@ func _apply_contact(contact: Dictionary) -> void:
 			var factor = float(transfer.factor)
 			glanced = factor<.55
 			var raw_damage = float(tuning.shield_damage)*energy
-			defender.shield = maxf(0.0,float(defender.shield)-raw_damage*lerpf(.30,1.0,factor))
+			shield_cost134=raw_damage*lerpf(.30,1.0,factor)
+			defender.shield=maxf(0.0,shield_before-shield_cost134)
 			damage = raw_damage*float(protection.get("leak",.10))*pow(factor,1.5)
 			impulse *= factor*(1.0-clampf(float(protection.get("absorb",0.0)),0,.15))
 			contact.merge({"shield_transfer":factor,"position_factor":transfer.position,"angle_factor":transfer.angle,"shield_angle_difference":transfer.deviation})
@@ -1063,15 +1088,20 @@ func _apply_contact(contact: Dictionary) -> void:
 		# impulse. At full gallop the table's neutral-seat thresholds stay exact.
 		threshold *= lerpf(.88,1.0,smoothstep(.30,1.0,float(defender.speed)/GALLOP_SPEED))
 	var seat_impulse = impulse
-	if continuous and zone=="shield" and defender.shield>0:
-		var overload = smoothstep(.95,1.55,impulse/maxf(1.0,threshold))
+	if continuous and zone=="shield":
+		# Resolve the supported and unsupported parts of the SAME impact.
+		# A shield failing in the last instant has already carried most of it.
+		var blocked=clampf(shield_before/maxf(.001,shield_cost134),0,1)
+		var overload=smoothstep(1.0,1.65,impulse/maxf(1.0,threshold))
 		# Worn shields and a yielding guard pass more of a direct load to
 		# the seat. Deflections and a well-braced fresh block remain useful.
 		var wear=1.0-clampf(shield_before/maxf(1.0,float(defender.stats.get("shield_capacity",95.0))),0,1)
 		var brace_loss=1.0-smoothstep(.02,.48,float(defender.lean))
 		var pressure=smoothstep(.60,1.0,float(contact.get("shield_transfer",0.0)))*smoothstep(.44,.96,impulse/maxf(1.0,threshold))
 		var carry=.42+pressure*(.09*brace_loss+.24*wear)
-		seat_impulse *= lerpf(carry,1.0,maxf(overload,unsteady))
+		var transfer_to_seat=lerpf(carry,1.0,maxf(overload,.55*unsteady))
+		seat_impulse*=lerpf(1.0,transfer_to_seat,blocked)
+		contact["shield_supported134"]=blocked
 	contact["seat_impulse"] = seat_impulse
 	defender.balance = maxf(0.0,float(defender.balance)-seat_impulse*(float(tuning.head_balance_loss) if zone=="head" else float(tuning.balance_loss))/seat*(1.0+UNSTEADY_BALANCE_GAIN*unsteady))
 	contact["unsteady"] = unsteady
@@ -1202,12 +1232,22 @@ func advance_terminal_pose113(delta: float) -> void:
 	for index in range(fighters.size()):_advance_body115(index,delta)
 	_consume_seat_exits113()
 
-static func physical_targets115(fighter: Dictionary) -> Dictionary:
+static func physical_targets115(fighter: Dictionary, in_stride_frame:bool=false) -> Dictionary:
 	# A shallow value view supplies desired controls without reading the solved
 	# pose back into its own motor. Never mutate the live fighter while sampling.
 	var desired=fighter.duplicate()
 	desired.erase("_body_pose115")
 	desired.physics115=false
+	if in_stride_frame:
+		# Solve at the same origin and orientation in both lanes. In a
+		# position-based solver, a lane offset changes float32 rounding
+		# and the velocity reconstructed at every substep.
+		var depth=-2.0*float(desired.lane_y)/lance_input_length122(desired)
+		var elevation=physical_aim134(float(desired.aim),depth)
+		desired.aim=snappedf(elevation,.000001)
+		desired.x*=desired.direction
+		desired.lane_y=0.0
+		desired.direction=1
 	for key in ["reaction_angle","reaction_shift","reaction_neck","reaction_legs","shield_compression","shield_twist","lance_compression","seat_offset","seat_velocity","slump","sway"]:desired[key]=0.0
 	desired.seat_support=1.0
 	desired.unsteady=0.0
@@ -1224,13 +1264,14 @@ static func physical_targets115(fighter: Dictionary) -> Dictionary:
 	var crest=PackedVector2Array()
 	for point in HorseSurface113.crest_points(visual):crest.append(world+point*Vector2(facing,1))
 	return {"pose":pose,"legs":legs,"gait_pitch":float(gait.rider_pitch),"crest":crest,
-		"lean":float(desired.lean),"guard":float(desired.guard),"aim":float(desired.aim)}
+		"lean":float(desired.lean),"guard":float(desired.guard),"aim":float(fighter.aim)}
 
 func _ensure_body115(index: int) -> void:
 	if not bool(fighters[index].get("physics115",false)):return
 	if bodies115[index]!=null:return
 	var rider=Mounted115.new()
-	rider.initialize(fighters[index],physical_targets115(fighters[index]))
+	var f:Dictionary=fighters[index]
+	rider.initialize_lane134(f,physical_targets115(f,true),physical_targets115(f))
 	bodies115[index]=rider
 	fighters[index]._body_pose115=rider.snapshot
 
@@ -1240,7 +1281,7 @@ func _advance_body115(index: int, delta: float) -> void:
 	_ensure_body115(index)
 	var rider=bodies115[index]
 	if rider.transferred:return
-	var targets=physical_targets115(f)
+	var targets=physical_targets115(f,rider.in_stride134())
 	# The solved hand belongs to the previous fixed tick at this point. Reading
 	# it twice around horse movement returned zero and disabled deliberate
 	# compensation for the stride. Measure the actual moving saddle instead.
@@ -1251,7 +1292,10 @@ func _advance_body115(index: int, delta: float) -> void:
 
 func take_body115(index: int) -> Dictionary:
 	if index<0 or index>=bodies115.size() or bodies115[index]==null:return {}
-	return bodies115[index].take_body()
+	var rider=bodies115[index]
+	if rider.detached and rider.in_stride134():
+		rider.release_to_world134(physical_targets115(fighters[index]))
+	return rider.take_body()
 
 func _consume_seat_exits113() -> void:
 	for index in range(fighters.size()):

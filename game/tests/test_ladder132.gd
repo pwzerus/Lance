@@ -70,6 +70,9 @@ func write(done:bool)->bool:
 	f.close()
 	return true
 
+func player_line132(n:int)->String:
+	return ["head","body","opening"][posmod(n,3)]
+
 func play(n:int,option:int,campaign:bool)->Dictionary:
 	var started=Time.get_ticks_msec()
 	var profile=state.default_profile()
@@ -110,7 +113,7 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 	var m=Model.new(mode,player_kit,enemy_kit,seed_value)
 	var player:Dictionary=m.fighters[0]
 	var enemy:Dictionary=m.fighters[1]
-	var strategy=["head","body","opening"][posmod(n,3)]
+	var strategy=player_line132(n)
 	var assisted=posmod(n,6)>=3
 	var cadence=30 if assisted else 48
 	var delay=26 if assisted else 42
@@ -138,6 +141,7 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 		if tick>=next_tick and not player.acted:
 			var seen=history[0]
 			selected=strategy if strategy!="opening" else ("flank" if seen[3]>.55 else "head")
+			if strategy=="switch":selected="head" if pass_id==1 else "flank"
 			var offset=(5.0 if assisted else 11.0)*(1 if posmod(n,12)<6 else -1)
 			height=seen[["head","body","flank"].find(selected)]+offset
 			chosen=true

@@ -219,10 +219,15 @@ static func build(items: Array, n: int) -> Dictionary:
 		if n>=21 and n<=28:
 			ai.lesson_change_passes=[2] if n<=24 else [2,3]
 		ai.feint=false
+		# Bridge the end of fixed training guards and the normal awareness curve.
+		# These are opening postures, not overrides of movement or contact.
+		if n>=9 and n<=14:
+			ai.guard_lesson135=[0,0,1,2,0,1][n-9]
 		if n==6:hint="首轮攻胸，次轮高枪，末轮攻胸。先看枪尖再换盾；临近接触前按住 W 前倾支撑。"
 		elif n<=8:hint="来枪会提前定线。选对应盾位，提前按住 W 前倾承压；平衡低时别一直硬接盾心。"
 		elif n==9:hint="他用重盾与稳马，盾心硬接会压低平衡。提前前倾支撑，瞄盾外空当；别一直追头。"
 		elif n==10:hint="冠军按胸／头／胸出枪。先换好盾，再前倾承压；枪盾仍要时间移动，别等贴身才操作。"
+		elif n<=14:hint="对手会留意持续不变的枪线。观察盾位，趁他举盾时转攻下方。"
 		elif n<=20:hint="每轮换高低枪线，亮出后保持。看枪尖选盾位，提前前倾承压；盾心硬接也会失衡。"
 		elif n<=24:hint="首轮先看清高低枪；第二轮会提前变一次线。盾心硬接会承压，找盾外空当还击。"
 		elif n<=28:hint="首轮亮线不变，后两轮会提前变一次高低线。看到枪尖转向再换盾，别一直硬接盾心。"

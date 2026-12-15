@@ -60,6 +60,39 @@ var lean_back = false
 var lesson_switched = false
 var lesson_ready = false
 var lesson_error = 0.0
+# AI-135. The lesson observes actual, delayed tip positions at think cadence.
+# One decision per approach; an early feint or a late change can beat it.
+var watched_line135 = -1
+var consecutive135 = 0
+var chosen_guard135 = -1
+var read_locked135 = false
+var evade135 = false
+
+func _open_guard135() -> void:
+	var opening = (int(profile.guard_lesson135)+pass_id-1)%GUARDS.size()
+	# Only remember a line confirmed on the previous approach, never raw input.
+	chosen_guard135 = watched_line135 if consecutive135>=2 else opening
+	watched_line135 = -1
+	consecutive135 = 0
+	read_locked135 = false
+	evade135 = false
+	guard = GUARDS[chosen_guard135]
+
+func _watch_guard135(seen: Dictionary, contact_time: float, unshielded: bool) -> void:
+	if read_locked135 or not seen.get("approach135",false):return
+	if contact_time<1.50:
+		read_locked135=true
+		return
+	var line = int(seen.line135)
+	consecutive135 = consecutive135+1 if line==watched_line135 else 1
+	watched_line135 = line
+	if contact_time>3.4 or consecutive135<2:return
+	# The first chapter keeps its clearly announced opening. In chapter two
+	# a long high line can draw the shield up, leaving the lower lane open.
+	if line==0 and float(profile.get("training",0.0))<.4:
+		chosen_guard135=0
+		evade135=unshielded
+		read_locked135=true
 
 ## Extra observation delay from the helmet: 0 with an open face, ~0.15 s in a
 ## great helm (vision .50). ART-090.
@@ -109,12 +142,22 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 		lesson_switched=false
 		lesson_ready=false
 		lesson_error=0.0
+		if profile.has("guard_lesson135"):_open_guard135()
 	var steady_aim = smoothstep(STEADY_RANGE.x,STEADY_RANGE.y,skill) if steady_tracking else 0.0
 	var steady_read = smoothstep(STEADY_RANGE.x,STEADY_RANGE.y,awareness) if steady_tracking else 0.0
 	elapsed += delta
 	history.append({"time":elapsed,"head":Model.head_position(enemy).y,"body":Model.body_position(enemy).y,
 		"flank":Model.flank_position(enemy).y,"shield":Model.shield_position(enemy).y,"shield_hp":enemy.shield,
 		"tip":Model.tip_position(enemy).y,"speed":enemy.speed,"lean":enemy.lean})
+	if profile.has("guard_lesson135"):
+		# Compare the visible point and the defender at the SAME instant.
+		# Sample the display, never the commanded aim or a future collision.
+		var sample:Dictionary=history.back()
+		sample.approach135=model.phase=="charge"
+		var chest_y=Model.body_position(ai).y
+		var top=(Model.head_position(ai).y+chest_y)*.5
+		var bottom=(Model.flank_position(ai).y+chest_y)*.5
+		sample.line135=0 if sample.tip<top else (2 if sample.tip>bottom else 1)
 	# ART-090: a closed helm narrows sight; the rider sees the opponent's line
 	# later (equipment effect, same for every difficulty, not a stat cheat).
 	var cutoff = elapsed-reaction-vision_delay(ai.stats)
@@ -175,7 +218,9 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 			if guard_line>=0 and absf(options[guard_line]-incoming)<absf(options[nearest]-incoming)+GUARD_MARGIN*steady_read:
 				held = guard_line
 			guard_line = held
-			if awareness<.5:
+			if profile.has("guard_lesson135"):
+				_watch_guard135(last_seen,contact_time,float(ai.shield)<=0.0)
+			elif awareness<.5:
 				guard = .43 if pass_id%2==1 else 1.0
 			else:
 				# LEVEL-092: a less aware rider sometimes reads the line wrong.
@@ -192,7 +237,13 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 			lean = -.65 if lean_back else clampf(float(profile.get("braced_lean",.18)),0.0,.6)
 	# Opening opponents show a repeatable shield line instead of mirroring
 	# the player's attack. The actual shield still moves through set_controls.
-	if training>=.8:
+	if profile.has("guard_lesson135"):
+		guard=GUARDS[chosen_guard135]
+		# With no shield left, sit back against a sustained high approach.
+		# Start well before contact. The normal lean motor and seat costs
+		# still apply; changing to the exposed lower line remains possible.
+		if evade135:lean=-.72
+	elif training>=.8:
 		guard=1.0
 	elif training>=.4:
 		guard=GUARDS[(pass_id-1)%GUARDS.size()]

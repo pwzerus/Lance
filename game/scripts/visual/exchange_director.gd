@@ -7,8 +7,10 @@ extends RefCounted
 const APPROACH_MAX_DURATION = 1.15
 const APPROACH_ENTER_DURATION = .18
 const APPROACH_MIN_SCALE = .35
-const CONTACT_LOAD_DURATION = .045
-const CONTACT_LOAD_SCALE = .80
+# Deliver the 45 ms joint load before arresting motion. The first
+# visible held frame must already carry the reaction, not a light touch.
+const CONTACT_LOAD_DURATION = .071
+const CONTACT_LOAD_SCALE = .84
 # FEEL-097 (user: hold the moment of impact longer): the freeze and the
 # bullet-time read both grow with the actual contact strength, and an unhorsing
 # gets the longest, deepest read. A glancing tap stays close to the old beat.
@@ -22,7 +24,7 @@ const READ_HEAVY_DURATION = .85
 const KO_READ_DURATION = 1.05 # FIX-104: readable fall without a prolonged defeat hold
 const READ_DURATION = KO_READ_DURATION
 const READ_LIGHT_SCALE = .28
-const READ_HEAVY_SCALE = .16
+const READ_HEAVY_SCALE = .205
 const KO_READ_SCALE = .10
 const KO_FLIGHT_SCALE = .32
 const READ_SCALE = READ_LIGHT_SCALE

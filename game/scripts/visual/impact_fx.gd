@@ -42,11 +42,12 @@ func hit(point: Vector2, direction: int, damage: float, shield: bool, broke: boo
 	var duration = lerpf(.22,.36,strength)
 	bursts.append({"p":point,"life":duration,"duration":duration,"shield":shield,
 		"zone":"shield" if shield else zone,"direction":-1 if direction<0 else 1,
-		"strength":strength,"size":lerpf(12.0,34.0,strength),"slide":shield and bool(contact.get("glanced",false)),"lever":float(contact.get("lever",0))})
+		"strength":strength,"size":lerpf(11.0,50.0,strength*strength),"slide":shield and bool(contact.get("glanced",false)),"lever":float(contact.get("lever",0))})
 	var blood = blood_enabled and not shield and damage > 11.0
 	# Bounded contact fan: low-speed taps must not look like a full charge.
 	for i in range(roundi(lerpf(5,15,strength))+(4 if broke else 0)):
-		var velocity = Vector2(rng.randf_range(-150,150) + direction * 65, rng.randf_range(-165,-35))*lerpf(.45,1.25,strength)
+		var forward=direction*(-1 if shield else 1)
+		var velocity = Vector2(forward*rng.randf_range(-84,220),rng.randf_range(-180,58))*lerpf(.40,1.42,strength)
 		var color = Color("c89b55") if broke else Color("f4dda0")
 		particles.append({"p": point, "v": velocity, "life": rng.randf_range(.35,.8), "color": color, "size": rng.randf_range(2,5), "blood": false})
 	if blood:
@@ -107,9 +108,16 @@ func break_lance(event: Dictionary, mode: String, equipment: Dictionary = {}) ->
 func dust(point: Vector2, direction: int, pace: float = 0.0) -> void:
 	pace = clampf(pace,0,1)
 	for i in range(1+int(pace*3)):
-		particles.append({"p": point, "v": Vector2(-direction*rng.randf_range(30,75)*(1+1.65*pace),-rng.randf_range(12,32)), "life": lerpf(.28,.48,pace),
-			"color": Color(.70,.59,.39,lerpf(.24,.42,pace)), "size": rng.randf_range(3,6+pace*4), "blood": false, "dust":true,"floor":point.y+2,
-			"trail":pace*pace*30.0,"direction":direction})
+		# Local clods on the first beat, suspended grit in the slipstream.
+		# All particles originate at a measured hoof plant and have finite life.
+		var lifted=i%2==1
+		var spray=lerpf(1.0,3.0,pace)
+		var up=rng.randf_range(46,92) if lifted else rng.randf_range(16,38)
+		var tint=Color("f2ce86") if lifted else Color("744430")
+		tint.a=lerpf(.23,.67,pace)
+		particles.append({"p": point, "v": Vector2(-direction*rng.randf_range(30,75)*spray,-up), "life": lerpf(.25,.62,pace),
+			"color": tint, "size": rng.randf_range(3,6+pace*(9 if lifted else 2)), "blood": false, "dust":true,"floor":point.y+2,
+			"trail":pace*pace*(54.0 if lifted else 32.0),"direction":direction})
 
 func break_shield(fighter: Dictionary, event: Dictionary) -> void:
 	if not bool(event.get("shield_broke",false)):return
@@ -238,7 +246,18 @@ func _draw_far_dust() -> void:
 func _draw_dust_particle(canvas: Node2D, particle: Dictionary, color: Color) -> void:
 	var point = Vector2(particle.p)
 	var size = float(particle.size)
-	canvas.draw_rect(Rect2(point,Vector2.ONE*size),color)
+	# A windblown pixel cloud builds up behind the hoof. Grow the airy
+	# part, keeping dense grains at ground level, below the leg silhouette.
+	if particle.trail>34:
+		var age=clampf(.62-float(particle.life),0,.62)
+		var spread=1.0+age*2.3
+		var width=size*spread
+		var p=point+Vector2(-particle.direction*width*1.25,-size*.4)
+		var body_color=Color(color,color.a*.64)
+		canvas.draw_rect(Rect2(p-Vector2(width,0),Vector2(width*2.0,size*.82)),body_color)
+		canvas.draw_rect(Rect2(p-Vector2(width*.63,size*.45),Vector2(width*1.25,size*.45)),body_color)
+	else:
+		canvas.draw_rect(Rect2(point,Vector2.ONE*size),color)
 	# A short, grounded wake, emitted only by real hoof contacts. Both lanes
 	# use the same helper; no screen-space speed lines or persistent nodes.
 	var length = float(particle.get("trail",0))*clampf(float(particle.life)*3,0,1)

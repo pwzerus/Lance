@@ -121,6 +121,10 @@ const COMBAT_SAFE_RECT = Rect2(16,154,1408,548)
 const GUARD_VALUES = [1.0,.43,0.0]
 const GUARD_NAMES = ["护头","护胸","护腹"]
 const RUNUP_ZOOM = .68
+# Convert measured speed to forward framing. The camera moves continuously
+# through acceleration, coasting and fatigue without reading the button.
+static func run_pressure133(f:Dictionary)->float:
+	return smoothstep(Model.TROT_SPEED*.90,Model.GALLOP_SPEED*1.03,float(f.speed))
 const DUEL_ENTER_GAP = 1900.0
 const DUEL_FULL_GAP = 1200.0
 var guard_slot = 1
@@ -590,11 +594,12 @@ func _load_camera_impulse(events: Array) -> void:
 		var carry = clampf(absf(drift)*1.8,0.0,1.0)
 		var lateral = signf(drift) if absf(drift)>.05 else float(direction)
 		# Logical screen pixels, converted at the current zoom during rendering.
-		shake = lerpf(5.0,20.0,strength)
-		impact_kick = Vector2(lateral*lerpf(10.0,34.0,strength)*lerpf(.45,1.0,carry),-lerpf(2.0,12.0,strength)*(1.0-.6*carry))
+		var drive=pow(strength,1.6)
+		shake = lerpf(3.0,16.0,drive)
+		impact_kick = Vector2(lateral*lerpf(6.0,42.0,drive)*lerpf(.69,1.0,carry),-lerpf(2.0,16.0,drive)*(1.0-.6*carry))
 		impact_drift = drift
-		impact_life = lerpf(.48,.80,strength)
-		impact_frequency = lerpf(7.0,4.5,strength)
+		impact_life = lerpf(.34,.69,strength)
+		impact_frequency = lerpf(7.0,4.2,strength)
 		_rumble(strength,carry)
 
 func _rumble(strength: float, carry: float) -> void:
@@ -613,7 +618,11 @@ func _contact_camera_offset() -> Vector2:
 	var envelope = exp(-lerpf(8.0,5.0,strength)*age)*(1.0-smoothstep(impact_life*.72,impact_life,age))
 	var rate = lerpf(85.0,55.0,strength)
 	var vibration = Vector2(noise.get_noise_1d(age*rate),noise.get_noise_1d(age*rate+100.0))*shake*.35
-	var screen_offset = (impact_kick*cos(age*TAU*impact_frequency)+vibration)*envelope
+	# One push along the incoming line, then a smaller counter-stroke.
+	# A long sine train made the mount shake even after the blow had passed.
+	var phase=age*impact_frequency
+	var recoil=cos(minf(phase,1.0)*TAU)*(1.0-smoothstep(.46,1.0,phase))
+	var screen_offset = (impact_kick*recoil+vibration)*envelope
 	# The pair's net momentum then carries the frame a little after the jolt.
 	screen_offset.x += impact_drift*lerpf(6.0,22.0,strength)*smoothstep(0.0,.18,age)*(1.0-smoothstep(impact_life*.6,impact_life,age))
 	return screen_offset/maxf(.01,camera.zoom.x)
@@ -636,7 +645,8 @@ func _on_hoof_contact(leg_index: int, rider_index: int) -> void:
 	effects.dust(hoof_point,int(fighter.direction),clampf(pace+.65*push,0,1))
 	if drive<-.35 and leg_index<2:
 		effects.dust(hoof_point,-int(fighter.direction),clampf(-drive,0,1)*.7)
-	sound.play("hoof",lerpf(-27,-12,pace)-(5 if rider_index==1 else 0),(.88 if leg_index<2 else 1.06)*lerpf(1.04,.94,pace))
+	var accent=1.5*push if leg_index<2 else 0.0
+	sound.play("hoof",lerpf(-28,-10.5,pace)+accent-(6 if rider_index==1 else 0),(.88 if leg_index<2 else 1.06)*lerpf(1.04,.91,pace))
 
 func _on_armor_motion(strength: float, rider_index: int) -> void:
 	if paused or match_model.phase!="charge" or not sound: return
@@ -814,7 +824,7 @@ func _process_measured099(delta: float) -> void:
 		if wind and match_model:
 			var pace = clampf((float(match_model.fighters[0].speed)-Model.TROT_SPEED)/(Model.GALLOP_SPEED-Model.TROT_SPEED),0,1)
 			var duck = float(exchange_state.audio_duck)
-			var wind_target = lerpf(-36,-12,pace)-duck*21.0 if match_model.phase=="charge" else -50.0
+			var wind_target = lerpf(-40,-10,pace*pace)-duck*21.0 if match_model.phase=="charge" else -50.0
 			wind.volume_db = lerpf(wind.volume_db,wind_target,1-exp(-real_delta*(24.0 if duck>.3 else 7.0)))
 			var pitch_target = lerpf(.80,1.22,pace)*lerpf(1.0,.62,duck)
 			wind.pitch_scale = lerpf(wind.pitch_scale,pitch_target,1-exp(-real_delta*12.0))
@@ -836,7 +846,35 @@ func _process_measured099(delta: float) -> void:
 		impact_grade.queue_redraw()
 	queue_redraw()
 
+func _draw_ground_rush133() -> void:
+	if not presentation_ready or not match_model or match_model.phase!="charge":return
+	var f:Dictionary=match_model.fighters[0]
+	var gap=float(match_model.fighters[1].x)-float(f.x)
+	# The near track crosses the field faster than the rail and the stand.
+	# Anchor it to distance so pausing or braking also stops the flow. Leave
+	# the horse, both hands, HUD and the shared close-up entirely clear.
+	var amount=run_pressure133(f)*smoothstep(740.0,1450.0,gap)
+	if amount<.01:return
+	var size=impact_grade.size
+	var feet:Vector2=world.get_global_transform_with_canvas()*Vector2(f.x,float(f.lane_y)+12)
+	var track_y=minf(size.y*.858,feet.y+17)
+	for i in 16:
+		var near=bool(i%2)
+		var travel=(float(f.x)+Model.START_X)*(1.75 if near else 1.13)
+		var x=fposmod(211.0*i+57.0*(i%3)-travel,size.x+210.0)-130.0
+		var strength=amount*smoothstep(122,240,absf(x-feet.x))
+		if strength<.03:continue
+		var y=track_y+float(i*7%13)+(9 if near else -6)
+		var length=(24.0+float(i*19%44))*(1.5 if near else .9)*(.45+.55*amount)
+		var dark=Color(.40,.21,.08,.55*strength)
+		var light=Color(1.0,.84,.51,.69*strength)
+		impact_grade.draw_rect(Rect2(x,y,length,3 if near else 2),dark)
+		impact_grade.draw_rect(Rect2(x+length*.34,y-2,length*.79,2),light)
+		if i%3==0:
+			impact_grade.draw_rect(Rect2(x+length,y-5,8,4),dark)
+
 func _draw_impact_grade() -> void:
+	_draw_ground_rush133()
 	# FEEL-097: frames the held moment. Edge bands darken the arena while the
 	# exchange is in bullet time (deeper for heavier strikes and an unhorsing),
 	# and the freeze opens with one soft flash. No strobe, HUD left untouched.
@@ -972,19 +1010,22 @@ func _update_camera(real_delta: float, now: int) -> void:
 	var approaching := before_crossing and terminal_at<=0 and match_model.phase in ["ready","charge"]
 	var split_amount := smoothstep(1100,1650,separation) if approaching else 0.0
 	var screen := get_viewport_rect().size
+	var drive133=run_pressure133(match_model.fighters[0])
+	var enemy133=run_pressure133(match_model.fighters[1])
 	if split_amount>0:
 		var follow := smoothstep(1450,2350,separation)
 		var fit_zoom := minf(RUNUP_ZOOM,(screen.x-210)/(separation+250))
-		var split_zoom := lerpf(fit_zoom,RUNUP_ZOOM,follow)
+		var split_zoom := lerpf(fit_zoom,RUNUP_ZOOM+.061*drive133,follow)
 		var z := lerpf(camera.zoom.x,split_zoom,split_amount)
 		var combined_x:float = world.position.x+(a+b)*.5
-		var lead_x:float = world.position.x+a+screen.x*.22/z
+		# Walk out of the rear third into the frame on a real burst of pace.
+		var lead_x:float = world.position.x+a+screen.x*(.22-.066*drive133)/z
 		camera.zoom=Vector2.ONE*z
 		camera.position.x=lerpf(camera.position.x,lerpf(combined_x,lead_x,follow),split_amount)
 		var lower_center_y:float = world.position.y+float(match_model.fighters[0].lane_y)-screen.y*.33/z
 		camera.position.y=lerpf(camera.position.y,lower_center_y,split_amount)
 	camera.force_update_scroll()
-	charge_split.frame(split_amount,screen,world.position+Vector2(b,float(match_model.fighters[1].lane_y)),RUNUP_ZOOM,get_canvas_transform(),backdrop)
+	charge_split.frame(split_amount,screen,world.position+Vector2(b,float(match_model.fighters[1].lane_y)),RUNUP_ZOOM+.053*enemy133,get_canvas_transform(),backdrop,enemy133)
 
 func _update_scenery115() -> void:
 	# The painted ground starts at 59% of both existing backgrounds. A
@@ -996,12 +1037,13 @@ func _update_scenery115() -> void:
 	var viewport:Vector2=get_viewport_rect().size
 	var far_floor_y:float=(world.get_global_transform_with_canvas()*Vector2(0,-20)).y
 	var aspect:float=backdrop.texture.get_size().aspect() if backdrop.texture else 1600.0/900.0
-	var height=maxf(900.0,maxf(viewport.y+90.0,(viewport.x+160.0)/aspect))
+	var height=maxf(900.0,maxf(viewport.y+90.0,(viewport.x+280.0)/aspect))
 	var ground_line=minf(-45.0+height*.59,far_floor_y-28.0)
 	height=maxf(height,(viewport.y+45.0-ground_line)/.41)
 	var width=height*aspect
 	backdrop.size=Vector2(width,height)
-	backdrop.position=Vector2((viewport.x-width)*.5-clampf((camera.position.x-720)*.025,-60,60),ground_line-height*.59)
+	var margin=maxf(0.0,(width-viewport.x)*.5-2.0)
+	backdrop.position=Vector2((viewport.x-width)*.5-margin*clampf((camera.position.x-720.0)/2350.0,-1,1),ground_line-height*.59)
 
 func _mounted_vertical_bounds() -> Vector2:
 	var top = INF
@@ -1374,6 +1416,13 @@ func _draw_rail() -> void:
 	for x in range(-5700,5800,130):
 		rail.draw_rect(Rect2(x,-92,12,104),Color("58432c"))
 		rail.draw_rect(Rect2(x+2,-92,3,104),Color("a0814e"))
+		# Individual coloured course marks break up the repeating fence:
+		# their passage gives both lanes the same distance reference.
+		if posmod(x+5700,520)==0:
+			rail.draw_rect(Rect2(x-2,-85,16,29),Color("583421"))
+			rail.draw_rect(Rect2(x,-85,12,24),Color("a63420"))
+			rail.draw_rect(Rect2(x,-81,12,6),Color("f6ce70"))
+			rail.draw_rect(Rect2(x+2,-70,5,5),Color("efb24b"))
 	rail.draw_rect(Rect2(-5700,-94,11500,12),Color("9e7843"))
 	rail.draw_line(Vector2(-5700,-94),Vector2(5800,-94),Color("d3af69"),2)
 	rail.draw_rect(Rect2(-5700,-43,11500,7),Color("705231"))

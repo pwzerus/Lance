@@ -313,8 +313,11 @@ func impact_cue(event: Dictionary, defender_stats: Dictionary) -> Dictionary:
 		pitch*=1.12 if kind=="glance" else .88
 		pitch*=lerpf(1.0,1.13,smoothstep(.30,.93,edge))
 		if defender_stats.get("shield_class","")=="heavy":pitch*=.94
-	if zone=="flank":
-		pitch *= .95 # Same actual armour, more damped lower-torso resonance.
+	if zone in ["body","flank"]:
+		# Only a fully loaded direct hit gets the low, longer resonance.
+		# Retain the armour's own sample and the shared mixer's headroom.
+		var load133=clampf(_finite_number(event.get("direct_load133"),0.0),0,1)
+		pitch*=lerpf(.95,.80,load133) if zone=="flank" else lerpf(1.0,.91,load133)
 	if kind=="glance":
 		pitch *= 1.035
 	# Material body is now audible in the mids as well as the bass. Give an

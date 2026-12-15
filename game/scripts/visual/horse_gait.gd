@@ -159,10 +159,13 @@ static func visual(pose: Dictionary, phase: float, speed: float, moving: bool, d
  out.pitch = float(pose.pitch)+rock-.040*push-.048*brake
  # The head and neck pump down onto the fore stance in canter and gallop.
  var nod = (.060*run*cos(TAU*(cycle-.50))+.022*w.y*cos(TAU*2.0*(cycle-.25))+.015*w.x*cos(TAU*(cycle-.30)))*intensity
- out.neck = float(pose.neck)+nod+.075*push-.13*brake-.06*surge
- out.head = float(pose.head)-nod*.40+.11*brake+.05*surge
- out.neck_offset = Vector2(pose.neck_offset)+Vector2(6.0*push-3.0*brake,2.0*push-2.5*brake)
- out.tail = float(pose.tail)+.20*push-.10*brake+.06*run*sin(TAU*(cycle-.60))*intensity
+ # Reach through the stride at speed. Preserve the solved trunk and
+ # planted hoof trajectories; the neck gives and the tail streams back.
+ var extension = smoothstep(205.0,490.0,speed)
+ out.neck = float(pose.neck)+nod+.112*push-.14*brake-.06*surge+.068*extension
+ out.head = float(pose.head)-nod*.40+.11*brake+.05*surge-.035*extension
+ out.neck_offset = Vector2(pose.neck_offset)+Vector2(7.5*push-3.0*brake+3.0*extension,2.0*push-2.5*brake+1.5*extension)
+ out.tail = float(pose.tail)+.26*push-.10*brake+.18*extension+.08*run*sin(TAU*(cycle-.60))*intensity
  # FEEL-094: a flailing rider jerks the reins; the horse tosses its head and
  # swishes the tail. Art only (neck/head/tail).
  unrest = clampf(unrest,0.0,1.0)*intensity

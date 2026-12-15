@@ -30,7 +30,7 @@ func setup(field_texture: Texture2D) -> void:
 	add_child(seam)
 	hide()
 
-func frame(amount: float, screen: Vector2, opponent: Vector2, zoom: float, shared: Transform2D, background: TextureRect) -> void:
+func frame(amount: float, screen: Vector2, opponent: Vector2, zoom: float, shared: Transform2D, background: TextureRect, pressure: float = 0.0) -> void:
 	fraction = amount
 	visible = amount > .001
 	surface.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if visible else SubViewport.UPDATE_DISABLED
@@ -44,13 +44,14 @@ func frame(amount: float, screen: Vector2, opponent: Vector2, zoom: float, share
 	seam.size = Vector2(panel.x,2)
 	seam.modulate.a=amount
 	picture.modulate.a=smoothstep(0,.55,amount)
-	var foot := Vector2(panel.x*.71,panel.y*.91)
+	var foot := Vector2(panel.x*(.71-.066*pressure),panel.y*.91)
 	var following := Transform2D(0,Vector2.ONE*zoom,0,foot-opponent*zoom)
 	world_to_panel = shared.interpolate_with(following,amount)
 	surface.canvas_transform = world_to_panel.scaled(Vector2(pixels)/panel)
-	var image_size := Vector2(maxf(panel.x+160,panel.y*1.8),0)
+	var image_size := Vector2(maxf(panel.x+280,panel.y*1.8),0)
 	image_size.y = image_size.x/painted_field.texture.get_size().aspect()
-	var field_origin:=Vector2((panel.x-image_size.x)*.5-clampf(opponent.x*.025,-60,60),foot.y-28-image_size.y*.59)
+	var margin=maxf(0.0,(image_size.x-panel.x)*.5-2.0)
+	var field_origin:=Vector2((panel.x-image_size.x)*.5-margin*clampf((opponent.x-720.0)/2350.0,-1,1),foot.y-28-image_size.y*.59)
 	painted_field.size = background.size.lerp(image_size,amount)*Vector2(pixels)/panel
 	painted_field.position = background.position.lerp(field_origin,amount)*Vector2(pixels)/panel
 

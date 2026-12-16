@@ -196,7 +196,12 @@ static func build(items: Array, n: int) -> Dictionary:
 	# Mid-campaign lessons teach accumulated shield pressure at a measured pace.
 	# This is urge/release behaviour, not an invisible damage multiplier. Fade
 	# smoothly so the full-pressure rider does not reappear at the next level.
-	if n>=18 and n<40:
+	# The first war opponent commits low. Give that commitment a readable
+	# approach. Only change when the AI releases the spur, never the load
+	# transferred by a strike or the speed attainable by the player.
+	if n==15:
+		ai.pressure_ease=.35
+	elif n>=18 and n<40:
 		ai.pressure_ease=.88 if n<=28 else .88*float(40-n)/12.0
 	var hint=str(arche.hint)
 	var role_name=str(arche.name)

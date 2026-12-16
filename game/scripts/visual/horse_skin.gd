@@ -37,6 +37,11 @@ const TAIL_SPLIT_COLUMN = 8
 const COAT_WIDTH_SCALE = SCALE
 const FAR_HIND_POLYGON = [Vector2(380,370),Vector2(552,420),Vector2(548,535),Vector2(490,590),Vector2(440,650),Vector2(390,700),Vector2(380,830),Vector2(430,995),Vector2(300,995),Vector2(280,890),Vector2(280,790),Vector2(269,730),Vector2(276,687),Vector2(311,640),Vector2(335,590),Vector2(325,545),Vector2(320,500),Vector2(350,455)]
 
+# Keep the preceding draw's buffer alive while uploading a new pose.
+# Each mounted skin owns its pair. Nothing is retained across battles.
+var previous_mesh137:ArrayMesh
+var cloth_pair137:Array[ArrayMesh]=[]
+var cloth_slot137:=0
 var mesh = ArrayMesh.new()
 var source_points = PackedVector2Array()
 var vertices = PackedVector2Array()
@@ -186,8 +191,13 @@ func _create_mesh() -> void:
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES|Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
-	mesh.custom_aabb = AABB(Vector3(-320,-330,-1),Vector3(650,440,2))
+	previous_mesh137=ArrayMesh.new()
+	for target in [mesh,previous_mesh137]:
+		_surface137(target,arrays)
+
+static func _surface137(target:ArrayMesh,arrays:Array)->void:
+	target.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES|Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
+	target.custom_aabb=AABB(Vector3(-320,-330,-1),Vector3(650,440,2))
 
 static func rest_point(source: Vector2) -> Vector2:
 	return Surface.rest_point(source)
@@ -339,6 +349,9 @@ func update(body_pose: Dictionary, hind_pose: Dictionary, fore_pose: Dictionary)
 		vertices[i] = point
 	# Only the vertex buffer changes. UVs, topology, material and source bitmap
 	# stay fixed; two horses do not allocate thousands of draw calls per frame.
+	var next:=previous_mesh137
+	previous_mesh137=mesh
+	mesh=next
 	mesh.surface_update_vertex_region(0,0,vertices.to_byte_array())
 	preload("res://scripts/core/frame_trace099.gd").measure("horse_skin",trace_started)
 
@@ -479,8 +492,27 @@ func _cloth_vertices136()->void:
 		var point:=PIVOT+(local-PIVOT).rotated(pitch)+offset
 		cloth_points[i]=point+cloth_slack136[i]*cloth_waves136[i%cloth_waves136.size()]
 
+# Dynamic 13 × 7 cloth. Keep UVs, indices, colour and every deforming
+# vertex. Allocate only on a clothed horse and reuse through style changes.
+func _upload_cloth137()->ArrayMesh:
+	if cloth_pair137.is_empty():
+		var arrays:=[]
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=cloth_points
+		arrays[Mesh.ARRAY_TEX_UV]=cloth_uv
+		arrays[Mesh.ARRAY_INDEX]=cloth_indices
+		for slot in range(2):
+			var target:=ArrayMesh.new()
+			_surface137(target,arrays)
+			cloth_pair137.append(target)
+		return cloth_pair137[0]
+	cloth_slot137=1-cloth_slot137
+	var next:=cloth_pair137[cloth_slot137]
+	next.surface_update_vertex_region(0,0,cloth_points.to_byte_array())
+	return next
+
 func draw(canvas: CanvasItem, tint: Color) -> void:
 	canvas.draw_mesh(mesh,coat,Transform2D.IDENTITY,tint)
 	if caparison!=null and not cloth_pose.is_empty():
 		_cloth_vertices136()
-		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),cloth_indices,cloth_points,PackedColorArray([tint]),cloth_uv,PackedInt32Array(),PackedFloat32Array(),caparison.get_rid())
+		canvas.draw_mesh(_upload_cloth137(),caparison,Transform2D.IDENTITY,tint)

@@ -1083,12 +1083,17 @@ func _advance_occlusion117(real_delta: float) -> void:
 	rail.modulate.a = lerpf(rail.modulate.a,.22 if far_fall else 1.0,fade_blend)
 	for i in range(2):
 		var fighter = match_model.fighters[i]
-		var obscures_fall = false
+		var horse_alpha:=1.0
 		for fallen in effects.bodies:
-			if is_instance_valid(fallen) and float(fighter.get("lane_y",0))>float(fallen.fighter.get("lane_y",0)) and absf(riders[i].position.x-fallen.position.x)<360.0:
-				obscures_fall = true
-		# Only the horse occludes the distant fall. Never fade its mounted rider.
-		riders[i].horse_opacity = lerpf(riders[i].horse_opacity,.20 if obscures_fall else 1.0,fade_blend)
+			if not is_instance_valid(fallen) or float(fighter.get("lane_y",0))<=float(fallen.fighter.get("lane_y",0)):continue
+			# Use actual overlap instead of dimming an entire horse until its
+			# centre is 360 px away. Once the body is drawn in front, the
+			# surviving mount should still visibly support its rider.
+			var separation:=absf(riders[i].position.x-fallen.position.x)
+			var in_front:=smoothstep(.23,.36,float(fallen.age))
+			var floor_alpha:=lerpf(.32,.72,in_front)
+			horse_alpha=minf(horse_alpha,lerpf(floor_alpha,1.0,smoothstep(82.0,218.0,separation)))
+		riders[i].horse_opacity = lerpf(riders[i].horse_opacity,horse_alpha,fade_blend)
 
 func _update_views() -> void:
 	for i in range(2):

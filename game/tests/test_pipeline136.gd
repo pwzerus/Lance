@@ -25,7 +25,7 @@ func run()->void:
 	body_fields123.assign(Pipeline136.LIVE+Pipeline136.BUFFERS+["targets","tone","rest","rest_all","guide_strength","conscious","facing","ground"])
 	var steps=0
 	for id in selected:
-		var result=pair136(id,state.items)
+		var result=handover136(id,state.items) if "--handover" in args else pair136(id,state.items)
 		rows123.append(result)
 		steps+=int(result.get("consumed",0))
 		if not failures.is_empty():break
@@ -38,7 +38,7 @@ func run()->void:
 	print("PIPELINE136 ",rows123.size()," pairs ",steps," checks: ",failures.slice(0,2))
 	quit(0 if failures.is_empty() else 1)
 
-func capture136(id:int,items:Array,stage:Node2D):
+func capture136(id:int,items:Array,stage:Node2D,fx=null):
 	var item=shared_source123(id,items,Body117)
 	var model=item.model
 	var f:Dictionary=item.fighter
@@ -53,9 +53,14 @@ func capture136(id:int,items:Array,stage:Node2D):
 		f.gait_phase+=TAU*MODEL123.Gait.frequency(float(f.speed))/120.0
 		model._advance_body115(0,DT123)
 		if physical.detached:
-			var actor=Fallen.new()
-			stage.add_child(actor)
-			actor.setup(f,impulse,null,model.take_body115(0))
+			var actor
+			if fx!=null:
+				fx.fall(f,int(impulse.direction),impulse,null,model.take_body115(0))
+				actor=fx.bodies[-1]
+			else:
+				actor=Fallen.new()
+				stage.add_child(actor)
+				actor.setup(f,impulse,null,model.take_body115(0))
 			actor.set_process(false)
 			actor.visual.set_process(false)
 			actor.far_leg.set_process(false)
@@ -108,3 +113,61 @@ func pair136(id:int,items:Array)->Dictionary:
 		"joined":stream.ahead_joins136,"peak":stream.ahead_peak136,"wait_us":stream.ahead_us136,"age":actors[1].age}
 	stage.free()
 	return result
+
+# Release the other rider between two physics ticks of a display frame.
+# A second case exits the scene with a worker still owning a private body.
+func handover136(id:int,items:Array)->Dictionary:
+	var stage=Node2D.new()
+	root.add_child(stage)
+	var fx=[FX136.new(),FX136.new()]
+	var pilots=[Survivor.new(),Survivor.new()]
+	var events=[[],[]]
+	var early=id%4==0
+	var boundary=1 if early else 19+28*(id%5)
+	for i in range(2):
+		stage.add_child(fx[i])
+		fx[i].set_process(false)
+		fx[i].pipeline_disabled136=i==0
+		var first=capture136(id,items,stage,fx[i])
+		if first==null:
+			stage.free()
+			return {"id":id,"detached":false}
+		connect_events122(first,events[i])
+	var checks=0
+	var ticks=0
+	var job=null
+	var stream=fx[1]
+	for frame in range(380):
+		for callback in range(2):
+			for i in range(2):fx[i].advance_terminal135(pilots[i],DT123)
+			ticks+=1
+			if ticks==boundary:
+				job=stream.pipeline136
+				check(job!=null,"No lookahead before transfer",{"id":id})
+				if early:break
+				for i in range(2):
+					var second=capture136(22 if id%2 else 35,items,stage,fx[i])
+					if second==null:
+						check(false,"Missing second dismount",{"id":id})
+						stage.free()
+						return {}
+					connect_events122(second,events[i])
+				check(stream.pipeline136==null,"Retained queue after second release",{"id":id})
+		if early:break
+		for i in range(2):fx[i]._present_falls135(DT123*2.0)
+		for index in range(stream.bodies.size()):
+			var key=actor_difference123(fx[0].bodies[index],stream.bodies[index])
+			check(key.is_empty(),"Handover "+key,{"id":id,"frame":frame,"index":index})
+			checks+=1
+		check(equal123(events[0],events[1]),"Handover landing mismatch",{"id":id,"frame":frame})
+		if not failures.is_empty() or stream.falls_settled():break
+	check(pilots[0].calls==ticks and pilots[1].calls==ticks,"Terminal clock mismatch",{"id":id})
+	check(stream.ahead_failures136==0 and stream.ahead_steps136>0,"Unexpected fallback",{"id":id})
+	if not early:check(stream.bodies.size()==2 and stream.falls_settled(),"Unfinished pair",{"id":id})
+	var row={"id":id,"checks":checks,"early_exit":early,"boundary":boundary,"consumed":stream.ahead_steps136}
+	stage.free()
+	check(job!=null and job.submitted>0 and job.joined==job.submitted and job.ready.is_empty() and job.task<0,"Leaked jobs on handover",{"id":id})
+	if job!=null:
+		row.jobs=job.submitted
+		row.joined=job.joined
+	return row

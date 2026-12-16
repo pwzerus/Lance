@@ -1,5 +1,13 @@
 # 任务、审查建议与文件认领
 
+## PERF-137　冲锋长帧、双落马辨识与首场实战（已交付，文件释放）
+
+2026-12-16 Codex，codex/v0.6，包源 97a70eb，试玩入口 5859cda。见 [复核记录与未决项](handoffs/2026-12-16-PERF-137-Codex.md)。第 15 关、双落马标识和长帧修复已复测，仍有偶发慢帧及第 16 关初装难度风险，待下一轮复核。
+
+原认领范围如下。
+
+Codex，2026-12-16 09:21 美东，基线 codex/v0.6 cd51406。认领 game/scripts/battle.gd、main.gd、core/{campaign,opponent_ai,joust_match,mounted_body115}.gd、visual/{impact_fx,fallen_rider,rider_view,horse_skin}.gd、ui/battle_hud.gd、game/project.godot、game/export_presets.cfg、game/tests/test_ladder132.gd、game/tests/test_{trace,readability,paired,guard,backlog,fixture}137.gd 及对应 UID、logs/perf137-*（用户后续授权仅本轮后台诊断关闭内存限制，保留独立桌面和超时）、launcher/RELEASE-NOTES-v0.6.0-c10.txt、launcher/RELEASE-NOTES-v0.6.0-c11.txt、launcher/RELEASE-NOTES-v0.6.0-c12.txt、game/tests/test_surface137.gd 及 UID（复测绘制阶段尖峰与马衣网格等价）、Play-Latest.cmd、DESIGN_DECISIONS.md、HANDOFF.md、docs/collaboration/{WORK_LOG,PROJECT_STATE,TASK_BOARD}.md、handoffs/2026-12-16-PERF-137-Codex.md。先查意大利板甲冲锋长帧，保留原画质、动作和冲击，再辨识双落马玩家、对照 15 关与相邻关卡。复测、独立导出、核对远程。
+
 ## PERF-136　重装落马、关卡防守与长时复验（本轮交付，文件释放）
 
 Codex 已交付 Windows c9，认领文件全部释放。核查单人及双方落马、关卡防守、马衣网格和长时间重开。下一轮可单独认领第 15 关双落马、偶发长帧与紧凑姿态。证据和范围见 [PERF-136](handoffs/2026-12-15-PERF-136-Codex.md)。

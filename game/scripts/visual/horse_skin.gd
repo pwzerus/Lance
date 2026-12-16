@@ -408,6 +408,14 @@ var cloth_weight := 1.0
 var cloth_wave := 0.0
 var cloth_phase := 0.0
 var cloth_pose: Dictionary = {}
+# UV-derived values are fixed for a given cloth grid. Preserve the original
+# UV round trip, double-precision weights and operation order at the seam.
+var cloth_rest136:=PackedVector2Array()
+var cloth_neck136:=PackedFloat64Array()
+var cloth_head136:=PackedFloat64Array()
+var cloth_slack136:=PackedFloat64Array()
+var cloth_phase136:=PackedFloat64Array()
+var cloth_waves136:=PackedVector2Array()
 
 func _prepare_cloth()->void:
 	if not cloth_uv.is_empty():return
@@ -416,6 +424,14 @@ func _prepare_cloth()->void:
 			var source := Vector2(64+col*104,8+row*111)
 			cloth_uv.append(source/SOURCE_TEXTURE_SIZE)
 			cloth_points.append(Vector2.ZERO)
+			var point:=cloth_uv[-1]*SOURCE_TEXTURE_SIZE
+			cloth_rest136.append(rest_point(point))
+			cloth_neck136.append(Surface.neck_weight(point))
+			cloth_head136.append(head_weight(point))
+			cloth_slack136.append(smoothstep(420,640,point.y)*lerpf(1.0,.48,smoothstep(320,1130,point.x)))
+			if row==0:
+				cloth_phase136.append((1120-point.x)*.0055)
+				cloth_waves136.append(Vector2.ZERO)
 			if row<6 and col<12:
 				var i := row*13+col
 				cloth_indices.append_array(PackedInt32Array([i,i+1,i+13,i+1,i+14,i+13]))
@@ -443,10 +459,28 @@ func set_caparison(style: String, design: String) -> void:
 	cloth_weight = 1.2 if style=="linen" else (.68 if style=="velvet" else 1.0)
 	if caparison!=null:_prepare_cloth()
 
+func _cloth_vertices136()->void:
+	var pivot:=rest_point(NECK_BASE)
+	var head:=head_transform(cloth_pose)
+	var neck_angle:float=cloth_pose.neck
+	var neck_offset:Vector2=cloth_pose.neck_offset
+	var pitch:float=cloth_pose.pitch
+	var offset:Vector2=cloth_pose.offset
+	# Wave phase is shared only down a column. The hem still moves at
+	# every displayed pose, with independent per-vertex slack.
+	for column in range(cloth_phase136.size()):
+		var ripple:=sin(cloth_phase-cloth_phase136[column])*cloth_wave*cloth_weight
+		cloth_waves136[column]=Vector2(-cloth_drag+1.8*ripple,-.32*cloth_drag+3.8*ripple)
+	for i in range(cloth_points.size()):
+		var rest:=cloth_rest136[i]
+		var weight:=cloth_neck136[i]
+		var local:=pivot+(rest-pivot).rotated(neck_angle*weight)+neck_offset*weight
+		if cloth_head136[i]>0.0:local=local.lerp(head*rest,cloth_head136[i])
+		var point:=PIVOT+(local-PIVOT).rotated(pitch)+offset
+		cloth_points[i]=point+cloth_slack136[i]*cloth_waves136[i%cloth_waves136.size()]
+
 func draw(canvas: CanvasItem, tint: Color) -> void:
 	canvas.draw_mesh(mesh,coat,Transform2D.IDENTITY,tint)
 	if caparison!=null and not cloth_pose.is_empty():
-		for i in cloth_uv.size():
-			var source := cloth_uv[i]*SOURCE_TEXTURE_SIZE
-			cloth_points[i]=neck_point(source,cloth_pose)+cloth_offset(source)
+		_cloth_vertices136()
 		RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),cloth_indices,cloth_points,PackedColorArray([tint]),cloth_uv,PackedInt32Array(),PackedFloat32Array(),caparison.get_rid())

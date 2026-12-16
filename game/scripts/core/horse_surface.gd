@@ -23,11 +23,15 @@ static func head_transform(body_pose: Dictionary) -> Transform2D:
 	transform.origin = base-transform.basis_xform(poll)
 	return transform
 
+static func neck_weight(source:Vector2)->float:
+	return smoothstep(0,.85,(source-NECK_BASE).dot(POLL-NECK_BASE)/(POLL-NECK_BASE).length_squared())*smoothstep(860,1000,source.x)
+
 static func neck_point(source: Vector2, body_pose: Dictionary) -> Vector2:
-	var weight = smoothstep(0,.85,(source-NECK_BASE).dot(POLL-NECK_BASE)/(POLL-NECK_BASE).length_squared())*smoothstep(860,1000,source.x)
+	var weight:=neck_weight(source)
 	var pivot = rest_point(NECK_BASE)
 	var local = pivot+(rest_point(source)-pivot).rotated(float(body_pose.neck)*weight)+Vector2(body_pose.neck_offset)*weight
-	local = local.lerp(head_transform(body_pose)*rest_point(source),head_weight(source))
+	var head:=head_weight(source)
+	if head>0.0:local=local.lerp(head_transform(body_pose)*rest_point(source),head)
 	return PIVOT+(local-PIVOT).rotated(float(body_pose.pitch))+Vector2(body_pose.offset)
 
 static func crest_points(body_pose: Dictionary) -> PackedVector2Array:

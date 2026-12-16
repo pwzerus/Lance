@@ -10,6 +10,29 @@ class Survivor:
 	func advance_terminal_pose113(_dt:float)->void:
 		calls+=1
 
+var paired136:=false
+var angular_error136:=0.0
+var angular_roundoff136:=0
+
+# A simultaneous fall moves the second solve from main to worker. Windows
+# scalar math can differ at the last bit of a double. Measure that difference
+# for trunk, pelvis and shield angular rates only. Still check all other fields, including
+# positions, actual angles, vertex velocities, displayed pose and events.
+func body_difference123(a,b)->String:
+	if not paired136:return super.body_difference123(a,b)
+	for key in body_fields123:
+		var x=a.get(key)
+		var y=b.get(key)
+		if equal123(x,y):continue
+		if key in ["omega","pelvis_omega","shield_omega115"] and typeof(x)==TYPE_FLOAT and typeof(y)==TYPE_FLOAT:
+			var error:=absf(float(x)-float(y))
+			angular_error136=maxf(angular_error136,error)
+			if error<=1.0e-13:
+				angular_roundoff136+=1
+				continue
+		return "body."+str(key)
+	return ""
+
 func run()->void:
 	var args=OS.get_cmdline_user_args()
 	var state=root.get_node("GameState")
@@ -24,6 +47,7 @@ func run()->void:
 	if selected.is_empty():selected.assign(SHARED_IDS123)
 	body_fields123.assign(Pipeline136.LIVE+Pipeline136.BUFFERS+["targets","tone","rest","rest_all","guide_strength","conscious","facing","ground"])
 	var steps=0
+	paired136="--handover" in args
 	for id in selected:
 		var result=handover136(id,state.items) if "--handover" in args else pair136(id,state.items)
 		rows123.append(result)
@@ -33,7 +57,7 @@ func run()->void:
 	check(steps>0,"No private steps consumed")
 	var file=FileAccess.open(report_path,FileAccess.WRITE)
 	if file==null:quit(2);return
-	file.store_string(JSON.stringify({"rows":rows123,"passed":failures.is_empty(),"failures":failures,"steps":steps}))
+	file.store_string(JSON.stringify({"rows":rows123,"passed":failures.is_empty(),"failures":failures,"steps":steps,"angular_max":angular_error136,"angular_samples":angular_roundoff136}))
 	file.close()
 	print("PIPELINE136 ",rows123.size()," pairs ",steps," checks: ",failures.slice(0,2))
 	quit(0 if failures.is_empty() else 1)
@@ -116,6 +140,17 @@ func pair136(id:int,items:Array)->Dictionary:
 
 # Release the other rider between two physics ticks of a display frame.
 # A second case exits the scene with a worker still owning a private body.
+func pair_difference136(a,b)->String:
+	var mismatch=body_difference123(a.body,b.body)
+	if not mismatch.is_empty():return mismatch
+	if a.transform!=b.transform:return "actor.transform"
+	for property in a.get_property_list():
+		if not (int(property.usage)&PROPERTY_USAGE_SCRIPT_VARIABLE) or str(property.name)=="body":continue
+		# This property mirrors body.omega, already checked above.
+		if property.name=="angular_velocity" and a.angular_velocity==a.body.omega and b.angular_velocity==b.body.omega:continue
+		if not equal123(a.get(property.name),b.get(property.name)):return "actor."+str(property.name)
+	return ""
+
 func handover136(id:int,items:Array)->Dictionary:
 	var stage=Node2D.new()
 	root.add_child(stage)
@@ -136,6 +171,7 @@ func handover136(id:int,items:Array)->Dictionary:
 	var checks=0
 	var ticks=0
 	var job=null
+	var interrupted=[]
 	var stream=fx[1]
 	for frame in range(380):
 		for callback in range(2):
@@ -154,18 +190,33 @@ func handover136(id:int,items:Array)->Dictionary:
 					connect_events122(second,events[i])
 				check(stream.pipeline136==null,"Retained queue after second release",{"id":id})
 		if early:break
-		for i in range(2):fx[i]._present_falls135(DT123*2.0)
+		var interval=DT123*2.0
+		if ticks>boundary+3:
+			interval=DT123*[.25,0.0,1.,1.75,2.,3.,6.][frame%7]
+		for i in range(2):fx[i]._present_falls135(interval)
 		for index in range(stream.bodies.size()):
-			var key=actor_difference123(fx[0].bodies[index],stream.bodies[index])
+			var key=pair_difference136(fx[0].bodies[index],stream.bodies[index])
 			check(key.is_empty(),"Handover "+key,{"id":id,"frame":frame,"index":index})
 			checks+=1
 		check(equal123(events[0],events[1]),"Handover landing mismatch",{"id":id,"frame":frame})
+		if id%8==5 and stream.pair_consumed136>=20:
+			interrupted=stream.pair_streams136.values()
+			break
 		if not failures.is_empty() or stream.falls_settled():break
 	check(pilots[0].calls==ticks and pilots[1].calls==ticks,"Terminal clock mismatch",{"id":id})
 	check(stream.ahead_failures136==0 and stream.ahead_steps136>0,"Unexpected fallback",{"id":id})
-	if not early:check(stream.bodies.size()==2 and stream.falls_settled(),"Unfinished pair",{"id":id})
-	var row={"id":id,"checks":checks,"early_exit":early,"boundary":boundary,"consumed":stream.ahead_steps136}
+	if not early:
+		check(stream.bodies.size()==2 and stream.pair_consumed136>0,"Missing pair",{"id":id})
+		if interrupted.is_empty():
+			check(stream.falls_settled() and stream.pair_streams136.is_empty(),"Unfinished pair",{"id":id})
+			check(stream.ahead_jobs136==stream.ahead_joins136 and stream.ahead_peak136<=Pipeline136.CAPACITY,"Pair queue mismatch",{"id":id})
+	var row={"id":id,"checks":checks,"early_exit":early,"boundary":boundary,"consumed":stream.ahead_steps136,
+		"pair_steps":stream.pair_consumed136,"pair_abort":interrupted.size(),"total_jobs":stream.ahead_jobs136,"total_joined":stream.ahead_joins136}
 	stage.free()
+	for active in interrupted:
+		row.total_jobs+=active.submitted
+		row.total_joined+=active.joined
+		check(active.submitted>0 and active.submitted==active.joined and active.task<0 and active.ready.is_empty(),"Leaked pair on exit",{"id":id})
 	check(job!=null and job.submitted>0 and job.joined==job.submitted and job.ready.is_empty() and job.task<0,"Leaked jobs on handover",{"id":id})
 	if job!=null:
 		row.jobs=job.submitted

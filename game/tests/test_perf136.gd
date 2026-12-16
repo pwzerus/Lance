@@ -10,6 +10,7 @@ var timed_steps136=0
 var max_outstanding136=0
 var seen136={}
 var ahead136={}
+var both136={}
 var requested136=-1
 
 func prepare(battle,seed_value:int)->void:
@@ -37,6 +38,9 @@ func sample136()->void:
 		check(fx.ahead_peak136<=8,"Exceeded lookahead bound")
 		var fx_id=fx.get_instance_id()
 		ahead136[fx_id]=[fx.ahead_steps136,fx.ahead_joins136,fx.ahead_us136,fx.ahead_peak136]
+		if "pair_consumed136" in fx:
+			both136[fx_id]=fx.pair_consumed136
+			check(fx.pair_streams136.size()<=2,"Too many rider streams")
 	var touches=0
 	var awake=0
 	for body in fx.bodies:
@@ -73,7 +77,7 @@ func run()->void:
 		parts[key].fixed_callbacks=ticks136[key]
 	if requested136>=0:
 		for row in report.matches:row.seed=requested136
-	report.falls136={"ahead":ahead136,"bodies":seen136.size(),"ticks":timed_steps136,"max_jobs_after_callback":max_outstanding136,"intervals":parts}
+	report.falls136={"ahead":ahead136,"pair_steps":both136,"bodies":seen136.size(),"ticks":timed_steps136,"max_jobs_after_callback":max_outstanding136,"intervals":parts}
 	report.scope="Main/Battle autoplay with normal rewards and replay. Timing intervals classified by the state at frame end. No forced fall."
 	var file=FileAccess.open(path,FileAccess.WRITE)
 	if file==null:quit(2);return

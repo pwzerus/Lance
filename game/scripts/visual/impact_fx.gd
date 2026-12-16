@@ -33,17 +33,65 @@ var ahead_peak136:=0
 var ahead_jobs136:=0
 var ahead_joins136:=0
 
-func _stop_pipeline136()->void:
-	if pipeline136==null:return
-	pipeline136.close()
-	ahead_jobs136+=pipeline136.submitted
-	ahead_joins136+=pipeline136.joined
-	ahead_peak136=maxi(ahead_peak136,pipeline136.high_water)
-	ahead_us136+=pipeline136.waits_us
-	if pipeline136.failed:
+var pair_streams136:Dictionary={}
+var pair_consumed136:=0
+
+func _close_stream136(stream:Pipeline136)->void:
+	if stream==null:return
+	stream.close()
+	ahead_jobs136+=stream.submitted
+	ahead_joins136+=stream.joined
+	ahead_peak136=maxi(ahead_peak136,stream.high_water)
+	ahead_us136+=stream.waits_us
+	if stream.failed:
 		pipeline_disabled136=true
 		ahead_failures136+=1
+
+func _stop_pipeline136()->void:
+	_close_stream136(pipeline136)
 	pipeline136=null
+	for stream in pair_streams136.values():_close_stream136(stream)
+	pair_streams136.clear()
+
+# Both riders have left the saddle. They do not collide with each other
+# across the two lanes. Start BOTH private producers before waiting on
+# either one. The original frame clock and order of presentation stay intact.
+func _prepare_pair136()->bool:
+	if pipeline_disabled136 or body_task_failed123 or bodies.size()!=2:return false
+	for rider in bodies:
+		if not is_instance_valid(rider) or not rider is FallenRider or not rider.shared115 or not rider.pending115.is_empty() or not is_instance_valid(rider.visual):
+			_stop_pipeline136()
+			return false
+	for rider in bodies:
+		if rider.settled:continue
+		var key:int=rider.get_instance_id()
+		if not pair_streams136.has(key):
+			var stream:=Pipeline136.new()
+			pair_streams136[key]=stream
+			stream.begin(rider)
+		else:pair_streams136[key].pump()
+	return not pair_streams136.is_empty()
+
+func _solve_pair136(ready:Array)->void:
+	for rider in ready:
+		var stream:Pipeline136=pair_streams136.get(rider.get_instance_id())
+		if stream!=null and stream.take(rider.body,rider.age):
+			ahead_steps136+=1
+			pair_consumed136+=1
+		else:
+			# The authoritative body is still prepared for this precise tick.
+			_stop_pipeline136()
+			rider.body.step(rider.STEP_SECONDS)
+
+func _retire_pair136()->void:
+	for rider in bodies:
+		if not is_instance_valid(rider):
+			_stop_pipeline136()
+			return
+		if not rider.settled:continue
+		var key:int=rider.get_instance_id()
+		_close_stream136(pair_streams136.get(key))
+		pair_streams136.erase(key)
 
 func _exit_tree()->void:
 	_stop_pipeline136()
@@ -255,7 +303,11 @@ func _present_falls135(delta:float)->void:
 		# A presentation with zero physics ticks must not add a second
 		# clock to a body that already advances in the fixed loop.
 		if single_clock135 and bodies.size()==1:return
-		advance_falls117(bodies,delta)
+		if bodies.size()==2 and _prepare_pair136():
+			advance_falls117(bodies,delta,true,self)
+			_retire_pair136()
+		else:
+			advance_falls117(bodies,delta)
 		return
 	# All fixed ticks are complete. Emit the strongest landing cue and
 	# interpolate once. A second ejection can have arrived during the tick.
@@ -265,22 +317,25 @@ func _present_falls135(delta:float)->void:
 	for other in bodies:
 		if other!=done and is_instance_valid(other):other.advance(delta)
 
-static func advance_falls117(riders: Array, delta: float, parallel: bool = true) -> void:
+static func advance_falls117(riders: Array, delta: float, parallel: bool = true, owner136 = null) -> void:
 	if body_task_failed123:return
 	var active:Array=[]
 	for rider in riders:
 		if is_instance_valid(rider) and is_instance_valid(rider.visual) and not rider.settled:active.append(rider)
-	if active.size()!=2 or not parallel:
+	if active.is_empty():return
+	if not parallel or (active.size()!=2 and owner136==null):
 		for rider in active:rider.advance(delta)
 		return
 	var started=Trace117.begin()
 	for rider in active:rider.begin_frame117(delta)
-	while active[0].needs_step117() or active[1].needs_step117():
+	while active[0].needs_step117() or (active.size()==2 and active[1].needs_step117()):
 		var ready:Array=[]
 		for rider in active:
 			if rider.needs_step117():rider.prepare_step117();ready.append(rider)
 		var solve_started=Trace117.begin()
-		if ready.size()==2:
+		if owner136!=null:
+			owner136._solve_pair136(ready)
+		elif ready.size()==2:
 			# No frame/yield/scene mutation occurs between launch and join. The
 			# first body is read again only after completion; every task is freed.
 			var job=WorkerThreadPool.add_task(ready[0].body.step.bind(ready[0].STEP_SECONDS))

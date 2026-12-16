@@ -73,6 +73,11 @@ func write(done:bool)->bool:
 func player_line132(n:int)->String:
 	return ["head","body","opening"][posmod(n,3)]
 
+func choose_line136(strategy:String,pass_id:int,seen:Array)->String:
+	if strategy=="switch":return "head" if pass_id==1 else "flank"
+	if strategy=="opening":return "flank" if seen[3]>.55 else "head"
+	return strategy
+
 func play(n:int,option:int,campaign:bool)->Dictionary:
 	var started=Time.get_ticks_msec()
 	var profile=state.default_profile()
@@ -136,12 +141,11 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 			guard=.43
 		# The observer sees only delayed visible positions. A steady hand
 		# keeps its last world line until the next deliberate change.
-		history.append([Model.head_position(enemy).y,Model.body_position(enemy).y,Model.flank_position(enemy).y,enemy.guard,Model.tip_position(enemy).y])
+		history.append([Model.head_position(enemy).y,Model.body_position(enemy).y,Model.flank_position(enemy).y,enemy.guard,Model.tip_position(enemy).y,absf(player.x-enemy.x)])
 		if history.size()>delay+1:history.pop_front()
 		if tick>=next_tick and not player.acted:
 			var seen=history[0]
-			selected=strategy if strategy!="opening" else ("flank" if seen[3]>.55 else "head")
-			if strategy=="switch":selected="head" if pass_id==1 else "flank"
+			selected=choose_line136(strategy,pass_id,seen)
 			var offset=(5.0 if assisted else 11.0)*(1 if posmod(n,12)<6 else -1)
 			height=seen[["head","body","flank"].find(selected)]+offset
 			chosen=true

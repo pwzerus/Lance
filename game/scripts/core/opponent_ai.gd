@@ -67,11 +67,35 @@ var consecutive135 = 0
 var chosen_guard135 = -1
 var read_locked135 = false
 var evade135 = false
+# PERF-136. Once the defence commits, the normal reaction interval can
+# outlast the approach. Remember sustained visible changes even when it
+# is too late to move. Only the next pass may act on that information.
+var late_line136:=-1
+var late_since136:=-1.0
+var learned_low136:=false
+var expect_feint136:=false
+
+func _observe_finish136(seen:Dictionary)->void:
+	if not seen.get("finish_window136",false):return
+	var line:=int(seen.line135)
+	if line!=late_line136:
+		late_line136=line
+		late_since136=float(seen.time)
+	if float(seen.time)-late_since136>=.28:
+		learned_low136=line==2
+
 
 func _open_guard135() -> void:
 	var opening = (int(profile.guard_lesson135)+pass_id-1)%GUARDS.size()
 	# Only remember a line confirmed on the previous approach, never raw input.
 	chosen_guard135 = watched_line135 if consecutive135>=2 else opening
+	# A convincing high-to-low feint earns the next opening upstairs.
+	# Do not change the first approach or infer intent from private controls.
+	expect_feint136=pass_id>1 and learned_low136 and read_locked135 and watched_line135==0 and consecutive135>=2
+	if expect_feint136:chosen_guard135=2
+	late_line136=-1
+	late_since136=-1.0
+	learned_low136=false
 	watched_line135 = -1
 	consecutive135 = 0
 	read_locked135 = false
@@ -80,6 +104,9 @@ func _open_guard135() -> void:
 
 func _watch_guard135(seen: Dictionary, contact_time: float, unshielded: bool) -> void:
 	if read_locked135 or not seen.get("approach135",false):return
+	if expect_feint136 and not unshielded:
+		read_locked135=true
+		return
 	if contact_time<1.50:
 		read_locked135=true
 		return
@@ -158,11 +185,17 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 		var top=(Model.head_position(ai).y+chest_y)*.5
 		var bottom=(Model.flank_position(ai).y+chest_y)*.5
 		sample.line135=0 if sample.tip<top else (2 if sample.tip>bottom else 1)
+		if profile.get("guard_memory136",false) and sample.approach135:
+			var gap136:float=(float(enemy.x)-float(ai.x))*int(ai.direction)-Model.lance_length(ai)-40.0
+			var eta136:float=gap136/maxf(100.0,float(ai.speed)+float(sample.speed))
+			sample.finish_window136=eta136>.08 and eta136<1.65
 	# ART-090: a closed helm narrows sight; the rider sees the opponent's line
 	# later (equipment effect, same for every difficulty, not a stat cheat).
 	var cutoff = elapsed-reaction-vision_delay(ai.stats)
 	while history.size()>1 and float(history[1].time)<=cutoff:
 		history.pop_front()
+	if profile.get("guard_memory136",false) and float(history[0].time)<=cutoff:
+		_observe_finish136(history[0])
 	var distance = absf(float(ai.x)-float(enemy.x))
 	var approaching = (float(enemy.x)-float(ai.x))*int(ai.direction)>0
 	var closing_speed = maxf(100,float(ai.speed)+float(last_seen.get("speed",Model.TROT_SPEED)))

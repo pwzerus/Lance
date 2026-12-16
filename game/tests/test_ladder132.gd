@@ -45,7 +45,7 @@ func run()->void:
 	if not revert_slot.is_empty() and (free_kit!="french_light" or revert_slot not in KIT_SLOTS):
 		quit(2)
 		return
-	if free_kit not in ["starter","french_light"] or (free_kit!="starter" and not levels.is_empty()):
+	if free_kit not in ["starter","french_light","italian_plate"] or (free_kit!="starter" and not levels.is_empty()):
 		quit(2)
 		return
 	if path.is_empty() or FileAccess.file_exists(path) or not state.save_path.contains("qa_") or OS.get_environment("GALUMU_MEMORY_BOUND").is_empty() or selected_mode not in ["arena","war"] or reference_line not in ["","light","heavy"] or (not reference_line.is_empty() and levels.is_empty()):
@@ -78,6 +78,16 @@ func choose_line136(strategy:String,pass_id:int,seen:Array)->String:
 	if strategy=="opening":return "flank" if seen[3]>.55 else "head"
 	return strategy
 
+# PERF-137: allow a single control to vary within identical seeded trials.
+func follows_guard137(assisted:bool)->bool:
+	return assisted
+
+func campaign_ai137(profile:Dictionary)->Dictionary:
+	return profile
+
+func make_match137(mode,player,enemy,random_seed):
+	return Model.new(mode,player,enemy,random_seed)
+
 func play(n:int,option:int,campaign:bool)->Dictionary:
 	var started=Time.get_ticks_msec()
 	var profile=state.default_profile()
@@ -89,7 +99,7 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 	if campaign:
 		var level=Campaign.level(state.items,option)
 		enemy_kit=Catalogue.stats(state.items,level.equipment)
-		ai.configure(level.ai)
+		ai.configure(campaign_ai137(level.ai))
 		mode=level.mode
 	else:
 		# Match the observed release-run outlier, now with delayed aim,
@@ -99,6 +109,11 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 			profile.region=1
 			profile.equipped.merge({"armor":"fr_armor_1","helmet":"fr_helmet_1","shield":"fr_shield_1",
 				"lance":"fr_lance_long_1","horse":"horse_cob","caparison":"caparison_linen"},true)
+		elif free_kit=="italian_plate":
+			profile.renown=60
+			profile.region=3
+			profile.equipped.merge({"armor":"it_armor_5","helmet":"it_helmet_5","shield":"it_shield_5",
+				"lance":"it_lance_long_5","horse":"horse_courser","caparison":"caparison_velvet"},true)
 		profile.settings.free_difficulty=option
 		full_era=Free.opponent_era(state.items,profile)
 		if not revert_slot.is_empty():
@@ -115,7 +130,7 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 	var rng=RandomNumberGenerator.new()
 	rng.seed=seed_value+431
 	var player_kit=Catalogue.stats(state.items,profile.equipped) if reference_line.is_empty() else Campaign.reference_kit(state.items,option,reference_line)
-	var m=Model.new(mode,player_kit,enemy_kit,seed_value)
+	var m=make_match137(mode,player_kit,enemy_kit,seed_value)
 	var player:Dictionary=m.fighters[0]
 	var enemy:Dictionary=m.fighters[1]
 	var strategy=player_line132(n)
@@ -149,7 +164,7 @@ func play(n:int,option:int,campaign:bool)->Dictionary:
 			var offset=(5.0 if assisted else 11.0)*(1 if posmod(n,12)<6 else -1)
 			height=seen[["head","body","flank"].find(selected)]+offset
 			chosen=true
-			if assisted:
+			if follows_guard137(assisted):
 				var diff=seen[4]-Model.body_position(player).y
 				guard=1.0 if diff< -30.0 else (0.0 if diff>22.0 else .43)
 			next_tick=tick+cadence

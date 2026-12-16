@@ -780,8 +780,14 @@ func _joint_rates115(previous: PackedFloat32Array, h: float) -> void:
 func _posterior_tissue115(h: float) -> void:
 	for pair in posterior_pairs115:_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h)
 
+func _front_slack136()->float:
+	# Once the upper body has a load path to the ground, passive resistance
+	# across a flexed knee and extended hip shares that load. No target pose.
+	return 2.0 if not mounted_torso_control122 and _gravity_pivot_supported123() else 2.15
+
 func _anterior_tissue115(h: float) -> void:
-	for pair in posterior_pairs115:_leg_tissue117(pair,-.70,1.0,2.15,1800000.0,h)
+	var slack:=_front_slack136()
+	for pair in posterior_pairs115:_leg_tissue117(pair,-.70,1.0,slack,1800000.0,h)
 
 func _leg_tissue117(pair:Array,hip_ratio:float,knee_ratio:float,slack:float,cap:float,h:float,damp:bool=false) -> void:
 	# One tissue crosses both joints. Its shared Jacobian transfers reaction
@@ -1630,8 +1636,9 @@ func _damp_joints(h: float) -> void:
 	for key in feet115:_foot_impulse115(key,0.0,INF,keep)
 	for pair in posterior_pairs115:
 		_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h,true)
-		_leg_tissue117(pair,-.70,1.0,2.15,1800000.0,h,true)
+		_leg_tissue117(pair,-.70,1.0,_front_slack136(),1800000.0,h,true)
 	_split_tissue132(h,true)
+	_fold_resistance136(h,true)
 	_abdominal_contact116(h,true)
 	_trunk_contact123(h,true)
 	_damp_neck116(h)
@@ -1725,6 +1732,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 			_posterior_tissue115(h/iterations)
 			_anterior_tissue115(h/iterations)
 			_split_tissue132(h/iterations)
+			_fold_resistance136(h/iterations)
 			_abdominal_contact116(h/iterations)
 			_trunk_contact123(h/iterations)
 			_shield_joint115(h/iterations)
@@ -2298,3 +2306,38 @@ func _split_tissue132(dt:float,damp:bool=false)->void:
 		p[KNEE_F]=p[KNEE_F]+gf*impulse*inv_mass[KNEE_F]
 		pelvis_x+=gp*impulse/pelvis_mass
 		pelvis_theta+=spin*impulse/pelvis_inertia
+
+# The thigh and the trunk can each be inside their separate limits while
+# together folding the leg through the abdomen. Resist total compression
+# across both joints, without steering the body toward the floor. The two
+# pelvis-angle terms cancel; the hip still has its offset from the pelvis.
+func _fold_resistance136(dt:float, damp:bool=false)->void:
+	if mounted_torso_control122 or not (contacts.has("head") or chest_contact115 or pelvis_contact115):return
+	var flexion:=spine_flex()
+	if flexion<-.20:return
+	for index in [4,6]:
+		var hip:Joint115=fast_joints115[index]
+		var depth:=flexion+_fast_flex115(hip)-1.80
+		if depth<=0.0:continue
+		var pivot:=_joint_anchor115(hip)
+		var axis:=p[hip.child]-pivot
+		var g:=Vector2(axis.y,-axis.x)*facing/maxf(axis.length_squared(),.001)
+		var turn:=-(pivot-pelvis_x).cross(g)
+		var weight:=1.0/inertia+turn*turn/pelvis_inertia+g.length_squared()*(1.0/pelvis_mass+inv_mass[hip.child])
+		var k:=28000000.0
+		var cap:=4800000.0
+		if damp:
+			var rate:=facing*omega+turn*pelvis_omega+g.dot(vel[hip.child]-pelvis_v)
+			var tangent:=2.0*k*depth if k*depth*depth<cap else 0.0
+			var impulse:float=-rate*(1.0-exp(-2.0*sqrt(tangent*weight)*dt))/weight
+			omega+=facing*impulse/inertia
+			pelvis_v-=g*impulse/pelvis_mass
+			pelvis_omega+=turn*impulse/pelvis_inertia
+			vel[hip.child]+=g*impulse*inv_mass[hip.child]
+		else:
+			var impulse:=maxf(-depth/weight,-minf(cap,k*depth*depth)*motor_step115*dt)
+			theta+=facing*impulse/inertia
+			pelvis_x-=g*impulse/pelvis_mass
+			pelvis_theta+=turn*impulse/pelvis_inertia
+			p[hip.child]+=g*impulse*inv_mass[hip.child]
+			flexion=spine_flex()

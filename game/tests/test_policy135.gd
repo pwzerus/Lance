@@ -24,7 +24,9 @@ func run()->void:
 		return
 	for n in range(1,81):
 		var cfg=Campaign.level(state.items,n).ai
-		check(cfg.has("guard_lesson135")==(n>=9 and n<=14),"scope "+str(n))
+		var transition=n>=15 and n<=20 and float(cfg.awareness)<.5
+		check(cfg.has("guard_lesson135")==((n>=9 and n<=14) or transition),"scope "+str(n))
+		if transition:check(int(cfg.guard_lesson135)==1 and cfg.attack_lesson=="show_line","expected chest opening "+str(n))
 		if not cfg.has("guard_lesson135"):continue
 		var high=observe(cfg,0,false)
 		var private_change=observe(cfg,0,true)

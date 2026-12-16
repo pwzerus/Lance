@@ -113,7 +113,7 @@ func _watch_guard135(seen: Dictionary, contact_time: float, unshielded: bool) ->
 	var line = int(seen.line135)
 	consecutive135 = consecutive135+1 if line==watched_line135 else 1
 	watched_line135 = line
-	if contact_time>3.4 or consecutive135<2:return
+	if contact_time>float(profile.get("guard_reveal136",3.4)) or consecutive135<2:return
 	# The first chapter keeps its clearly announced shield line. Once
 	# the shield is gone, even the champion may lean away from a high line.
 	if line==0 and (unshielded or float(profile.get("training",0.0))<.4):

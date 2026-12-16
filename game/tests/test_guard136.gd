@@ -12,7 +12,9 @@ func run()->void:
 	for level in range(1,81):
 		var cfg=Campaign.level(state.items,level).ai
 		var enabled=bool(cfg.get("guard_memory136",false))
-		check(enabled==(level>=11 and level<=14),"memory scope "+str(level))
+		var transition=level>=15 and level<=20 and float(cfg.awareness)<.5
+		check(enabled==((level>=11 and level<=14) or transition),"memory scope "+str(level))
+		if level==15:check(enabled and int(cfg.guard_lesson135)==1,"lost defence on entering war")
 		if not enabled:continue
 		var high=observe_two(cfg,0,false)
 		var flash=observe_two(cfg,1,false)

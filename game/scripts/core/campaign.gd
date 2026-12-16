@@ -223,12 +223,20 @@ static func build(items: Array, n: int) -> Dictionary:
 		# These are opening postures, not overrides of movement or contact.
 		if n>=9 and n<=14:
 			ai.guard_lesson135=[0,0,1,2,0,1][n-9]
-			if n>=11:ai.guard_memory136=true
+		elif n>=15 and ai.attack_lesson=="show_line" and float(ai.awareness)<.5:
+			# The first war match used to drop back to fixed chest guard.
+			# Keep a chest opening, but let a low-awareness rider recognise
+			# sustained lines until normal defence or the feint chapter begins.
+			ai.guard_lesson135=1
+			# Signal the commitment earlier, leaving time to change line.
+			ai.guard_reveal136=4.35
+		if n>=11 and ai.has("guard_lesson135"):ai.guard_memory136=true
 		if n==6:hint="首轮攻胸，次轮高枪，末轮攻胸。先看枪尖再换盾；临近接触前按住 W 前倾支撑。"
 		elif n<=8:hint="来枪会提前定线。选对应盾位，提前按住 W 前倾承压；平衡低时别一直硬接盾心。"
 		elif n==9:hint="他用重盾与稳马，盾心硬接会压低平衡。提前前倾支撑，瞄盾外空当；别一直追头。"
 		elif n==10:hint="冠军按胸／头／胸出枪。先换好盾，再前倾承压；枪盾仍要时间移动，别等贴身才操作。"
-		elif n<=14:hint="持续高枪会引他举盾，盾下随之露出空当。次轮起，留意他是否改守你上一轮的落点。"
+		elif war and ai.get("guard_memory136",false):hint="实战重击可能一轮决胜。对手首轮偏攻下路，提前护腹。等他举盾时，留意胸前空当。"
+		elif ai.get("guard_memory136",false):hint="长时间瞄头会引他举盾，盾下随之露出空当。下一轮，他可能提前防住刚才的变线。"
 		elif n<=20:hint="每轮换高低枪线，亮出后保持。看枪尖选盾位，提前前倾承压；盾心硬接也会失衡。"
 		elif n<=24:hint="首轮先看清高低枪；第二轮会提前变一次线。盾心硬接会承压，找盾外空当还击。"
 		elif n<=28:hint="首轮亮线不变，后两轮会提前变一次高低线。看到枪尖转向再换盾，别一直硬接盾心。"

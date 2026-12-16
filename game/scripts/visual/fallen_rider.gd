@@ -1,6 +1,7 @@
 class_name FallenRider
 extends Node2D
 const Trace099 = preload("res://scripts/core/frame_trace099.gd")
+const Motion136 = preload("res://scripts/visual/fall_pipeline136.gd")
 ## A single articulated rider, captured from the mounted renderer at contact.
 ## Visual ballistics do not feed back into scoring, damage or death decisions.
 ##
@@ -346,55 +347,7 @@ func _make_body(lift: float) -> void:
 	display114 = body.display_points()
 
 func _muscles() -> void:
-	# Protective reflex while airborne (reach toward the floor behind/below,
-	# tuck the chin and knees), then let go once the body is down. An
-	# unconscious or dead rider has no reflex at all.
-	var relaxed = {"left_elbow":.30,"right_elbow":.30,"near_hip":.20,"far_hip":.20,"near_knee":.35,"far_knee":.35,"neck":0.0}
-	if not conscious114:
-		body.set_muscles(0.0,relaxed)
-		return
-	var facing = int(fighter.direction)
-	var reach = Vector2(.25,1.0) if toppled else Vector2(-.55,1.0)
-	var down = body.down_axis()
-	var shoulder = wrapf(body.af(down)-atan2(reach.y,reach.x),-PI,PI)
-	# In the air the rider keeps his riding seat shape (as unhorsed jousters
-	# do) and only reaches back with the arms. Tucking the knees lowered the
-	# inertia, and straightening the legs counter-rotated the trunk; either
-	# turned the fall into a head-down somersault (phys114-articulation01-03).
-	var brace = {"left_upper":shoulder,"right_upper":shoulder,"left_elbow":.35,"right_elbow":.35,
-		"near_hip":body.captured("near_hip"),"far_hip":body.captured("far_hip"),
-		"near_knee":body.captured("near_knee"),"far_knee":body.captured("far_knee"),"neck":.22*facing,
-		"left_elbow_tone":.6,"right_elbow_tone":.6,"near_hip_tone":.5,"far_hip_tone":.5,"near_knee_tone":.5,"far_knee_tone":.5}
-	var stunned = .55 if zone=="head" else 1.0
-	if body.grounded_age<0.0:
-		# Airborne: the seat shape is held loosely and the arms are left to
-		# their own inertia. A hard backward arm reach pitched the trunk back by
-		# reaction and added to the somersault (phys114-trace01/02).
-		var air = brace.duplicate()
-		air.erase("left_upper")
-		air.erase("right_upper")
-		body.set_muscles(smoothstep(.06,.16,age)*.22*stunned,air)
-		return
-	var settle = smoothstep(0.0,.40,body.grounded_age)
-	var blended = relaxed.duplicate()
-	for key in brace:
-		if relaxed.has(key) and not key.ends_with("_tone"):
-			blended[key] = lerpf(float(brace[key]),float(relaxed[key]),settle)
-		elif not relaxed.has(key):
-			blended[key] = brace[key]
-	if settle>=1.0:
-		blended.erase("left_upper")
-		blended.erase("right_upper")
-	# Legs go limp on landing. Actively straightening them while lying on the
-	# back pushed the trunk into a backward roll onto the helmet
-	# (phys114-articulation12); gravity lowers them instead.
-	for key in ["near_hip","far_hip","near_knee","far_knee"]:
-		blended.erase(key)
-	# On the floor the reflex lets go completely: a residual tone would keep
-	# pressing limbs against the ground and the body would never come to rest.
-	var release_time116:float=.06 if zone=="head" else .18
-	var tone = .38*exp(-body.grounded_age/release_time116)*stunned
-	body.set_muscles(tone if tone>.01 else 0.0,blended)
+	Motion136.muscles(body,conscious114,int(fighter.direction),toppled,zone,age)
 
 func _sync_from_body() -> void:
 	rotation = body.theta
@@ -529,18 +482,7 @@ func prepare_step117() -> void:
 	age += dt
 	if shared115:render_previous115=render_current115
 	_muscles()
-	# Energy loss of armour and body on the floor, but only once the TRUNK
-	# lies on it: a body balanced on its helmet with the legs up is not at
-	# rest and must be free to topple (the first damping froze it there).
-	var lying = absf(wrapf(rotation+float(initial_pose.torso_transform.get_rotation()),-PI,PI))
-	var flat = smoothstep(.75,1.10,lying)*(1.0-smoothstep(2.05,2.40,lying))
-	resting114 = minf(resting114+dt,2.0) if body.torso_contact and flat>0.0 else maxf(0.0,resting114-2.0*dt)
-	# Dissipation needs trunk contact. A time-only whole-body damper was
-	# slowing an unsupported chest in mid-collapse merely because a boot
-	# touched down earlier, extending awkward squats for several seconds.
-	var late = smoothstep(2.6,3.2,ground_age) if resting114>0.0 else 0.0
-	body.rest = maxf(smoothstep(.15,.8,resting114)*flat,late)
-	body.rest_all = resting114>1.2
+	resting114=Motion136.rest(body,dt,rotation+float(initial_pose.torso_transform.get_rotation()),resting114,ground_age)
 	if shared115:_deliver_pending115(dt)
 	body.collect_ground_feedback117=true
 

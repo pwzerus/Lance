@@ -23,6 +23,30 @@ var terminal_rider135
 var single_clock135:=false
 var terminal_jobs135:=0
 var terminal_joins135:=0
+const Pipeline136=preload("res://scripts/visual/fall_pipeline136.gd")
+var pipeline136:Pipeline136
+var pipeline_disabled136:=false
+var ahead_steps136:=0
+var ahead_failures136:=0
+var ahead_us136:=0
+var ahead_peak136:=0
+var ahead_jobs136:=0
+var ahead_joins136:=0
+
+func _stop_pipeline136()->void:
+	if pipeline136==null:return
+	pipeline136.close()
+	ahead_jobs136+=pipeline136.submitted
+	ahead_joins136+=pipeline136.joined
+	ahead_peak136=maxi(ahead_peak136,pipeline136.high_water)
+	ahead_us136+=pipeline136.waits_us
+	if pipeline136.failed:
+		pipeline_disabled136=true
+		ahead_failures136+=1
+	pipeline136=null
+
+func _exit_tree()->void:
+	_stop_pipeline136()
 
 func _ready() -> void:
 	rng.randomize()
@@ -156,6 +180,7 @@ func fall(fighter: Dictionary, direction: int, event: Dictionary = {}, mounted: 
 		dust(point,-direction,force)
 		dust(point,direction,force)
 		rider_landed.emit(impact_speed))
+	if not bodies.is_empty():_stop_pipeline136()
 	bodies.append(rider)
 
 func falls_settled() -> bool:
@@ -164,17 +189,23 @@ func falls_settled() -> bool:
 			return false
 	return true
 
-# A single dismount used to serialize the two most expensive solves:
-# four airborne / grounded substeps and the other rider's saddle. Run
-# independent bodies together, with exactly one time source per rider.
-# No job survives this call, and only the detached RefCounted is passed
-# to the worker. All Node, rendering and event work stays on the main thread.
+# A live hit or a second dismount uses the original joined step. Once the
+# single detached body has no pending inputs, independent future steps may
+# run on a private copy. Consumption is still one 120 Hz state at a time.
 func advance_terminal135(model, delta:float)->void:
 	if body_task_failed123:return
 	if (bodies.size()!=1 and terminal_rider135==null) or not is_instance_valid(bodies[0]) or not bodies[0].shared115 or bodies[0].settled or delta<=0.0:
 		model.advance_terminal_pose113(delta)
 		return
 	var rider=bodies[0]
+	if not pipeline_disabled136 and rider is FallenRider and bodies.size()==1:
+		if not rider.pending115.is_empty():
+			_stop_pipeline136()
+		elif pipeline136==null:
+			pipeline136=Pipeline136.new()
+			pipeline136.begin(rider)
+		else:
+			pipeline136.pump()
 	if terminal_rider135==null:
 		if not rider.begin_frame117(delta):
 			model.advance_terminal_pose113(delta)
@@ -187,6 +218,20 @@ func advance_terminal135(model, delta:float)->void:
 		model.advance_terminal_pose113(delta)
 		return
 	rider.prepare_step117()
+	if pipeline136!=null:
+		model.advance_terminal_pose113(delta)
+		if pipeline136.take(rider.body,rider.age):
+			ahead_steps136+=1
+		else:
+			_stop_pipeline136()
+			rider.body.step(rider.STEP_SECONDS)
+		rider.complete_step117()
+		if rider.settled or rider.needs_step117():_stop_pipeline136()
+		while rider.needs_step117():
+			rider.prepare_step117()
+			rider.body.step(rider.STEP_SECONDS)
+			rider.complete_step117()
+		return
 	var job135=WorkerThreadPool.add_task(rider.body.step.bind(rider.STEP_SECONDS))
 	if job135<0:
 		# No job was started, so the same prepared step is safe to run here.

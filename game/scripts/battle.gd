@@ -575,15 +575,16 @@ func _physics_measured106(delta: float) -> void:
 	if boost:learned.boost = true
 	_pace_controls137(Engine.get_process_frames(),delta,lean,boost)
 
-# A delayed OS frame can arrive with eight 120 Hz callbacks. Avoid coupling
-# another four expensive solves to the original stall. Only during clear,
-# distant approaches, keep up to four actual samples; repay two per following
-# presentation. A repayment frame does not start a new deferral. Never drop
-# or enlarge a fixed step and never let a newer input overtake an older one.
+# Bursts can arrive in successive frames. Pay old controls first and count
+# this work against the same four-step presentation budget. A burst during
+# recovery must not turn eight engine callbacks into ten mounted solves.
+# Preserve every 120 Hz sample. The queue is only for distant approaches,
+# and tapers to zero well before the contact camera or any sweep.
+const WORK_PER_FRAME137:=4
+const MAX_WAIT137:=8
 var pending137:Array=[]
 var frame137:=-1
-var callbacks137:=0
-var repaying137:=false
+var work137:=0
 var delayed137:=0
 var repaid137:=0
 
@@ -591,30 +592,29 @@ func _pace_controls137(frame:int,delta:float,lean:float,boost:bool)->void:
 	var fresh:=frame!=frame137
 	if fresh:
 		frame137=frame
-		callbacks137=0
-		repaying137=not pending137.is_empty()
-	callbacks137+=1
-	var distant:bool=match_model.phase=="charge" and not practice and not practice_guide and not match_model.time_effect_active and absf(delta-1.0/120.0)<.000001 and float(match_model.fighters[1].x)-float(match_model.fighters[0].x)>1650.0
-	if fresh and repaying137:
+		work137=0
 		for i in range(mini(2,pending137.size())):_replay_step137()
-	if not distant:
-		while not pending137.is_empty():_replay_step137()
-	if distant and not repaying137 and callbacks137>4 and pending137.size()<4:
-		pending137.append([delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120])
-		delayed137+=1
-		return
-	if not pending137.is_empty():
-		var current=[delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120]
-		_replay_step137()
-		pending137.append(current)
-		delayed137+=1
-		return
+	if work137>=WORK_PER_FRAME137 or not pending137.is_empty():
+		var capacity:=0
+		if match_model.phase=="charge" and not practice and not practice_guide and not match_model.time_effect_active and absf(delta-1.0/120.0)<.000001:
+			var gap:=float(match_model.fighters[1].x)-float(match_model.fighters[0].x)
+			capacity=clampi(floori((gap-1650.0)/55.0),0,MAX_WAIT137)
+		# If pressure persists, prefer a complete control history over a
+		# guaranteed CPU budget. Never let a new sample overtake the oldest.
+		if work137<WORK_PER_FRAME137 and not pending137.is_empty():_replay_step137()
+		while not pending137.is_empty() and pending137.size()>=capacity:_replay_step137()
+		if capacity>0 and (work137>=WORK_PER_FRAME137 or not pending137.is_empty()):
+			pending137.append([delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120])
+			delayed137+=1
+			return
+	work137+=1
 	_riding_step137(delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120,true)
 
 func _replay_step137()->void:
 	var old:Array=pending137.pop_front()
 	_riding_step137(old[0],old[1],old[2],old[3],old[4],old[5],old[6],false)
 	repaid137+=1
+	work137+=1
 
 func _riding_step137(delta:float,lean:float,boost:bool,slot:int,aim:float,has_height:bool,height:float,current:bool)->void:
 	if match_model.phase=="ended":

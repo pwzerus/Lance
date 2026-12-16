@@ -39,7 +39,7 @@ func run()->void:
 		var before=0
 		var seen=0
 		while n<1450 and a.match_model.phase=="charge":
-			var burst=8 if frame%13==0 else (1 if frame%5==0 else 2)
+			var burst=8 if frame%29<=2 else (1 if frame%5==0 else 2)
 			var prev=b.count137
 			for j in range(burst):
 				if a.match_model.phase!="charge":break
@@ -66,12 +66,14 @@ func run()->void:
 						if fa.prev_tip!=fb.prev_tip or fa.guard!=fb.guard or fa.lean!=fb.lean or fa.hp!=fb.hp or fa.speed!=fb.speed or fa.prev_hand!=fb.prev_hand:bad.append("control order")
 				if not bad.is_empty():break
 			if frame==0:early=b.count137-prev
+			if frame<2 and b.count137-prev>4:bad.append("second burst amplified")
+			if frame==2 and b.count137-prev>8:bad.append("queue overflow amplified")
 			if burst==8 and b.delayed137>before:full+=1
 			before=b.delayed137
 			frame+=1
 			if not bad.is_empty():break
 		if a.count137!=n or b.count137!=n or a.log137!=b.log137 or a.match_model.result!=b.match_model.result:bad.append("event or time mismatch")
-		if peak!=4 or early!=4 or b.delayed137!=b.repaid137 or a.delayed137!=0 or full<2 or seen<100:bad.append("coverage")
+		if peak!=8 or early!=4 or b.delayed137!=b.repaid137 or a.delayed137!=0 or full<2 or seen<100:bad.append("coverage")
 		rows.append({"seed":seed_value,"ticks":n,"burst_frames":full,"compared":seen,"peak":peak,"delayed":b.delayed137,"repay":b.repaid137,"events":a.log137.size()})
 		a.dispose137()
 		b.dispose137()

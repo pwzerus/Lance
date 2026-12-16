@@ -36,12 +36,19 @@ func run()->void:
 			var gap=actor.support_gap()
 			var braced=gap>14.0 and stable_support>=12
 			if braced:supported.append(id)
+			var b=actor.body
+			var fold=b.spine_flex()+maxf(b.flex("near_hip"),b.flex("far_hip"))
+			var height=b.pelvis_x.y-minf(b.p[Body117.ANKLE_N].y,b.p[Body117.ANKLE_F].y)
 			var row={"id":id,"settled":actor.settled,"age":actor.age,"gap":gap,"braced":braced,
+				"trunk_hip_fold":fold,"ankle_height":height,
 				"conscious":actor.conscious114,"support_ticks":stable_support,"unsupported_leg":actor._unsupported_leg115(),
 				"contacts":actor.body.contacts.keys(),"peak_speed":highest_speed}
 			rows123.append(row)
 			check(actor.settled and actor.age<=4.00001,"Late rest "+str(id))
 			check(not row.unsupported_leg,"Unsupported leg "+str(id))
+			# Record compressed poses for visual review. Do not treat a
+			# low gap as proof of a relaxed posture.
+			check(is_finite(fold) and is_finite(height),"Nonfinite pose "+str(id))
 			check(gap<=14.0 or braced,"Unsupported torso "+str(id))
 			if braced:
 				actor.conscious114=false

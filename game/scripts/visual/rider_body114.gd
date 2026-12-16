@@ -777,8 +777,14 @@ func _joint_rates115(previous: PackedFloat32Array, h: float) -> void:
 		if absf(change)>maximum:
 			_project_angle115(joint,clampf(change,-maximum,maximum)-change)
 
+func _rear_slack136()->float:
+	# With a supported trunk, a straight leg loads the rear of the hip
+	# earlier. Bending the knee gives slack through the same two-joint law.
+	return .75 if not mounted_torso_control122 and _gravity_pivot_supported123() else 1.30
+
 func _posterior_tissue115(h: float) -> void:
-	for pair in posterior_pairs115:_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h)
+	var slack:=_rear_slack136()
+	for pair in posterior_pairs115:_leg_tissue117(pair,1.0,-.70,slack,2000000.0,h)
 
 func _front_slack136()->float:
 	# Once the upper body has a load path to the ground, passive resistance
@@ -1171,6 +1177,9 @@ func _point_contact(index: int, lift: float, part: String) -> void:
 	var grip132:float=FRICTION
 	if not mounted_torso_control122 and (not conscious or pelvis_contact115) and index<=HAND_R:
 		var passive132:float=0.05 if index==HAND_R or index==HAND_L else 0.11
+		# A limp sleeve or glove cannot keep propping up the elbow once
+		# the chest itself carries the load. Retain finite sliding friction.
+		if not conscious and chest_contact115:passive132=.03
 		grip132=lerpf(passive132,FRICTION,clampf(tone*4.0,0.0,1.0))
 	q.x -= clampf(q.x-prev[index].x,-grip132*depth,grip132*depth)
 	p[index] = q
@@ -1634,9 +1643,11 @@ func _damp_joints(h: float) -> void:
 	vel[HAND_L]=vel[HAND_L]-gradient*strap_impulse*inv_mass[HAND_L]
 	vel[ELBOW_L]=vel[ELBOW_L]+gradient*strap_impulse*inv_mass[ELBOW_L]
 	for key in feet115:_foot_impulse115(key,0.0,INF,keep)
+	var rear_slack:=_rear_slack136()
+	var front_slack:=_front_slack136()
 	for pair in posterior_pairs115:
-		_leg_tissue117(pair,1.0,-.70,1.30,2000000.0,h,true)
-		_leg_tissue117(pair,-.70,1.0,_front_slack136(),1800000.0,h,true)
+		_leg_tissue117(pair,1.0,-.70,rear_slack,2000000.0,h,true)
+		_leg_tissue117(pair,-.70,1.0,front_slack,1800000.0,h,true)
 	_split_tissue132(h,true)
 	_fold_resistance136(h,true)
 	_abdominal_contact116(h,true)
@@ -2273,11 +2284,15 @@ func _split_tissue132(dt:float,damp:bool=false)->void:
 	# In flight an awake rider can still deliberately separate the legs.
 	# Once loaded on the pelvis (or limp), extreme separation loads both
 	# hips, even when the far thigh is outside the frontal armour hull.
-	if mounted_torso_control122 or (conscious and not pelvis_contact115):return
+	if mounted_torso_control122:return
+	# A planted pair of shins can carry the whole load even if the pelvis
+	# itself is off the ground. Resist the split only while supported.
+	var both_shins:=contacts.has("near_shin") and contacts.has("far_shin")
+	if conscious and not pelvis_contact115 and not both_shins:return
 	var near_hip:Joint115=fast_joints115[4]
 	var far_hip:Joint115=fast_joints115[6]
 	var flex_gap:float=_fast_flex115(near_hip)-_fast_flex115(far_hip)
-	var strain:float=absf(flex_gap)-1.15
+	var strain:float=absf(flex_gap)-(1.00 if both_shins else 1.15)
 	if strain<=0.0:return
 	var root_n:Vector2=_joint_anchor115(near_hip)
 	var root_f:Vector2=_joint_anchor115(far_hip)

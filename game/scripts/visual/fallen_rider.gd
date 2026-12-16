@@ -81,7 +81,10 @@ var render_previous115: Dictionary = {}
 var render_current115: Dictionary = {}
 var wrist_origin115 = 0.0
 
+var fighter_index137:=-1
+
 func setup(value: Dictionary, event: Dictionary, mounted: RiderView = null, shared: Dictionary = {}) -> void:
+	fighter_index137=int(event.get("defender",-1))
 	if not shared.is_empty():
 		_setup_shared115(value,event,mounted,shared)
 		return

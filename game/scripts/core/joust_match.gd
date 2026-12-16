@@ -105,8 +105,9 @@ func _advance_pair123(delta: float) -> bool:
 		var keys123: Array=[]
 		for index in range(2):
 			for stats in [fighters[index].stats,bodies115[index].captured.stats]:
-				Rig115.HeadFit.layout(stats)
-				keys123.append(str(stats.get("helmet_art",""))+"/"+str(stats.get("armor_art","")))
+				var key:=str(stats.get("helmet_art",""))+"/"+str(stats.get("armor_art",""))
+				if not Rig115.HeadFit._layouts.has(key):Rig115.HeadFit.layout(stats)
+				keys123.append(key)
 		# FIFO hits do not refresh age. A later miss can evict an earlier hit
 		# when the 64-entry cache is full. Check ALL keys after prewarming.
 		# Decide serial fallback before any target/velocity input is changed.
@@ -764,8 +765,10 @@ func step(delta: float) -> void:
 				release_drive_pose(fighter,delta)
 				fighter.x += int(fighter.direction)*float(fighter.speed)*delta
 				fighter.gait_phase += delta*TAU*Gait.frequency(float(fighter.speed))
-			_advance_body115(fighters.find(fighter),delta)
-			_cache_pose(fighter)
+		# The two poses are independent here as in charge. Publish together
+		# before taking either sweep snapshot, including the ready->charge tick.
+		if not _advance_pair123(delta):return
+		for fighter in fighters:_cache_pose(fighter)
 		_consume_seat_exits113()
 		return
 	for fighter in fighters:
@@ -1270,9 +1273,12 @@ static func physical_targets115(fighter: Dictionary, in_stride_frame:bool=false)
 	var origin=world+saddle*Vector2(facing,1)
 	# These anchors use one identical stride sample. Retain the original
 	# addition order, including the offset to the visible saddle.
-	var old_origin=rider_origin(desired)
+	# The neutral target above always has zero sway, slump, lift and shift.
+	# Reuse the same unrounded gait sample and preserve vector addition order.
+	var mirror=Vector2(facing,1)
+	var old_origin=world+(Vector2(gait.offset)+Vector2(gait.rider_offset))*mirror+HIP*mirror
 	var shift=origin-old_origin
-	var angle=pose_angle(desired)
+	var angle=float(desired.lean)*(deg_to_rad(25.0) if float(desired.lean)>=0 else deg_to_rad(45.0))+float(gait.rider_pitch)+float(desired.get("injury_pose",0.0))
 	var hand=_hand_at135(desired,angle,old_origin)
 	var center=_shield_at135(desired,angle,old_origin)
 	var shield_frame=Transform2D(Vector2(facing,0),Vector2.DOWN,center)*Transform2D(angle,Vector2.ZERO)

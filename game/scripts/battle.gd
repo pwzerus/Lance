@@ -37,6 +37,7 @@ var track: Node2D
 var backdrop: TextureRect
 var effects: ImpactFX
 var hud: Control
+var fall_badge137:Control
 var hud_brand113: Label
 var hud_context113: Label
 var hud_status_strip113: Control
@@ -476,6 +477,57 @@ func _build_hud_bottom() -> void:
 	hud.add_child(status_gauges)
 	debug_numbers = UI.label(hud,"",Vector2(18,60),14,UI.INK,1404)
 	debug_numbers.visible = false
+	fall_badge137=Control.new()
+	fall_badge137.name="LocalRiderPin"
+	fall_badge137.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	hud.add_child(fall_badge137)
+	fall_badge137.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fall_badge137.hide()
+	fall_badge137.draw.connect(_draw_fall_badge137)
+
+# Bodies can leave the saddle in either order and pass through one another.
+# Project the painted sternum, never a horse, lane, event order or screen side.
+func _fall_pin137(actors:Array)->Dictionary:
+	if actors.size()!=2:return {}
+	var mine=null
+	var other=null
+	for actor in actors:
+		if not is_instance_valid(actor):return {}
+		if actor.fighter_index137==0:mine=actor
+		if actor.fighter_index137==1:other=actor
+	if mine==null or other==null or not is_instance_valid(mine.visual):return {}
+	var pose:Dictionary=mine.visual.detached_pose
+	if not pose.has("torso_transform"):return {}
+	var to_hud:=fall_badge137.get_global_transform_with_canvas().affine_inverse()
+	var torso:Transform2D=to_hud*mine.visual.get_global_transform_with_canvas()*pose.torso_transform
+	var anchor:=torso*Vector2(0,-43)
+	var away:Vector2=anchor-to_hud*other.get_global_transform_with_canvas().origin
+	var offset:=Vector2(float(mine.fighter.direction)*109.0,clampf(away.y*.44,-68.0,68.0))
+	var safe:=combat_safe_rect().grow(-26)
+	var centre:Vector2=(anchor+offset).clamp(safe.position,safe.end).round()
+	if absf(centre.x-anchor.x)<62.0:
+		offset.x=-offset.x
+		centre=(anchor+offset).clamp(safe.position,safe.end).round()
+	return {"anchor":anchor,"centre":centre}
+
+func _draw_fall_badge137()->void:
+	var pin:=_fall_pin137(effects.bodies)
+	if pin.is_empty():return
+	var c:=fall_badge137
+	var anchor:Vector2=pin.anchor
+	var centre:Vector2=pin.centre
+	var ink:=Color("081a18")
+	var gold:=Color("ffe19b")
+	var tip:=anchor+anchor.direction_to(centre)*8.0
+	c.draw_line(centre,tip,ink,5)
+	c.draw_line(centre,tip,gold,2)
+	c.draw_arc(anchor,8,0,TAU,24,ink,5)
+	c.draw_arc(anchor,8,0,TAU,24,gold,2)
+	var border:=Transform2D(0,centre)*PackedVector2Array([Vector2(-21,-18),Vector2(21,-18),Vector2(21,9),Vector2(0,22),Vector2(-21,9),Vector2(-21,-18)])
+	c.draw_colored_polygon(border,Color("095351"))
+	c.draw_polyline(border,ink,6)
+	c.draw_polyline(border,gold,2)
+	c.draw_string(hud.get_theme_default_font(),centre+Vector2(-20,8),"你",HORIZONTAL_ALIGNMENT_CENTER,40,23,Color("fff4cd"))
 
 func combat_safe_rect() -> Rect2:
 	return COMBAT_SAFE_RECT
@@ -502,14 +554,6 @@ func _physics_measured106(delta: float) -> void:
 		_consume_events(match_model.drain_events())
 		_update_views()
 		return
-	var fighter = match_model.fighters[0]
-	# Store the chosen WORLD height on pointer motion only. Compensating the
-	# rider's own moving hand is the same finite-control task used by the AI;
-	# neither a cinematic zoom nor a moving opponent changes this target.
-	var aim = pointer_aim
-	if pointer_height_valid120:
-		aim=Model.aim_for_height122(fighter,pointer_height120)
-		pointer_aim=aim
 	var lean = 0.0
 	if GameState.profile.settings.mouse_only:
 		lean = wheel_lean
@@ -517,22 +561,76 @@ func _physics_measured106(delta: float) -> void:
 		lean = float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)) - float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN))
 	if touch_roles.find_key("lean")!=null:
 		lean = touch_lean
-	if absf(lean)>.3:
-		learned.posture = true
+	if absf(lean)>.3:learned.posture = true
 	var boost = _boost_requested132()
-	if boost: learned.boost = true
+	if boost:learned.boost = true
+	_pace_controls137(Engine.get_process_frames(),delta,lean,boost)
+
+# A delayed OS frame can arrive with eight 120 Hz callbacks. Avoid coupling
+# another four expensive solves to the original stall. Only during clear,
+# distant approaches, keep up to four actual samples; repay two per following
+# presentation. A repayment frame does not start a new deferral. Never drop
+# or enlarge a fixed step and never let a newer input overtake an older one.
+var pending137:Array=[]
+var frame137:=-1
+var callbacks137:=0
+var repaying137:=false
+var delayed137:=0
+var repaid137:=0
+
+func _pace_controls137(frame:int,delta:float,lean:float,boost:bool)->void:
+	var fresh:=frame!=frame137
+	if fresh:
+		frame137=frame
+		callbacks137=0
+		repaying137=not pending137.is_empty()
+	callbacks137+=1
+	var distant:bool=match_model.phase=="charge" and not practice and not practice_guide and not match_model.time_effect_active and absf(delta-1.0/120.0)<.000001 and float(match_model.fighters[1].x)-float(match_model.fighters[0].x)>1650.0
+	if fresh and repaying137:
+		for i in range(mini(2,pending137.size())):_replay_step137()
+	if not distant:
+		while not pending137.is_empty():_replay_step137()
+	if distant and not repaying137 and callbacks137>4 and pending137.size()<4:
+		pending137.append([delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120])
+		delayed137+=1
+		return
+	if not pending137.is_empty():
+		var current=[delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120]
+		_replay_step137()
+		pending137.append(current)
+		delayed137+=1
+		return
+	_riding_step137(delta,lean,boost,guard_slot,pointer_aim,pointer_height_valid120,pointer_height120,true)
+
+func _replay_step137()->void:
+	var old:Array=pending137.pop_front()
+	_riding_step137(old[0],old[1],old[2],old[3],old[4],old[5],old[6],false)
+	repaid137+=1
+
+func _riding_step137(delta:float,lean:float,boost:bool,slot:int,aim:float,has_height:bool,height:float,current:bool)->void:
+	if match_model.phase=="ended":
+		effects.advance_terminal135(match_model,delta)
+		_consume_events(match_model.drain_events())
+		_update_views()
+		return
+	# Convert world height against this tick's hand, never against a future
+	# pose. Replaying an older sample must not change the live cursor.
+	var fighter=match_model.fighters[0]
+	if has_height:
+		aim=Model.aim_for_height122(fighter,height)
+		if current:pointer_aim=aim
 	if autoplay:
 		var target = Model.head_position(match_model.fighters[1])
 		aim = Model.aim_for_height122(fighter,target.y)
 		boost = true
 		lean = 0.15
-	match_model.set_controls(0,aim,lean,boost,delta,GUARD_VALUES[guard_slot])
+	match_model.set_controls(0,aim,lean,boost,delta,GUARD_VALUES[slot])
 	_update_ai(delta)
 	match_model.time_effect_active = bool(exchange_state.impact_active)
 	match_model.step(delta)
 	var events = match_model.drain_events()
 	if practice_guide:
-		practice_guide.observe(fighter,match_model.phase,delta,{"boost":boost,"aim":aim,"aim_revision":aim_revision,"guard":guard_slot,"lean":lean},events)
+		practice_guide.observe(fighter,match_model.phase,delta,{"boost":boost,"aim":aim,"aim_revision":aim_revision,"guard":slot,"lean":lean},events)
 		if practice_guide.complete() and not lesson_reported:
 			lesson_reported = true
 			lesson_completed.emit()
@@ -843,6 +941,8 @@ func _process_measured099(delta: float) -> void:
 		_update_views()
 	_advance_occlusion117(real_delta)
 	_update_hud()
+	fall_badge137.visible=effects.bodies.size()==2 and not paused and not is_finished
+	if fall_badge137.visible:fall_badge137.queue_redraw()
 	if is_instance_valid(impact_grade):
 		impact_grade.queue_redraw()
 	queue_redraw()
@@ -1638,6 +1738,7 @@ func _toggle_pause() -> void:
 	if is_finished:
 		return
 	paused = not paused
+	if paused and is_instance_valid(fall_badge137):fall_badge137.hide()
 	get_tree().paused = paused
 	wind.stream_paused = paused
 	sound.set_paused(paused)

@@ -25,6 +25,12 @@ func frame136()->void:
 	var actual=badge.get_global_transform_with_canvas()*pin.anchor
 	if actual.distance_to(point)>.5:bad137["wrong torso"]=true
 	if not b.combat_safe_rect().grow(-24).has_point(pin.centre):bad137["cropped"]=true
+	var projected:Transform2D=badge.get_global_transform_with_canvas().affine_inverse()*mine.get_global_transform_with_canvas()
+	var icon:=Rect2(pin.centre-Vector2(24,22),Vector2(48,47))
+	for local_point in mine.body_points():
+		if icon.has_point(projected*local_point):
+			bad137["covered player"]=true
+			break
 
 func run()->void:
 	await super.run()

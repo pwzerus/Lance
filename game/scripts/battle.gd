@@ -501,13 +501,22 @@ func _fall_pin137(actors:Array)->Dictionary:
 	var to_hud:=fall_badge137.get_global_transform_with_canvas().affine_inverse()
 	var torso:Transform2D=to_hud*mine.visual.get_global_transform_with_canvas()*pose.torso_transform
 	var anchor:=torso*Vector2(0,-43)
-	var away:Vector2=anchor-to_hud*other.get_global_transform_with_canvas().origin
-	var offset:=Vector2(float(mine.fighter.direction)*109.0,clampf(away.y*.44,-68.0,68.0))
+	# Clear the whole silhouette, including the boots after the torso rolls
+	# horizontal. Prefer the space below the local rider, away from the far
+	# lane. Ease toward the outside before the bottom HUD limits that space.
 	var safe:=combat_safe_rect().grow(-26)
-	var centre:Vector2=(anchor+offset).clamp(safe.position,safe.end).round()
-	if absf(centre.x-anchor.x)<62.0:
-		offset.x=-offset.x
-		centre=(anchor+offset).clamp(safe.position,safe.end).round()
+	var body_rect:Rect2=to_hud*mine.get_canvas_transform()*mine.world_body_rect()
+	var margin:=body_rect.grow(28.0)
+	var edge:=smoothstep(safe.end.y-44.0,safe.end.y,margin.end.y)
+	var lead:=anchor.x+98.0
+	var outside:=maxf(lead,margin.end.x+1.0)
+	var centre:=Vector2(lerpf(lead,outside,edge),margin.end.y+1.0).clamp(safe.position,safe.end).round()
+	if margin.has_point(centre):
+		# The bottom right corner may have room only to the left or above.
+		if margin.position.x>safe.position.x+1:
+			centre.x=floorf(margin.position.x-1.0)
+		else:
+			centre.y=maxf(safe.position.y,floorf(margin.position.y-1.0))
 	return {"anchor":anchor,"centre":centre}
 
 func _draw_fall_badge137()->void:

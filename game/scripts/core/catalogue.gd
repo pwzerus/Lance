@@ -56,6 +56,15 @@ static func load_items() -> Array:
 			item.stats["horse_coat"] = HORSE_COATS.get(str(item.id),"bay")
 	_apply_weights(items)
 	_apply_vision(items)
+	# These pieces carry explicit cloth weights/vision and original art.
+	# Keep old metal IDs (including saved legacy pieces) intact.
+	var common = JSON.parse_string(FileAccess.get_file_as_string("res://data/commons139.json"))
+	if common is Array and not common.is_empty():
+		var bay = find(items,"horse_bay")
+		if not bay.is_empty(): bay.price=155
+		common.append_array(items)
+		return common
+	push_error("Missing common equipment")
 	return items
 
 ## ART-090: helmets restrict sight. stats.helmet_vision (0-1) and

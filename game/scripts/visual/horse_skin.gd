@@ -363,14 +363,15 @@ func _update_rigid_groups(transforms: Array[Transform2D], sources: Array[PackedV
 		for index in range(ids.size()):vertices[ids[index]]=mapped[index]
 
 static func coat_texture(key: String) -> Texture2D:
-	var name = key if COAT_KEYS.has(key) else "bay"
+	var name = key if key=="donkey" or COAT_KEYS.has(key) else "bay"
 	if _coat_cache.has(name):
 		return _coat_cache[name]
 	# Standard lossless import with mipmaps; the CanvasTexture only overrides
 	# the filter for the coat, the rider keeps the canvas's nearest filter.
-	var source = load(COAT_DIR+name+".png") as Texture2D
+	var path = "res://assets/art/commons139/donkey.png" if name=="donkey" else COAT_DIR+name+".png"
+	var source = load(path) as Texture2D
 	if source==null:
-		push_error("Horse coat missing: "+COAT_DIR+name+".png")
+		push_error("Horse coat missing: "+path)
 		return null
 	var texture = CanvasTexture.new()
 	texture.diffuse_texture = source

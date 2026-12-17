@@ -175,6 +175,12 @@ static func build(items: Array, n: int) -> Dictionary:
 		"horse":str(horse_line[clampi(horse_q*horse_line.size()/6,0,horse_line.size()-1)]),
 		"crest":str(CRESTS[(n*5+chapter)%CRESTS.size()]),
 		"caparison":str(CAPARISONS[clampi((q+1)/2,0,3)])}
+	# The first opponents show the same obtainable clothes and mounts.
+	# No player-specific stat boost or hidden handicaps.
+	if n<=3:
+		equipment.armor = ["tunic_wool139","tunic_leather139","tunic_quilt139"][n-1]
+		equipment.helmet = ["hat_straw139","hat_hood139","hat_coif139"][n-1]
+		if n<=2: equipment.horse="horse_donkey"
 	for slot in equipment.keys():
 		if Catalogue.find(items,str(equipment[slot])).is_empty():
 			equipment.erase(slot)
@@ -213,7 +219,7 @@ static func build(items: Array, n: int) -> Dictionary:
 	if training>0:
 		ai.training=training
 		ai.feint=false
-		if n<=5: hint="他出手慢，主要打胸。用护胸接枪，再瞄准他盾下的胸腹；按住左键催马。"
+		if n<=5: hint="他出手慢，主要打胸。护住胸口，瞄准露出的部位。接近时再按住左键催马。"
 		elif n<=10: hint="对手开始换高低枪线，但会提前出手。先稳住盾，瞄准露出的部位。"
 	# BALANCE-102: readable campaign lessons, not a global AI accuracy buff.
 	# Keep 1-5 exactly as LEVEL-100. Later veterans/free matches keep their AI.

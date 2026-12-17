@@ -23,6 +23,9 @@ const Condition = preload("res://scripts/core/horse_condition.gd")
 const ShieldArt = preload("res://scripts/visual/shield_art.gd")
 const Shield = preload("res://scripts/core/shield_geometry.gd")
 const ContactCues = preload("res://scripts/visual/combat_cues.gd")
+const Common = preload("res://scripts/visual/common_gear139.gd")
+var cloth_id139 := ""
+var cloth_colors139: Array = []
 const ArmArt = preload("res://scripts/visual/rider_arm_art.gd")
 const Face = preload("res://scripts/visual/character_face.gd")
 const HeadFit = preload("res://scripts/visual/head_fit.gd")
@@ -362,6 +365,8 @@ func _draw_measured099() -> void:
 	var next_key = "%d/%d/%s/%s/%s/%s/%s/%d" % [tier,head_tier,design,armor_red,fighter.stats.get("gilt",false),fighter.stats.get("armor_art",""),fighter.stats.get("helmet_art",""),int(fighter.direction)]
 	if next_key != art_key:
 		art_key = next_key
+		cloth_id139 = str(fighter.stats.get("armor_art",""))
+		cloth_colors139 = Common.CLOTH.get(cloth_id139,[])
 		# ART-090: battle-size sprites; cloth armours carry the rider's arms.
 		torso_texture = Art.battle_torso_for(fighter.stats,design,int(fighter.direction),armor_red)
 		# Battle sprites already include their armour detail. The old per-draw
@@ -409,6 +414,10 @@ func _draw_measured099() -> void:
 	var fore_pose = _horse_leg_pose(3)
 	horse_skin.update(horse_pose,hind_pose,fore_pose)
 	horse_skin.draw(self,horse_tint)
+	if fighter.stats.get("horse_coat","")=="donkey":
+		var poll = HorseSkin.neck_point(Vector2(1310,104),horse_pose)
+		var angle = float(horse_pose.pitch)+float(horse_pose.neck)+float(horse_pose.get("head",0))
+		Common.donkey_ears(self,poll,angle,float(fighter.get("gait_phase",0)),float(fighter.get("motion_drive",0)),horse_tint)
 	var muzzle = HorseSkin.muzzle_point(horse_pose)
 	var rein_hand = (Model.shield_grip(fighter)-Vector2(fighter.x,fighter.get("lane_y",0)))*Vector2(facing,1)
 	if fighter.get("ko",false) or fighter.get("dead",false):
@@ -481,7 +490,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	Trace099.measure("draw_collar115",draw_collar115)
 	draw_set_transform_matrix(head_draw_transform)
 	var helmet_art = Art.descriptor(fighter.stats,"helmet")
-	var head_box: Rect2 = head_fit.helmet
+	var head_box: Rect2 = Common.hat_box(head_fit.helmet,str(fighter.stats.get("helmet_art","")))
 	if not helmet_art.is_empty() and head_texture!=null:
 		if bool(helmet_art.get("open_face",false)):
 			Face.draw_mounted_face(self,appearance,head_fit,bool(fighter.get("unconscious",false)))
@@ -647,7 +656,10 @@ func _draw_seated_leg(pose: Dictionary, tint: Color, near: bool) -> void:
 	var stirrup_tint = Color(tint,tint.a*stirrup_alpha)
 	draw_line(strap_top,stirrup,Color("30261d")*stirrup_tint,4)
 	draw_line(strap_top+Vector2(1,0),stirrup+Vector2(1,0),Color("805b34")*stirrup_tint,2)
-	_draw_rider_leg_patch(Rect2(687,633,204,117),Vector2(749,663),Vector2(823,748),pose.hip,pose.knee,.30,tint,true)
+	if cloth_colors139.is_empty():
+		_draw_rider_leg_patch(Rect2(687,633,204,117),Vector2(749,663),Vector2(823,748),pose.hip,pose.knee,.30,tint,true)
+	else:
+		Common.fabric(self,pose.hip,pose.knee,12,Common.HOSE,tint,false)
 	_draw_boot115(pose,tint)
 	_draw_leg_ornament(pose,tint)
 	var loop = PackedVector2Array([stirrup+Vector2(-9,-7),stirrup+Vector2(-12,9),stirrup+Vector2(14,9),stirrup+Vector2(10,-7)])
@@ -799,6 +811,9 @@ static func _arm_in_space(arm: Dictionary, inverse: Transform2D) -> Dictionary:
 	return {"shoulder":inverse*arm.shoulder,"elbow":inverse*arm.elbow,"hand":inverse*arm.hand}
 
 func _draw_shoulder_seal(arm: Dictionary, tint: Color) -> void:
+	if not cloth_colors139.is_empty():
+		Common.shoulder(self,arm.shoulder,cloth_colors139,tint)
+		return
 	# Broad mail underlap covers the torso's baked arm socket while the
 	# sleeve rotates. It stays on the shoulder, never drags the chest bitmap.
 	var center: Vector2 = arm.shoulder
@@ -811,6 +826,14 @@ func _draw_shoulder_seal(arm: Dictionary, tint: Color) -> void:
 			draw_rect(Rect2(center+Vector2(-6+column*6+(row%2)*2,-7+row*6),Vector2(3,2)),Color("929a9d")*tint)
 
 func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool) -> void:
+	if not cloth_colors139.is_empty():
+		var quilt = cloth_id139=="tunic_quilt139"
+		if upper:Common.fabric(self,arm.shoulder,arm.elbow,12.0,cloth_colors139,tint,false,quilt)
+		if lower:
+			var cuff:Vector2=arm.hand+(arm.elbow-arm.hand).normalized()*7
+			draw_circle(arm.elbow,8,cloth_colors139[1]*tint)
+			Common.fabric(self,arm.elbow,cuff,8.5,cloth_colors139,tint,true,quilt)
+		return
 	if upper:
 		ArmArt.draw_segment(self,side+"_upper",arm.shoulder,arm.elbow,30,tint)
 	if lower:

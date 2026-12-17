@@ -46,7 +46,7 @@ static func layout(stats: Dictionary) -> Dictionary:
 	if _layouts.has(key): return _layouts[key]
 	var id = str(stats.get("helmet_art",""))
 	var entry = Art.descriptor(stats,"helmet")
-	var fit: Dictionary = _data.get(id,{})
+	var fit: Dictionary = Art.Common.FACE_FIT if Art.Common.HATS.has(id) else _data.get(id,{})
 	var size: Array = fit.get("size",[62.0,72.0])
 	var offset: Array = fit.get("offset",[0.0,-147.0])
 	# EQUIP-067: the user found some helmets "fat". At 62-77 px wide a head was

@@ -98,7 +98,14 @@ class CaparisonIcon extends Control:
 		var aspect = 1024.0/683.0
 		var width = minf(size.x,size.y*aspect)
 		var area = Rect2((size-Vector2(width,width/aspect))*.5,Vector2(width,width/aspect))
-		draw_texture_rect(coat_texture,area,false)
+		if coat=="donkey":
+			var full = load("res://assets/art/commons139/donkey_icon.png") as Texture2D
+			var icon_size=Vector2(512,393)*minf(size.x/512.0,size.y/393.0)
+			var icon_area=Rect2((size-icon_size)*.5,icon_size)
+			draw_texture_rect(full,icon_area,false)
+			area=Rect2(icon_area.position+Vector2(0,icon_size.y*51/393.0),Vector2(icon_size.x,icon_size.y*342/393.0))
+		else:
+			draw_texture_rect(coat_texture,area,false)
 		var cloth = HorseSkin.caparison_texture(style,design)
 		if cloth!=null:
 			draw_texture_rect(cloth,area,false)
@@ -285,8 +292,17 @@ func show_home() -> void:
 	UI.label(screen,save_caption+"　v"+build_version,Vector2(80,750),15,UI.MUTED).name="HomeSaveStatus"
 	UI.button(screen,"玩法与制作说明",Rect2(384,742,246,36),show_help)
 	UI.label(screen,"你的骑士",Vector2(813,122),16,UI.GOLD)
-	UI.label(screen,Catalogue.REGIONS[region]+" · "+Catalogue.ERA_NAMES[era],Vector2(813,161),25,UI.INK)
-	UI.label(screen,Catalogue.ERAS[era]+"   /   装备、坐骑与纹章随你出战",Vector2(813,205),15,UI.MUTED)
+	var current_kit = GameState.profile.equipped
+	var garment = Catalogue.find(GameState.items,current_kit.armor)
+	var common_start = bool(garment.get("common139",false))
+	var title = "乡野骑手" if common_start else Catalogue.ERA_NAMES[era]
+	var outfit = Catalogue.ERAS[era]+"   /   装备、坐骑与纹章随你出战"
+	if common_start:
+		var hat = Catalogue.find(GameState.items,current_kit.helmet)
+		var mount = Catalogue.find(GameState.items,current_kit.horse)
+		outfit = "%s  ·  %s  ·  %s" % [hat.get("name",""),garment.name,mount.get("name","")]
+	UI.label(screen,Catalogue.REGIONS[region]+" · "+title,Vector2(813,161),25,UI.INK)
+	UI.label(screen,outfit,Vector2(813,205),15,UI.MUTED)
 	UI.button(screen,"角色外观",Rect2(1150,116,220,42),show_character)
 	_add_preview(Vector2(1072,660),1.30)
 	var champion = UI.panel(screen,Rect2(766,690,606,94),Color(.045,.085,.065,.96))
@@ -858,12 +874,12 @@ func _begin_match(mode: String, practice: bool = false) -> void:
 	UI.label(panel,"上场前记住这四个动作",Vector2(30,24),32,UI.GOLD)
 	UI.label(panel,"你在左侧。马匹自动前进，枪和盾都需要时间移动。",Vector2(30,78),20,UI.INK,840)
 	var controls = [
-		["催马 · 左键 / 空格","按住加速，松手收速；留意马匹体力。"],
+		["催马 · 左键 / 空格","按住加速，松开恢复。全程催马容易力竭。"],
 		["瞄准 · 上下移动鼠标","抬枪、压枪有过程；停手稳枪。"],
-		["防盾 · 1 / 2 / 3","护头 / 护胸 / 护腹；右键或Q循环。"],
+		["护头 / 护胸 / 护腹 · 1 / 2 / 3","右键或 Q 循环。频繁换位会使移盾变慢。"],
 		["姿态 · W / S","前倾支撑；后仰避头，同时暴露腰腹。"]]
 	if GameState.profile.settings.get("mouse_only",false):
-		controls[2]=["防盾 · 点击三个盾位","护头 / 护胸 / 护腹；右键循环。"]
+		controls[2]=["护头 / 护胸 / 护腹 · 点击盾位","右键循环。频繁换位会使移盾变慢。"]
 		controls[3]=["姿态 · 滚轮 / 中键","滚轮倾身，中键回正；后仰会暴露腰腹。"]
 	for i in range(controls.size()):
 		var card=UI.panel(panel,Rect2(30+(i%2)*430,124+(i/2)*96,410,82),Color(.10,.16,.12,.95))
@@ -1068,6 +1084,8 @@ func show_result() -> void:
 	UI.separator(panel,Vector2(35,177),706)
 	result_timeline = Status098.new()
 	result_timeline.history = true
+	if not practice_match and current_level.is_empty() and battle:
+		result_timeline.attack_passes139=battle.ai_controller.profile.get("attack_passes",[]).duplicate()
 	result_timeline.arena = current_mode=="arena"
 	result_timeline.position = Vector2(35,192)
 	result_timeline.size = Vector2(706,151)
@@ -1119,12 +1137,21 @@ func show_result() -> void:
 	result_progress.set_meta("chapter_honor",earned_honor122)
 	result_progress.set_meta("normal_text",advice)
 	result_progress.set_meta("debug_text",progress)
-	if not current_level.get("expedition",false) and _new_equipment_available122(won):
+	var bay = Catalogue.find(GameState.items,"horse_bay")
+	var first_mount = won and not practice_match and not GameState.profile_save_pending and not bay.is_empty() and not current_level.is_empty() and int(current_level.get("number",0))==1 and reward.get("first_clear",false) and GameState.profile.equipped.horse=="horse_donkey" and bay.id not in GameState.profile.owned and int(GameState.profile.coins)>=int(bay.price)
+	if not current_level.get("expedition",false) and (first_mount or _new_equipment_available122(won)):
 		# Below the navigation row; never replaces two-line advice or honors.
 		# The right-hand H hint and pending-save explanation keep their space.
-		UI.button(panel,"新装备已开放 · 前往军械库",Rect2(35,534,550,30),func():
+		var notice = "已攒够马价 · 查看褐色骑乘马" if first_mount else "新装备已开放 · 前往军械库"
+		UI.button(panel,notice,Rect2(35,534,550,30),func():
 			_close_battle()
-			show_armory()).name="NewEquipmentNotice122"
+			if first_mount:
+				selected_slot="horse"
+				selected_item=bay
+				selected_region=0
+				selected_quality=0
+				selected_era=-1
+			show_armory()).name="MountUpgrade139" if first_mount else "NewEquipmentNotice122"
 	if GameState.profile_save_pending:
 		# Reuse the equipment-notice row while saving is pending; two-line
 		# combat advice must remain clear above the main navigation buttons.
@@ -1354,7 +1381,7 @@ func show_armory() -> void:
 		empty.add_theme_constant_override("separation",18)
 		grid.add_child(empty)
 		UI.label(empty,"没有符合当前筛选的装备",Vector2.ZERO,24,UI.GOLD,750)
-		var empty_hint = "马匹与马衣为欧洲共通。" if selected_slot in ["horse","caparison"] else "当前地区、年代或品质下没有匹配项。"
+		var empty_hint = "坐骑与马衣为欧洲共通。" if selected_slot in ["horse","caparison"] else "当前地区、年代或品质下没有匹配项。"
 		UI.label(empty,empty_hint+"试试清除筛选。",Vector2.ZERO,18,UI.INK,750)
 		UI.button(empty,"清除筛选",Rect2(0,0,260,48),func():
 			selected_region=0
@@ -1416,7 +1443,7 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 		period.visible=false
 		UI.label(card,"特性",Vector2(14,48),13,UI.GOLD)
 		var traits=[float(item.stats.get("speed",1)),float(item.stats.get("stability",1)),float(item.stats.get("endurance",1))]
-		var limits=[Vector2(.90,1.24),Vector2(.88,1.26),Vector2(.88,1.18)]
+		var limits=[Vector2(.83,1.24),Vector2(.88,1.26),Vector2(.88,1.27)]
 		for i in range(3):
 			_small_meter(card,["速度","稳定","耐力"][i],Vector2(65,49+i*13),.12+.88*inverse_lerp(limits[i].x,limits[i].y,traits[i]),"×%.2f" % traits[i])
 	elif item.slot=="shield":
@@ -1456,7 +1483,7 @@ func _load_summary(stats: Dictionary) -> Dictionary:
 	var ratio = carried/maxf(1.0,capacity)
 	var band = "轻快" if ratio<.90 else ("适中" if ratio<1.02 else "沉重")
 	var color = Color("9fd08a") if ratio<.90 else (UI.GOLD if ratio<1.02 else Color("e08a6a"))
-	return {"text":"连人带装备 %d kg，马匹承载 %d kg。当前负担%s。" % [roundi(carried),roundi(capacity),band],"color":color}
+	return {"text":"连人带装备 %d kg，坐骑承载 %d kg。当前负担%s。" % [roundi(carried),roundi(capacity),band],"color":color}
 
 func _add_item_icon(parent: Control, item: Dictionary, point: Vector2, dimensions: Vector2, deferred_card: bool = false) -> Control:
 	var icon: Control
@@ -1508,7 +1535,11 @@ func _update_item_panel() -> void:
 	info_panel.set_meta("details_ready",true)
 	for id in armory_cards:
 		armory_cards[id].set_pressed_no_signal(id==selected_item.get("id",""))
+	# A selection can change twice in one frame. Leaving the outgoing
+	# purchase button here until frame end made it absorb focus and
+	# caused Godot to rename the replacement action.
 	for child in info_panel.get_children():
+		info_panel.remove_child(child)
 		child.queue_free()
 	if selected_item.is_empty():
 		info_panel.visible=false

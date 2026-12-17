@@ -1,6 +1,7 @@
 class_name EquipmentArt
 extends RefCounted
 
+const Common = preload("res://scripts/visual/common_gear139.gd")
 const BASE = preload("res://assets/art/pixel_v03/rider_atlas.png")
 const ERAS = preload("res://assets/art/pixel_v03/equipment_eras.png")
 const NASAL = preload("res://assets/art/pixel_v041/nasal_head.png")
@@ -16,6 +17,9 @@ static var _textures: Dictionary = {}
 const MAX_CACHED_TEXTURES = 12
 
 static func descriptor(stats: Dictionary, slot: String) -> Dictionary:
+	var id=str(stats.get(slot+"_art",""))
+	if Common.HATS.has(id) or Common.CLOTH.has(id):
+		return Common.descriptor(id)
 	if not _manifest_loaded:
 		_manifest_loaded = true
 		if FileAccess.file_exists(MANIFEST_PATH):
@@ -132,10 +136,18 @@ static func region(texture: Texture2D, rectangle: Rect2) -> AtlasTexture:
 static func item_icon(item: Dictionary) -> Texture2D:
 	match str(item.get("slot","")):
 		"armor": return torso_for(item.stats,item.id=="mail_fr")
-		"helmet": return helmet_for(item.stats)
+		"helmet":
+			var gear = helmet_for(item.stats)
+			# Cropping the empty face area is shop-only. Keep the mounted
+			# brim registered against the player's eyes in both directions.
+			if item.id=="hat_straw139" and gear!=null:return region(gear,Rect2(0,0,82,31))
+			return gear
 		"crest": return shield(str(item.stats.get("heraldry","bend")))
 		"shield": return shield({"英格兰":"bend","法兰西":"chevron","德意志":"cross","意大利":"diamond"}.get(str(item.get("region","")),"bend"))
 		# Use the coat actually equipped in battle; the old atlas head made
 		# grey/black/flaxen horses all appear bay in the shop.
-		"horse": return HorseSkin.coat_texture(str(item.stats.get("horse_coat","bay")))
+		"horse":
+			if item.stats.get("horse_coat","")=="donkey":
+				return load(Common.ROOT+"donkey_icon.png") as Texture2D
+			return HorseSkin.coat_texture(str(item.stats.get("horse_coat","bay")))
 	return region(BASE,Rect2(935,1048,298,87))

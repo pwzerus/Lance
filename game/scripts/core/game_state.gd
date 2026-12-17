@@ -36,14 +36,14 @@ func _ready() -> void:
 	load_profile()
 
 func default_profile() -> Dictionary:
-	return {"version": 1, "finishes131": true, "journey": {}, "records131": {}, "coins": 520, "renown": 0, "wins": 0, "matches": 0, "region": 0,
+	return {"version": 1, "finishes131": true, "journey": {}, "records131": {}, "common_start139":true, "coins": 35, "renown": 0, "wins": 0, "matches": 0, "region": 0,
 		# LEVEL-092: cleared campaign level numbers (1..80). Older saves load empty.
 		"campaign_cleared": [],
 		"appearance": Appearance.defaults(),
 		# EQUIP-066: "caparison_none" (bare horse) is owned by everyone, so older
 		# saves without the slot load with an empty caparison slot unchanged.
-		"owned": ["mail_basic", "helm_nasal", "lance_ash", "horse_bay", "crest_bend", "shield_basic", "caparison_none"],
-		"equipped": {"armor": "mail_basic", "helmet": "helm_nasal", "lance": "lance_ash", "horse": "horse_bay", "crest": "crest_bend", "shield":"shield_basic", "caparison":"caparison_none"},
+		"owned": ["tunic_linen139", "hat_straw139", "lance_ash", "horse_donkey", "crest_bend", "shield_basic", "caparison_none"],
+		"equipped": {"armor": "tunic_linen139", "helmet": "hat_straw139", "lance": "lance_ash", "horse": "horse_donkey", "crest": "crest_bend", "shield":"shield_basic", "caparison":"caparison_none"},
 		"settings": {"blood": false, "shake": true, "sound": true, "master_volume":1.0,"music_volume":1.0,"effects_volume":1.0,"ambience_volume":1.0,"mouse_only": false, "brief_seen":false,"combat_brief_v03":false,"combat_brief_v043":false,"combat_brief_v044":false,"guided_practice_v087":false,"guided_combat_v122":false,"aim_cues":true,"slow_motion":true,"vsync":false,"helmet_view":true,"detailed_combat":false, "difficulty": 1, "free_difficulty":0}}
 
 func load_profile() -> void:
@@ -123,6 +123,15 @@ func sanitize(raw: Dictionary) -> Dictionary:
 					clean.campaign_cleared.append(number)
 		clean.campaign_cleared.sort()
 	clean.appearance = Appearance.sanitize(raw.get("appearance",{}))
+	# Older saves started with three different free pieces. Preserve even
+	# implicit ownership in early partial inventories; never replace a valid
+	# equipped choice or charge the new mount price during load.
+	if not raw.get("common_start139",false) and raw.get("equipped") is Dictionary:
+		for id in ["mail_basic","helm_nasal","horse_bay"]:
+			var old=Catalogue.find(items,id)
+			if not old.is_empty():
+				clean.owned.append(id)
+				clean.equipped[old.slot]=id
 	if raw.get("owned") is Array:
 		for item_id in raw.owned:
 			if item_id is String and not Catalogue.find(items, item_id).is_empty() and item_id not in clean.owned:
@@ -314,6 +323,10 @@ func purchase(item_id: String) -> String:
 		return "物品不存在"
 	if item_id in profile.owned:
 		return "已经拥有"
+	# Old starter armour is now for existing collections only. A stale
+	# shortcut cannot turn a zero-price save identifier into a free upgrade.
+	if item.get("legacy",false) and int(item.price)==0:
+		return "旧藏装备不出售"
 	if Catalogue.unlock_era(item) > Catalogue.era_for_renown(int(profile.renown)):
 		return "尚未解锁这个时代"
 	if int(profile.renown)<Catalogue.required_renown(item):

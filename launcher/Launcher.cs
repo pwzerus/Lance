@@ -25,19 +25,29 @@ internal static class Launcher {
     }
 
     internal static string FriendlyError(string message) {
-        if (message.Contains("Insufficient launch budget"))
-            return "目前可用内存不足，游戏尚未启动。\n请先关闭不需要的程序后重试。启动约需 1.74 GB 可用内存；运行时保留 500 MB 系统余量。";
         if (message.Contains("Another GALUMU"))
             return "已有一份《骑枪与桂冠》或后台测试正在运行。\n请先关闭它，再启动游戏。";
         return "游戏未能正常启动。请确认已完整解压，并有权写入自己的用户文件夹。\n\n" + message;
     }
 
+    internal static string BudgetMessage(MemoryBound.BudgetException e) {
+        var message = new StringBuilder("为避免系统卡顿，游戏尚未启动。\n");
+        if (e.Ram < e.RequiredRam)
+            message.AppendFormat("可用内存 {0} MiB，启动需要 {1} MiB，尚差 {2} MiB。\n", e.Ram,e.RequiredRam,e.RequiredRam-e.Ram);
+        if (e.Commit < e.RequiredCommit)
+            message.AppendFormat("系统提交余量 {0} MiB，启动需要 {1} MiB，尚差 {2} MiB。\n", e.Commit,e.RequiredCommit,e.RequiredCommit-e.Commit);
+        return message.Append("可稍后重试。重试只会重新检查余量，不会关闭其他程序。").ToString();
+    }
+
     internal static string ExitMessage(int code) {
-        // 125 is shared by the child's private-memory budget, system RAM
-        // reserve and commit reserve. It does not prove other apps caused it.
-        return code == 125
-            ? "游戏触发内存保护，已停止运行。\n可能是游戏达到用量上限，或系统可用内存不足。请保留下面的记录以便排查。"
-            : "游戏意外退出（代码 " + code + "）。\n请保留以下运行记录以便排查。";
+        if (code==125) {
+            switch (MemoryBound.LastStop141) {
+                case "ram": return "系统可用内存低于 500 MiB，保护器已停止游戏。";
+                case "commit": return "系统提交余量低于 512 MiB，保护器已停止游戏。";
+                case "process": return "游戏内存用量超过 900 MiB，保护器已停止游戏。";
+            }
+        }
+        return "游戏意外退出（代码 " + code + "）。\n请保留以下运行记录以便排查。";
     }
 
     static void RetainRecentLogs(string directory) {
@@ -96,7 +106,17 @@ internal static class Launcher {
                 return 0;
             }
             string commandLine = String.Join(" ", forwarded.ConvertAll(Quote).ToArray());
-            int code = MemoryBound.Run(executable, commandLine, timeout, log, false, false, isolated, false, false, false, false, false);
+            int code;
+            while (true) {
+                try {
+                    code = MemoryBound.Run(executable, commandLine, timeout, log, false, false, isolated, false, false, false, false, false, false, true);
+                    break;
+                } catch (MemoryBound.BudgetException shortage) {
+                    if (quiet) throw;
+                    if (MessageBox.Show(BudgetMessage(shortage), "骑枪与桂冠", MessageBoxButtons.RetryCancel,
+                        MessageBoxIcon.Information) != DialogResult.Retry) return 2;
+                }
+            }
             if (code != 0 && !quiet) {
                 MessageBox.Show(ExitMessage(code) + "\n\n记录：" + log, "骑枪与桂冠", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

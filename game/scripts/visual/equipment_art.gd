@@ -3,10 +3,10 @@ extends RefCounted
 
 const Common = preload("res://scripts/visual/common_gear139.gd")
 const BASE = preload("res://assets/art/pixel_v03/rider_atlas.png")
-const ERAS = preload("res://assets/art/pixel_v03/equipment_eras.png")
-const NASAL = preload("res://assets/art/pixel_v041/nasal_head.png")
+const ERAS = "res://assets/art/pixel_v03/equipment_eras.png"
+const NASAL = "res://assets/art/pixel_v041/nasal_head.png"
 const HorseSkin = preload("res://scripts/visual/horse_skin.gd")
-const SHIELDS = preload("res://assets/art/pixel_v03/shield_fields.png")
+const SHIELDS = "res://assets/art/pixel_v03/shield_fields.png"
 const TORSOS = [Rect2(46,33,392,457),Rect2(494,37,385,461),Rect2(913,30,384,466),Rect2(1345,37,386,459)]
 const HEADS = [Rect2(122,500,304,356),Rect2(554,510,281,348),Rect2(911,510,382,354),Rect2(1409,503,298,363)]
 const FIELDS = [Rect2(132,36,441,575),Rect2(685,36,445,575),Rect2(131,639,443,574),Rect2(683,637,447,576)]
@@ -15,6 +15,11 @@ static var _manifest: Dictionary = {}
 static var _manifest_loaded = false
 static var _textures: Dictionary = {}
 const MAX_CACHED_TEXTURES = 12
+static var compact141=false
+
+static func trim141()->void:
+	_textures.clear()
+	_battle.clear()
 
 static func descriptor(stats: Dictionary, slot: String) -> Dictionary:
 	var id=str(stats.get(slot+"_art",""))
@@ -39,7 +44,7 @@ static func equipment_texture(stats: Dictionary, slot: String) -> Texture2D:
 		_textures[id] = cached
 		return cached
 	if not _textures.has(id):
-		if _textures.size() >= MAX_CACHED_TEXTURES:
+		if _textures.size() >= (4 if compact141 else MAX_CACHED_TEXTURES):
 			_textures.erase(_textures.keys()[0])
 		var path = str(entry.get("image_path",""))
 		if not ResourceLoader.exists(path):
@@ -78,7 +83,7 @@ static func _battle_texture(path: String) -> Texture2D:
 			canvas.diffuse_texture = ImageTexture.create_from_image(image)
 			canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 			result = canvas
-	if _battle.size()>=48:
+	if _battle.size()>=(8 if compact141 else 48):
 		_battle.erase(_battle.keys()[0])
 	_battle[path] = result
 	return result
@@ -113,19 +118,19 @@ static func helmet_for(stats: Dictionary) -> Texture2D:
 
 static func torso(tier: int, red: bool = false) -> AtlasTexture:
 	if tier > 0:
-		return region(ERAS,TORSOS[clampi(tier-1,0,3)])
+		return region(load(ERAS),TORSOS[clampi(tier-1,0,3)])
 	return region(BASE,Rect2(40,929,258,294) if red else Rect2(34,40,259,272))
 
 static func helmet(tier: int, gilt: bool = false) -> AtlasTexture:
 	if tier == 0:
-		return region(NASAL,Rect2(100,38,890,1390))
+		return region(load(NASAL),Rect2(100,38,890,1390))
 	if tier >= 2:
-		return region(ERAS,HEADS[clampi(tier-2,0,3)])
+		return region(load(ERAS),HEADS[clampi(tier-2,0,3)])
 	return region(BASE,Rect2(391,944,194,258) if gilt else Rect2(388,62,194,237))
 
 static func shield(design: String) -> AtlasTexture:
 	var index = {"bend":0,"chevron":1,"cross":2,"diamond":3}.get(design,0)
-	return region(SHIELDS,FIELDS[index])
+	return region(load(SHIELDS),FIELDS[index])
 
 static func region(texture: Texture2D, rectangle: Rect2) -> AtlasTexture:
 	var atlas = AtlasTexture.new()

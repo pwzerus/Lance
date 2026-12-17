@@ -12,7 +12,12 @@ const COAT_KEYS = ["bay","grey","flaxen","black"]
 # strokes aliased into crawling crack patterns. Coats are mip-mapped and
 # linearly filtered; mounted_pixel still cuts the silhouette at alpha .5.
 static var _coat_cache: Dictionary = {}
-var coat: Texture2D = coat_texture("bay")
+# Do not allocate bay for the donkey (or each non-bay preview).
+# Lazily supply it only for standalone skins without a selected coat.
+var coat: Texture2D:
+	get:
+		if coat==null:coat=coat_texture("bay")
+		return coat
 const Gait = preload("res://scripts/visual/horse_gait.gd")
 const Surface = preload("res://scripts/core/horse_surface.gd")
 const PIVOT = Surface.PIVOT
@@ -365,7 +370,10 @@ func _update_rigid_groups(transforms: Array[Transform2D], sources: Array[PackedV
 static func coat_texture(key: String) -> Texture2D:
 	var name = key if key=="donkey" or COAT_KEYS.has(key) else "bay"
 	if _coat_cache.has(name):
-		return _coat_cache[name]
+		var hit=_coat_cache[name]
+		_coat_cache.erase(name)
+		_coat_cache[name]=hit
+		return hit
 	# Standard lossless import with mipmaps; the CanvasTexture only overrides
 	# the filter for the coat, the rider keeps the canvas's nearest filter.
 	var path = "res://assets/art/commons139/donkey.png" if name=="donkey" else COAT_DIR+name+".png"
@@ -376,6 +384,9 @@ static func coat_texture(key: String) -> Texture2D:
 	var texture = CanvasTexture.new()
 	texture.diffuse_texture = source
 	texture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	# Active skins keep their own references. Do not pin the entire stable
+	# after a player browses the armoury.
+	if _coat_cache.size()>=2:_coat_cache.erase(_coat_cache.keys()[0])
 	_coat_cache[name] = texture
 	return texture
 
@@ -386,6 +397,12 @@ func set_coat(key: String) -> void:
 ## (tools/caparison_v066.gd). The neck follows its anchor; the skirt hangs free.
 const CAPARISON_DIR = "res://assets/art/caparison066/"
 const CLOTH_LIMIT132 = 4
+static var compact141=false
+
+static func trim141()->void:
+	_coat_cache.clear()
+	_caparison_cache.clear()
+
 static var _caparison_cache: Dictionary = {}
 var caparison: Texture2D = null
 
@@ -403,7 +420,7 @@ static func caparison_texture(style: String, design: String) -> Texture2D:
 	var path = CAPARISON_DIR+name+".png"
 	if not ResourceLoader.exists(path):
 		return null
-	while _caparison_cache.size()>=CLOTH_LIMIT132:
+	while _caparison_cache.size()>=(2 if compact141 else CLOTH_LIMIT132):
 		_caparison_cache.erase(_caparison_cache.keys()[0])
 	var texture = CanvasTexture.new()
 	texture.diffuse_texture = load(path) as Texture2D

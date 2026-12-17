@@ -438,7 +438,7 @@ func _draw_measured099() -> void:
 		# drawing it. Retain the original fallback test only for legacy art.
 		torso_has_authored_detail = torso_texture is CanvasTexture or Art.equipment_texture(fighter.stats,"armor")!=null
 		head_texture = Art.battle_helmet_for(fighter.stats)
-		shield_texture = Art.shield(design)
+		shield_texture = null if fighter.stats.has("shield_shape") else Art.shield(design)
 	var facing = int(fighter.direction)
 	if not detached_pose.is_empty():
 		if detached_far_visible or detached_far_only:
@@ -639,8 +639,8 @@ func _draw_flexible_horse_part(part: String, rectangle: Rect2, bend: float, tint
 			var point = rectangle.position+rectangle.size*corner
 			var weight = maxf(smoothstep(15,-65,point.y),smoothstep(0,35,point.x)) if head else corner.y
 			vertices.append(point.rotated(bend*weight))
-			uv.append((region.position+region.size*corner)/HorseArt.ATLAS.get_size())
-		draw_polygon(vertices,PackedColorArray([tint]),uv,HorseArt.ATLAS)
+			uv.append((region.position+region.size*corner)/HorseArt.legacy_atlas().get_size())
+		draw_polygon(vertices,PackedColorArray([tint]),uv,HorseArt.legacy_atlas())
 
 func _draw_horse_leg(index: int, tint: Color, _upper: bool = true, _lower: bool = true) -> void:
 	if index not in [0,2]:
@@ -688,13 +688,13 @@ func _draw_horse_upper(part: String, start: Vector2, middle: Vector2, end: Vecto
 			var tangent = first_axis.lerp(second_axis,smoothstep(split-.15,split+.15,t)).normalized()
 			var transverse = pixel.x-lerpf(joints[0].x,joints[1].x,t)
 			vertices.append(center+Vector2(tangent.y,-tangent.x)*transverse*width/float(HorseArt.WIDTHS[part]))
-			uv.append(pixel/HorseArt.ATLAS.get_size())
+			uv.append(pixel/HorseArt.legacy_atlas().get_size())
 		for triangle in [[0,1,2],[0,2,3]]:
 			var points = PackedVector2Array([vertices[triangle[0]],vertices[triangle[1]],vertices[triangle[2]]])
 			# A folded strip can briefly collapse to a line during idle breathing.
 			# It has no visible surface and cannot be triangulated by the renderer.
 			if triangle_has_area(points):
-				draw_polygon(points,PackedColorArray([tint]),PackedVector2Array([uv[triangle[0]],uv[triangle[1]],uv[triangle[2]]]),HorseArt.ATLAS)
+				draw_polygon(points,PackedColorArray([tint]),PackedVector2Array([uv[triangle[0]],uv[triangle[1]],uv[triangle[2]]]),HorseArt.legacy_atlas())
 
 static func triangle_has_area(points: PackedVector2Array) -> bool:
 	if points.size()!=3:
@@ -722,8 +722,8 @@ func _draw_horse_bone(part: String, start: Vector2, end: Vector2, width: float, 
 	for corner in [region.position,Vector2(region.end.x,region.position.y),region.end,Vector2(region.position.x,region.end.y)]:
 		var relative: Vector2 = corner-joints[0]
 		vertices.append(start+axis*relative.dot(source_axis)*ratio+side*relative.dot(source_side)*thickness)
-		uv.append(corner/HorseArt.ATLAS.get_size())
-	draw_polygon(vertices,PackedColorArray([tint,tint,tint,tint]),uv,HorseArt.ATLAS)
+		uv.append(corner/HorseArt.legacy_atlas().get_size())
+	draw_polygon(vertices,PackedColorArray([tint,tint,tint,tint]),uv,HorseArt.legacy_atlas())
 
 static func seated_leg_pose(value: Dictionary) -> Dictionary:
 	if value.has("_body_pose115"):

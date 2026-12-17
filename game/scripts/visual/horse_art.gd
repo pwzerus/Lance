@@ -1,7 +1,12 @@
 extends RefCounted
 ## Actual alpha-sprite regions and joint anchors, in atlas pixels.
 ## Source is AI-generated; layout is measured, not assumed to be a grid.
-const ATLAS = preload("res://assets/art/pixel_v041/horse_atlas.png")
+# The skinned mount never requests the old segmented texture.
+static var _legacy: Texture2D
+static func legacy_atlas() -> Texture2D:
+	if _legacy==null:_legacy=load("res://assets/art/pixel_v041/horse_atlas.png")
+	return _legacy
+
 # Approximate opaque widths perpendicular to each measured source bone.
 # Runtime widths are game units; longitudinal stretch never sets thickness.
 const WIDTHS = {"fore_upper":160.0,"hind_upper":215.0,"fore_lower":96.0,"hind_lower":126.0}

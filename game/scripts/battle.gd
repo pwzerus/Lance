@@ -18,7 +18,7 @@ const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Guide = preload("res://scripts/core/practice_guide.gd")
 const FreeDuel120 = preload("res://scripts/core/free_duel120.gd")
 const BACKGROUND = preload("res://assets/art/pixel_v03/tournament_field.png")
-const WAR_BACKGROUND = preload("res://assets/art/pixel_v03/campaign_field.png")
+const WAR_BACKGROUND = "res://assets/art/pixel_v03/campaign_field.png"
 
 # Main stages first rendering across frames; standalone rule fixtures retain
 # synchronous construction. Gameplay never advances before the full view exists.
@@ -302,7 +302,7 @@ func _build_field() -> void:
 	scenery.layer = -20
 	add_child(scenery)
 	backdrop = TextureRect.new()
-	backdrop.texture = WAR_BACKGROUND if mode=="war" else BACKGROUND
+	backdrop.texture = load(WAR_BACKGROUND) if mode=="war" else BACKGROUND
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.size = Vector2(1600,900)
 	backdrop.position = Vector2(-80,-45)
@@ -350,7 +350,7 @@ func _show_preparation() -> void:
 	preparation_layer.layer = 30
 	add_child(preparation_layer)
 	var image = TextureRect.new()
-	image.texture = WAR_BACKGROUND if mode=="war" else BACKGROUND
+	image.texture = load(WAR_BACKGROUND) if mode=="war" else BACKGROUND
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.size = backdrop.size
 	image.position = backdrop.position

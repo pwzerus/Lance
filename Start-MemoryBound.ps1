@@ -182,7 +182,57 @@ public static class MemoryBound {
     public static string InspectSelfMap() {
         using (var current = System.Diagnostics.Process.GetCurrentProcess()) { return Map(current.Handle); }
     }
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134 = false) {
+    // MEM-141. Measured retail working sets (up to 786 MiB on the reference
+    // machine) and the hard job ceiling describe different things.
+    [ThreadStatic] internal static string LastStop141;
+    internal const ulong PlayerStartMiB = 1300;
+    internal const ulong CommitStartMiB = 1280;
+    const ulong ReserveMiB = 500;
+    internal const ulong MiB = 1048576;
+    internal static string LaunchShortfall(ulong ram, ulong commit, ulong requiredRam, ulong requiredCommit) {
+        if (ram < requiredRam && commit < requiredCommit) return "ram+commit";
+        if (commit < requiredCommit) return "commit";
+        return ram < requiredRam ? "ram" : null;
+    }
+    internal static string StopReason(ulong ram, ulong commit, ulong owned, ulong limit) {
+        if (commit < 512*MiB) return "commit";
+        if (ram < ReserveMiB*MiB) return "ram";
+        if (owned > limit) return "process";
+        return null;
+    }
+    internal sealed class BudgetException : InvalidOperationException {
+        internal readonly ulong Ram, Commit, RequiredRam, RequiredCommit;
+        internal BudgetException(ulong ram, ulong commit, ulong requiredRam, ulong requiredCommit)
+            : base(String.Format("Insufficient launch budget: need {0} MiB available RAM and {1} MiB available commit. Actual RAM={2} MiB commit={3} MiB.",
+                requiredRam, requiredCommit, ram, commit)) {
+            Ram=ram; Commit=commit; RequiredRam=requiredRam; RequiredCommit=requiredCommit;
+        }
+    }
+    static void Preflight(ref MemoryStatus memory, ulong startup, ulong commit, string log, bool player) {
+        // A single transient reading should neither launch the engine nor
+        // make the player close programs. Never start a child while waiting.
+        int stable=0;
+        for (int i=0; ; i++) {
+            Check(GlobalMemoryStatusEx(ref memory));
+            string missing=LaunchShortfall(memory.AvailablePhysical,memory.AvailablePageFile,startup,commit);
+            stable=missing==null ? stable+1 : 0;
+            if (stable >= (player ? 3 : 1)) return;
+            if (!player || (i>=15 && missing!=null)) {
+                Log(log,String.Format("BLOCK cause={0} ramMiB={1} commitMiB={2} childStarted=false",missing,memory.AvailablePhysical/MiB,memory.AvailablePageFile/MiB));
+                throw new BudgetException(memory.AvailablePhysical/MiB,memory.AvailablePageFile/MiB,startup/MiB,commit/MiB);
+            }
+            System.Threading.Thread.Sleep(100);
+        }
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    struct Counters141 {
+        public uint Size, Faults;
+        public UIntPtr PeakWorkingSet, WorkingSet, PeakPaged, Paged, PeakNonPaged, NonPaged, Pagefile, PeakPagefile, PrivateUsage;
+    }
+    [DllImport("psapi.dll", SetLastError=true)]
+    static extern bool GetProcessMemoryInfo(IntPtr process, out Counters141 counters, uint size);
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134 = false, bool playerLaunch141 = false) {
+        LastStop141 = null;
         // Only the measured, finite, headless Windows release job may opt in.
         // Never combine it with diagnostic or lean-startup allowances.
         if (compactExport134 && (seconds < 1 || seconds > 600 || headlessDiagnostics || geometryDiagnostics ||
@@ -218,7 +268,7 @@ public static class MemoryBound {
         // Recent Windows export peaks: 623-625 MiB. Tighten the OS job cap
         // and early-stop threshold, retaining both reserves and commit check.
         ulong childMiB = compactExport134 ? 736UL : geometryDiagnostics ? 256UL : ((headlessDiagnostics || renderDiagnostics) ? 512UL : 1024UL);
-        const ulong systemReserveMiB = 500UL;
+        const ulong systemReserveMiB = ReserveMiB;
         ulong startupReserve = (systemReserveMiB+childMiB+256UL)*mib;
         if (leanHeadlessStartup123) {
             if (seconds < 1 || seconds > 600) throw new ArgumentException("Lean QA must have a finite timeout of at most 600 seconds.");
@@ -233,11 +283,14 @@ public static class MemoryBound {
             startupReserve = (childMiB+256UL)*mib;
         }
         ulong commitMiB = compactExport134 ? 1280UL : childMiB+256UL;
-        if (memory.AvailablePhysical < startupReserve || memory.AvailablePageFile < commitMiB*mib)
-            throw new InvalidOperationException(String.Format("Insufficient launch budget: need {0} MiB available RAM and {1} MiB available commit.", startupReserve/mib, commitMiB));
+        if (playerLaunch141) {
+            startupReserve = PlayerStartMiB*mib;
+            commitMiB = CommitStartMiB;
+        }
         using (var single = new System.Threading.Mutex(false, @"Local\GALUMU.MemoryBound")) {
         if (!single.WaitOne(0)) throw new InvalidOperationException("Another GALUMU game/test is running. Close it before starting another.");
         try {
+        Preflight(ref memory,startupReserve,commitMiB*mib,log,playerLaunch141);
         IntPtr job = CreateJobObject(IntPtr.Zero, IntPtr.Zero);
         Check(job != IntPtr.Zero);
         Child child = new Child();
@@ -281,43 +334,49 @@ public static class MemoryBound {
             uint wait = 258;
             var clock = System.Diagnostics.Stopwatch.StartNew();
             double nextMap = 5;
-            using (var observed = System.Diagnostics.Process.GetProcessById((int)child.ProcessId)) {
-                while (seconds == 0 || clock.Elapsed.TotalSeconds < seconds) {
-                    wait = WaitForSingleObject(child.Process, 1000);
-                    if (wait != 258) break;
-                    long privateBytes, workingBytes;
-                    try {
-                        observed.Refresh();
-                        privateBytes = observed.PrivateMemorySize64;
-                        workingBytes = observed.WorkingSet64;
-                    } catch (InvalidOperationException) {
-                        // The child can exit between the wait timeout and the
-                        // Process property read. Only accept a signalled child;
-                        // errors while it is still running must still surface.
-                        wait = WaitForSingleObject(child.Process, 0);
-                        if (wait == 0) break;
-                        throw;
-                    }
-                    Check(GlobalMemoryStatusEx(ref memory));
-                    string line = String.Format("MEM seconds={0:F0} privateMiB={1:F1} workingMiB={2:F1} availableRamMiB={3:F0} availableCommitMiB={4:F0}", clock.Elapsed.TotalSeconds, privateBytes/1048576.0, workingBytes/1048576.0, memory.AvailablePhysical/(double)mib, memory.AvailablePageFile/(double)mib);
-                    Console.WriteLine(line);
-                    Log(log, line);
-                    if (memoryMap && (clock.Elapsed.TotalSeconds>=nextMap || privateBytes>850L*1024L*1024L)) {
-                        string map = Map(child.Process);
-                        Console.WriteLine(map);
-                        Log(log, map);
-                        nextMap=clock.Elapsed.TotalSeconds+30;
-                    }
-                    // End a runaway before allocation failures can flood logs or spin.
-                    Check(GlobalMemoryStatusEx(ref memory));
-                    if ((ulong)privateBytes > (compactExport134 ? 680UL : geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL))*mib || memory.AvailablePhysical < systemReserveMiB*mib || memory.AvailablePageFile < 512UL*mib) {
-                        string reason = "STOP memory budget exceeded, RAM reserve below 500 MiB, or available commit below 512 MiB";
-                        Console.WriteLine(reason);
-                        Log(log, reason);
-                        return 125;
-                    }
+            double nextLog = 1;
+            ulong peakPrivate = 0, peakWorking = 0;
+            uint size141 = (uint)Marshal.SizeOf(typeof(Counters141));
+            ulong softLimit = (compactExport134 ? 680UL : geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL))*mib;
+            while (seconds == 0 || clock.Elapsed.TotalSeconds < seconds) {
+                wait = WaitForSingleObject(child.Process, 100);
+                if (wait != 258) break;
+                Counters141 counters;
+                if (!GetProcessMemoryInfo(child.Process, out counters, size141)) {
+                    int error = Marshal.GetLastWin32Error();
+                    wait = WaitForSingleObject(child.Process, 0);
+                    if (wait == 0) break;
+                    throw new System.ComponentModel.Win32Exception(error);
+                }
+                ulong privateBytes = counters.PrivateUsage.ToUInt64();
+                ulong workingBytes = counters.WorkingSet.ToUInt64();
+                peakPrivate = Math.Max(peakPrivate,privateBytes);
+                peakWorking = Math.Max(peakWorking,workingBytes);
+                Check(GlobalMemoryStatusEx(ref memory));
+                string reason = StopReason(memory.AvailablePhysical,memory.AvailablePageFile,privateBytes,softLimit);
+                double elapsed = clock.Elapsed.TotalSeconds;
+                if (reason!=null) {
+                    // Close only our child job before performing potentially slow log I/O.
+                    LastStop141 = reason;
+                    CloseHandle(job);
+                    job = IntPtr.Zero;
+                    Log(log,String.Format("STOP cause={0} seconds={1:F2} privateMiB={2} availableRamMiB={3} availableCommitMiB={4}",
+                        reason,elapsed,privateBytes/mib,memory.AvailablePhysical/mib,memory.AvailablePageFile/mib));
+                    return 125;
+                }
+                if (elapsed < nextLog) continue;
+                nextLog = Math.Floor(elapsed)+1;
+                string line = String.Format("MEM seconds={0:F0} privateMiB={1:F1} workingMiB={2:F1} availableRamMiB={3:F0} availableCommitMiB={4:F0}",elapsed,privateBytes/1048576.0,workingBytes/1048576.0,memory.AvailablePhysical/(double)mib,memory.AvailablePageFile/(double)mib);
+                Console.WriteLine(line);
+                Log(log,line);
+                if (memoryMap && (elapsed>=nextMap || privateBytes>850UL*mib)) {
+                    string map = Map(child.Process);
+                    Console.WriteLine(map);
+                    Log(log,map);
+                    nextMap=elapsed+30;
                 }
             }
+            Log(log,String.Format("PEAK sampledPrivateMiB={0:F1} sampledWorkingMiB={1:F1}",peakPrivate/1048576.0,peakWorking/1048576.0));
             if (wait == 258) { Log(log, "TIMEOUT: terminating job"); return 124; }
             Check(wait == 0);
             uint code;
@@ -326,8 +385,8 @@ public static class MemoryBound {
             return unchecked((int)code);
         } finally {
             if (!assigned && child.Process != IntPtr.Zero) TerminateProcess(child.Process, 1);
-            CloseHandle(job);
-            if (desktop != IntPtr.Zero && child.Process != IntPtr.Zero) WaitForSingleObject(child.Process, 5000);
+            if (job != IntPtr.Zero) CloseHandle(job);
+            if (child.Process != IntPtr.Zero) WaitForSingleObject(child.Process, 5000);
             if (child.Thread != IntPtr.Zero) CloseHandle(child.Thread);
             if (child.Process != IntPtr.Zero) CloseHandle(child.Process);
             if (desktopName != IntPtr.Zero) Marshal.FreeHGlobal(desktopName);

@@ -66,9 +66,16 @@ static func layout(stats: Dictionary) -> Dictionary:
 	var face_width = minf(face_raw.size.x,face_raw.size.y*FACE_ASPECT)
 	var nose_x = face_raw.position.x+face_raw.size.x*NOSE_COLUMN
 	var face_box = Rect2(Vector2(nose_x-face_width*NOSE_COLUMN,face_raw.position.y),Vector2(face_width,face_raw.size.y))
+	# The visible skull occupies only the central 20 of 32 face cells.
+	# Bare hats need a full cranium and jaw, not a visor-sized opening.
+	if Art.Common.HATS.has(id):
+		var width140 = 52.0 if id=="hat_straw139" else (47.0 if id=="hat_cone139" else 43.0)
+		face_box=Rect2(-width140*.5+1.0,-132.0,width140,53.0)
 	var clip: Array = fit.get("face_clip",[-26.0,-144.0,59.0,54.0])
 	var clip_rect = Rect2(float(clip[0]),float(clip[1]),float(clip[2]),float(clip[3]))
 	var collar: Dictionary = _data.get("_collars",{}).get(str(stats.get("armor_art","")),{"center":[4,-83],"width":26,"lip_y":-83})
+	if Art.Common.CLOTH.has(str(stats.get("armor_art",""))):
+		collar={"center":[1,-83],"width":26,"lip_y":-83}
 	var result = {"helmet":box,"face":face_box,"face_clip":clip_rect,"clip_polygon":face_clip_polygon(clip_rect,face_box),
 		"coif":bool(fit.get("coif",false)),
 		"collar":collar,"head_offset":float(collar.center[0]),"neck_x":float(fit.get("neck_x",3.0)),"open":bool(entry.get("open_face",false)),"authored":not entry.is_empty()}

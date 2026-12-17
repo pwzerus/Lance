@@ -136,12 +136,14 @@ static func face_span(shape: int, row: int) -> Vector2i:
 	match shape:
 		1: # wider masseter and a short, square chin
 			if row<11: return Vector2i(8,24)
+			if row<17: return Vector2i(6,24)
 			if row<22: return Vector2i(6,25)
-			if row<26: return Vector2i(7,25)
+			if row<26: return Vector2i(7,24)
 			if row<28: return Vector2i(8,24)
 			return Vector2i(10,23)
 		2: # longer oval, narrower temples; no pinched triangular chin
 			if row<11: return Vector2i(9,23)
+			if row<14: return Vector2i(8,23)
 			if row<22: return Vector2i(8,24)
 			if row<27: return Vector2i(9,24)
 			if row<30: return Vector2i(10,23)
@@ -155,9 +157,9 @@ static func face_span(shape: int, row: int) -> Vector2i:
 			return Vector2i(11,22)
 		_:
 			if row<11: return Vector2i(8,24)
-			if row<17: return Vector2i(7,25)
+			if row<17: return Vector2i(7,24)
 			if row<22: return Vector2i(6,25)
-			if row<25: return Vector2i(7,25)
+			if row<25: return Vector2i(7,24)
 			if row<27: return Vector2i(8,24)
 			if row<29: return Vector2i(10,23)
 			return Vector2i(12,22)
@@ -183,8 +185,17 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 		block(canvas,rect,16,30,5,8,soft_shade)
 	block(canvas,rect,10,3,10,1,INK)
 	block(canvas,rect,7,4,16,2,INK)
-	block(canvas,rect,5,6,21,9,INK)
-	block(canvas,rect,6,6,19,8,hair)
+	# A stepped occiput, temple and nape make the skull read in profile.
+	block(canvas,rect,6,6,19,2,INK)
+	block(canvas,rect,4,8,21,6,INK)
+	block(canvas,rect,4,13,7,6,INK)
+	block(canvas,rect,5,17,6,5,INK)
+	block(canvas,rect,6,21,4,3,INK)
+	block(canvas,rect,7,6,17,7,hair)
+	block(canvas,rect,5,9,9,8,hair)
+	block(canvas,rect,6,16,4,6,hair.darkened(.16))
+	block(canvas,rect,7,20,2,3,hair.darkened(.24))
+	block(canvas,rect,5,13,2,3,hair.lightened(.08))
 	block(canvas,rect,8,5,14,4,hair)
 	block(canvas,rect,11,4,9,2,hair)
 	block(canvas,rect,9,6,7,2,hair.lightened(.12))
@@ -208,6 +219,21 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 		block(canvas,rect,9,22,3,2,shade)
 		block(canvas,rect,11,24,3,1,soft_shade)
 	block(canvas,rect,16,28 if shape!=2 else 30,5,1,skin)
+	# The back plane turns under the cheek before it meets the chin.
+	for j in 5:
+		var jy = 22+j
+		var span140 = face_span(shape,jy)
+		block(canvas,rect,span140.x,jy,3.0-j*.28,1,shade)
+	block(canvas,rect,12,chin_row,7,1,shade)
+	block(canvas,rect,14,chin_row+1,7,1,contour)
+	block(canvas,rect,21,chin_row,2,1,contour)
+	# Break the straight temple-to-chin line. Keep a stepped silhouette
+	# above the neck even when the beard is shaved.
+	for row in range(24,chin_row):
+		var span_jaw=face_span(shape,row)
+		block(canvas,rect,span_jaw.x,row,2+(row-24)*.45,1,shade)
+		block(canvas,rect,span_jaw.x-1,row,1,1,contour)
+	block(canvas,rect,12,chin_row-1,3,1,soft_shade)
 	# Near ear and cropped hairline, both behind the eye plane.
 	block(canvas,rect,5 if shape!=2 else 7,16,3,6,contour)
 	block(canvas,rect,6 if shape!=2 else 8,16,2,5,shade)
@@ -222,13 +248,15 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 	# Eye socket shade first: gives the brow ridge depth without black boxes.
 	var lid = hair.lerp(INK,.45)
 	var socket = skin.darkened(.14)
+	block(canvas,rect,near_x-1,eye_y-2,7,2,shade)
+	block(canvas,rect,20,eye_y-2,4,2,soft_shade)
 	block(canvas,rect,near_x-.5,eye_y-.5,6,1,socket)
 	block(canvas,rect,20.5,eye_y-.5,3.5,1,socket)
 	# Near eye: almond white, iris with pupil and catch light, upper lid line
 	# thicker toward the outer corner, soft lower lid.
 	block(canvas,rect,near_x+.5,eye_y+.5,4.5,1.5,Color("e6dccb"))
 	block(canvas,rect,near_x+1.5,eye_y+.5,2,1.5,iris)
-	block(canvas,rect,near_x+2.5,eye_y+.5,1,1,INK)
+	block(canvas,rect,near_x+2.5,eye_y+.5,1.25,1.5,INK)
 	block(canvas,rect,near_x+2,eye_y+.5,.5,.5,Color("fbf6ec"))
 	block(canvas,rect,near_x,eye_y,5.5,.75,lid)
 	block(canvas,rect,near_x+4,eye_y+.5,1.5,.5,lid)
@@ -236,7 +264,7 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 	block(canvas,rect,near_x+1,eye_y+2.5,3.5,.5,light)
 	# Far eye, foreshortened.
 	block(canvas,rect,21,eye_y+.5,2.5,1.5,Color("d8ccb6"))
-	block(canvas,rect,21.5,eye_y+.5,1,1.5,iris.darkened(.30))
+	block(canvas,rect,21.5,eye_y+.5,1.25,1.5,iris.darkened(.55))
 	block(canvas,rect,20.5,eye_y,3,.75,lid)
 	block(canvas,rect,21,eye_y+2,2.5,.5,skin.darkened(.12))
 	if eyes_closed:
@@ -251,9 +279,9 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 	var brow_color = hair.lerp(skin,.38) if a.brows==3 else hair
 	var brow_y = eye_y-2
 	block(canvas,rect,near_x+.5,brow_y,2.5,1,brow_color)
-	block(canvas,rect,near_x+3,brow_y-.25,2.5,.75,brow_color)
+	block(canvas,rect,near_x+3,brow_y+.4,2.5,1,brow_color)
 	block(canvas,rect,near_x-.5,brow_y+.5,1,.75,brow_color)
-	block(canvas,rect,20.5,brow_y,2.5,.75,brow_color)
+	block(canvas,rect,20.5,brow_y+.4,2.5,1,brow_color)
 	if a.brows==1:
 		block(canvas,rect,near_x+1,brow_y-.75,4,.75,brow_color)
 		block(canvas,rect,21,brow_y-.75,2,.75,brow_color)
@@ -263,12 +291,17 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 	# Nose: lit bridge, shaded side plane, rounded tip and a nostril, so the
 	# profile reads three-quarter rather than as a flat L.
 	var nose_base = 22 if shape!=2 else 23
-	block(canvas,rect,19,eye_y+1.5,1,nose_base-eye_y-1.5,soft_shade)
+	block(canvas,rect,19,eye_y+1.5,1,nose_base-eye_y-1.5,shade)
 	block(canvas,rect,20,eye_y+1.5,.75,nose_base-eye_y-2,light)
 	block(canvas,rect,19.5,nose_base-1,3,1.5,skin)
 	block(canvas,rect,21,nose_base-1,1,.75,light)
 	block(canvas,rect,20,nose_base+.5,2.5,.75,shade)
 	block(canvas,rect,19.5,nose_base+.5,.75,.75,skin.darkened(.38))
+	# A three-quarter nose breaks the flat far-cheek plane.
+	block(canvas,rect,21,nose_base-2,1.5,2.0,light)
+	block(canvas,rect,22.5,nose_base-1,1.5,1.5,skin)
+	block(canvas,rect,22,nose_base+.5,2,1,shade)
+	block(canvas,rect,19,nose_base,1.25,1,shade)
 	# Cheek warmth and nasolabial fold, very low contrast.
 	block(canvas,rect,near_x+.5,nose_base-1,3.5,2,skin.lerp(Color("c9705a"),.10))
 	block(canvas,rect,18,nose_base+1,.75,2,soft_shade)
@@ -304,7 +337,8 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 		3:
 			block(canvas,rect,15,mouth_y-2,4,1,hair)
 			block(canvas,rect,20,mouth_y-2,3,1,hair)
-			block(canvas,rect,17,mouth_y+2,5,3,hair)
+			block(canvas,rect,16,mouth_y+2,6,1,hair.darkened(.15))
+			block(canvas,rect,17,mouth_y+3,5,2,hair)
 			block(canvas,rect,18,mouth_y+5,3,1,hair)
 			block(canvas,rect,17,mouth_y+3,1,1,hair.lightened(.16))
 		4:

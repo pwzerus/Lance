@@ -201,9 +201,73 @@ func _process_measured106(delta: float) -> void:
 	if moving and delta>0 and delta<.2:
 		for index in landed:
 			hoof_contact.emit(index)
+	_advance_tunic140(delta,speed if moving else 0.0,moving and reset_cycles)
 	_advance_armor_motion(delta,reset_cycles)
 	_advance_recoil(delta)
 	queue_redraw()
+
+# The belt pins the shirt. Only the fabric below it follows the relative
+# air flow, vertical acceleration of the saddle and the rider's deceleration.
+var hem140=Vector2.ZERO
+var hem_rate140=Vector2.ZERO
+var hem_last140=Vector2.INF
+var hem_prev_speed140=0.0
+var shoulder_lift140=Vector2.ZERO
+
+func _advance_tunic140(dt:float,speed:float,reset:bool)->void:
+	if dt<=0:return
+	var id=str(fighter.get("stats",{}).get("armor_art",""))
+	if not Common.CLOTH.has(id) or reset or dt>.16:
+		hem140=Vector2.ZERO
+		hem_rate140=Vector2.ZERO
+		hem_last140=Vector2.INF
+		hem_prev_speed140=speed
+		return
+	var saddle:Vector2=Model.gait_pose(fighter).offset
+	if not hem_last140.is_finite():hem_last140=saddle
+	var rebound=clampf((saddle.y-hem_last140.y)/dt,-90,90)
+	var accel=clampf((speed-hem_prev_speed140)/dt,-370,370)
+	hem_last140=saddle
+	hem_prev_speed140=speed
+	var weight=Common.DRAPE140.get(id,1.0)
+	var wind=clampf(speed/480.0,0,1.2)
+	var goal=Vector2(-6.2*wind*wind-accel*.007,-3.0*wind-rebound*.045-absf(impact_recoil)*3.0)*weight
+	_integrate_hem140(dt,goal)
+
+func take_fabric140(previous)->void:
+	hem140=previous.hem140
+	hem_rate140=previous.hem_rate140
+
+func fall_fabric140(dt:float,body_angle:float,ground_time:float)->void:
+	var id=str(fighter.get("stats",{}).get("armor_art",""))
+	if not Common.CLOTH.has(id):return
+	# Work in the same mirrored torso frame as the garment. Contact with
+	# the ground damps loose fabric without exerting forces on the rider.
+	var gravity=Vector2.DOWN.rotated(-body_angle)*Vector2(fighter.direction,1)
+	var slack=3.5*Common.DRAPE140[id]*(1.0-smoothstep(0.0,.26,ground_time))
+	_integrate_hem140(dt,gravity*slack)
+
+func _integrate_hem140(dt:float,goal:Vector2)->void:
+	if dt<=0:return
+	# Short substeps keep the same underdamped return even on slow frames.
+	var steps=ceili(dt*120.0)
+	var h=dt/steps
+	for i in steps:
+		hem_rate140+=((goal-hem140)*188.0-hem_rate140*19.0)*h
+		hem140+=hem_rate140*h
+	hem140=hem140.clamp(Vector2(-11,-9),Vector2(4,4))
+
+func _dress_point140(p:Vector2)->Vector2:
+	var x=clampf(p.x/47.0,-1,1)
+	var top=1.0-smoothstep(-86,-36,p.y)
+	var shoulder=(shoulder_lift140.x if x<0 else shoulder_lift140.y)*absf(x)*top
+	var hem=smoothstep(-25,10,p.y)
+	var rear=(1.0-x)*.5
+	# Narrow the cap of the shirt inside the sleeve. Keep belt width and
+	# the opening at the throat fixed when either shoulder is raised.
+	var contour=smoothstep(-95,-67,p.y)*(1.0-smoothstep(-67,-31,p.y))
+	var wing=hem*(.42+.58*rear)
+	return Vector2(-x*contour*5.5+hem140.x*wing,-shoulder+hem140.y*wing)
 
 func _advance_armor_motion(delta: float, reset: bool = false) -> void:
 	# One quiet clatter as the actual saddle finishes compressing and rises.
@@ -448,12 +512,33 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var torso_inverse: Transform2D = pose.torso_transform.affine_inverse()
 	var right_arm = _arm_in_space(pose.right,torso_inverse)
 	var left_arm = _arm_in_space(pose.left,torso_inverse)
+	_tailor_arm140("right",right_arm,torso_inverse)
+	_tailor_arm140("left",left_arm,torso_inverse)
+	var hand_local: Vector2 = (pose.right.hand-origin)*Vector2(facing,1)
 	var far_arm: Dictionary = left_arm if facing==1 else right_arm
 	var near_arm: Dictionary = right_arm if facing==1 else left_arm
+	var drape_thigh=not cloth_colors139.is_empty()
+	if drape_thigh:
+		# Hose underneath a split riding tunic fills the pelvis even when
+		# the two thighs turn apart. Keep the waist socket inside the belt.
+		var mirror=Vector2(facing,1)
+		var waist=torso_transform*(torso_deform115*Vector2(0,-14))
+		draw_set_transform(Vector2.ZERO)
+		for joint in [seated.far.hip,seated.near.hip]:
+			var hip=Vector2(joint)*mirror
+			draw_line(waist,hip,Common.HOSE[0],22)
+			draw_circle(hip,10.5,Common.HOSE[0])
+			draw_line(waist,hip,Common.HOSE[1],19)
+			draw_circle(hip,9,Common.HOSE[2])
+		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
+		_draw_seated_leg(seated.near,Color.WHITE,true)
 	var far_side = "left" if facing==1 else "right"
 	var near_side = "right" if facing==1 else "left"
 	draw_set_transform_matrix(torso_transform)
-	_draw_anatomical_arm(far_side,far_arm,Color(.70,.73,.76),true,true)
+	# When the shield faces us, the butt is couched behind the chest.
+	if facing<0 and detached_lance_visible:
+		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
+		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.REAR)
 	var head_fit = HeadFit.layout(fighter.stats)
 	var head_draw_transform = head_transform(pose,fighter)
 	head_draw_transform.origin -= origin
@@ -461,6 +546,8 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	draw_set_transform_matrix(torso_transform)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_torso115=Trace099.begin()
+	if not cloth_colors139.is_empty():
+		shoulder_lift140=Vector2(Common.lift140(right_arm),Common.lift140(left_arm))
 	_draw_impact_torso()
 	Trace099.measure("draw_torso115",draw_torso115)
 	var draw_armor115=Trace099.begin()
@@ -470,23 +557,20 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	# Drawing it as a final overlay made a later raised shield appear struck.
 	var mark_zone = str(contact_mark.get("zone",""))
 	if mark_zone in ["body","flank"]: _draw_contact_trace(pose,origin)
-	_draw_anatomical_arm(near_side,near_arm,Color.WHITE,true,true)
-	# Shoulder caps overlap the rotating upper sleeves, closing the socket.
-	_draw_shoulder_seal(right_arm,Color.WHITE if facing==1 else Color(.76,.79,.82))
-	_draw_shoulder_seal(left_arm,Color(.76,.79,.82) if facing==1 else Color.WHITE)
-	# The distant forearm can cross in front of the chest to reach its grip;
-	# its upper arm remains behind the torso instead of painting over it.
-	_draw_anatomical_arm(far_side,far_arm,Color(.78,.81,.84),false,true)
-	# The rear handle runs across the chest but behind the head/neck. Drawing
-	# the whole lance after the face made it pass through both faces on lean.
-	var hand_local: Vector2 = (pose.right.hand-origin)*Vector2(facing,1)
-	if detached_lance_visible:
+	draw_set_transform_matrix(torso_transform)
+	var far_tint=Color(.79,.81,.84)
+	_draw_anatomical_arm(far_side,far_arm,far_tint,true,true)
+	if facing>0 and detached_lance_visible:
 		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
 		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.REAR)
 	draw_set_transform_matrix(torso_transform)
+	_draw_anatomical_arm(near_side,near_arm,Color.WHITE,true,false)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_collar115=Trace099.begin()
-	HeadFit.draw_collar_lip(self,head_fit,torso_texture,_torso_surface_point)
+	if cloth_colors139.is_empty():
+		HeadFit.draw_collar_lip(self,head_fit,torso_texture,_torso_surface_point)
+	else:
+		Common.collar140(self,cloth_colors139,cloth_id139,facing)
 	Trace099.measure("draw_collar115",draw_collar115)
 	draw_set_transform_matrix(head_draw_transform)
 	var helmet_art = Art.descriptor(fighter.stats,"helmet")
@@ -505,12 +589,14 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	if mark_zone=="head": _draw_contact_trace(pose,origin)
 	draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
 	var draw_leg115=Trace099.begin()
-	_draw_seated_leg(seated.near,Color.WHITE,true)
+	if not drape_thigh:_draw_seated_leg(seated.near,Color.WHITE,true)
 	Trace099.measure("draw_leg115",draw_leg115)
 	if detached_lance_visible:
 		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.FRONT)
 	draw_set_transform_matrix(torso_transform)
-	_draw_grip("right",right_arm,Color.WHITE if facing==1 else Color(.83,.85,.88))
+	if facing<0:
+		_draw_grip("right",right_arm,far_tint)
+		_draw_anatomical_arm("left",left_arm,Color.WHITE,false,true)
 	# Left hand grips the rear handle. The shield face then occludes fingers
 	# naturally; the independently drawn palm is visible around the inner rim.
 	draw_line(left_arm.hand+Vector2(-3,-9),left_arm.hand+Vector2(-3,10),Color("30251e"),5)
@@ -536,6 +622,10 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	# Shield contact marks alone are drawn on top of the shield face. The
 	# far-only renderer exits before _draw_rider, so no second mark is drawn.
 	if mark_zone=="shield": _draw_contact_trace(pose,origin)
+	if facing>0:
+		draw_set_transform_matrix(torso_transform)
+		_draw_anatomical_arm("right",right_arm,Color.WHITE,false,true)
+		_draw_grip("right",right_arm,Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_flexible_horse_part(part: String, rectangle: Rect2, bend: float, tint: Color, head: bool) -> void:
@@ -810,41 +900,82 @@ func _draw_pose_neck(pose: Dictionary, fit: Dictionary, appearance: Dictionary, 
 static func _arm_in_space(arm: Dictionary, inverse: Transform2D) -> Dictionary:
 	return {"shoulder":inverse*arm.shoulder,"elbow":inverse*arm.elbow,"hand":inverse*arm.hand}
 
-func _draw_shoulder_seal(arm: Dictionary, tint: Color) -> void:
+func _draw_shoulder_seal(arm: Dictionary, tint: Color, near:bool) -> void:
 	if not cloth_colors139.is_empty():
-		Common.shoulder(self,arm.shoulder,cloth_colors139,tint)
+		Common.yoke(self,signf(arm.shoulder.x),arm,cloth_colors139,tint,near)
 		return
-	# Broad mail underlap covers the torso's baked arm socket while the
-	# sleeve rotates. It stays on the shoulder, never drags the chest bitmap.
-	var center: Vector2 = arm.shoulder
-	var outward = -1.0 if center.x<0 else 1.0
-	var contour = PackedVector2Array([center+Vector2(-outward*10,-11),center+Vector2(outward*8,-13),center+Vector2(outward*18,-5),center+Vector2(outward*18,9),center+Vector2(outward*8,14),center+Vector2(-outward*9,10)])
-	draw_colored_polygon(contour,Color("343c40")*tint)
-	draw_line(center+Vector2(outward*11,-5),center+Vector2(outward*11,8),Color("717b83")*tint,5)
-	for row in range(3):
-		for column in range(3):
-			draw_rect(Rect2(center+Vector2(-6+column*6+(row%2)*2,-7+row*6),Vector2(3,2)),Color("929a9d")*tint)
+	# The textured cap rotates with the humerus. Recess a small mail
+	# gusset into the socket underneath it; never paint over the buckle.
+	var s:Vector2=arm.shoulder
+	draw_circle(s,12.0,Color("282732")*tint)
+	draw_circle(s,10.0,Color("53515b")*tint)
+
+# Pin the visible fingers to the shaft. A gloved palm is behind the front
+# knuckles along the lance. This is separate from the vertical shield handle.
+func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
+	var facing=float(fighter.direction)
+	var anchor:Vector2=arm.hand
+	var tucked=1.0 if detached_pose.is_empty() else stirrup_alpha
+	if side=="right" and detached_lance_visible:
+		var angle=Model.lance_render_angle(fighter)
+		var axis=frame.basis_xform(Vector2(cos(angle)*facing,sin(angle))).normalized()
+		arm.shaft140=axis
+		# Draw the outside of the hanging elbow, not a stick ending at the
+		# centre of the two bones. Fade at full extension and during a fall.
+		if tucked>0.0:
+			var reach=Vector2(arm.shoulder).distance_to(anchor)
+			var slack=1.0-smoothstep(75.0,89.0,reach)
+			arm.elbow+=Vector2(-10*facing,-2.0)*slack*tucked
+		anchor-=axis*5.0
+	elif side=="left" and tucked>0.0:
+		# The shield is on the outside of the body. Project the elbow
+		# in depth as the hand comes toward the chest instead of letting
+		# the forearm hang down to the hip at full length.
+		var center=Vector2(arm.shoulder).lerp(anchor,.5)
+		var tuck=tucked*(1.0-smoothstep(35.0,73.0,anchor.distance_to(arm.shoulder)))
+		arm.elbow=Vector2(arm.elbow).lerp(center,.19*tuck)+Vector2(3*facing,0)*tuck
+	arm.palm140=anchor
+	var back=(Vector2(arm.elbow)-anchor).normalized()
+	arm.wrist140=anchor+back*minf(10.0,anchor.distance_to(arm.elbow)*.38)
 
 func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool) -> void:
+	var wrist:Vector2=arm.wrist140
 	if not cloth_colors139.is_empty():
-		var quilt = cloth_id139=="tunic_quilt139"
-		if upper:Common.fabric(self,arm.shoulder,arm.elbow,12.0,cloth_colors139,tint,false,quilt)
+		var quilt=cloth_id139=="tunic_quilt139"
+		var dir=float(fighter.direction)
+		var first=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
+		var last=(wrist-Vector2(arm.elbow)).normalized()
+		var flex=clampf((1.0-first.dot(last))*.64,0,1)
+		if upper:
+			Common.sleeve(self,arm.shoulder,arm.elbow,cloth_colors139,tint,false,quilt,flex,dir)
+			_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
 		if lower:
-			var cuff:Vector2=arm.hand+(arm.elbow-arm.hand).normalized()*7
-			draw_circle(arm.elbow,8,cloth_colors139[1]*tint)
-			Common.fabric(self,arm.elbow,cuff,8.5,cloth_colors139,tint,true,quilt)
+			Common.bend(self,arm,cloth_colors139,tint,dir,flex)
+			Common.sleeve(self,arm.elbow,wrist,cloth_colors139,tint,true,quilt,flex,dir)
 		return
 	if upper:
-		ArmArt.draw_segment(self,side+"_upper",arm.shoulder,arm.elbow,30,tint)
+		_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
+		ArmArt.draw_segment(self,side+"_upper",arm.shoulder,arm.elbow,28,tint,fighter.direction<0)
 	if lower:
-		var wrist: Vector2 = arm.hand+(arm.elbow-arm.hand).normalized()*9
-		# Mail underlap bridges elbow rotation; forearm and glove stay separate.
 		draw_circle(arm.elbow,8.0,Color("555f68")*tint)
-		ArmArt.draw_segment(self,side+"_forearm",arm.elbow,wrist,17,tint)
+		ArmArt.draw_segment(self,side+"_forearm",arm.elbow,wrist,17,tint,fighter.direction<0)
 
 func _draw_grip(side: String, arm: Dictionary, tint: Color) -> void:
-	var wrist: Vector2 = arm.hand+(arm.elbow-arm.hand).normalized()*9
-	ArmArt.draw_segment(self,side+"_hand",wrist,arm.hand,12,tint)
+	var wrist:Vector2=arm.wrist140
+	var palm:Vector2=arm.palm140
+	if wrist.distance_squared_to(palm)>.25:
+		ArmArt.draw_segment(self,side+"_hand",wrist,palm,15,tint,fighter.direction<0)
+	if side!="right" or not arm.has("shaft140"):return
+	var axis:Vector2=arm.shaft140
+	var up=Vector2(axis.y,-axis.x)*float(fighter.direction)
+	# Short leather knuckles overlap the wood. The thumb closes on the
+	# rider's side of the shaft rather than pointing out of the wrist.
+	draw_line(palm-axis*5,palm+axis*5,Color("2c1c16")*tint,13)
+	for i in 4:
+		var finger=palm+axis*(i*3-4.5)
+		draw_line(finger+up*(5-absf(i-1.5)),finger-up*3,Color("91532d")*tint,2.6)
+		draw_line(finger+up*3,finger+up,Color("d39151")*tint,1.9)
+	draw_line(palm-axis*5-up*2,palm+axis*2-up*5,Color("bd7640")*tint,3.5)
 
 static func arm_elbow(shoulder: Vector2, hand: Vector2, upper: float, lower: float) -> Vector2:
 	return Rig115.arm_elbow(shoulder,hand,upper,lower)
@@ -926,6 +1057,7 @@ static func torso_surface115(point: Vector2, pose: Dictionary) -> Vector2:
 func _torso_surface_point(point: Vector2) -> Vector2:
 	# Reflect source armour/UV coordinates once. Solved body and hit-marker
 	# points already have their facing and must not pass through this mapping.
+	if not cloth_colors139.is_empty():point+=_dress_point140(point)
 	point.x*=int(fighter.direction)
 	# Shared Model reaction now carries the rider/head/arms and colliders.
 	# Only a restrained cloth/plate flex remains; a bending chest bitmap is
@@ -945,20 +1077,35 @@ var torso_sources116=PackedVector2Array()
 var torso_uv116=PackedVector2Array()
 var torso_indices116=PackedInt32Array()
 var torso_vertices116=PackedVector2Array()
+var torso_cloth140=false
+
+func _surface_grid140(cloth:bool) -> void:
+	torso_cloth140=cloth
+	torso_sources116.clear()
+	torso_indices116.clear()
+	torso_uv116.clear()
+	# Anchor the centre of the collar independently from raised sleeves.
+	# Add an exact belt row so a billowing skirt cannot drag the belt.
+	var columns=[0.0,.5,1.0] if cloth else [0.0,1.0]
+	var rows=[0.0,10.0,22.0,38.0,52.0,66.0,82.0,104.0] if cloth else [0.0,104.0/6,104.0/3,52.0,208.0/3,520.0/6,104.0]
+	var w=columns.size()
+	for row in rows.size():
+		for column in w:
+			var uv=Vector2(columns[column],rows[row]/104.0)
+			torso_uv116.append(uv)
+			torso_sources116.append(Vector2(-47,-94)+uv*Vector2(94,104))
+			if column+1<w and row+1<rows.size():
+				var a=row*w+column
+				torso_indices116.append_array(PackedInt32Array([a,a+1,a+w+1,a,a+w+1,a+w]))
+	torso_vertices116.resize(torso_sources116.size())
+
 func _draw_impact_torso() -> void:
-	if torso_sources116.is_empty():
-		for row in range(7):
-			for column in range(2):
-				var uv=Vector2(column,row/6.0)
-				torso_uv116.append(uv);torso_sources116.append(Vector2(-47,-94)+uv*Vector2(94,104))
-		for row in range(6):
-			var a=row*2
-			torso_indices116.append_array(PackedInt32Array([a,a+1,a+3,a,a+3,a+2]))
-		torso_vertices116.resize(14)
-	for i in range(14):torso_vertices116[i]=_torso_surface_point(torso_sources116[i])
+	var cloth=not cloth_colors139.is_empty()
+	if torso_sources116.is_empty() or torso_cloth140!=cloth:_surface_grid140(cloth)
+	for i in torso_sources116.size():torso_vertices116[i]=_torso_surface_point(torso_sources116[i])
 	# Preserve the former tiny-triangle rejection at extreme bends.
 	var used=PackedInt32Array()
-	for triangle in range(12):
+	for triangle in range(torso_indices116.size()/3):
 		var a=torso_indices116[triangle*3];var b=torso_indices116[triangle*3+1];var c=torso_indices116[triangle*3+2]
 		if absf((torso_vertices116[b]-torso_vertices116[a]).cross(torso_vertices116[c]-torso_vertices116[a]))>=.00001:used.append_array(PackedInt32Array([a,b,c]))
 	if not used.is_empty():RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),used,torso_vertices116,PackedColorArray([Color.WHITE]),torso_uv116,PackedInt32Array(),PackedFloat32Array(),torso_texture.get_rid())

@@ -12,6 +12,7 @@ const PARTS = {
 }
 
 static func draw_segment(canvas: CanvasItem, part: String, start: Vector2, end: Vector2, width: float, tint: Color, mirror_cross: bool = false) -> void:
+	if start.distance_squared_to(end)<.01:return
 	var data: Dictionary = PARTS[part]
 	var source: Rect2 = data.region
 	var source_axis: Vector2 = (data.b-data.a).normalized()

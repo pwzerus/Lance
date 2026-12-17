@@ -175,6 +175,7 @@ func _create_renderers115(mounted: RiderView) -> void:
 		renderer.detached_legs = initial_legs.duplicate(true)
 		if is_instance_valid(mounted):
 			renderer.clock = mounted.clock
+			if not far_only:renderer.take_fabric140(mounted)
 			renderer.impact_recoil = mounted.impact_recoil
 			renderer.lance_recoil = mounted.lance_recoil
 			renderer.shield_recoil = mounted.shield_recoil
@@ -483,6 +484,7 @@ func prepare_step117() -> void:
 	var dt=STEP_SECONDS
 	step_remainder = maxf(0.0,step_remainder-dt)
 	age += dt
+	visual.fall_fabric140(dt,rotation+visual.detached_pose.torso_transform.get_rotation(),ground_age)
 	if shared115:render_previous115=render_current115
 	_muscles()
 	resting114=Motion136.rest(body,dt,rotation+float(initial_pose.torso_transform.get_rotation()),resting114,ground_age)

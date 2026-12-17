@@ -138,7 +138,11 @@ func block_feedback() -> String:
 	if block_failure=="unbraced": return "盾接住了，但未提前前倾；下一轮练习支撑。"
 	return ""
 
-func instruction(mouse_only: bool = false, coach_waiting: bool = false, touch: bool = false) -> String:
+# Cue a finishing run only in the two offensive lessons. The rider still
+# chooses when to spur, and the contact checks above use full match rules.
+const FINISH_GAP139 = 1650.0
+
+func instruction(mouse_only: bool = false, coach_waiting: bool = false, touch: bool = false, gap: float = -1.0, reserve: float = 100.0) -> String:
 	if complete(): return "练习完成 · 已完成攻防练习，可返回营地挑战竞技场。"
 	var text = [
 		"按住左键或空格，等马匹逐步提速。",
@@ -146,7 +150,7 @@ func instruction(mouse_only: bool = false, coach_waiting: bool = false, touch: b
 		"上下移动鼠标调枪，再停手等枪线稳住。",
 		"点击「护头」，等盾牌抬到头部。" if mouse_only else "按 1 或点击「护头」，等盾牌抬到头部。",
 		"滚轮向上前倾，再按中键回正。" if mouse_only else "按住 W 前倾，再松开回正。",
-		"按住催马并稳住枪线，向盾或胸完成接触。",
+		"先稳住枪线，等冲刺提示再催马，命中盾或胸。",
 		"教练护头：把枪线压到露出的胸腹，提前稳住，完成一次实击。",
 		"教练瞄胸：点击「护胸」，滚轮向上前倾支撑，挡住来枪。" if mouse_only else "教练瞄胸：按 2 护胸，同时按住 W 前倾支撑，挡住来枪。"
 	][step]
@@ -166,5 +170,13 @@ func instruction(mouse_only: bool = false, coach_waiting: bool = false, touch: b
 			text="这一枪有效命中盾牌；本项练习目标是露出的胸腹，下一轮压低枪线。" if float(last_contact.get("impulse",0))>=22 else "上一枪先碰到盾：改瞄露出的胸腹，提前稳枪。"
 		elif last_contact.get("zone","") not in ["body","flank"]:text="本项练习目标是露出的胸腹；下一轮压低枪线，提前稳枪。"
 		elif float(last_contact.get("support",1))<.70:text="上一枪未稳住：提前调枪，接近时只作小幅修正。"
-		elif float(last_contact.get("damage",0))<Model.ATTAINT_DAMAGE:text="上一枪是轻触：提前催马并稳枪，争取有效实击。"
+		elif float(last_contact.get("damage",0))<Model.ATTAINT_DAMAGE:text="上一枪轻触，先回力，见冲刺提示再催马。"
+	if step in [5,6] and gap>0:
+		var aim = "瞄准盾心或胸口" if step==5 else "压枪瞄准盾下胸腹"
+		if gap>FINISH_GAP139:
+			text = "松开催马，留力冲刺 · "+aim
+		elif gap>520:
+			text = ("现在按住催马 · " if reserve>12 else "马力不足，稳枪迎击 · ")+aim
+		else:
+			text = "稳住枪线 · "+aim
 	return "%s %d/%d · %s" % ["专项" if first_step>0 else "练习",step-first_step+1,TITLES.size()-first_step,text]

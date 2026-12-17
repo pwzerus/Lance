@@ -105,6 +105,12 @@ func run() -> void:
 	check(not lesson.complete(),"Restart inherited a pending block without a new interception")
 
 	lesson=Guide.new(); lesson.step=6
+	for touch in [false,true]:
+		check("留力冲刺" in lesson.instruction(false,false,touch,2300,100),"Lesson starts the sprint too early")
+		check("现在按住催马" in lesson.instruction(false,false,touch,1320,80),"Final approach has no timing cue")
+		check("马力不足" in lesson.instruction(false,false,touch,1320,0),"Empty mount received full-speed advice")
+		check("稳住枪线" in lesson.instruction(false,false,touch,480,52),"Late approach lost the aim cue")
+	check(lesson.step==6 and lesson.last_solid.is_empty(),"Reading the timing cue advanced the lesson")
 	lesson.observe(fighter,"charge",.01,{},[{"type":"hit","attacker":0,"zone":"head","glanced":true,"damage":0.0}])
 	check(lesson.step==6 and "擦过" in lesson.instruction(),"A glance completed clean-hit training or lost its reason")
 	lesson.observe(fighter,"charge",.01,{},[{"type":"hit","attacker":0,"zone":"body","glanced":false,"damage":8.0,"support":.4}])

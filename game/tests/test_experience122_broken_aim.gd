@@ -111,7 +111,14 @@ func geometry122(side: int, cached: bool, reach: float) -> void:
 		var drawn=Vector2(pose.right.hand)+Vector2(cos(angle)*int(fighter.direction),sin(angle))*stub_length
 		check(Model122.hand_position(fighter).distance_to(hand)<.0001,"Synthetic fracture moved the held hand before any physics step")
 		check(absf(command-stub_command)<.000001,"Same hand and height changed commanded angle at fracture")
-		check(command>=asin(-.629)-.000001 and command<=asin(.548)+.000001,"Height helper escaped the existing aim limits")
+		# Since 123 the cursor aims across two lanes. Compute the projected
+		# height independently at full reach, even after the shaft breaks.
+		var lane_rise=-2.0*float(fighter.lane_y)
+		var low=maxf(-reach,reach*sin(-.68)+lane_rise)
+		var high=minf(reach,reach*sin(.58)+lane_rise)
+		var expected=clampf(offset,low,high)
+		check(absf(reach*sin(command)-expected)<.02,"Height command differs from projected lane target")
+		check(absf(reach*sin(stub_command)-expected)<.02,"Broken command differs from projected lane target")
 		check(is_equal_approx(Model122.lance_length(fighter),66.0),"Stable input mapping incorrectly retained the intact collision length")
 		check(stub_tip.distance_to(hand+(full_tip-hand)*(66.0/reach))<.001,"Broken collision tip is not the shortened collinear shaft")
 		check(absf(stub_length-full_length*66.0/reach)<.001,"Broken rendered reach no longer matches the shortened shaft")

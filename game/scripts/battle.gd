@@ -102,7 +102,8 @@ var sound: SoundBank
 var autoplay = false
 var demo_seed = 0
 var camera: Camera2D
-var charge_split := preload("res://scripts/visual/charge_split126.gd").new()
+const ChargeSplitView = preload("res://scripts/visual/charge_split126.gd")
+var charge_split: ChargeSplitView
 var speed_label: Label
 var contact_label: Label
 var enemy_contact_label: Label
@@ -312,6 +313,8 @@ func _build_field() -> void:
 	camera.zoom = Vector2.ONE*.28
 	add_child(camera)
 	camera.make_current()
+	# Allocate the viewport with its scene owner, never for a model-only probe.
+	charge_split = ChargeSplitView.new()
 	add_child(charge_split)
 	charge_split.setup(backdrop.texture)
 	effects = FX.new()
@@ -1334,7 +1337,8 @@ func _update_hud() -> void:
 	if practice:
 		hint.text = "练习 · 催马%s　调枪%s　防盾%s　俯仰%s" % ["✓" if learned.boost else "·","✓" if learned.aim else "·","✓" if learned.guard else "·","✓" if learned.posture else "·"]
 	if practice_guide:
-		tactics_text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122(),using_touch132)
+		var gap139 = float(match_model.fighters[1].x)-float(f.x) if phase=="charge" and not f.acted else -1.0
+		tactics_text = practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122(),using_touch132,gap139,float(f.stamina))
 		hint.text = "教练收枪 · 先专心练动作" if not practice_guide.coach_attacks() else "教练开始出枪 · 留意实际格挡回报"
 		if _practice_coach_waits122(): hint.text="本轮教练收枪 · 下一轮开始练习格挡"
 		if practice_guide.complete(): hint.text = ("专项完成" if practice_guide.first_step>0 else "八项完成")+" · 可查看小结或继续对冲"
@@ -1436,7 +1440,7 @@ func _update_hud() -> void:
 	# assistance must not hide the course inside its shared aim-panel parent.
 	# The hint itself still follows the KO/ended visibility gate above.
 	if practice_guide:
-		hint.text=practice_guide.instruction(bool(GameState.profile.settings.mouse_only),_practice_coach_waits122(),using_touch132)
+		hint.text=tactics_text
 		aim_label.get_parent().visible=true
 	if using_touch132:
 		hud_guard_help113.visible=false
@@ -1713,7 +1717,7 @@ func _set_pointer_aim(point: Vector2, from_mouse: bool=false) -> void:
 	if not match_model or not world:
 		return
 	var mouse = get_canvas_transform().affine_inverse()*point-world.position
-	var upper := charge_split.contains_point(point) and charge_split.picture.modulate.a>=.5
+	var upper := charge_split!=null and charge_split.contains_point(point) and charge_split.picture.modulate.a>=.5
 	if upper:
 		mouse=charge_split.unproject(point)-world.position
 	if from_mouse and last_mouse_aim127.is_finite() and pointer_height_valid120:

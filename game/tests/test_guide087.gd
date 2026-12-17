@@ -13,6 +13,9 @@ var mouse_down = false
 var forward_down = false
 var mouse_only = false
 var compact = false
+var timing_cues139: Array=[]
+var last_cue139=""
+var corrections139=0
 var elite = false
 var partial120 = false
 var resume_test = false
@@ -27,6 +30,7 @@ var continue_clicks122 = 0
 var coach_wait_observed122 = false
 var continue_test122 = false
 var deferred_torso122 = false
+var continued_torso139 = false
 var button_attempts122: Array = []
 var middle_resets122 = 0
 
@@ -86,7 +90,30 @@ func aim_body() -> void:
 	var model=main.battle.match_model
 	var fighter:Dictionary=model.fighters[0]
 	var target=Model.body_position(model.fighters[1])
-	aim_angle(asin(clampf((target.y-Model.hand_position(fighter).y)/Model.lance_length(fighter),-.629,.548)))
+	# Follow the instruction on the exposed-torso step. The coach now
+	# covers the face, so point at the lower chest, not the shield rim.
+	if guide.step==6:target=target.lerp(Model.flank_position(model.fighters[1]),.38)
+	if fighter.acted or fighter.broken or model.phase!="charge":return
+	var battle=main.battle
+	# A real player can see the tip lag during a camera transition. Repeating
+	# a static world point through the moving camera instead pitched the whole
+	# lance above or below the field. Correct observed error with mouse motion
+	# only, at the existing 5 Hz cadence. Never write a pointer target or pose.
+	if not battle.last_mouse_aim127.is_finite():
+		aim_angle(asin(clampf((target.y-Model.hand_position(fighter).y)/Model.lance_length(fighter),-.629,.548)))
+		return
+	var miss=target.y-Model.tip_position(fighter).y
+	if absf(miss)<4.0:return
+	var motion=InputEventMouseMotion.new()
+	var field:Rect2=battle.combat_safe_rect().grow(-3)
+	var old:Vector2=battle.last_mouse_aim127
+	var scale_y=battle.get_canvas_transform().get_scale().y
+	var dy=clampf(miss*scale_y*.62,-65.0,65.0)
+	motion.position=Vector2(old.x,clampf(old.y+dy,field.position.y,field.end.y))
+	motion.relative=motion.position-old
+	check(field.has_point(motion.position),"Course correction outside the playfield")
+	root.push_input(motion,true)
+	corrections139+=1
 func capture(name_value: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(folder+"/"+name_value+".png")
@@ -249,6 +276,7 @@ func run() -> void:
 			check(main.active_guide==guide and guide.step==preserved_step,"Continue button discarded earned lesson progress")
 			if not is_instance_valid(main.battle) or main.battle.get_instance_id()==old_battle_id:
 				exit_reason122="continue_did_not_start_match";break
+			if preserved_step==6 and deferred_torso122:continued_torso139=true
 			continue_clicks122+=1;match_count+=1
 			prepare_battle()
 			continue
@@ -263,14 +291,19 @@ func run() -> void:
 			4:forward(not guide.leaned)
 			5,6:
 				forward(false)
-				if continue_test122 and continue_clicks122==0 and guide.step==6:
+				if continue_test122 and not continued_torso139 and guide.step==6:
 					# Deliberately defer the torso task through ordinary input.
 					# The real match must end before its Continue button is used.
 					deferred_torso122=true;urge(false)
 					if now-last_pointer_time>.20:
 						aim_angle(-.60);last_pointer_time=now
 				else:
-					urge(true)
+					var cue=str(battle.hint.text)
+					if cue!=last_cue139:
+						last_cue139=cue
+						timing_cues139.append([guide.step,battle.match_model.pass_number,cue,roundi(fighter.stamina),roundi(fighter.speed)])
+					if "现在按住催马" in cue:urge(true)
+					elif "回力" in cue or "留力冲刺" in cue or fighter.acted or battle.match_model.phase!="charge":urge(false)
 					if now-last_pointer_time>.20:
 						aim_body();last_pointer_time=now
 			7:
@@ -292,8 +325,11 @@ func run() -> void:
 		check(not bool(state.profile.settings.get("guided_combat_v122",false)) and not bool(saved.get("settings",{}).get("guided_combat_v122",false)),"Unfinished course incorrectly saved combat completion")
 	check(state.profile.coins==state.default_profile().coins and state.profile.matches==0,"Practice incorrectly awarded money or counted a match")
 	check(coach_wait_observed122,"Full course never observed the natural wait before coach retaliation")
-	if continue_test122:check(deferred_torso122 and continue_clicks122>=1,"Continue-test did not defer the torso target then click an actual unfinished-result Continue button")
+	if continue_test122:check(deferred_torso122 and continued_torso139 and continue_clicks122>=1,"Continue-test did not defer the torso target then click an actual unfinished-result Continue button")
 	var result={"passed":failures.is_empty(),"failures":failures,"timeline":timeline,"matches":match_count,"wall_seconds":Time.get_ticks_msec()/1000.0-start,"mouse_only":mouse_only,"compact":compact,"elite":elite,"partial_practice":partial120,"resumed":resumed,"pause_test":paused_once,"continue_test":continue_test122,"torso_task_deliberately_deferred":deferred_torso122,"continue_button_clicks":continue_clicks122,"coach_wait_observed":coach_wait_observed122,"last_contact":guide.last_contact,"last_solid":guide.last_solid,"last_block":guide.last_block,"support_verified":guide.support_verified,"combat_completion_saved":bool(saved.get("settings",{}).get("guided_combat_v122",false)),"scope":"Real-time background Battle; viewport mouse/guard/menu events and Input.parse_input_event keyboard. Optional continue-test deliberately raises the lance and releases spur at the torso task until a natural unfinished match result, then clicks Continue and resumes ordinary torso input. No OS input, forced hit, fabricated result or pose changes."}
+	result.pointer_corrections139=corrections139
+	result.torso_continue139=continued_torso139
+	result.timing_cues139=timing_cues139
 	result.exit_reason=exit_reason122;result.button_attempts=button_attempts122;result.middle_reset_clicks=middle_resets122
 	var report=FileAccess.open(folder+"/report.json",FileAccess.WRITE);report.store_string(JSON.stringify(result,"\t"));report.close()
 	main.sounds.set_enabled(false);main._close_battle();main.queue_free()

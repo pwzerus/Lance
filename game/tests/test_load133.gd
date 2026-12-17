@@ -21,7 +21,9 @@ func advance(m):
 	m._consume_seat_exits113()
 
 func pair(dir,guard,speed,heavy,mode):
-	var kit=root.get_node("GameState").default_profile().equipped
+	# This force envelope is for the original mail/bay combination, not
+	# whichever civilian clothing a new save happens to wear.
+	var kit={"armor":"mail_basic","helmet":"helm_nasal","horse":"horse_bay","shield":"shield_basic","lance":"lance_ash","crest":"crest_bend","caparison":"caparison_none"}
 	var stats=Catalogue.stats(items,kit)
 	if heavy:kit.merge({"armor":"eng_armor_5","shield":"eng_shield_5"},true)
 	var m=M.new(mode,stats,Catalogue.stats(items,kit),133)

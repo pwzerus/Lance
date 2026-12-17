@@ -65,7 +65,7 @@ func run()->void:
 	noisy.coins="999999";noisy.renown=-10;noisy.matches=INF
 	noisy.settings.master_volume=INF;noisy.settings.blood="yes"
 	var sanitized=state.sanitize(noisy)
-	check(sanitized.campaign_cleared==[1,2] and sanitized.renown==0 and sanitized.coins==520 and sanitized.matches==0,"Malformed counters/clears cannot grant progress")
+	check(sanitized.campaign_cleared==[1,2] and sanitized.renown==0 and sanitized.coins==state.default_profile().coins and sanitized.matches==0,"Malformed counters/clears cannot grant progress")
 	check("helm_great" in sanitized.owned and "missing109" not in sanitized.owned and sanitized.equipped.helmet=="helm_nasal" and sanitized.equipped.armor=="mail_basic","Unknown/wrong-slot/unowned equipment ignored without deleting legal old items")
 	check(not sanitized.settings.blood and is_finite(float(sanitized.settings.master_volume)),"Invalid settings remain finite and typed")
 	var catalogue=load("res://scripts/core/catalogue.gd")

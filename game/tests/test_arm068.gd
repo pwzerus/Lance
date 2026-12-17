@@ -19,6 +19,10 @@ func _initialize() -> void:
 	model.fighters[0].x = -900000.0
 	model.fighters[1].x = 900000.0
 	var f: Dictionary = model.fighters[0]
+	# A command is in projected screen coordinates. Hold depth at zero
+	# for this angular sweep; .50 rad is outside the near lane's projection.
+	f.lane_y=0.0
+	model.fighters[1].lane_y=0.0
 	# 1. Easing: first frame is not full speed, no overshoot, arrives.
 	var first_step = 0.0
 	var overshoot = false
@@ -64,6 +68,8 @@ func _initialize() -> void:
 	fresh_model.phase = "charge"
 	fresh_model.fighters[0].x = -900000.0
 	fresh_model.fighters[1].x = 900000.0
+	fresh_model.fighters[0].lane_y=0.0
+	fresh_model.fighters[1].lane_y=0.0
 	fresh_model.fighters[0].aim = -.6
 	var arrive_fresh_full = -1.0
 	for tick in range(480):
@@ -72,6 +78,8 @@ func _initialize() -> void:
 			arrive_fresh_full = tick*DT
 	# Responsiveness guard: the old linear motion took 1.1/full_speed seconds.
 	var linear = 1.1/(full_speed_step/DT)
+	if arrive_fresh_full<0 or arrive_tired<0:
+		failures.append("traverse never arrived")
 	if arrive_fresh_full>linear*1.45:
 		failures.append("eased sweep too sluggish: %.2f s vs linear %.2f s" % [arrive_fresh_full,linear])
 	if not arrive_tired>arrive_fresh_full*1.15:

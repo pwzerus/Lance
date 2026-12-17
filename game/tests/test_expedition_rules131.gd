@@ -94,13 +94,15 @@ func audit_limits() -> void:
 		var retry = Journey.encounter(state.items,route)
 		check(retry.opponent==predicted.opponent and retry.equipment==predicted.equipment and route.lives==2 and route.elite,"wager retry")
 		var receipt=Journey.settle(profile,1)
-		check(receipt.silver==150 and offer3.text.contains(str(receipt.silver)) and profile.coins==520,"wager purse")
+		check(receipt.silver==150 and offer3.text.contains(str(receipt.silver)) and profile.coins==state.default_profile().coins,"wager purse")
 		check(Journey.rank_of(Journey.offers(route)[0])>=1,"wager rarity")
 		return
 	check(false,"no early wager")
 
 func transact() -> void:
 	var legacy = state.default_profile()
+	legacy.erase("common_start139")
+	legacy.coins=520
 	legacy.erase("finishes131")
 	legacy.owned.append_array(["eng_lance_long_0","de_lance_long_0","fr_lance_long_0","fr_shield_1","it_shield_1"])
 	legacy.equipped.shield = "it_shield_1"
@@ -126,12 +128,16 @@ func transact() -> void:
 	state.load_profile()
 	check(state.profile.owned.size()==103,"missing purchases after reload")
 	state.profile = state.default_profile()
+	# The fault injection must reach the disk, even with a smaller new purse.
+	var start_balance=state.profile.coins
+	state.profile.coins=520
 	var path = state.save_path
 	state.save_path=folder+"/absent/qa_bad.json"
-	state.purchase("eng_shield_0")
+	check("存档不可写" in state.purchase("eng_shield_0"),"purchase reached storage")
 	check(state.profile.coins==520 and "eng_shield_0" not in state.profile.owned,"rollback purchase")
 	check(not state.journey_action("light",-1,"quest") and state.profile.journey.is_empty(),"rollback expedition")
 	state.save_path=path
+	state.profile.coins=start_balance
 	check(state.journey_action("light",-1,"quest"),"start")
 	state.award_journey("tie",0)
 	check(state.profile.journey.lives==3 and state.profile.journey.wins==0,"draw")
@@ -150,7 +156,7 @@ func transact() -> void:
 	check(state.journey_action(choices[0],state.profile.journey.turn),"select")
 	check(state.journey_action("ride",state.profile.journey.turn),"road")
 	for i in range(3):state.award_journey("loss"+str(i),-1)
-	check(state.profile.journey.stage=="ended" and state.profile.coins==550,"third defeat")
+	check(state.profile.journey.stage=="ended" and state.profile.coins==start_balance+30,"third defeat")
 	check(state.award_journey("extra",1).is_empty(),"postgame award")
 	check(state.profile.matches==0 and state.profile.campaign_cleared.is_empty(),"normal campaign modified")
 
@@ -190,15 +196,15 @@ func simulate() -> void:
 			if n%5==0:check(JSON.stringify(Journey.restore(run_state,state.items))==JSON.stringify(run_state),"resume")
 		if mode=="endless":
 			for loss in range(3):Journey.settle(profile,-1)
-			check(profile.records131.best==52 and profile.coins==1220,"endless record")
+			check(profile.records131.best==52 and profile.coins==state.default_profile().coins+700,"endless record")
 		else:
-			check(profile.coins==1520 and profile.records131.get("perfect",false),"perfect reward")
+			check(profile.coins==state.default_profile().coins+1000 and profile.records131.get("perfect",false),"perfect reward")
 		check(run_state.silver==0 and "shield_laurel" in profile.owned,"trophy and purse")
 		if mode=="daily":
 			profile.journey=Journey.start(mode,kit,1234+i,"2026-12-12")
 			profile.journey.wins=14
 			Journey.settle(profile,1)
-			check(profile.coins==1520,"daily duplicate")
+			check(profile.coins==state.default_profile().coins+1000,"daily duplicate")
 	check(seen.size()==48,"perk coverage")
 
 # Compare a rider who plans the route with the rotating-choice baseline.

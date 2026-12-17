@@ -66,7 +66,7 @@ func run() -> void:
 		check(hash_primary in archive_hashes and hash_backup in archive_hashes,"preserved-files-match-original-bytes",archive_hashes)
 		state.profile.coins = 7
 		state.load_profile()
-		check(state.profile.coins==520 and not state.recovery_required,"fresh-profile-readable-after-confirmation")
+		check(state.profile.coins==state.default_profile().coins and not state.recovery_required,"fresh-profile-readable-after-confirmation")
 		# A valid manual slot offers recovery without discarding that journey.
 		write(state.save_path,"second primary failure")
 		write(state.backup_path,"second backup failure")

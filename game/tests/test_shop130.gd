@@ -25,7 +25,7 @@ func run() -> void:
 	var png = str(Art.descriptor(starter.stats,"armor").get("image_path",""))
 	var raster = Image.load_from_file(ProjectSettings.globalize_path(png))
 	if raster==null or raster.get_size()!=Vector2i(114,132): failures.append("starter raster")
-	for id in ["eng_lance_light_0","eng_lance_long_0","eng_lance_stout_0","eng_armor_1","mail_basic","eng_helmet_0"]:
+	for id in ["eng_lance_light_0","eng_lance_long_0","eng_lance_stout_0","eng_armor_1","mail_basic","eng_helmet_0","hat_straw139","hat_cone139","hat_hood139","hat_coif139","tunic_linen139","tunic_wool139","tunic_leather139","tunic_quilt139"]:
 		var card = Button.new()
 		var item = Catalogue.find(items,id)
 		main._fill_armory_card(card,item)

@@ -42,6 +42,7 @@ func run() -> void:
 		check(rows[i].seconds_to_tired>rows[i+1].seconds_to_tired,"Heavy kit did not tire %s sooner" % rows[i].horse)
 		check(rows[i].speed_after_20s>=rows[i+1].speed_after_20s-.01,"Heavy kit kept more speed on %s" % rows[i].horse)
 	for row in rows:
+		check(row.stamina_spent<.01 and row.seconds_to_tired<30.0,"Held spur must exhaust "+row.horse+" "+row.kit)
 		check(row.min_speed_spent>=Model.TROT_SPEED*.98,"Spent horse fell below the trot")
 		check(row.max_speed_step<=12.0,"Speed jumped between frames")
 		check(row.recovered_after_rest>row.stamina_spent,"No recovery between passes")
@@ -55,11 +56,14 @@ func run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 func _sustained(horse: String, kit: String, stats: Dictionary) -> Dictionary:
-	# Hold the spur for 30 seconds of open charge, far from the opponent.
+	# No reachable collision in 30s, including the fastest mount. The old
+	# +/-900000 lane quantised the saddle enough for the rider to detach
+	# before the first tired tick (also reproducible in c12). Do not count
+	# an already-ended match as evidence of infinite stamina or no recovery.
 	var model = Model.new("arena",stats,stats,5001)
 	model.phase = "charge"
-	model.fighters[0].x = -900000.0
-	model.fighters[1].x = 900000.0
+	model.fighters[0].x = -22000.0
+	model.fighters[1].x = 22000.0
 	var dt = 1.0/60.0
 	var tired_at = -1.0
 	var speed_20 = 0.0
@@ -71,6 +75,9 @@ func _sustained(horse: String, kit: String, stats: Dictionary) -> Dictionary:
 		model.set_controls(0,-.08,0.0,true,dt,.43)
 		model.set_controls(1,-.08,0.0,false,dt,.43)
 		model.step(dt)
+		if model.phase!="charge":
+			check(false,"Premature exit on open track %s %s at tick %d" % [horse,kit,tick])
+			break
 		var fighter: Dictionary = model.fighters[0]
 		var speed = float(fighter.speed)
 		peak = maxf(peak,speed)
@@ -83,11 +90,15 @@ func _sustained(horse: String, kit: String, stats: Dictionary) -> Dictionary:
 		if float(fighter.stamina)<=0.0:
 			min_spent = minf(min_spent,speed)
 	var spent = float(model.fighters[0].stamina)
-	# Rest like a re-rack/countdown (about 4 seconds of turn + ready).
-	model.phase = "ready"
-	model.phase_time = 999.0
-	for tick in range(4*60):
+	# Ride out before reracking just as the game does. Jumping straight
+	# from a gallop to a frozen ready pose threw a light rider from the
+	# fast mount. Check the measured recovery, not only the first tick.
+	model.phase = "turn"
+	model.phase_time = 1.6
+	for tick in range(186):
 		model.step(dt)
+	var expected=minf(100.0,spent+Condition.rest_rate(stats)*186*dt)
+	check(model.phase=="ready" and absf(float(model.fighters[0].stamina)-expected)<.01,"Interrupted rest "+horse+" "+kit)
 	return {"horse":horse,"kit":kit,"load_kg":Condition.load_kg(stats),"capacity_kg":Condition.capacity_kg(stats),"burden":Condition.burden(stats),
 		"peak_speed":peak,"seconds_to_tired":tired_at if tired_at>=0.0 else 999.0,"speed_after_20s":speed_20,"stamina_spent":spent,
 		"min_speed_spent":min_spent if min_spent<INF else peak,"max_speed_step":max_step,"recovered_after_rest":float(model.fighters[0].stamina)}

@@ -59,7 +59,7 @@ func run()->void:
 	for i in range(6):await process_frame
 	await press110(main,"返回营地")
 	check(not bool(state.profile.settings.get("guided_practice_v087",false)),"Skipping unfinished guide never marks completion")
-	check(state.profile.coins==520 and state.profile.matches==0,"Interrupted/free practice gives no rewards or match count")
+	check(state.profile.coins==state.default_profile().coins and state.profile.matches==0,"Interrupted/free practice gives no rewards or match count")
 	await capture(folder,"04-home-after-skip")
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"compact":compact,"completed_steps":guide.step,"profile":state.profile,"scope":"Actual isolated GPU fresh-user buttons and viewport controls, optional tutorial interruption/skip. No forced steps, coins, wins, OS input or human-user claim."},"\t"))
 	await main._shutdown_and_quit();quit(0 if failures.is_empty() else 1)

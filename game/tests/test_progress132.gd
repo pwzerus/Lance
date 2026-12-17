@@ -19,6 +19,8 @@ func _initialize() -> void:
 func equipment(items: Array) -> void:
 	var expected = [2.6,5.5,2.2,4.9,1.8,4.3]
 	var weights = {"armor":[10,30],"helmet":[1.5,4.5],"lance":[3.5,10],"caparison":[0,7]}
+	var clothes={"hat_straw139":.2,"hat_cone139":.3,"hat_hood139":.6,"hat_coif139":1.1,
+		"tunic_linen139":1.0,"tunic_wool139":2.1,"tunic_leather139":4.0,"tunic_quilt139":6.8}
 	var count := {}
 	for item in items:
 		var slot = item.slot
@@ -28,8 +30,12 @@ func equipment(items: Array) -> void:
 			var named = item.id in ["shield_basic","shield_laurel","shield_sun"]
 			var index = 0 if named else int(item.id.get_slice("_",2))
 			check(index>=0 and index<6 and is_equal_approx(mass,expected[index]),"shield mass "+item.id)
+		elif item.id in clothes:
+			check(is_equal_approx(mass,clothes[item.id]),"cloth mass "+item.id)
+			clothes.erase(item.id)
 		elif slot in weights:
 			check(mass>=weights[slot][0] and mass<=weights[slot][1],"load "+item.id)
+	check(clothes.is_empty() and count.horse==11,"cloth and mount inventory")
 	check(count.shield==27 and count.caparison==4,"equipment inventory")
 	for style in ["linen","wool","velvet"]:
 		for arms in Heraldry.ARMS:

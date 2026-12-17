@@ -89,7 +89,7 @@ func run()->void:
 	DirAccess.make_dir_recursive_absolute(folder);DirAccess.make_dir_recursive_absolute(profile_folder)
 	state.save_path=profile_folder+"/qa_profile.json";state.backup_path=profile_folder+"/qa_backup.json";state.load_profile()
 	if state.recovery_required:quit(2);return
-	if first==1:check(state.profile.matches==0 and state.profile.coins==520 and state.profile.campaign_cleared.is_empty(),"Journey begins with untouched starter economy")
+	if first==1:check(state.profile.matches==0 and state.profile.coins==state.default_profile().coins and state.profile.campaign_cleared.is_empty(),"Journey begins with untouched starter economy")
 	check(state.campaign_unlocked(first),"Persistent earned save unlocks segment start")
 	if not failures.is_empty():quit(2);return
 	state.profile.settings.combat_brief_v044=true;state.profile.settings.mouse_only=false

@@ -85,30 +85,37 @@ class FamilyIcon extends Control:
 		draw_line(center+Vector2(-39,-47)*scale_value,center+Vector2(39,-47)*scale_value,Color("b69b64"),3)
 
 class CaparisonIcon extends Control:
-	## EQUIP-066: the player's own horse coat with the caparison texture on top,
-	## in the player's arms: the same two textures the battle mesh uses.
+	## Keep both layers alive while the canvas retains their draw commands.
+	## Local-only textures can be released as soon as _draw returns.
 	const HorseSkin = preload("res://scripts/visual/horse_skin.gd")
 	var style = "none"
 	var design = "bend"
 	var coat = "bay"
-	func _draw() -> void:
-		var coat_texture = HorseSkin.coat_texture(coat)
-		if coat_texture==null:
-			return
-		var aspect = 1024.0/683.0
-		var width = minf(size.x,size.y*aspect)
-		var area = Rect2((size-Vector2(width,width/aspect))*.5,Vector2(width,width/aspect))
+	var mount_texture: Texture2D
+	var cloth_texture: Texture2D
+
+	func _ready() -> void:
 		if coat=="donkey":
-			var full = load("res://assets/art/commons139/donkey_icon.png") as Texture2D
-			var icon_size=Vector2(512,393)*minf(size.x/512.0,size.y/393.0)
-			var icon_area=Rect2((size-icon_size)*.5,icon_size)
-			draw_texture_rect(full,icon_area,false)
-			area=Rect2(icon_area.position+Vector2(0,icon_size.y*51/393.0),Vector2(icon_size.x,icon_size.y*342/393.0))
+			mount_texture = load("res://assets/art/commons139/donkey_icon.png") as Texture2D
 		else:
-			draw_texture_rect(coat_texture,area,false)
-		var cloth = HorseSkin.caparison_texture(style,design)
-		if cloth!=null:
-			draw_texture_rect(cloth,area,false)
+			mount_texture = HorseSkin.coat_texture(coat)
+		cloth_texture = HorseSkin.caparison_texture(style,design)
+
+	func _draw() -> void:
+		if mount_texture==null:
+			return
+		var native = mount_texture.get_size()
+		var fitted = native*minf(size.x/native.x,size.y/native.y)
+		var area = Rect2((size-fitted)*.5,fitted)
+		draw_texture_rect(mount_texture,area,false)
+		if cloth_texture==null:
+			return
+		if coat=="donkey":
+			# Extra room for the ears above the horse's common body UVs.
+			var ear_height = fitted.y*51.0/393.0
+			area.position.y += ear_height
+			area.size.y -= ear_height
+		draw_texture_rect(cloth_texture,area,false)
 
 var ui_layer: CanvasLayer
 var screen: Control

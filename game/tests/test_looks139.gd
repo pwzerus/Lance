@@ -11,13 +11,38 @@ var failures=[]
 var state
 var shots=[]
 var stats=[]
+var previews=[]
+# The cloth is drawn over the mount. Both valid textures and a successful
+# PNG write can still leave behind a white quad if a RID was released.
+func check_previews(image: Image, label: String):
+	var count=0
+	var scale_to_pixels=Vector2(image.get_size())/Vector2(root.content_scale_size)
+	for icon in root.find_children("*","Control",true,false):
+		if not icon.is_visible_in_tree() or icon.get("coat")!="donkey" or icon.get("style")==null:continue
+		var rect:Rect2=icon.get_global_rect()
+		var area=Rect2i(rect.position*scale_to_pixels,rect.size*scale_to_pixels).intersection(Rect2i(Vector2i.ZERO,image.get_size()))
+		var white=0
+		var warm=0
+		for y in range(area.position.y,area.end.y):
+			for x in range(area.position.x,area.end.x):
+				var c=image.get_pixel(x,y)
+				if c.r>.96 and c.g>.96 and c.b>.96:white+=1
+				if c.r>.28 and c.r>c.g and c.g>c.b and c.r-c.b>.07:warm+=1
+		var samples=maxi(1,area.get_area())
+		previews.append([label,icon.style,white,warm,samples])
+		if white>samples*.10 or warm<samples*.035:
+			failures.append(["missing mount",label,icon.style,str(rect),white,warm])
+		count+=1
+	if count!=3:failures.append(["missing cards",label,count])
 func _initialize():call_deferred("run")
 func capture(label:String):
 	await process_frame
 	await RenderingServer.frame_post_draw
 	var image=root.get_texture().get_image()
 	if image==null or image.is_empty() or image.save_png(folder+"/"+label+".png")!=OK:failures.append("capture "+label)
-	else:shots.append(label)
+	else:
+		shots.append(label)
+		if label.begins_with("caparison"):check_previews(image,label)
 
 func gallery(frame:int):
 	var display=Node2D.new()
@@ -96,8 +121,13 @@ func run():
 			main._update_item_panel()
 			await create_timer(.25).timeout
 			await capture("cone")
-	if stats.size()!=9 or shots.size()!=10:failures.append("missing render")
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"failures":failures,"shots":shots,"sprites":stats}))
+		if slot=="caparison":
+			main.selected_item=C.find(state.items,"caparison_linen")
+			main._update_item_panel()
+			await create_timer(.4).timeout
+			await capture("caparison_linen")
+	if stats.size()!=9 or shots.size()!=11:failures.append("missing render")
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"failures":failures,"shots":shots,"sprites":stats,"previews":previews}))
 	print("LOOKS139 ",shots.size()," ",failures)
 	# Allow Main to finish its actual mixer drain. The report carries any
 	# failures to the QA driver, including when the app exits successfully.

@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="骑枪与桂冠 · Lance & Laurel"
-config/version="0.6.0-c16"
+config/version="0.6.0-c17"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/description="A historically inspired, physics-driven jousting game."
@@ -25,6 +25,12 @@ window/vsync/vsync_mode=0
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+; Windows only. Use Vulkan for the same 2D canvas. Keep the previous
+; Compatibility path available on machines without a Vulkan driver.
+renderer/rendering_method.windows="mobile"
+rendering_device/driver.windows="vulkan"
+rendering_device/fallback_to_d3d12.windows=false
+rendering_device/fallback_to_opengl3.windows=true
 textures/default_filters/use_nearest_mipmap_filter=false
 textures/canvas_textures/default_texture_filter=0
 environment/defaults/default_clear_color=Color(0.055, 0.065, 0.06, 1)

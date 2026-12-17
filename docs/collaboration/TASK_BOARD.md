@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## RIDER-140　头颈、握枪与持盾、衣物动态（已交出，文件已释放）
+
+源码 4e56086，独立桌面发布包复验及 ZIP 校验通过。[交接](handoffs/2026-12-17-RIDER-140-Codex.md)。
+
+2026-12-17 接手 codex/v0.6 db4a8a7，保留其他工作区内容。认领 game/scripts/visual/{rider_view,character_face,head_fit,common_gear139,rider_arm_art,fallen_rider}.gd，必要时核对 core/rider_rig115.gd。game/tests/test_rider140.gd 和 UID、logs/rider140-*、c15 导出及 game/{project.godot,export_presets.cfg}、launcher/RELEASE-NOTES-v0.6.0-c15.txt、Play-Latest.cmd、HANDOFF、DESIGN_DECISIONS、协作记录与 2026-12-17-RIDER-140-Codex.md。
+
 ## EQUIP-139　无盾直击、连续移盾、坐骑体力与平民起步（完成，已释放）
 
 2026-12-16 18:07 EST 接手 codex/v0.6 @ 381a0e5。保留 CLEAN-138 记录与已有本地变更。只在 GALUMU 内工作，后台隔离存档，本轮开发测试按用户指示关闭内存上限。认领如下。

@@ -1,5 +1,11 @@
 # GALUMU 开发交接入口
 
+## 2026-12-17　RIDER-140　Windows v0.6.0-c15
+
+右手持枪、左手持盾。重排左右前后遮挡并修复肩袖连接，重画头脸轮廓。衣领随肩、腰带固定，四件平民衣的下摆分别响应加减速与落马。握点、命中及伤害不变。
+
+从 codex/v0.6 的 4e56086 源码导出，Play-Latest.cmd 已切换。[交接](docs/collaboration/handoffs/2026-12-17-RIDER-140-Codex.md)。先看 logs/rider140-packView/pose0.png 和 logs/rider140-play/impact.png，未做真人试玩。
+
 ## 2026-12-16　EQUIP-139　Windows v0.6.0-c14
 
 当前 `codex/v0.6`，包源 `487e2d4`，`Play-Latest.cmd` 指向 c14。先读 [EQUIP-139 交接](docs/collaboration/handoffs/2026-12-16-EQUIP-139-Codex.md)。新档穿草帽与亚麻衫、骑灰驴，旧档保留装束与进度。胸腹直击增伤，盾臂与枪臂分开消耗，坐骑全程催马会耗尽体力。c14 修复 c13 马衣预览白块和练习节奏提示。

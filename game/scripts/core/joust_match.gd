@@ -214,7 +214,7 @@ func _make_fighter(x: float, direction: int, stats: Dictionary) -> Dictionary:
 		"ko": false, "dead": false, "stats": stats.duplicate(true), "prev_tip": Vector2.ZERO,
 		"prev_head": Vector2.ZERO, "prev_body": Vector2.ZERO, "prev_shield": Vector2.ZERO,
 		"prev_hand": Vector2.ZERO, "prev_aim": -0.08, "prev_length": 247.0,
-		"surge": 0.0, "last_hit": "", "damage_total": 0.0, "wounds": [], "score": 0, "arm": 100.0, "aim_rate": 0.0, "guard_rate": 0.0,
+		"surge": 0.0, "last_hit": "", "damage_total": 0.0, "wounds": [], "score": 0, "arm": 100.0, "guard_arm": 100.0, "guard_rest_delay": 0.0, "aim_rate": 0.0, "guard_rate": 0.0,
 		"balance":100.0,"lean_velocity":0.0,"prev_flank":Vector2.ZERO,
 		"guard":0.0,"guard_target":0.0,"lance_stability":.85,"aim_velocity":0.0,
 		"reaction_angle":0.0,"reaction_angular_velocity":0.0,"reaction_shift":0.0,"reaction_shift_velocity":0.0,
@@ -258,6 +258,7 @@ func _reset_positions() -> void:
 		fighter.reaction_neck = 0.0
 		fighter.reaction_neck_velocity = 0.0
 		fighter.arm_rest_delay = 0.0
+		fighter.guard_rest_delay = 0.0
 		fighter.guard_stun = 0.0
 		for key in ["seat_offset","seat_velocity","seat_escape_time","seat_strain"]: fighter[key]=0.0
 		fighter.seat_support=1.0
@@ -635,7 +636,7 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	# EQUIP-066: armour weight slows lance redirection, guard moves and the
 	# recovery of lance support (light kit = quicker hands, heavy = slower).
 	var agility = Condition.agility(fighter.stats)*RiderCondition.control_factor(fighter)
-	# EQUIP-068: tired arms (from waving lance and shield) move slower too.
+	# A shield feint must not slow the other wrist or drag lance aim.
 	var arm_factor = Condition.arm_factor(float(fighter.get("arm",100.0)))
 	# EQUIP-068 (user request): the lance and shield ease in and out like the
 	# lean, instead of starting and stopping at full speed in one frame.
@@ -666,17 +667,30 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 		fighter.lance_stability = maxf(.12,float(fighter.lance_stability)-(movement-.24)*delta*1.9)
 	else:
 		fighter.lance_stability = minf(1.0,float(fighter.lance_stability)+delta*.72*agility)
-	if guard>=0:
-		fighter.guard_target = clampf(guard,0,1)
+	# Charge for actual travel, including partial reversals. Target spam,
+	# a stationary guard and a lost shield cost nothing.
 	var previous_guard = float(fighter.guard)
 	fighter.guard_stun = maxf(0.0,float(fighter.get("guard_stun",0.0))-delta)
-	var guard_motion = eased(previous_guard,float(fighter.guard_target),float(fighter.get("guard_rate",0.0)),2.8*lerpf(1.0,.85,pace_load)*float(fighter.stats.get("shield_handling",1.0))*agility*arm_factor*(.55 if float(fighter.get("guard_stun",0.0))>0 else 1.0),delta)
-	fighter.guard = guard_motion.x
-	fighter.guard_rate = guard_motion.y
-	# EQUIP-068 arm fatigue: big lance redirects and shield swings tire the arms
-	# (heavier lance/shield tire faster); holding still lets them recover.
+	var reserve = float(fighter.get("guard_arm",100.0))
+	if float(fighter.shield)>0:
+		if guard>=0: fighter.guard_target = clampf(guard,0,1)
+		var speed_limit = 2.8*lerpf(1.0,.85,pace_load)*float(fighter.stats.get("shield_handling",1.0))*agility
+		speed_limit *= Condition.guard_factor(reserve)*(.55 if fighter.guard_stun>0 else 1.0)
+		var motion = eased(previous_guard,float(fighter.guard_target),float(fighter.get("guard_rate",0.0)),speed_limit,delta)
+		fighter.guard = motion.x
+		fighter.guard_rate = motion.y
+	else:
+		fighter.guard_rate = 0.0
 	var guard_speed = absf(float(fighter.guard)-previous_guard)/maxf(delta,.00001)
-	var arm_rate = Condition.arm_rate(fighter.stats,movement,guard_speed)
+	var guard_rate = Condition.arm_rate(fighter.stats,0.0,guard_speed)
+	var rest = maxf(0.0,float(fighter.get("guard_rest_delay",0.0))-delta)
+	if guard_rate<0:
+		rest = Condition.GUARD_REST_DELAY
+	elif rest>0:
+		guard_rate = 0.0
+	fighter.guard_rest_delay = rest
+	fighter.guard_arm = clampf(reserve+guard_rate*delta,0.0,100.0)
+	var arm_rate = Condition.arm_rate(fighter.stats,movement,0.0)
 	if arm_rate<0:
 		fighter.arm_rest_delay = .40
 	else:
@@ -758,6 +772,8 @@ func step(delta: float) -> void:
 			# HORSE-065: the horse gets its breath back between passes, partly.
 			fighter.stamina = minf(100.0,float(fighter.stamina)+Condition.rest_rate(fighter.stats)*delta)
 			fighter.arm = minf(100.0,float(fighter.get("arm",100.0))+Condition.ARM_REST*delta)
+			if float(fighter.get("guard_rest_delay",0.0))<=0:
+				fighter.guard_arm = minf(100.0,float(fighter.get("guard_arm",100.0))+Condition.ARM_REST*delta)
 			# The inactive turn phase still shows the horses riding out.
 			# No contacts are evaluated here; reracking resets all anchors.
 			fighter.gait_moving = phase=="turn" and float(fighter.speed)>.5
@@ -971,6 +987,11 @@ func _apply_contact(contact: Dictionary) -> void:
 	_ensure_body115(int(contact.defender))
 	var attacker = fighters[int(contact.attacker)]
 	var defender = fighters[int(contact.defender)]
+	# Snapshot effort at contact. The horse can recover on the run-out,
+	# and knockback can move the shield after the strike has resolved.
+	contact["mount_at_contact139"]=float(attacker.stamina)
+	contact["guard_arm_at_contact139"]=float(defender.get("guard_arm",100.0))
+	contact["guard_moving139"]=float(defender.shield)>0 and absf(float(defender.get("guard_rate",0)))>.1
 	contact["defender_hp_before"]=float(defender.hp)
 	contact["shield_before"]=float(defender.shield)
 	contact["lance_durability_before"]=float(attacker.durability)
@@ -1006,8 +1027,11 @@ func _apply_contact(contact: Dictionary) -> void:
 	if zone == "head":
 		unarmoured_head_damage = damage*1.38*1.32
 		if continuous:
-			var protection = clampf((float(defender.stats.get("helmet",.08))-.08)/.36,0,1)
-			damage = lerpf(85.0,70.0,protection)*energy
+			# The old nasal helm stays at 85. Below it, a straw brim and
+			# a padded coif now have distinct protection without shifting iron.
+			var helmet = clampf(float(defender.stats.get("helmet",.08)),0,.44)
+			var protected_damage = lerpf(85.0,70.0,clampf((helmet-.08)/.36,0,1))
+			damage = (protected_damage+maxf(.08-helmet,0)*112.5)*energy
 			impulse *= .95
 		else:
 			damage *= 1.38 * (1.0 - float(defender.stats.get("helmet", 0.08))*armor_effect)
@@ -1029,10 +1053,22 @@ func _apply_contact(contact: Dictionary) -> void:
 		if continuous and not attacker.broken and contact.has("trunk_incidence133"):
 			var square=smoothstep(.52,.94,float(contact.trunk_incidence133))
 			var rush=smoothstep(.52,.94,float(attacker.speed)/GALLOP_SPEED)*smoothstep(.42,.85,speed/float(tuning.full_closing_speed))
-			var load133=rush*square*smoothstep(.45,.92,support)*alignment
+			var committed_line = square*smoothstep(.45,.92,support)*alignment
+			var load133 = rush*committed_line
 			contact["direct_load133"]=load133
-			damage*=1.0+load133*(.43 if zone=="flank" else .21)
-			impulse*=1.0+load133*(.12 if zone=="flank" else .045)
+			# A clean open line is worth damage before full gallop. Glances,
+			# first contact on a shield and a broken shaft get no such gain.
+			# Never convert extra HP damage directly into a seat exit.
+			var drive = smoothstep(.10,.60,float(attacker.speed)/GALLOP_SPEED)
+			var approach = smoothstep(.10,.61,speed/float(tuning.full_closing_speed))
+			var exposed = committed_line*drive*approach
+			contact["exposed_load139"] = exposed
+			damage *= 1.0+load133*(.30 if zone=="flank" else .21)+exposed*.40
+			# An oblique hit near the lower rim can still hurt. Its lateral
+			# deflection does less work against the saddle than a square
+			# impact. Preserve the full-speed centre without a random KO roll.
+			var seated_line = smoothstep(.70,.96,float(contact.trunk_incidence133))
+			impulse *= (1.0+load133*(.12 if zone=="flank" else .045)+.018*exposed)*lerpf(.76,1.0,seated_line)
 	else:
 		if continuous:
 			var transfer = shield_transfer(float(contact.get("eccentricity",0.0)),float(contact.get("combat_elevation",lance_angle(attacker))),shield_angle(defender))
@@ -1168,7 +1204,13 @@ func _apply_contact(contact: Dictionary) -> void:
 		var through_seat = smoothstep(.65,1.45,seat_impulse/maxf(1.0,threshold))
 		var fraction=lerpf(.42,1.0,through_seat)
 		if zone in ["body","flank"]:
-			fraction=lerpf(fraction,1.0,.66*float(contact.get("direct_load133",0.0)))
+			fraction=lerpf(fraction,1.0,.73*float(contact.get("direct_load133",0.0)))
+		# At an intermediate pace the torso absorbs more of the load
+		# before the pelvis loses support. Keep full gallop, HP, sound
+		# and camera weight intact. No change for blocks or head contact.
+		if zone=="body" and contact.has("exposed_load139"):
+			var carry = smoothstep(.77,.92,float(attacker.speed)/GALLOP_SPEED)
+			fraction *= lerpf(.88,1.0,carry)
 		physical_hit.impulse=seat_impulse*fraction
 		contact["body_load133"]=physical_hit.impulse
 		physical_hit.direction=int(attacker.direction)

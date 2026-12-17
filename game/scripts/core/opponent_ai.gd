@@ -305,7 +305,23 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 	var pressure_gap = base_gap+(450.0 if pass_id%2==1 else -250.0)
 	var rush_seen = float(last_seen.get("speed",0))>Model.GALLOP_SPEED*.82
 	var closing_window = contact_time<3.0 and rush_seen
+	# Skilled riders were spending the shorter stamina bar before the
+	# crossing and then trotting through contact. Budget a finishing run
+	# with this rider's own gear and the last observed pace. Do not read
+	# the other player's controls or current stamina.
+	var planning = smoothstep(1.0,1.68,skill)
+	if planning>0.0 and not practice:
+		var full_speed=Model.GALLOP_SPEED*float(ai.stats.get("speed",1.0))*Model.Condition.load_speed_factor(ai.stats)
+		var budget=(100.0-Model.Condition.TIRED)/maxf(1.0,Model.Condition.drain_rate(ai.stats))
+		var finish_time=clampf(budget,.95,2.60)
+		var seen_speed=clampf(float(last_seen.get("speed",Model.TROT_SPEED)),100.0,630.0)
+		var costed_gap=(full_speed+seen_speed)*finish_time+Model.lance_length(ai)
+		var timing=clampf(pressure_gap/3600.0,.8,1.15)
+		var finish_gap=clampf(costed_gap*timing,1150.0,2550.0)
+		pressure_gap=lerpf(pressure_gap,minf(pressure_gap,finish_gap),planning)
+		closing_window=closing_window and contact_time<lerpf(3.0,finish_time,planning)
 	var boost = (distance<pressure_gap or closing_window) and float(ai.stamina)>effort_floor
+	if planning>0.0 and not approaching:boost=false
 	var pace_ease=maxf(training,clampf(float(profile.get("pressure_ease",0.0)),0.0,1.0))
 	if pace_ease>0:
 		# Gentle opponents urge/release the same horse as the player. No direct
@@ -319,6 +335,10 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 	# during the announced defensive passes. Other profiles always attack.
 	# This changes the opponent's action, not HP, contact or break rules.
 	if profile.has("attack_passes") and pass_id not in profile.attack_passes:
+		# The raised practice lance can otherwise dip when hit and score
+		# during a defence-only round. The normal rerack restores the
+		# attack opportunity. The rider still aims and blocks physically.
+		ai.acted=true
 		aim=-.68
 		zone="withheld"
 	model.set_controls(index,aim,lean,boost,delta,guard)

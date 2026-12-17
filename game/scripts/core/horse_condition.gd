@@ -14,12 +14,12 @@ const TACK_KG = 14.0
 # PHYS-117: a fast horse must finish accelerating before it tires. The old
 # speed/load/overload multipliers exhausted some real kits in two seconds.
 # These are game pacing values, not equine physiology measurements.
-const DRAIN = 10.5
-const RECOVERY = 8.5
-const REST_RECOVERY = 3.0
+const DRAIN = 29.5
+const RECOVERY = 13.0
+const REST_RECOVERY = 6.5
 # Below this stamina the gallop ceiling starts to fall toward FLOOR.
-const TIRED = 60.0
-const FLOOR = .50
+const TIRED = 38.0
+const FLOOR = .62
 
 ## EQUIP-066: real per-item weights (catalogue writes stats.<slot>_kg from
 ## data/equipment_weights_v066.json). The old tier formulas remain only as a
@@ -51,6 +51,7 @@ static func seat(stats: Dictionary) -> float:
 
 static func capacity_kg(stats: Dictionary) -> float:
 	# Steadier (heavier-boned) horses carry more; faster, lighter ones less.
+	if stats.has("capacity_kg"): return maxf(1.0,float(stats.capacity_kg))
 	return 128.0*pow(maxf(.5,float(stats.get("stability",1.0))),.9)/sqrt(maxf(.5,float(stats.get("speed",1.0))))
 
 static func burden(stats: Dictionary) -> float:
@@ -103,30 +104,36 @@ static func drive(own_speed: float, gallop: float) -> float:
 
 static func gallop_ceiling(stamina: float) -> float:
 	# Fraction of the full gallop the horse can still reach.
-	# EQUIP-068 (user): a clear step. The smooth curve still read ~100% at
-	# stamina 33 while the HUD already said "tired"; now the gallop drops to
-	# 90% the moment the horse is tired. FEEL-079 lowers the spent floor to 50%.
-	# The speed
-	# itself still eases toward the new ceiling (no jump).
+	# Keep a visible step at the tired marker. A spent mount can still
+	# canter, so running out never stalls an inexperienced rider mid-pass.
 	if stamina>=TIRED:
 		return 1.0
 	return lerpf(FLOOR,TIRED_CEILING,clampf(stamina/TIRED,0.0,1.0))
 
 const TIRED_CEILING = .90
 
-# ---- EQUIP-068 rider arm fatigue (臂力) --------------------------------------
+# ---- EQUIP-139 rider arm fatigue (枪臂、盾臂) --------------------------------------
 # Waving the lance and swinging the shield tire the arms; tired arms move the
 # lance and shield more slowly until they rest. Game abstraction, tuned so that
 # repeated large reversals cost substantially more than holding/adjusting aim.
 const ARM_REST = 18.0        # per second between passes
 const ARM_RECOVERY = 13.0    # per second after settling the weapon
 const ARM_AIM_COST = 22.0    # per (rad/s above the free band) per lance-weight unit
-const ARM_GUARD_COST = 7.0   # per (guard units/s) per shield-weight unit
+const ARM_GUARD_COST = 19.0  # per full sweep with a mid-weight shield
+const GUARD_REST_DELAY = .36
+
+# The arms recover independently. A single committed switch is almost
+# fresh. Reversing repeatedly slows the next traverse, never locks input.
+static func guard_factor(reserve: float) -> float:
+	return lerpf(.46,1.0,smoothstep(5.0,90.0,reserve))
 
 static func arm_rate(stats: Dictionary, aim_speed: float, guard_speed: float) -> float:
-	var lance = float(stats.get("lance_kg",5.0))/5.0
-	var shield = float(stats.get("shield_kg",3.5))/3.5
-	var work = maxf(0.0,aim_speed-.25)*lance*ARM_AIM_COST+maxf(0.0,guard_speed-.10)*shield*ARM_GUARD_COST
+	var work = 0.0
+	if aim_speed>.25:
+		work += (aim_speed-.25)*float(stats.get("lance_kg",5.0))*.2*ARM_AIM_COST
+	if guard_speed>.10:
+		var weight = sqrt(clampf(float(stats.get("shield_kg",3.5))/3.5,.49,2.25))
+		work += (guard_speed-.10)*weight*ARM_GUARD_COST
 	if work>.01:
 		return -work
 	return ARM_RECOVERY*clampf(agility(stats),.8,1.15)
@@ -140,4 +147,4 @@ static func acceleration_factor(stats: Dictionary, stamina: float) -> float:
 
 static func fatigue(stamina: float) -> float:
 	# 0 fresh .. 1 spent, for presentation (head carriage, breathing).
-	return 1.0-smoothstep(5.0,60.0,stamina)
+	return 1.0-smoothstep(5.0,TIRED,stamina)

@@ -9,6 +9,7 @@ var fighters: Array = []
 var events: Array = []
 var pass_number = 1
 var history = false
+var attack_passes139: Array = []
 var arena = true
 var minimal113 = true
 var contact_active113 = false
@@ -43,6 +44,7 @@ func refresh(current: Array, contacts: Array, pass_index: int) -> void:
 	var values: Array = [history,arena,pass_number,contacts.size(),minimal113,contact_active113]
 	for f in fighters:
 		values.append(_guard_readout(f))
+		values.append(roundi(float(f.get("guard_arm",100.0))))
 		values.append(bool(f.get("broken",false)))
 		for key in ["ko","dead","unseated","unconscious"]:values.append(bool(f.get(key,false)))
 		for key in ["hp","balance","shield","durability","score","stamina","speed","lance_stability","injury"]:
@@ -188,6 +190,12 @@ func _draw_minimal113() -> void:
 			var balance=float(f.balance)
 			text(_guard_readout(f)+" · "+("失稳" if balance<35 else ("承压" if balance<65 else "坐稳")),Vector2(x+88,77),INK,14)
 		text(weapon+" · "+shield_state,Vector2(x+(235 if i==1 else 130),77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
+		if i==0 and shield_fraction>0:
+			# Local arm reserve is independent of shield durability and HP.
+			var reserve=clampf(float(f.get("guard_arm",100.0))*.01,0.0,1.0)
+			var ink=Color("d35d40") if reserve<.35 else (Color("e0ae59") if reserve<.65 else Color("7da7a6"))
+			text("盾臂",Vector2(x+247,77),ink,13)
+			bar(Rect2(x+279,68,71,8),reserve,ink)
 		bar(Rect2(x,86,350,10),float(f.hp)/100,Color("b85d4c"),i==1)
 		if contact_active113:
 			var latest:Dictionary={}
@@ -208,19 +216,38 @@ func _draw_minimal113() -> void:
 	text(middle,Vector2(720-font.get_string_size(middle,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)
 	for i in range(3):draw_circle(Vector2(702+i*18,102),3.5,Color("e1c27a") if i<pass_number else Color("394a3e"))
 
+# An impact may eject a rider several physics ticks after damage was
+# recorded. Show the final outcome on that strike, keeping its original
+# points, damage, location, shield and lance break. A slip, a later pass
+# or the rider's own recoil cannot award a knockdown to the other player.
+static func history_hit139(log_entries:Array, attacker:int, round_id:int) -> Dictionary:
+	var strike:Dictionary={}
+	for event in log_entries:
+		if int(event.get("pass",1))!=round_id or int(event.get("attacker",-1))!=attacker: continue
+		if event.get("type","hit")=="hit":
+			strike=event
+		elif event.get("type")=="unseat" and not strike.is_empty() and event.get("ko_reason")=="impact":
+			if not event.get("unseated",false) or event.get("defender")!=1-attacker: continue
+			if strike.get("defender")!=event.defender or strike.get("zone")!=event.get("zone"): continue
+			var final_hit=strike.duplicate()
+			final_hit.unseated=true
+			return final_hit
+	return strike
+
 func _draw_history() -> void:
 	for attacker in range(2):
 		for pass_index in range(1,4):
 			var at=Vector2((pass_index-1)*234,attacker*79)
 			draw_rect(Rect2(at,Vector2(226,72)),Color("182b23"))
-			var hit: Dictionary={}
-			for event in events:
-				# A later physical exit has zero points and broke=false. It cannot
-				# replace the strike and erase its score, glance or lance fracture.
-				if event.get("type","hit")=="hit" and int(event.attacker)==attacker and int(event.get("pass",1))==pass_index: hit=event
+			var hit=history_hit139(events,attacker,pass_index)
 			figure(at+Vector2(36,31),hit,.72)
 			text(("你出枪" if attacker==0 else "对手出枪")+"  "+["首轮","次轮","末轮"][pass_index-1],at+Vector2(67,18),MUTED,14)
 			var description = ("未进行" if pass_index>pass_number else "未命中") if hit.is_empty() else contact_text(hit)
+			if attacker==1 and hit.is_empty() and pass_index<=pass_number and not attack_passes139.is_empty() and pass_index not in attack_passes139:
+				description="仅防守"
+			# Keep all three outcomes within the 159px text column.
+			if hit.get("unseated",false) and hit.get("shield_broke",false) and hit.get("broke",false) and not hit.get("dead",false):
+				description="破盾击落 · 断枪"
 			text(description,at+Vector2(67,39),INK,17)
 			if arena:
 				text(score_text(hit),at+Vector2(67,61),Color("dfc485"),14)

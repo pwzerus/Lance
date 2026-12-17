@@ -1263,7 +1263,7 @@ func _update_hud() -> void:
 	# cruising normally must not appear to brake forever in the HUD.
 	var speed_multiplier = float(f.stats.get("speed",1.0))*Model.Condition.load_speed_factor(f.stats)
 	var cruise_target = Model.TROT_SPEED*speed_multiplier
-	var pace_text = ("马累了，冲不起来" if tired else "催马冲刺") if f.boost else ("减速调枪" if float(f.speed)>cruise_target+20 else "松缰缓行")
+	var pace_text = ("马力不足" if tired else "催马冲刺") if f.boost else ("减速调枪" if float(f.speed)>cruise_target+20 else "松缰缓行")
 	if phase=="ready":
 		pace_text = "按住，准备催马" if f.boost else "整装待发"
 	elif phase=="turn":
@@ -1289,7 +1289,14 @@ func _update_hud() -> void:
 		var load_ratio = C.load_kg(f.stats)/maxf(1.0,C.capacity_kg(f.stats))
 		fatigue_label.text = "马力 %d · 全速上限 %d%% · %+.1f/秒 · 负重 %d/%dkg (%d%%)" % [roundi(stamina),roundi(C.gallop_ceiling(stamina)*100.0),rate,roundi(C.load_kg(f.stats)),roundi(C.capacity_kg(f.stats)),roundi(load_ratio*100.0)]
 	else:
-		fatigue_label.text = "马力"+(" · 力竭" if stamina<20 else (" · 疲惫" if tired else ""))
+		var pace_tip = "马力"
+		if phase=="charge":
+			if stamina<1 and f.boost:pace_tip = "马力耗尽 · 松开恢复"
+			elif not f.boost and stamina<99:pace_tip = "马力恢复"
+			elif tired:pace_tip = "马力不足 · 冲速下降"
+			elif f.boost:pace_tip = "催马 · 消耗马力"
+		elif phase=="turn":pace_tip = "马力恢复"
+		fatigue_label.text = pace_tip
 	fatigue_label.add_theme_color_override("font_color",UI.INK if stamina>=C.TIRED else Color("f08a6a"))
 	var guard_text = GUARD_NAMES[guard_slot]+" · "+["下身较易暴露","头腹较易暴露","头胸较易暴露"][guard_slot]
 	if absf(float(f.guard)-GUARD_VALUES[guard_slot])>.08:
@@ -1382,7 +1389,7 @@ func _update_hud() -> void:
 	debug_numbers.visible = detailed and not is_finished
 	if debug_numbers.visible:
 		var enemy = match_model.fighters[1]
-		debug_numbers.text = "你 HP %d 平衡 %d  |  对手 HP %d 平衡 %d %s  |  %s\n伤情 %d%% · 意识 %d · 鞍座支撑 %d%% · 滑移 %.1f · 臂力 %d · 枪稳 %d%% · 盾 %d%%  |  %s" % [roundi(f.hp),roundi(f.balance),roundi(enemy.hp),roundi(enemy.balance),Status098._guard_readout(enemy),fatigue_label.text,roundi(float(f.get("injury",0))*100),roundi(float(f.get("consciousness",100))),roundi(float(f.get("seat_support",1))*100),float(f.get("seat_offset",0)),roundi(float(f.get("arm",100))),roundi(float(f.lance_stability)*100),roundi(float(f.shield)/maxf(1,float(f.stats.get("shield_capacity",150)))*100),guard_text]
+		debug_numbers.text = "你 HP %d 平衡 %d  |  对手 HP %d 平衡 %d %s  |  %s\n伤情 %d%% · 意识 %d · 鞍座支撑 %d%% · 滑移 %.1f · 枪臂 %d · 盾臂 %d · 枪稳 %d%% · 盾 %d%%  |  %s" % [roundi(f.hp),roundi(f.balance),roundi(enemy.hp),roundi(enemy.balance),Status098._guard_readout(enemy),fatigue_label.text,roundi(float(f.get("injury",0))*100),roundi(float(f.get("consciousness",100))),roundi(float(f.get("seat_support",1))*100),float(f.get("seat_offset",0)),roundi(float(f.get("arm",100))),roundi(float(f.get("guard_arm",100))),roundi(float(f.lance_stability)*100),roundi(float(f.shield)/maxf(1,float(f.stats.get("shield_capacity",150)))*100),guard_text]
 	tactics_label.visible = false
 	speed_label.visible = detailed
 	# Diagnostic pace shares the lower-right horse gauge.
@@ -1476,7 +1483,8 @@ func _combat_notice() -> String:
 		return "枪已断 · 下轮换新枪" if match_model.pass_number<match_model.MAX_PASSES else "枪已断 · 先护住身体"
 	if float(player.get("unsteady",0.0))>.45: return "重心不稳 · 减少急摆"
 	if float(player.get("balance",100.0))<35.0: return "坐姿失衡 · 稳住身体"
-	if float(player.get("arm",100.0))<40.0: return "手臂酸软 · 放缓调枪"
+	if float(player.get("guard_arm",100.0))<40.0: return "移盾变慢 · 保持盾位恢复"
+	if float(player.get("arm",100.0))<40.0: return "枪臂疲劳 · 放缓调枪"
 	return ""
 
 func _exchange_hint() -> String:

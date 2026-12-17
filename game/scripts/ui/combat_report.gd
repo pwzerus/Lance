@@ -137,10 +137,30 @@ static func review_cause120(events:Array,mode:String="arena")->String:
 		lines.append(line)
 	return "\n".join(lines)
 
+# Use the existing single advice line. Only refer to an actual strike,
+# not a later slip, an opponent's reserve or fatigue after the finish.
+static func effort_advice139(events:Array) -> String:
+	var spent=0
+	for i in range(events.size()-1,-1,-1):
+		var hit:Dictionary=events[i]
+		if hit.get("type","")!="hit":continue
+		var round_id=int(hit.get("pass",0))
+		if round_id<=0:continue
+		if int(hit.get("attacker",-1))==0 and spent==0 and float(hit.get("mount_at_contact139",100.0))<1.0:
+			spent=round_id
+		if int(hit.get("defender",-1))!=0 or not hit.get("guard_moving139",false):continue
+		if float(hit.get("guard_arm_at_contact139",100.0))>=35.0 or hit.get("zone","") not in ["head","body","flank"]:continue
+		if hit.get("glanced",false) or float(hit.get("damage",0.0))<=0:continue
+		return "第 %d 轮受击时，盾臂疲劳，移盾较慢。保持盾位片刻可恢复臂力。"%round_id
+	if spent>0:return "第 %d 轮接触时，马力已耗尽。途中松开催马，接近对手时再冲刺。"%spent
+	return ""
+
 static func next_action(events: Array, mouse_only: bool = false, result: Dictionary = {}) -> String:
 	# Explain resolved contacts across the match. The final contact need not
 	# account for most of the injury, and a shield contact is not a flesh hit.
+	var effort_tip=effort_advice139(events)
 	if int(result.get("winner",-1))==0:
+		if not effort_tip.is_empty():return effort_tip
 		for i in range(events.size()-1,-1,-1):
 			var hit:Dictionary=events[i]
 			if int(hit.get("defender",-1))==1 and (hit.get("ko",false) or hit.get("type","")=="unseat"):
@@ -197,6 +217,7 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 	if shield_contact_received122 and outgoing_hits122==0 and injury.head+injury.body+injury.flank<=0.0:
 		return "本场你的盾牌受击，枪尖未碰到对手。\n受击可能带偏枪线；提前前倾，留时间稳枪。"
 	if healthy_fall:return "血量尚多也会失去鞍座支撑。提前前倾支撑，接触前减少急摆枪盾。"
+	if not effort_tip.is_empty():return effort_tip
 	var most = "head"
 	for zone in ["body","flank"]:
 		if injury[zone]>injury[most]: most=zone

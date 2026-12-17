@@ -145,10 +145,11 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 		result[side+"_hip_tone"]=1.0-seat_fatigue*.97
 		result[side+"_knee_tone"]=1.0-seat_fatigue*.97
 	result.spine_tone=1.0-seat_fatigue*.60
-	result.left_upper_tone=lerpf(.65,1.0,strength)
+	var shield_strength=clampf(float(value.get("guard_arm",100.0))/100.0,.25,1.0)
+	result.left_upper_tone=lerpf(.65,1.0,shield_strength)
 	result.left_elbow_tone=result.left_upper_tone
-	result.right_upper_tone=result.left_upper_tone
-	result.right_elbow_tone=result.left_upper_tone
+	result.right_upper_tone=lerpf(.65,1.0,strength)
+	result.right_elbow_tone=result.right_upper_tone
 	# First let the impulse displace the rider, then fold around a low hit
 	# or recoil from a chest hit. Muscles recover through the finite solver.
 	if impact_unrecovered and impact_age<.58 and not last_hit.is_empty():

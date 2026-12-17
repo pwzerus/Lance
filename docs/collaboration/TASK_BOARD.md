@@ -1,5 +1,29 @@
 # 任务、审查建议与文件认领
 
+## EQUIP-139　无盾直击、连续移盾、坐骑体力与平民起步（完成，已释放）
+
+2026-12-16 18:07 EST 接手 codex/v0.6 @ 381a0e5。保留 CLEAN-138 记录与已有本地变更。只在 GALUMU 内工作，后台隔离存档，本轮开发测试按用户指示关闭内存上限。认领如下。
+
+- game/scripts/core/{joust_match,horse_condition,rider_condition,mounted_body115,catalogue,game_state,opponent_ai,campaign,expedition131,free_duel120}.gd，game/scripts/{main,battle}.gd，ui/{equipment_icon,equipment_comparison,combat_status098,combat_report,help_pages}.gd。
+- game/scripts/visual/{common_gear139,horse_skin,rider_view,rider_arm_art,helmet_view,head_fit,equipment_art}.gd，game/data/commons139.json，game/tools/common_sprites139.gd，game/assets/art/commons139/，game/tests/test_*139.gd、test_arm068.gd、test_horse_condition065.gd（检查极远坐标误落马及恢复量）、test_load133.gd、test_shop130.gd、test_{guide087,save087,economy_fault109,frontdoor110,journey110,expedition_rules131,progress132}.gd（核对新手钱袋、重量及回滚）和相应 uid，logs/equip139-*。
+- game/{project.godot,export_presets.cfg}，Play-Latest.cmd，launcher/RELEASE-NOTES-v0.6.0-c13.txt，builds/LanceAndLaurel-v0.6.0-c13，HANDOFF、DESIGN_DECISIONS、协作三表、交接 2026-12-16-EQUIP-139-Codex.md。
+
+补充认领同一任务的马衣页修复。c13 隔离画面复现灰驴白块，追加 game/scripts/main.gd、test_looks139.gd 的像素回归、launcher/RELEASE-NOTES-v0.6.0-c14.txt 及 c14 版本元数据和构建目录，保留 c13 对照。
+
+补充认领 game/scripts/core/practice_guide.gd、game/scripts/battle.gd、game/tests/test_guide087.gd 与 test_learning122.gd。c13 小窗测试存在一直催马却难以完成实击教学的问题，按新体力规则给出分段提示并复测。
+
+补充复验 game/tests/test_experience122_broken_aim.gd。核对分屏资源在无场景时不会创建，并按既有双赛道投影独立计算断枪前后枪线的允许范围。
+
+补充认领 game/tests/test_paced_play139.gd 和对应 UID。用相同实战装备和种子序列，对照固定追头与分段催马、观察盾位的引擎脚本。只加外部测试，不改发布包。
+
+完成情况见 [EQUIP-139 交接](handoffs/2026-12-16-EQUIP-139-Codex.md)。默认启动 c14，包源 `487e2d4`。项目文件已释放，后续优先复核第 13 关与重甲实战。
+
+## CLEAN-138　本地保留最近三版（完成，已释放）
+
+已核验 c10、c11、c12。详见 [清理记录](handoffs/2026-12-16-CLEAN-138-Codex.md)。
+
+2026-12-16 17:47 美东，Codex，基线 381a0e5。范围为 builds 旧包与验证副本、logs 和 docs/development/{logs,screenshots,video,motion_v044,audio} 中未跟踪的旧测试生成物、tmp 中旧版临时产物、logs/perf137-cleanup138 清单及 docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md 与 handoffs/2026-12-16-CLEAN-138-Codex.md。保留 c10、c11、c12 的相关记录和完整性，保护源码、存档及其他工作区修改。
+
 ## PERF-137　冲锋长帧、双落马辨识与首场实战（已交付，文件释放）
 
 2026-12-16 Codex，codex/v0.6，包源 97a70eb，试玩入口 5859cda。见 [复核记录与未决项](handoffs/2026-12-16-PERF-137-Codex.md)。第 15 关、双落马标识和长帧修复已复测，仍有偶发慢帧及第 16 关初装难度风险，待下一轮复核。

@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## MEM-141　低内存启动、运行保护与窗口回归（已交出，释放文件）
+
+[交接](handoffs/2026-12-17-MEM-141-Codex.md)　源码 40505c5，发布包启动、内存、对局及进程回收复验通过。
+
+2026-12-17 接手 codex/v0.6 69cb2bb。核实实际启动拒绝与运行峰值，降低不必要的启动预算和游戏占用，保护低内存机器，验证启动、最小化和退出。认领 Start-MemoryBound.ps1、launcher/{Launcher.cs,PLAYER-GUIDE.txt,Test-Memory141.ps1,RELEASE-NOTES-v0.6.0-c16.txt}、game/{project.godot,export_presets.cfg,scripts/main.gd,scripts/core/window_activity.gd,scripts/battle.gd,scripts/visual/{horse_skin,horse_art,rider_view,equipment_art}.gd,tests/test_memory141.gd 及 UID}、logs/mem141-*、Play-Latest.cmd、c16 包、DESIGN_DECISIONS、HANDOFF、协作记录、2026-12-17-MEM-141-Codex.md。
+
 ## RIDER-140　头颈、握枪与持盾、衣物动态（已交出，文件已释放）
 
 源码 4e56086，独立桌面发布包复验及 ZIP 校验通过。[交接](handoffs/2026-12-17-RIDER-140-Codex.md)。

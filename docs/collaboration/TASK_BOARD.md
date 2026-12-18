@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## MEM-142　完整游戏内存与画面回归（已交出，释放文件）
+
+[交接](handoffs/2026-12-17-MEM-142-Codex.md)　b8b7a20，c17 完成 13 场，含启动器的私有峰值合计最高 454.5 MiB，工作集峰值合计最高 493.1 MiB。11 个到期的旧 Battle 已回收，1 个在首批结束时未到检查点。延长复跑 5 次重开均回收。
+
+2026-12-17　codex/v0.6　7cd48c3。目标 Windows 全流程 400–500 MiB，不降画质与动作质量。认领 game/{project.godot,export_presets.cfg,tests/test_memory142.gd 及 UID}、必要的渲染与资源优化（动手前追加具体文件）、logs/mem142-*、builds 的 c17、launcher/RELEASE-NOTES-v0.6.0-c17.txt、Play-Latest.cmd、DESIGN_DECISIONS、HANDOFF、协作记录、2026-12-17-MEM-142-Codex.md。独立桌面、内存限制和隔离档，验收多场与退出。
+
 ## MEM-141　低内存启动、运行保护与窗口回归（已交出，释放文件）
 
 [交接](handoffs/2026-12-17-MEM-141-Codex.md)　源码 40505c5，发布包启动、内存、对局及进程回收复验通过。

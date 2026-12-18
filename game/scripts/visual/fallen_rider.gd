@@ -43,6 +43,9 @@ var target_rotation = 0.0
 var source_recoil = 0.0
 var landing_speed = 0.0
 var loose_lance: RigidBody2D
+const RELEASE146 = .22
+var last_center146 = Vector2.INF
+var last_axis146 = Vector2.RIGHT
 var joints: Dictionary = {}
 var initial_aim = 0.0
 var roll_direction = 1.0
@@ -513,7 +516,12 @@ func complete_step117() -> void:
 		render_current115=Model.Rig115.body_pose(body,capture115,{},display114)
 		if overlap>0.0:Model.Rig115.translate_frame115(render_current115,Vector2(0,-overlap))
 		render_current115.lance_aim=held_aim114+rotation*int(fighter.direction)
-	if age>=.22 and not is_instance_valid(loose_lance):
+	if age<RELEASE146 and age+dt>=RELEASE146:
+		# Last constrained sample, after the display hull cleared the floor.
+		var held=visual.held_lance145()
+		last_axis146=Vector2(held.axis).rotated(rotation)
+		last_center146=position+Vector2(held.palm).rotated(rotation)+last_axis146*_center_from_palm146(held.length)
+	elif age>=RELEASE146 and not is_instance_valid(loose_lance):
 		_release_lance()
 	if grounded: ground_age += dt
 	for part in body.contacts:
@@ -661,8 +669,9 @@ func _update_pose() -> void:
 		renderer.detached_pose = pose
 		renderer.detached_legs = legs
 		renderer.stirrup_alpha = 1.0-smoothstep(.02,.18,age)
-		renderer.arm_support145 = 1.0-smoothstep(.025,.19,age)
-		renderer.hand_open145 = smoothstep(.22,.31,age)*(1.0-.55*smoothstep(.36,.72,age))
+		renderer.arm_support145 = 1.0-smoothstep(RELEASE146,RELEASE146+.15,age)
+		renderer.free_swing146 = 1.0-smoothstep(.0,.19,ground_age)
+		renderer.hand_open145 = smoothstep(RELEASE146,RELEASE146+.09,age)*(1.0-.55*smoothstep(.36,.72,age))
 		# A continuous wrist response follows the moving arm. Release reads
 		# this same hand and ray, rather than spawning a differently aimed lance.
 		renderer.fighter.aim = held_aim114
@@ -741,6 +750,9 @@ func lowest_core_point() -> float:
 func support_gap() -> float:
 	return maxf(0.0,ground_y-(position.y+lowest_core_point()))
 
+func _center_from_palm146(length:float)->float:
+	return Rider.Lance.GRIP_BACK144+(length-Rider.Lance.BUTT145)*.5
+
 func _release_lance() -> void:
 	# Place a separate whole weapon on the exact final grip/ray, before hiding
 	# the held draw. Its own collision can rotate it onto the ground without
@@ -749,20 +761,17 @@ func _release_lance() -> void:
 	var ray=Vector2(carried.axis).rotated(rotation)
 	var grip=position+Vector2(carried.palm).rotated(rotation)
 	var length:float=carried.length
-	var center_from_grip = Rider.Lance.GRIP_BACK144+(length-Rider.Lance.BUTT145)*.5
-	# Carry the velocity of the HELD centre: the real hand velocity of the
-	# body plus the shaft's own turn (torso spin and the wrist response).
-	var world_hand_rate = body.point_velocity(Body.HAND_R)
-	var release_spin = angular_velocity+clampf(float(joints.right_upper.velocity)*.45+float(joints.right_elbow.velocity)*.25,-WRIST_RATE114,WRIST_RATE114)
-	# At contact the resting end cannot continue down through the lane.
-	# Keep the hand velocity and turn about that end until release.
-	if carried.contact!=0.0:
-		var horizontal=ray.x*float(carried.contact)
-		if absf(horizontal)>1.0:
-			release_spin=clampf(-world_hand_rate.y/horizontal,-WRIST_RATE114,WRIST_RATE114)
-	var center_rate = world_hand_rate+Vector2(-ray.y,ray.x)*center_from_grip*release_spin
+	var center_from_grip = _center_from_palm146(length)
+	# The solver hand is a force anchor, not the projected glove. Differentiate
+	# the actual carried centre and ray, including any floor-driven rotation.
+	var center=grip+ray*center_from_grip
+	var center_rate=body.point_velocity(Body.HAND_R)
+	var release_spin=angular_velocity
+	if last_center146.is_finite():
+		center_rate=(center-last_center146)/STEP_SECONDS
+		release_spin=last_axis146.angle_to(ray)/STEP_SECONDS
 	loose_lance = RigidBody2D.new()
-	loose_lance.position = grip+ray*center_from_grip
+	loose_lance.position = center
 	loose_lance.rotation = ray.angle()
 	loose_lance.z_index = z_index
 	loose_lance.mass = 1.2

@@ -5,6 +5,7 @@ const Model=preload("res://scripts/core/joust_match.gd")
 const Fallen=preload("res://scripts/visual/fallen_rider.gd")
 
 class ReleaseProbe extends Fallen:
+	var gap146=INF
 	var previous_center=Vector2.INF
 	var previous_ray=Vector2.RIGHT
 	var measured_velocity=Vector2.ZERO
@@ -12,8 +13,16 @@ class ReleaseProbe extends Fallen:
 	var release_record={}
 	func _update_pose()->void:
 		super._update_pose()
-		var ray=Vector2(cos(float(fighter.aim))*int(fighter.direction),sin(float(fighter.aim))).rotated(rotation)
-		var center=position+Vector2(visual.detached_pose.right.hand).rotated(rotation)+ray*(Model.lance_render_length(fighter)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
+		if not visual.detached_lance_visible:return
+		var held=visual.held_lance145()
+		var ray=Vector2(held.axis).rotated(rotation)
+		var center=position+Vector2(held.palm).rotated(rotation)+ray*(float(held.length)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
+		var pose=visual.detached_pose
+		var inv=pose.torso_transform.affine_inverse()
+		var shield=Rider._arm_in_space(pose.left,inv)
+		visual._tailor_arm140("left",shield,inv)
+		for point in [shield.shoulder,shield.elbow,shield.palm140]:
+			gap146=minf(gap146,(point.x-(inv*Vector2(held.palm)).x)*fighter.direction)
 		if previous_center.is_finite():
 			measured_velocity=(center-previous_center)/STEP_SECONDS
 			measured_spin=previous_ray.angle_to(ray)/STEP_SECONDS
@@ -50,6 +59,8 @@ func run()->void:
 							actor.advance(1.0/120)
 							if not actor.release_record.is_empty():break
 						var record=actor.release_record.duplicate(true)
+						record["arm_gap"]=actor.gap146
+						check(actor.gap146>=27.0,"Arms clear until release")
 						record.merge({"facing":facing,"zone":zone,"own_speed":speeds.x,"other_speed":speeds.y,"impulse":impulse,"broken":broken})
 						check(not actor.release_record.is_empty(),"Lance released within the fixture window")
 						if not actor.release_record.is_empty():

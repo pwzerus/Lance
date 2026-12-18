@@ -8,11 +8,26 @@ const Catalogue = preload("res://scripts/core/catalogue.gd")
 
 class Probe extends Fallen:
 	var release_record: Dictionary = {}
+	var held_gap146=INF
+	func _update_pose()->void:
+		super._update_pose()
+		if not visual.detached_lance_visible:return
+		var pose=visual.detached_pose
+		var inv=pose.torso_transform.affine_inverse()
+		var edges=[-INF,INF]
+		for i in 2:
+			var side=["right","left"][i]
+			var arm=Rider._arm_in_space(pose[side],inv)
+			visual._tailor_arm140(side,arm,inv)
+			for p in [arm.shoulder,arm.elbow,arm.palm140]:
+				var x=p.x*fighter.direction
+				edges[i]=maxf(edges[i],x) if i==0 else minf(edges[i],x)
+		held_gap146=minf(held_gap146,edges[1]-edges[0])
 	func _release_lance() -> void:
 		var held=visual.held_lance145()
 		var held_ray=Vector2(held.axis).rotated(rotation)
-		var held_grip = position+Vector2(visual.detached_pose.right.hand).rotated(rotation)
-		var center_offset = (Model.lance_render_length(fighter)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
+		var held_grip = position+Vector2(held.palm).rotated(rotation)
+		var center_offset = (float(held.length)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
 		super._release_lance()
 		var released_ray = Vector2.from_angle(loose_lance.rotation)
 		var released_grip = loose_lance.position-released_ray*center_offset
@@ -161,6 +176,14 @@ func run_case(zone: String, facing: int, hz: int, blood: bool) -> void:
 	var at_half_second = PackedVector2Array()
 	for frame in range(hz*4):
 		actor.advance(1.0/hz)
+		if actor.visual.free_swing146>0.0:
+			var pose=actor.visual.detached_pose
+			var inv=pose.torso_transform.affine_inverse()
+			var arm=Rider._arm_in_space(pose.right,inv)
+			actor.visual._tailor_arm140("right",arm,inv)
+			var world=Transform2D(actor.rotation,actor.position)*pose.torso_transform
+			var depth=maxf((world*arm.palm140).y,(world*arm.elbow).y)+9.0-actor.ground_y
+			row.arm_depth146=maxf(row.get("arm_depth146",0.0),depth)
 		inspect(actor,row)
 		var aim_step = absf(float(actor.fighter.aim)-previous_aim)
 		check(aim_step<11.0/hz+.001,"Held lance follows a finite wrist rotation before release")
@@ -181,6 +204,9 @@ func run_case(zone: String, facing: int, hz: int, blood: bool) -> void:
 		check(actor.release_record.grip_error<.002 and actor.release_record.ray_error<.0001,"Released lance begins on the exact held hand and ray",actor.release_record)
 		check(actor.release_record.clearance>=-.01,"Held shaft releases above its lane",actor.release_record)
 		check(actor.release_record.held_hidden and actor.release_record.far_hidden,"Release removes both held weapon layers")
+	check(row.arm_depth146<.1,"Free arm above lane",row)
+	row.held_gap146=actor.held_gap146
+	check(actor.held_gap146>=27.0,"Separate arm chains before release",row)
 	row.release = actor.release_record
 	row.half_second_body = vector_rows(at_half_second)
 	var key = zone+"/"+str(facing)+"/"+str(pose_config)

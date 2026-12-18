@@ -51,6 +51,7 @@ var detached_far_only = false
 var detached_far_visible = true
 var stirrup_alpha = 1.0
 var arm_support145 = 1.0
+var free_swing146 = 0.0
 var hand_open145 = 0.0
 var horse_opacity = 1.0
 var fighter: Dictionary = {}
@@ -934,42 +935,51 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var facing=float(fighter.direction)
 	var anchor:Vector2=arm.hand
 	var tucked=1.0 if detached_pose.is_empty() else arm_support145
-	if side=="right" and detached_lance_visible:
+	if side=="right" and not detached_lance_visible and free_swing146>0.0:
+		# Once the stock leaves the hand, swing the open arm down on its
+		# own side. Rotate both bones together, preserving their lengths
+		# and the elbow bend. Ground contact returns control to the body.
+		var shoulder:Vector2=arm.shoulder
+		var reach=anchor-shoulder
+		var across=reach.x*facing
+		var sweep=clampf(atan2(across,reach.y)-.16,0.0,1.65)
+		var turn=sweep*smoothstep(9.0,25.0,across)*facing*free_swing146
+		arm.elbow=shoulder+(Vector2(arm.elbow)-shoulder).rotated(turn)
+		anchor=shoulder+reach.rotated(turn)
+	if side=="right" and (detached_lance_visible or tucked>0.0):
 		# The simulated anchor sits forward of the glove. Re-project the shaft
 		# from the armpit to the exact contact tip, even on a pitched torso.
 		var angle=Model.lance_render_angle(fighter)
 		var ray=frame.basis_xform(Vector2(cos(angle)*facing,sin(angle))).normalized()
 		var reach=Model.lance_render_length(fighter)
-		var pocket=Vector2(arm.shoulder)+Vector2(facing,17.0)
-		var span=anchor+ray*reach-pocket
-		var line=span.normalized() if span.length_squared()>.000001 else ray
+		# Keep the weapon against the ribs. The arm presses OVER the stock,
+		# with the elbow sweeping aft as the torso pitches away from the tip.
+		var shoulder:Vector2=arm.shoulder
+		var tip=Vector2(arm.hand)+ray*reach
+		var pitch=(tip-shoulder-Vector2(-4.0*facing,18.0)).normalized().y
 		var load=clampf(float(fighter.get("lance_compression",0)),0.0,14.0)
-		# In a foreshortened broken-lance pose the remaining wood can
-		# project shorter than the nominal grip. Let the fist tuck in.
-		var lead=minf(32.0-load*.46,span.length()-Lance.GRIP_BACK144-6.0)
-		var axis=ray.slerp(line,tucked) if tucked>0.0 else ray
-		anchor=anchor.lerp(pocket+line*lead,tucked)
-		arm.weapon_length145=lerpf(reach,span.length()-lead-Lance.GRIP_BACK144,tucked)
-		# A defeated rider can pitch the tip through the lane well before
-		# letting go. Transfer ground contact at the wrist, never to the
-		# active combat ray or the rider's support solver.
-		if not detached_pose.is_empty() or bool(fighter.get("ko",false)):
-			axis=_grounded_axis145(frame,anchor,axis,arm.weapon_length145,arm)
-		arm.shaft140=axis
-		arm.weapon_base145=anchor+axis*Lance.GRIP_BACK144
-		# Let the elbow sweep back on impact and drop as the tip lowers.
-		var pitch=clampf(line.y,-.75,.75)
-		var bend=Vector2(arm.shoulder)+Vector2((-4.0+pitch*5-load*.48)*facing,35.0+pitch*11-load*.22)
-		arm.elbow=Vector2(arm.elbow).lerp(bend,tucked)
-		# Pitching out of the saddle can project the forearm end-on.
-		# Swing the elbow out along the shoulder-to-glove perpendicular
-		# instead of letting the wrist and elbow occupy the same pixels.
-		var room=Vector2(arm.elbow).distance_to(anchor)
-		if room<34.0:
-			var chord=anchor-Vector2(arm.shoulder)
-			var outward=Vector2(-chord.y,chord.x).normalized()*facing
-			var bent=Vector2(arm.shoulder)+chord*.54+outward*25.0
-			arm.elbow=Vector2(arm.elbow).lerp(bent,(1.0-smoothstep(15,34,room))*tucked)
+		var sweep=smoothstep(.16,.98,pitch)
+		var back_offset=7.0+21.0*sweep+load*.23
+		var bend=shoulder+Vector2(-back_offset*facing,sqrt(39.0*39.0-back_offset*back_offset))
+		var pocket=shoulder.lerp(bend,.48)
+		var span=tip-pocket
+		var line=span.normalized() if span.length_squared()>.000001 else ray
+		# The rear grip stays inside the weapon-side half of the torso.
+		# Leave room for a foreshortened stub after a break.
+		var lead=minf(23.0+5.0*sweep-load*.2,span.length()-Lance.GRIP_BACK144-6.0)
+		if detached_lance_visible:
+			arm.elbow=bend
+			anchor=pocket+line*lead
+			arm.weapon_length145=span.length()-lead-Lance.GRIP_BACK144
+			# Floor contact only affects a defeated or detached rider.
+			if not detached_pose.is_empty() or bool(fighter.get("ko",false)):
+				line=_grounded_axis145(frame,anchor,line,arm.weapon_length145,arm)
+			arm.shaft140=line
+			arm.weapon_base145=anchor+line*Lance.GRIP_BACK144
+		else:
+			var lower=anchor-Vector2(arm.elbow)
+			arm.elbow=shoulder+(Vector2(arm.elbow)-shoulder).slerp(bend-shoulder,tucked)
+			anchor=arm.elbow+lower.slerp(pocket+line*lead-bend,tucked)
 	elif side=="left" and tucked>0.0:
 		# At low guard the arm bends in depth. Project the elbow down the
 		# outside of the ribcage instead of folding it across the belt.
@@ -977,14 +987,27 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		var joint:Vector2=arm.elbow
 		var rise=smoothstep(-17.0,33.0,shoulder.y-anchor.y)
 		var forward=smoothstep(21,38,(anchor.x-shoulder.x)*facing)
-		var side_bend=shoulder+Vector2((-1.0+10.0*forward)*facing,35.0)
+		var side_bend=shoulder+Vector2((7.0+6.0*forward)*facing,35.0)
 		# Keep a forward slope into the grip even at high guard. The
 		# lifted elbow stays below the hand and inside the rim.
 		var lifted=joint.lerp(shoulder+Vector2(18*facing,11),.63)
 		arm.elbow=joint.lerp(side_bend.lerp(lifted,rise),tucked)
+	if side=="right" and not detached_lance_visible and free_swing146>0.0 and cloth_floor117!=INF:
+		# Account for the radius of the glove and sleeve. Ease into the
+		# floor without lifting the entire falling rider by a drawn hand.
+		var world=Transform2D(get_parent().rotation,get_parent().position)*frame.affine_inverse()
+		var up=world.affine_inverse().basis_xform(Vector2.UP)
+		arm.elbow+=up*_arm_contact146((world*Vector2(arm.elbow)).y)
+		anchor+=up*_arm_contact146((world*anchor).y)
 	arm.palm140=anchor
 	var back=(Vector2(arm.elbow)-anchor).normalized()
 	arm.wrist140=anchor+back*minf(10.0,anchor.distance_to(arm.elbow)*.38)
+
+func _arm_contact146(y:float)->float:
+	var depth=y+9.0-cloth_floor117
+	if depth<=-3.0:return 0.0
+	if depth>=3.0:return depth
+	return (depth+3.0)*(depth+3.0)/12.0
 
 func _grounded_axis145(inverse:Transform2D,palm:Vector2,axis:Vector2,length:float,arm:Dictionary)->Vector2:
 	var world=inverse.affine_inverse()

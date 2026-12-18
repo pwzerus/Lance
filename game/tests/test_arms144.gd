@@ -31,8 +31,11 @@ func sample(view,pose,context):
 			fail_if(hand.distance_to(arm.hand)>.01,"shield handle",context)
 		else:
 			fail_if(absf((arm.weapon_base145-hand).cross(arm.shaft140))>.01,"off shaft",context)
-			var pocket=shoulder+Vector2(view.fighter.direction,17)
+			var pocket=shoulder.lerp(elbow,.48)
 			var tail=arm.weapon_base145-arm.shaft140*View.Lance.BUTT145
+			var clamp_point=Geometry2D.segment_intersects_segment(shoulder,elbow,tail,hand)
+			fail_if(clamp_point==null or pocket.distance_to(clamp_point)>.1,"missed bicep",context)
+			fail_if(hand.x*view.fighter.direction>-3.0,"grip crosses chest",context+[hand])
 			fail_if(absf((hand-pocket).cross(arm.shaft140))>.01 or (pocket-tail).dot(arm.shaft140)<25,"unsupported",context)
 		arms.append([shoulder,elbow,hand])
 	var gap=INF
@@ -45,7 +48,7 @@ func sample(view,pose,context):
 	closest=minf(closest,gap)
 	fail_if(gap<0.1,"crossed",context+[str(arms)])
 	fail_if(hands<17.0,"touching gloves",context+[hands])
-	fail_if(gap<10.0,"crowded sleeves",context+[gap,str(arms)])
+	fail_if(gap<27.0,"crowded sleeves",context+[gap,str(arms)])
 	samples+=1
 
 func run():

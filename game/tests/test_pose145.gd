@@ -9,6 +9,82 @@ var folder=""
 var failed=[]
 var samples=[]
 var sheets=[]
+var ink_checks=0
+var crowded=0
+var overlaps=0
+var min_space=INF
+
+# Draw the real sleeves, gloves and armour twice in the same coordinates.
+# A front arm cannot hide a collision from this test. No shield or shaft
+# is included in the two masks: both intentionally occlude parts of a hand.
+class ArmMask extends Rider:
+	var mask_side="right"
+	func _draw():
+		cloth_id139=str(fighter.stats.get("armor_art",""))
+		cloth_colors139=Common.CLOTH.get(cloth_id139,[])
+		var pose=arm_pose(fighter)
+		var inverse=pose.torso_transform.affine_inverse()
+		var arm=_arm_in_space(pose[mask_side],inverse)
+		_tailor_arm140(mask_side,arm,inverse)
+		_draw_anatomical_arm(mask_side,arm,Color.WHITE,true,true)
+		_draw_grip(mask_side,arm,Color.WHITE)
+
+func ink_trial146():
+	var state=root.get_node("GameState")
+	for shirt in ["tunic_linen139","tunic_wool139","tunic_quilt139","tunic_leather139","mail_basic","eng_armor_2"]:
+		var gear=state.default_profile().equipped
+		gear.armor=shirt
+		var stats=Catalogue.stats(state.items,gear)
+		var model=Model.new("arena",stats,stats,146)
+		var actors=[]
+		for cell in 16:
+			var i=cell%8
+			var f=model.fighters[cell/8].duplicate()
+			f.x=0.0
+			f.lane_y=0.0
+			f.guard=[0.,.15,.34,.43,.55,.7,.85,1.][i]
+			f.aim=[.26,-.08,.15,-.08,-.24,.06,.24,-.38][i]
+			f.lean=[.5,0.,.45,0.,-.7,.0,.28,-.6][i]
+			var actor=ArmMask.new()
+			actor.position=Vector2(cell%4*180+88,cell/4*180+139)
+			actor.fighter=f
+			root.add_child(actor)
+			actor.set_process(false)
+			actors.append(actor)
+		var masks=[]
+		for side in ["right","left"]:
+			for actor in actors:
+				actor.mask_side=side
+				actor.queue_redraw()
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var im=root.get_texture().get_image()
+			masks.append(im)
+			if shirt=="tunic_linen139":im.save_png(folder+"/mask_"+side+".png")
+		for cell in 16:
+			var start=Vector2i(cell%4,cell/4)*180
+			var rear=-INF
+			var front=INF
+			var bg=masks[0].get_pixel(0,0)
+			var count=0
+			for y in range(start.y,start.y+180):
+				for x in range(start.x,start.x+180):
+					var at=(x-start.x-88)*actors[cell].fighter.direction
+					var a=masks[0].get_pixel(x,y)!=bg
+					var b=masks[1].get_pixel(x,y)!=bg
+					if a:rear=maxf(rear,at)
+					if b:front=minf(front,at)
+					if a and b:count+=1
+			if not is_finite(rear+front):failed.append(["empty mask",shirt,cell])
+			min_space=minf(min_space,front-rear-1)
+			if count>0:overlaps+=1
+			if front-rear-1<3:crowded+=1
+			ink_checks+=1
+		for actor in actors:actor.queue_free()
+		await process_frame
+	print("ARM_INK146 ",ink_checks," overlap ",overlaps," crowded ",crowded," gap ",min_space)
+	if crowded>0 or overlaps>0:failed.append(["sleeve clearance",crowded,overlaps,min_space])
+
 
 func _initialize():call_deferred("run")
 
@@ -111,12 +187,13 @@ func run():
 	root.content_scale_size=Vector2i(720,720)
 	RenderingServer.set_default_clear_color(Color("435253"))
 	await process_frame
+	await ink_trial146()
 	await strip("raise",[0,21,53,115],false,false)
 	await strip("lower",[130,163,197,260],false,false)
 	await strip("armor",[42,111,173,260],false,true)
 	await strip("plate",[0,113,169,259],false,true)
 	await strip("release",[0,12,23,40],true,false)
 	await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples}))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

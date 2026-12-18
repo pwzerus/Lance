@@ -549,6 +549,8 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	if not cloth_colors139.is_empty():
 		shoulder_lift140=Vector2(Common.lift140(right_arm),Common.lift140(left_arm))
 	_draw_impact_torso()
+	if not cloth_colors139.is_empty():
+		Common.tailoring143(self,cloth_id139,_torso_surface_point)
 	Trace099.measure("draw_torso115",draw_torso115)
 	var draw_armor115=Trace099.begin()
 	_draw_armor_detail()
@@ -576,9 +578,12 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var helmet_art = Art.descriptor(fighter.stats,"helmet")
 	var head_box: Rect2 = Common.hat_box(head_fit.helmet,str(fighter.stats.get("helmet_art","")))
 	if not helmet_art.is_empty() and head_texture!=null:
+		var hat_id := str(fighter.stats.get("helmet_art",""))
+		Common.lining143(self,hat_id)
 		if bool(helmet_art.get("open_face",false)):
 			Face.draw_mounted_face(self,appearance,head_fit,bool(fighter.get("unconscious",false)))
 		draw_texture_rect(head_texture,head_box,false)
+		Common.facing_trim143(self,hat_id)
 	elif head_tier==0:
 		Face.draw_head(self,appearance,head_tier,Color(str(fighter.stats.get("helmet_color","8e999c"))),head_box,bool(fighter.get("unconscious",false)))
 	else:
@@ -941,17 +946,16 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool) -> void:
 	var wrist:Vector2=arm.wrist140
 	if not cloth_colors139.is_empty():
-		var quilt=cloth_id139=="tunic_quilt139"
 		var dir=float(fighter.direction)
 		var first=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
 		var last=(wrist-Vector2(arm.elbow)).normalized()
 		var flex=clampf((1.0-first.dot(last))*.64,0,1)
 		if upper:
-			Common.sleeve(self,arm.shoulder,arm.elbow,cloth_colors139,tint,false,quilt,flex,dir)
+			Common.sleeve(self,arm.shoulder,arm.elbow,cloth_colors139,tint,false,cloth_id139,flex,dir)
 			_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
 		if lower:
 			Common.bend(self,arm,cloth_colors139,tint,dir,flex)
-			Common.sleeve(self,arm.elbow,wrist,cloth_colors139,tint,true,quilt,flex,dir)
+			Common.sleeve(self,arm.elbow,wrist,cloth_colors139,tint,true,cloth_id139,flex,dir)
 		return
 	if upper:
 		_draw_shoulder_seal(arm,tint,tint==Color.WHITE)

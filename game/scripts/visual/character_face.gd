@@ -234,6 +234,14 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 		block(canvas,rect,span_jaw.x,row,2+(row-24)*.45,1,shade)
 		block(canvas,rect,span_jaw.x-1,row,1,1,contour)
 	block(canvas,rect,12,chin_row-1,3,1,soft_shade)
+	# A receding temple, a small zygomatic highlight and the turn beneath
+	# the jaw keep the far plane narrow, including under a low brim.
+	block(canvas,rect,near_x-1,eye_y+3,4.5,1,light)
+	block(canvas,rect,near_x-2,eye_y+4,2.5,2,soft_shade)
+	block(canvas,rect,near_x-1,eye_y+6,2,2,shade)
+	block(canvas,rect,near_x+1,eye_y+7,2,1,soft_shade)
+	block(canvas,rect,13,chin_row-1,3,1,shade)
+	block(canvas,rect,16,chin_row,4,.5,soft_shade)
 	# Near ear and cropped hairline, both behind the eye plane.
 	block(canvas,rect,5 if shape!=2 else 7,16,3,6,contour)
 	block(canvas,rect,6 if shape!=2 else 8,16,2,5,shade)
@@ -242,6 +250,15 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 	block(canvas,rect,9,8,5,2,hair)
 	block(canvas,rect,14,9,5,2,hair)
 	block(canvas,rect,19,10,4,1,hair)
+	var temple=8 if shape==2 else 6
+	block(canvas,rect,temple,14,3,2,hair.lightened(.08))
+	block(canvas,rect,temple+2,15,1.5,4,hair)
+	block(canvas,rect,temple+2,19,1,2,hair.darkened(.17))
+	block(canvas,rect,temple,17,1,1.5,light)
+	block(canvas,rect,temple+.5,18.5,1,1,contour)
+	block(canvas,rect,temple,20,1.5,1,soft_shade)
+	block(canvas,rect,10,11,4,1.5,shade)
+	block(canvas,rect,14,11,7,1,soft_shade)
 	# HORSE-065 face pass: same 32x40 layout and options, features drawn at
 	# half-cell precision (block() takes fractional cells) so eyes, brows,
 	# nose and lips read as shapes instead of single 1-cell bars.
@@ -334,6 +351,9 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 			block(canvas,rect,20,mouth_y-2,3,1,hair)
 			block(canvas,rect,22,mouth_y-1,2,3,hair)
 			block(canvas,rect,13,chin_row,4,1,hair.lightened(.16))
+			block(canvas,rect,15,chin_row+1,5,1,hair.darkened(.24))
+			block(canvas,rect,12,26,1,2,hair.lightened(.15))
+			block(canvas,rect,19,chin_row-1,2,1,hair.lightened(.10))
 		3:
 			block(canvas,rect,15,mouth_y-2,4,1,hair)
 			block(canvas,rect,20,mouth_y-2,3,1,hair)
@@ -349,10 +369,19 @@ static func draw_face(source_canvas: Object, appearance: Dictionary, rect: Rect2
 			block(canvas,rect,20,mouth_y-2,3,1,hair)
 			block(canvas,rect,22,mouth_y-1,2,3,hair)
 			for row in range(mouth_y+2,37):
-				var taper = maxi(0,row-30)/2
-				block(canvas,rect,10+taper,row,14-taper*2,1,hair)
-			block(canvas,rect,13,29,2,3,hair.lightened(.14))
-			block(canvas,rect,15,32,1,3,hair.lightened(.10))
+				var taper = maxf(0,row-30)*.72
+				var span = face_span(shape,mini(row,chin_row))
+				var start = maxf(9.0+taper,span.x-1)
+				var width = 23.5-taper-start
+				block(canvas,rect,start,row,width,1,hair.darkened(.28))
+				block(canvas,rect,start+1,row,width-2,1,hair)
+				if row<34:
+					block(canvas,rect,start+1.5,row,1,1,hair.lightened(.15))
+			block(canvas,rect,14,29,2,2,hair.lightened(.17))
+			block(canvas,rect,16,31,1,3,hair.lightened(.12))
+			block(canvas,rect,18,30,1,3,hair.darkened(.22))
+			block(canvas,rect,19,31,1,2,hair.lightened(.09))
+			block(canvas,rect,16,35,2,1,hair.darkened(.16))
 
 static func draw_portrait(canvas: CanvasItem, appearance: Dictionary, rect: Rect2) -> void:
 	# Only the character editor owns this shoulder crop. Mounted/legacy helmet

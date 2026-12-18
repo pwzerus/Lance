@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## ARM-146　持枪双臂分区与腋下夹持（Codex 已交出）
+
+2026-12-18　codex/v0.6 38f4369 → 6e07926，Windows c21 已验证。[实际修改与验证范围](handoffs/2026-12-18-ARM-146-Codex.md)。原认领 game/scripts/visual/{rider_view,common_gear139,fallen_rider,lance_art}.gd、game/scripts/core/rider_rig115.gd、game/tests/test_{arms144,pose145,rider140,release105,fall_v057,feel120_handoff,fall_scene_v050}.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c21.txt、Play-Latest.cmd、logs/arm146-*、builds 下 c21、DESIGN_DECISIONS、HANDOFF、协作记录与 2026-12-18-ARM-146-Codex.md。
+
 ## ARM-145　夹枪、举盾、肘部与离鞍（Codex 已交出，文件释放）
 
 2026-12-18　codex/v0.6 1f2446c。认领 game/scripts/visual/{rider_view,common_gear139,lance_art,fallen_rider,rider_arm_art,rider_body114}.gd、game/tests/test_{rider140,arms144,lance_polygons083,release105,fall_v057,fall_scene_v050,feel120_handoff,pose145}.gd 及新 UID、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c20.txt、Play-Latest.cmd、logs/arm145-*、builds 下 c20、DESIGN_DECISIONS、HANDOFF、协作记录与 2026-12-18-ARM-145-Codex.md。源码 df3d3b4，Windows c20 已切换，正式包 24 场景及试骑通过。

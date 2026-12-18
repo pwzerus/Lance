@@ -36,6 +36,18 @@ static func lining143(c: CanvasItem, id: String) -> void:
 		var wool := id == "hat_hood139"
 		var rim := Color("212830") if wool else Color("402932")
 		var inside := Color("304440") if wool else Color("886245")
+		# The far flap hangs from the brim behind the cheek. Its lower
+		# point meets the existing chin tape, also when mirrored.
+		if wool:
+			c.draw_colored_polygon(PackedVector2Array([Vector2(5,-130),Vector2(18,-126),
+				Vector2(16,-113),Vector2(16,-96),Vector2(21,-87),Vector2(1,-92)]),rim)
+			c.draw_colored_polygon(PackedVector2Array([Vector2(10,-126),Vector2(16,-125),
+				Vector2(14,-108),Vector2(15,-95),Vector2(18,-90),Vector2(8,-96)]),inside)
+		else:
+			c.draw_colored_polygon(PackedVector2Array([Vector2(4,-127),Vector2(19,-124),
+				Vector2(18,-114),Vector2(19,-99),Vector2(17,-94),Vector2(10,-91)]),rim)
+			c.draw_colored_polygon(PackedVector2Array([Vector2(9,-124),Vector2(17,-123),
+				Vector2(16,-115),Vector2(17,-99),Vector2(15,-95),Vector2(9,-94)]),inside)
 		c.draw_colored_polygon(PackedVector2Array([Vector2(-17,-117),Vector2(-4,-130),
 			Vector2(11,-125),Vector2(14,-115),Vector2(13,-97),Vector2(9,-90),
 			Vector2(-8,-91),Vector2(-15,-99)]),rim)
@@ -60,9 +72,9 @@ static func facing_trim143(c: CanvasItem, id: String) -> void:
 			c.draw_line(Vector2(-14,-109),Vector2(-12,-99),Color("efd49a"),2)
 			c.draw_line(Vector2(-11,-97),Vector2(-3,-91),Color("452b25"),3)
 			c.draw_line(Vector2(-11,-97),Vector2(-3,-91),Color("d4ad79"),1)
-			# Fasten the old upturned chin tape to the far side of the cap.
-			c.draw_polyline(PackedVector2Array([Vector2(13,-97),Vector2(15,-104),Vector2(15,-118)]),Color("4a3127"),2.5)
-			c.draw_line(Vector2(15,-105),Vector2(15,-118),Color("e2c390"),1)
+			c.draw_polyline(PackedVector2Array([Vector2(13,-94),Vector2(17,-98),
+				Vector2(16,-111),Vector2(17,-122)]),Color("452e25"),2.5)
+			c.draw_line(Vector2(17,-98),Vector2(16,-111),Color("d8ae72"),1)
 		"hat_hood139":
 			c.draw_polyline(PackedVector2Array([Vector2(-14,-114),Vector2(-13,-103),
 				Vector2(-10,-97),Vector2(-9,-92)]),Color("16272a"),2)

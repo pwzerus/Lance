@@ -147,6 +147,14 @@ var smoke_original_profile: Dictionary = {}
 var smoke_contacts: Array = []
 var smoke_last_report = 0
 var practice_match = false
+const Outfit143=preload("res://scripts/core/outfit143.gd")
+const Outfitter143=preload("res://scripts/ui/outfitter143.gd")
+var trial_key143 := ""
+var original143 := false
+var trial_same143 := false
+var trial_rows143 := {}
+var shop_key143 := ""
+var shop_confirm143 := false
 ## LEVEL-092: the campaign level being played (empty for free matches).
 var current_level: Dictionary = {}
 var level_chapter = -1
@@ -260,6 +268,50 @@ func _add_preview(point: Vector2, preview_scale: float = 1.0, stats: Dictionary 
 	preview.preview = true
 	add_child(preview)
 
+func show_outfit143(key: String="ride", confirming: bool=false, notice: String="") -> void:
+	if is_instance_valid(battle):_close_battle()
+	current_level={}
+	result_visible=false
+	trial_key143=""
+	trial_rows143.clear()
+	var offer:=Outfit143.quote(GameState.items,GameState.profile,key)
+	if offer.is_empty() or GameState.recovery_required:
+		show_home()
+		return
+	page="outfit143"
+	shop_key143=key
+	shop_confirm143=confirming and offer.price>0 and GameState.profile.coins>=offer.price
+	_clear_screen()
+	_header("军械库  /  试配")
+	Outfitter143.render(self,GameState,offer,shop_confirm143,notice)
+	queue_redraw()
+
+func confirm_outfit143(key: String, price: int) -> void:
+	if page!="outfit143" or shop_key143!=key or (price>0 and not shop_confirm143):return
+	shop_confirm143=false
+	var failure:=GameState.order_outfit143(key,price)
+	show_outfit143(key,false,"整备完成，已保存。" if failure.is_empty() else failure)
+
+func start_trial143(key: String) -> void:
+	if page!="outfit143" or shop_confirm143 or key!=shop_key143:return
+	_start_match("arena",true,null,key)
+
+func repeat_trial143(original: bool) -> void:
+	if trial_key143.is_empty() or not result_visible or page!="battle":return
+	_start_match("arena",true,null,trial_key143,original)
+
+func next_number143() -> int:
+	for number in range(1,Campaign.COUNT+1):
+		if number not in GameState.profile.campaign_cleared and GameState.campaign_unlocked(number):
+			return number
+	return 0
+
+func next_outfit143() -> void:
+	if page!="outfit143" or shop_confirm143:return
+	var number:=next_number143()
+	if number>0:_start_level(number)
+	else:show_levels()
+
 func show_home() -> void:
 	if GameState.recovery_required:
 		show_save_recovery()
@@ -274,30 +326,41 @@ func show_home() -> void:
 	camp.equipment = GameState.player_stats()
 	camp.banner_color = Catalogue.REGION_COLORS[region]
 	screen.add_child(camp)
-	UI.label(screen,"LANCE  /  LAUREL",Vector2(80,117),17,UI.GOLD)
-	UI.label(screen,"骑枪与桂冠",Vector2(74,155),57,UI.INK)
-	UI.label(screen,"尘土扬起之前，决定这一枪。",Vector2(80,243),23,UI.MUTED)
+	var save_caption = "进度待保存" if GameState.profile_save_pending else "自动保存已开启"
+	UI.label(screen,save_caption+"　v"+build_version,Vector2(532,33),18,UI.GOLD if GameState.profile_save_pending else UI.MUTED).name="HomeSaveStatus"
+	UI.label(screen,"骑枪与桂冠",Vector2(74,123),57,UI.INK)
+	UI.label(screen,"尘土扬起之前，决定这一枪。",Vector2(80,211),23,UI.MUTED)
 	var cleared = GameState.profile.get("campaign_cleared",[]).size()
-	var campaign = UI.button(screen,"关卡挑战  %d/%d" % [cleared,Campaign.COUNT],Rect2(78,314,266,76),func():show_levels(),true)
+	var campaign = UI.button(screen,"关卡挑战  %d/%d" % [cleared,Campaign.COUNT],Rect2(78,270,298,96),func():show_levels(),true)
 	campaign.add_theme_font_size_override("font_size",24)
-	var start = UI.button(screen,"自由对战",Rect2(364,314,266,76),show_match_setup)
+	var start = UI.button(screen,"自由对战",Rect2(394,270,298,96),show_match_setup)
 	start.add_theme_font_size_override("font_size",24)
-	UI.label(screen,"挑战关卡赢取银币，也可以自由比武。",Vector2(80,407),17,UI.MUTED,560)
-	UI.button(screen,"军械库",Rect2(78,458,266,72),show_armory)
-	UI.button(screen,"练习场",Rect2(364,458,266,72),show_practice_setup)
-	UI.label(screen,"换上你的纹章与装备",Vector2(94,543),16,UI.MUTED)
-	UI.label(screen,"补练实击与格挡" if _needs_combat_refresher122() else "分步上手与自由对冲",Vector2(380,543),16,UI.MUTED)
-	UI.button(screen,"存档 / 继续进度",Rect2(78,600,266,52),show_saves)
+	var route143="全部关卡已通关  ·  挑战远征，争取不败桂冠。"
+	var next143=next_number143()
+	if next143>0:
+		var prize=Campaign.reward_coins(next143,next143%Campaign.PER_CHAPTER==0)
+		route143="第 %d 关首胜  +%d 银币" % [next143,prize]
+		if next143==1:
+			var quote=Outfit143.quote(GameState.items,GameState.profile,"padded")
+			if not quote.is_empty() and quote.price>0 and int(GameState.profile.coins)+prize>=int(quote.price):
+				route143+="    ·    可配齐绗缝防具"
+		elif next143%Campaign.PER_CHAPTER==0:route143+="    ·    章节决战"
+	UI.label(screen,route143,Vector2(80,379),22,UI.INK,612).name="CampGoal143"
+	UI.button(screen,"军械库",Rect2(78,427,298,96),show_armory).add_theme_font_size_override("font_size",24)
+	UI.button(screen,"练习场",Rect2(394,427,298,96),show_practice_setup).add_theme_font_size_override("font_size",24)
+	UI.label(screen,"换上你的纹章与装备",Vector2(88,532),18,UI.MUTED)
+	UI.label(screen,"补练实击与格挡" if _needs_combat_refresher122() else "分步上手与自由对冲",Vector2(404,532),18,UI.MUTED)
+	UI.button(screen,"存档 / 继续进度",Rect2(78,568,298,96),show_saves).add_theme_font_size_override("font_size",22)
 	var travel = "骑士远征"
 	if not GameState.profile.journey.is_empty():
 		travel = "远征战报" if GameState.profile.journey.stage=="ended" else "继续远征 · %d 胜" % GameState.profile.journey.wins
-	UI.button(screen,travel,Rect2(364,600,266,52),show_journey,true).name="BeginJourney"
-	UI.button(screen,"历史手记",Rect2(78,672,172,46),show_history)
-	UI.button(screen,"设置",Rect2(268,672,172,46),show_settings)
-	UI.button(screen,"保存并退出",Rect2(458,672,172,46),_save_and_exit)
-	var save_caption = "进度待保存" if GameState.profile_save_pending else "自动保存已开启"
-	UI.label(screen,save_caption+"　v"+build_version,Vector2(80,750),15,UI.MUTED).name="HomeSaveStatus"
-	UI.button(screen,"玩法与制作说明",Rect2(384,742,246,36),show_help)
+	var expedition=UI.button(screen,travel,Rect2(394,568,298,96),show_journey)
+	expedition.name="BeginJourney"
+	expedition.add_theme_font_size_override("font_size",22)
+	UI.button(screen,"历史手记",Rect2(78,681,136,94),show_history)
+	UI.button(screen,"设置",Rect2(226,681,108,94),show_settings)
+	UI.button(screen,"玩法与制作说明",Rect2(346,681,198,94),show_help)
+	UI.button(screen,"保存并退出",Rect2(556,681,136,94),_save_and_exit)
 	UI.label(screen,"你的骑士",Vector2(813,122),16,UI.GOLD)
 	var current_kit = GameState.profile.equipped
 	var garment = Catalogue.find(GameState.items,current_kit.armor)
@@ -309,8 +372,11 @@ func show_home() -> void:
 		var mount = Catalogue.find(GameState.items,current_kit.horse)
 		outfit = "%s  ·  %s  ·  %s" % [hat.get("name",""),garment.name,mount.get("name","")]
 	UI.label(screen,Catalogue.REGIONS[region]+" · "+title,Vector2(813,161),25,UI.INK)
-	UI.label(screen,outfit,Vector2(813,205),15,UI.MUTED)
-	UI.button(screen,"角色外观",Rect2(1150,116,220,42),show_character)
+	UI.label(screen,outfit,Vector2(813,201),15,UI.INK,314)
+	UI.button(screen,"角色外观",Rect2(1130,95,240,94),show_character).add_theme_font_size_override("font_size",22)
+	var try_on=UI.button(screen,"行装试配",Rect2(1130,201,240,94),func():show_outfit143("ride" if GameState.profile.equipped.horse=="horse_donkey" else "padded"))
+	try_on.name="OpenOutfit143"
+	try_on.add_theme_font_size_override("font_size",22)
 	_add_preview(Vector2(1072,660),1.30)
 	var champion = UI.panel(screen,Rect2(766,690,606,94),Color(.045,.085,.065,.96))
 	var next_era = era+1
@@ -921,7 +987,7 @@ func _dismiss_brief() -> void:
 		brief_return_focus.grab_focus()
 	brief_return_focus=null
 
-func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null) -> void:
+func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null, try_kit: String = "", reference: bool = false) -> void:
 	var trace_started = Trace099.begin()
 	_close_battle(false)
 	active_guide = guide if practice and mode=="arena" else null
@@ -939,23 +1005,39 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	battle.staged_startup = true
 	battle.mode = mode
 	battle.practice = practice
+	if try_kit.is_empty() or try_kit!=trial_key143:trial_rows143.clear()
+	original143=false
+	trial_same143=false
+	trial_key143=""
+	if practice and guide==null and mode=="arena" and Outfit143.KITS.has(try_kit):
+		var offer:=Outfit143.quote(GameState.items,GameState.profile,try_kit)
+		if not offer.is_empty():
+			trial_key143=try_kit
+			trial_same143=offer.same
+			original143=reference and not trial_same143
+			battle.trial_stats143=(offer.before if original143 else offer.after).duplicate(true)
+			battle.trial_label143="原装备" if original143 else Outfitter143.TITLES[try_kit]
+			# Freeze only the trial seed. Replays test the same conditions.
+			battle.demo_seed=143017
 	battle.practice_guide = active_guide
 	if practice:
 		current_level = {}
 	battle.level = current_level
 	battle.autoplay = smoke_mode
-	battle.demo_seed = int(current_level.get("journey_seed",271828 if smoke_mode else 0))
+	if trial_key143.is_empty():battle.demo_seed = int(current_level.get("journey_seed",271828 if smoke_mode else 0))
 	battle.finished.connect(_on_match_finished)
 	battle.lesson_completed.connect(_on_lesson_completed)
 	battle.lesson_exit_requested.connect(_finish_lesson)
 	battle.exit_requested.connect(func():
-		_close_battle()
-		show_home())
+		if not trial_key143.is_empty():show_outfit143(trial_key143)
+		else:
+			_close_battle()
+			show_home())
 	battle.replay_requested.connect(func():
 		if current_level.get("expedition",false):
 			if result_visible: show_journey()
 			return
-		_start_match(current_mode,practice_match,active_guide))
+		_start_match(current_mode,practice_match,active_guide,trial_key143,original143))
 	add_child(battle)
 	if not ResultPrewarm099.complete:
 		# This CanvasLayer is below Battle's fully opaque preparation layer.
@@ -1055,6 +1137,21 @@ func show_result() -> void:
 	var won = int(result.get("winner",-1)) == 0
 	var draw = int(result.get("winner",-1)) == -1
 	sounds.play("win" if won else "lose",-9)
+	if not trial_key143.is_empty() and is_instance_valid(battle):
+		# Retain at most two small summaries for this series. No scene,
+		# profile or contact history is kept after returning to the shop.
+		var player=battle.match_model.fighters[0]
+		trial_rows143[original143]={
+			"peak":battle.trial_peak143/Model.GALLOP_SPEED,
+			"approach":battle.trial_approach143/Model.GALLOP_SPEED,
+			"reserve":roundi(battle.trial_reserve143),
+			"hp":maxi(0,roundi(float(player.hp))),
+			"passes":int(result.get("passes",battle.match_model.pass_number))
+		}
+		result_details=null
+		Outfitter143.finish(self,contacts,result)
+		Trace099.end("show_result",trace_started)
+		return
 	var panel = UI.panel(screen,Rect2(332,116,776,578),Color(.045,.085,.065,.98))
 	# At the default 1280/1440 stretch, nearest filtering drops thin CJK
 	# strokes. Filter only this text/flat-UI panel, not the pixel-art world.
@@ -1145,12 +1242,15 @@ func show_result() -> void:
 	result_progress.set_meta("normal_text",advice)
 	result_progress.set_meta("debug_text",progress)
 	var bay = Catalogue.find(GameState.items,"horse_bay")
-	var first_mount = won and not practice_match and not GameState.profile_save_pending and not bay.is_empty() and not current_level.is_empty() and int(current_level.get("number",0))==1 and reward.get("first_clear",false) and GameState.profile.equipped.horse=="horse_donkey" and bay.id not in GameState.profile.owned and int(GameState.profile.coins)>=int(bay.price)
-	if not current_level.get("expedition",false) and (first_mount or _new_equipment_available122(won)):
-		# Below the navigation row; never replaces two-line advice or honors.
-		# The right-hand H hint and pending-save explanation keep their space.
-		var notice = "已攒够马价 · 查看褐色骑乘马" if first_mount else "新装备已开放 · 前往军械库"
-		UI.button(panel,notice,Rect2(35,534,550,30),func():
+	var first_choice: bool = won and not practice_match and not GameState.profile_save_pending and not current_level.get("expedition",false) and int(current_level.get("number",0))==1 and reward.get("first_clear",false)
+	var first_mount = first_choice and not bay.is_empty() and GameState.profile.equipped.horse=="horse_donkey" and bay.id not in GameState.profile.owned and int(GameState.profile.coins)>=int(bay.price)
+	var suggested := Outfit143.starter_option(GameState.items,GameState.profile) if first_choice else ""
+	if not suggested.is_empty():
+		var slot_rect := Rect2(307,530,280,42) if first_mount else Rect2(35,530,550,42)
+		UI.button(panel,"试配防具与坐骑" if first_mount else "继续试配  ·  "+Outfitter143.TITLES[suggested],slot_rect,func():show_outfit143(suggested),true).name="FirstChoice143"
+	if not current_level.get("expedition",false) and (first_mount or (suggested.is_empty() and _new_equipment_available122(won))):
+		var notice = "查看骑乘马  ·  %d"%int(bay.price) if first_mount else "新装备已开放 · 前往军械库"
+		UI.button(panel,notice,Rect2(35,530,258 if first_mount else 550,42),func():
 			_close_battle()
 			if first_mount:
 				selected_slot="horse"
@@ -1182,7 +1282,7 @@ func show_result() -> void:
 				_close_battle()
 				_start_level(number+1),true)
 		else:
-			UI.button(panel,"重新挑战  R",Rect2(35,470,222,56),func():_start_match(current_mode,practice_match,active_guide),true)
+			UI.button(panel,"重新挑战  R",Rect2(35,470,222,56),func():_start_match(current_mode,practice_match,active_guide,trial_key143,original143),true)
 		if not won:
 			# Keep all navigation available, with a direct recovery path to gear.
 			for child in panel.get_children():
@@ -1198,7 +1298,7 @@ func show_result() -> void:
 			show_home())
 		Trace099.end("show_result",trace_started)
 		return
-	UI.button(panel,"再次对冲  R",Rect2(35,470,344,56),func():_start_match(current_mode,practice_match,active_guide),true)
+	UI.button(panel,"再次对冲  R",Rect2(35,470,344,56),func():_start_match(current_mode,practice_match,active_guide,trial_key143,original143),true)
 	UI.button(panel,"返回营地",Rect2(397,470,344,56),func():
 		_close_battle()
 		show_home())
@@ -1270,7 +1370,8 @@ func show_armory() -> void:
 	UI.button(screen,"返回营地",Rect2(1210,100,175,48),show_home)
 	# EQUIP-066: the cause of horse fatigue is shown where it is decided.
 	var load_text = _load_summary(GameState.player_stats())
-	UI.label(screen,load_text.text,Vector2(300,108),15,load_text.color,890)
+	UI.label(screen,load_text.text,Vector2(300,108),15,load_text.color,694)
+	UI.button(screen,"行装试配",Rect2(1016,100,175,48),func():show_outfit143("padded")).name="ShopOutfit143"
 	var index = 0
 	for slot in Catalogue.SLOT_NAMES:
 		var slot_value = str(slot)
@@ -1516,7 +1617,12 @@ func _add_item_icon(parent: Control, item: Dictionary, point: Vector2, dimension
 		icon = cloth_icon
 	else:
 		var texture: TextureRect
-		if deferred_card and item.slot in ["armor","helmet"]:
+		if item.slot=="armor" and item.get("common139",false) and not deferred_card:
+			texture = preload("res://scripts/ui/equipment_icon.gd").new()
+			texture.equipment = item
+			texture.immediate143 = true
+			texture.texture = Art.item_icon(item)
+		elif deferred_card and item.slot in ["armor","helmet"]:
 			texture = preload("res://scripts/ui/equipment_icon.gd").new()
 			texture.equipment = item
 		else:
@@ -1884,13 +1990,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var keys = [event.keycode,event.physical_keycode]
 		if KEY_ESCAPE in keys and page != "battle":
-			if is_instance_valid(brief_overlay):
+			if page=="outfit143" and shop_confirm143:show_outfit143(shop_key143)
+			elif is_instance_valid(brief_overlay):
 				_dismiss_brief()
 			else:
 				show_home()
 		elif KEY_R in keys and page == "battle" and result_visible:
 			if current_level.get("expedition",false): return
-			_start_match(current_mode,practice_match,active_guide)
+			_start_match(current_mode,practice_match,active_guide,trial_key143,original143)
 
 func _run_smoke() -> void:
 	if Time.get_ticks_msec()-smoke_last_report>5000:

@@ -349,6 +349,33 @@ func purchase(item_id: String) -> String:
 	profile_changed.emit()
 	return "已收入军械库"
 
+# Fixed catalogue kits only. Requote before charging, then persist the entire
+# loadout in one transaction. An old UI callback cannot charge a second time.
+func order_outfit143(key: String, expected_price: int) -> String:
+	if recovery_required or profile_save_pending:
+		return "请先保存当前进度。"
+	var offer := preload("res://scripts/core/outfit143.gd").quote(items,profile,key)
+	if offer.is_empty() or int(offer.price)!=expected_price:return "装束已变更，请重新确认。"
+	if offer.same:return "当前已装备。"
+	if int(profile.coins)<int(offer.price):return "银币不足。"
+	var old_kit: Dictionary = profile.equipped
+	var old_owned: Array = profile.owned
+	var old_coins: int = profile.coins
+	var prior_error: String = profile_save_error
+	profile.owned=old_owned.duplicate()
+	profile.owned.append_array(offer.missing)
+	profile.coins-=offer.price
+	profile.equipped=offer.equipment
+	if not save_profile():
+		profile.owned=old_owned
+		profile.equipped=old_kit
+		profile.coins=old_coins
+		profile_save_pending=false
+		profile_save_error=prior_error
+		return "未能保存。银币与装备已恢复。"
+	profile_changed.emit()
+	return ""
+
 func equip(item_id: String) -> bool:
 	var item = Catalogue.find(items, item_id)
 	if item.is_empty() or item_id not in profile.owned:

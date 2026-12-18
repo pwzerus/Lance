@@ -152,6 +152,30 @@ func run():
 		elif not held:check(finish.winner==0,"timed line did not clear opening stage")
 		if free_tier<0 and spent_first and finish.winner==0:
 			check(state.profile.coins==135 and main.find_child("MountUpgrade139",true,false)==null,"misleading mount hint")
+			var light_link=main.find_child("FirstChoice143",true,false)
+			check(light_link!=null,"no alternative for early buyer")
+			if light_link!=null:
+				await click(light_link)
+				check(main.page=="outfit143" and main.shop_key143=="light","match the owned hat")
+				await capture("finish_light143")
+				check(state.profile.coins==135,"viewing costs coins")
+		elif free_tier<0 and finish.winner==0 and args.has("--first-kit143"):
+			var link143=main.find_child("FirstChoice143",true,false)
+			check(link143!=null,"missing first workshop link")
+			if link143!=null:
+				await click(link143)
+				check(main.page=="outfit143" and main.shop_key143=="padded","wrong starting set")
+				check(state.profile.coins==155,"first set unaffordable")
+				await capture("workshop143")
+				await click(main.find_child("Order143",true,false))
+				check(main.shop_confirm143 and state.profile.coins==155,"must wait for payment")
+				await click(main.find_child("Order143",true,false))
+				state.load_profile()
+				check(state.profile.equipped.armor=="tunic_quilt139" and state.profile.equipped.helmet=="hat_coif139" and state.profile.coins==0,"outfit persisted")
+				check(state.profile.equipped.horse=="horse_donkey" and state.campaign_unlocked(2),"starter path changed mount")
+				main.show_home()
+				await create_timer(.5).timeout
+				await capture("newgear143")
 		elif free_tier<0 and finish.winner==0:
 			var link=main.find_child("MountUpgrade139",true,false)
 			check(link!=null,"no upgrade link")

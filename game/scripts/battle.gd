@@ -141,6 +141,11 @@ var ready_panel: Control
 var runup_panel: Control
 var contact_panel: Control
 var practice = false
+var trial_stats143: Dictionary = {}
+var trial_label143 := ""
+var trial_peak143 := 0.0
+var trial_approach143 := -1.0
+var trial_reserve143 := -1.0
 var learned = {"boost":false,"aim":false,"guard":false,"posture":false}
 var practice_guide: Guide
 ## LEVEL-092: a campaign level supplies the opponent's kit and AI profile.
@@ -159,6 +164,10 @@ func _ready() -> void:
 	if demo_seed:
 		ai_rng.seed = demo_seed+431
 	var player_stats = GameState.player_stats()
+	if practice and mode=="arena" and level.is_empty() and not trial_stats143.is_empty():
+		var face143=player_stats.appearance
+		player_stats=trial_stats143.duplicate(true)
+		player_stats.appearance=face143
 	if level.has("player_stats"):
 		var appearance = player_stats.appearance
 		player_stats = level.player_stats.duplicate(true)
@@ -377,6 +386,7 @@ func _build_hud_top() -> void:
 	var top = UI.panel(hud,Rect2(0,0,1440,58),Color(.045,.08,.065,.96))
 	hud_brand113=UI.label(top,"LANCE & LAUREL",Vector2(20,12),22,UI.GOLD)
 	var title = "跟教练练习" if practice_guide else ("练习场" if practice else (("竞技场" if mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)]))
+	if not trial_stats143.is_empty():title = "试骑  ·  "+trial_label143+"  ·  不计奖励"
 	if not level.is_empty():
 		title = str(level.opponent)+"  "+str(level.archetype_name)
 	if level.get("expedition",false):
@@ -640,6 +650,15 @@ func _riding_step137(delta:float,lean:float,boost:bool,slot:int,aim:float,has_he
 	_update_ai(delta)
 	match_model.time_effect_active = bool(exchange_state.impact_active)
 	match_model.step(delta)
+	if not trial_stats143.is_empty() and match_model.phase=="charge":
+		trial_peak143=maxf(trial_peak143,float(fighter.speed))
+		# Read once at the approach line, even if the lance subsequently
+		# misses. The run-out and recovery between passes would bias this.
+		if trial_approach143<0.0 and match_model.pass_number==1:
+			var gap143: float=match_model.fighters[1].x-fighter.x
+			if gap143<Model.lance_length(fighter)+90.0:
+				trial_approach143=float(fighter.speed)
+				trial_reserve143=float(fighter.stamina)
 	var events = match_model.drain_events()
 	if practice_guide:
 		practice_guide.observe(fighter,match_model.phase,delta,{"boost":boost,"aim":aim,"aim_revision":aim_revision,"guard":slot,"lean":lean},events)
@@ -1787,7 +1806,7 @@ func _toggle_pause() -> void:
 		if level.get("expedition",false):
 			restart_button.disabled = true
 			restart_button.text = "远征不可重开"
-		var exit_button = UI.button(pause_panel,"返回营地",Rect2(262,335,220,48),func():exit_requested.emit())
+		var exit_button = UI.button(pause_panel,"返回试配" if not trial_stats143.is_empty() else "返回营地",Rect2(262,335,220,48),func():exit_requested.emit())
 		UI.label(pause_panel,"关闭详细信息可恢复简洁界面。\n血腥设置只改变画面，不改变伤害或死亡结果。",Vector2(28,412),15,UI.MUTED,454)
 		UI.focus_actions([blood_switch,shake_switch,detail_switch,resume_button,restart_button,exit_button],3)
 	else:

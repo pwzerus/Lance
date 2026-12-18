@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## ARM-145　夹枪、举盾、肘部与离鞍（Codex 已交出，文件释放）
+
+2026-12-18　codex/v0.6 1f2446c。认领 game/scripts/visual/{rider_view,common_gear139,lance_art,fallen_rider,rider_arm_art,rider_body114}.gd、game/tests/test_{rider140,arms144,lance_polygons083,release105,fall_v057,fall_scene_v050,feel120_handoff,pose145}.gd 及新 UID、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c20.txt、Play-Latest.cmd、logs/arm145-*、builds 下 c20、DESIGN_DECISIONS、HANDOFF、协作记录与 2026-12-18-ARM-145-Codex.md。源码 df3d3b4，Windows c20 已切换，正式包 24 场景及试骑通过。
+
 ## ARM-144　骑手双臂交叉（已交出 c19，文件已释放）
 
 2026-12-18　codex/v0.6 3a27a89。认领 game/scripts/main.gd、game/scripts/visual/{rider_view,lance_art}.gd、game/tests/test_rider140.gd、game/tests/test_arms144.gd 与 UID、game/tests/test_lance_polygons083.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c19.txt、Play-Latest.cmd、builds 下 c19、logs/arm144-*、DESIGN_DECISIONS、HANDOFF、协作记录及 2026-12-18-ARM-144-Codex.md。

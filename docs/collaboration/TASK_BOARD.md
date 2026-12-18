@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## ARM-147　重甲肩窝、夹枪与持盾遮挡（Codex 已交出）
+
+2026-12-18 16:49 美东，codex/v0.6 6c70da2 → f9435ab。c22 已验证，[实际文件与验收](handoffs/2026-12-18-ARM-147-Codex.md)。原认领 game/scripts/visual/{rider_view,rider_arm_art,common_gear139,lance_art,fallen_rider}.gd、game/tests/test_{arms144,pose145,fall_v057,fall_scene_v050,rig147}.gd 与新增测试 UID、game/project.godot、game/export_presets.cfg、Play-Latest.cmd、launcher/RELEASE-NOTES-v0.6.0-c22.txt、logs/arm147-*、builds c22、E:/学习资料、DESIGN_DECISIONS.md、HANDOFF.md、协作记录与 2026-12-18-ARM-147-Codex.md。验收双向肩袖连续、整人遮挡、重甲大盾多枪与落马实拍。
+
 ## ARM-146　持枪双臂分区与腋下夹持（Codex 已交出）
 
 2026-12-18　codex/v0.6 38f4369 → 6e07926，Windows c21 已验证。[实际修改与验证范围](handoffs/2026-12-18-ARM-146-Codex.md)。原认领 game/scripts/visual/{rider_view,common_gear139,fallen_rider,lance_art}.gd、game/scripts/core/rider_rig115.gd、game/tests/test_{arms144,pose145,rider140,release105,fall_v057,feel120_handoff,fall_scene_v050}.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c21.txt、Play-Latest.cmd、logs/arm146-*、builds 下 c21、DESIGN_DECISIONS、HANDOFF、协作记录与 2026-12-18-ARM-146-Codex.md。

@@ -1,5 +1,9 @@
 # 任务、审查建议与文件认领
 
+## ARM-144　骑手双臂交叉（已交出 c19，文件已释放）
+
+2026-12-18　codex/v0.6 3a27a89。认领 game/scripts/main.gd、game/scripts/visual/{rider_view,lance_art}.gd、game/tests/test_rider140.gd、game/tests/test_arms144.gd 与 UID、game/tests/test_lance_polygons083.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c19.txt、Play-Latest.cmd、builds 下 c19、logs/arm144-*、DESIGN_DECISIONS、HANDOFF、协作记录及 2026-12-18-ARM-144-Codex.md。
+
 ## POLISH-143　人物与入门装备、商业化第一轮（Codex 已交出，文件已释放）
 
 2026-12-18　codex/v0.6 499ff9a。认领 game/scripts/visual/{common_gear139,rider_view,character_face}.gd、game/data/commons139.json、game/scripts/core/{catalogue,joust_match}.gd、game/scripts/main.gd、game/tests/test_{climb,route}139.gd、game/tests/test_*143.gd 及 UID、game/tests/test_shop130.gd（兼容导出 PCK）、game/scripts/ui/{equipment_icon,help_pages,outfitter143}.gd、launcher/PLAYER-GUIDE.txt、game/scripts/battle.gd、game/scripts/core/{game_state,outfit143}.gd 与 UID、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c18.txt、Play-Latest.cmd、logs/p143-*、builds 的 c18、docs/development/POLISH143_READINESS.md、HANDOFF、DESIGN_DECISIONS、协作记录和 2026-12-18-POLISH-143-Codex.md。先分件和数值，再商业化差距、改进与后台验证。

@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## POLISH-143　人物与入门装备、商业化第一轮（Codex 已交出，文件已释放）
+
+2026-12-18　codex/v0.6 499ff9a。认领 game/scripts/visual/{common_gear139,rider_view,character_face}.gd、game/data/commons139.json、game/scripts/core/{catalogue,joust_match}.gd、game/scripts/main.gd、game/tests/test_{climb,route}139.gd、game/tests/test_*143.gd 及 UID、game/tests/test_shop130.gd（兼容导出 PCK）、game/scripts/ui/{equipment_icon,help_pages,outfitter143}.gd、launcher/PLAYER-GUIDE.txt、game/scripts/battle.gd、game/scripts/core/{game_state,outfit143}.gd 与 UID、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c18.txt、Play-Latest.cmd、logs/p143-*、builds 的 c18、docs/development/POLISH143_READINESS.md、HANDOFF、DESIGN_DECISIONS、协作记录和 2026-12-18-POLISH-143-Codex.md。先分件和数值，再商业化差距、改进与后台验证。
+
+已交出 c18 独立 Windows 候选包，源码图形与正式包无画面复验已做。保留默认入口 c17，待补正式包图形复验与低速积分收益检查。[交接](handoffs/2026-12-18-POLISH-143-Codex.md)。
+
 ## MEM-142　完整游戏内存与画面回归（已交出，释放文件）
 
 [交接](handoffs/2026-12-17-MEM-142-Codex.md)　b8b7a20，c17 完成 13 场，含启动器的私有峰值合计最高 454.5 MiB，工作集峰值合计最高 493.1 MiB。11 个到期的旧 Battle 已回收，1 个在首批结束时未到检查点。延长复跑 5 次重开均回收。

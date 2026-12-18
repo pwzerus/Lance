@@ -935,6 +935,12 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var facing=float(fighter.direction)
 	var anchor:Vector2=arm.hand
 	var tucked=1.0 if detached_pose.is_empty() else arm_support145
+	# Armour's painted armhole is centred about 36 px from its centre.
+	# Project the root on the opening, preserving physical force anchors.
+	var plated=not Common.CLOTH.has(str(fighter.stats.get("armor_art","")))
+	if plated:
+		var root_offset=Vector2((-10.5 if side=="right" else 6.5)*facing,-1.0)
+		arm.shoulder+=root_offset*tucked
 	if side=="right" and not detached_lance_visible and free_swing146>0.0:
 		# Once the stock leaves the hand, swing the open arm down on its
 		# own side. Rotate both bones together, preserving their lengths
@@ -959,14 +965,20 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		var pitch=(tip-shoulder-Vector2(-4.0*facing,18.0)).normalized().y
 		var load=clampf(float(fighter.get("lance_compression",0)),0.0,14.0)
 		var sweep=smoothstep(.16,.98,pitch)
-		var back_offset=7.0+21.0*sweep+load*.23
-		var bend=shoulder+Vector2(-back_offset*facing,sqrt(39.0*39.0-back_offset*back_offset))
+		# Opposing lean and aim project the forearm directly onto the
+		# upper arm. Bring the elbow around the rib cage as the tip rises.
+		var lift=smoothstep(.10,.68,-pitch)
+		var back_offset=5.5+22.5*sweep+load*.23-(16.5 if plated else 13.5)*lift
+		var upper_length=39.0+2.0*pitch-5.5*lift
+		var bend=shoulder+Vector2(-back_offset*facing,sqrt(upper_length*upper_length-back_offset*back_offset))
 		var pocket=shoulder.lerp(bend,.48)
 		var span=tip-pocket
 		var line=span.normalized() if span.length_squared()>.000001 else ray
 		# The rear grip stays inside the weapon-side half of the torso.
 		# Leave room for a foreshortened stub after a break.
-		var lead=minf(23.0+5.0*sweep-load*.2,span.length()-Lance.GRIP_BACK144-6.0)
+		var lead=minf((31.0 if plated else 22.0)+5.0*sweep-load*.2,span.length()-Lance.GRIP_BACK144-6.0)
+		if line.x*facing>.001:
+			lead=minf(lead,(-4.5-pocket.x*facing)/(line.x*facing))
 		if detached_lance_visible:
 			arm.elbow=bend
 			anchor=pocket+line*lead
@@ -984,14 +996,20 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		# At low guard the arm bends in depth. Project the elbow down the
 		# outside of the ribcage instead of folding it across the belt.
 		var shoulder:Vector2=arm.shoulder
-		var joint:Vector2=arm.elbow
-		var rise=smoothstep(-17.0,33.0,shoulder.y-anchor.y)
-		var forward=smoothstep(21,38,(anchor.x-shoulder.x)*facing)
-		var side_bend=shoulder+Vector2((7.0+6.0*forward)*facing,35.0)
-		# Keep a forward slope into the grip even at high guard. The
-		# lifted elbow stays below the hand and inside the rim.
-		var lifted=joint.lerp(shoulder+Vector2(18*facing,11),.63)
-		arm.elbow=joint.lerp(side_bend.lerp(lifted,rise),tucked)
+		var rise=smoothstep(-31.0,32.0,shoulder.y-anchor.y)
+		var forward=smoothstep(12.0,36.0,(anchor.x-shoulder.x)*facing)
+		# Swing the elbow from the ribs toward the leading rim. The
+		# upper arm describes an arc even as the hand crosses eye level.
+		var low=(-.14 if plated else .14)+.12*forward
+		var angle=lerpf(low,1.12,rise)+.33*smoothstep(13.0,41.0,shoulder.y-anchor.y)
+		var abduction=Vector2(facing*sin(angle),cos(angle))
+		var drop=smoothstep(37.0,57.0,anchor.y-shoulder.y)
+		var joint=shoulder+abduction*(lerpf(32.0,29.5,rise)+drop*6.0)
+		# When the hand passes the belt the elbow moves slightly into depth.
+		# Reserve enough projected forearm for the cuff and wrist strap.
+		var pinch=maxf(0.0,25.0-joint.distance_to(anchor))
+		joint-=abduction*pinch*smoothstep(24.0,42.0,anchor.y-shoulder.y)
+		arm.elbow=Vector2(arm.elbow).lerp(joint,tucked)
 	if side=="right" and not detached_lance_visible and free_swing146>0.0 and cloth_floor117!=INF:
 		# Account for the radius of the glove and sleeve. Ease into the
 		# floor without lifting the entire falling rider by a drawn hand.
@@ -1045,7 +1063,12 @@ func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: boo
 		return
 	if upper:
 		_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
+		if side=="left" and fighter.direction<0:
+			# Continuous near-side occluder behind the mail, above the lance.
+			draw_line(arm.shoulder,arm.elbow,Color("211d29"),19.0)
+			draw_line(arm.elbow,wrist,Color("211d29"),16.0)
 		ArmArt.draw_segment(self,side+"_upper",arm.shoulder,arm.elbow,28,tint,fighter.direction<0)
+		ArmArt.shoulder147(self,arm,tint,str(fighter.stats.get("armor_art","")),side=="right",fighter.direction)
 	if lower:
 		ArmArt.draw_segment(self,side+"_forearm",arm.elbow,wrist,17,tint,fighter.direction<0)
 		ArmArt.elbow_guard145(self,arm,tint)

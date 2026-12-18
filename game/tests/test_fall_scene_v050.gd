@@ -15,6 +15,7 @@ var report_path = "E:/GALUMU/docs/development/logs/v050/fall-scene-01.json"
 var capture_dir = "E:/GALUMU/docs/development/screenshots/v050/fall-scene01"
 var captures_enabled = true
 var case_limit = 0
+var heavy147 = false
 var blood_toggle_only = false
 var blood_toggle_both_lanes = false
 var blood_toggle_results: Array = []
@@ -80,17 +81,19 @@ func prepare_model(model, attacker: int, zone: String, broken: bool, phase: floa
 		fighter.stamina = 100.0
 		fighter.stats.speed = 1.0
 		fighter.stats.stability = 1.0
-		fighter.stats.reach = 247.0
+		if not heavy147:fighter.stats.reach = 247.0
 		fighter.stats.armor = 0.0
 		fighter.stats.helmet = 0.0
 		fighter.acted = index!=attacker
-		fighter.guard = .43
-		fighter.guard_target = .43
+		fighter.guard = guard147(index==attacker,zone)
+		fighter.guard_target = fighter.guard
 		fighter.lean = 0.0
 		fighter.lean_velocity = 0.0
 		fighter.aim = .58
 		fighter.hp = 100.0 if index==attacker else 1.0
-		fighter.shield = 0.0 if index!=attacker else fighter.shield
+		if heavy147:
+			fighter.shield=fighter.stats.shield_capacity
+		elif index!=attacker:fighter.shield=0.0
 		fighter.balance = 100.0
 		fighter.ko = false
 		fighter.dead = false
@@ -108,10 +111,14 @@ func prepare_model(model, attacker: int, zone: String, broken: bool, phase: floa
 	for fighter in model.fighters:
 		model._cache_pose(fighter)
 
+func guard147(attacks:bool,zone:String)->float:
+	if not heavy147 or attacks:return .43
+	return 0.0 if zone=="head" else 1.0
+
 func step_model(model, attacker: int, zone: String) -> Array:
 	var aim = target_aim(model,attacker,zone)
 	for index in range(2):
-		model.set_controls(index,aim if index==attacker else .58,0.0,true,PHYSICS_DT,.43)
+		model.set_controls(index,aim if index==attacker else .58,0.0,true,PHYSICS_DT,guard147(index==attacker,zone))
 	model.step(PHYSICS_DT)
 	return model.drain_events()
 
@@ -328,6 +335,25 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 	var defender = 1-attacker
 	var name = "%s_%s_facing_%s_%s" % [mode_name,zone,"right" if defender==0 else "left","broken" if broken else "whole"]
 	var battle = await create_battle(mode_name,test_blood_toggle)
+	if heavy147:
+		# Exercise the complete guard on the side opposite the intended hit.
+		# Terminal fixture still forces 1HP / zero mitigation, not a balance test.
+		var state=root.get_node("GameState")
+		var items=state.items
+		var kit={"body":["de",5,"stout",5],"head":["it",3,"long",4],"flank":["fr",1,"light",5]}[zone]
+		for f in battle.match_model.fighters:
+			var gear=state.default_profile().equipped
+			gear.armor=kit[0]+"_armor_5"
+			gear.helmet=kit[0]+"_helmet_5"
+			gear.shield="%s_shield_%d"%[kit[0],kit[1]]
+			gear.lance="%s_lance_%s_%d"%[kit[0],kit[2],kit[3]]
+			var stats=preload("res://scripts/core/catalogue.gd").stats(items,gear)
+			# Keep the dictionary referenced by each RiderView, but rebuild
+			# derived equipment/mount state, as in the selection simulation.
+			var fresh=battle.match_model._make_fighter(f.x,f.direction,stats)
+			f.clear()
+			f.merge(fresh)
+			check(f.stats.shield_scale>1.0 and f.stats.lance_type==kit[2],"Heavy loadout equipped",{"case":name})
 	var fixture = find_fixture(battle,attacker,zone,broken)
 	check(not fixture.is_empty(),"A genuine swept terminal fixture exists",{"case":name})
 	if fixture.is_empty():
@@ -336,8 +362,10 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		return
 	prepare_model(battle.match_model,attacker,zone,broken,float(fixture.phase))
 	var actual_hit: Dictionary = {}
-	for tick in range(int(fixture.steps)):
-		if tick==int(fixture.steps)-1:
+	var prepared_camera=false
+	for tick in range(int(fixture.steps)+2):
+		if tick==int(fixture.steps)-(4 if heavy147 else 1):
+			prepared_camera=true
 			battle._update_views()
 			for view in battle.riders:
 				view._process(0.0)
@@ -356,6 +384,7 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		battle._update_views()
 		for view in battle.riders:
 			view._process(PHYSICS_DT)
+	check(prepared_camera,"Captured approach before the swept hit",{"case":name})
 	check(not actual_hit.is_empty() and actual_hit.get("zone","")==zone and int(actual_hit.get("defender",-1))==defender,"Formal Battle receives the requested real hit",{"case":name,"event":actual_hit})
 	check(battle.riders[defender].impact_velocity>0.0,"Real impact initiates recoil before the solver releases the seat",{"case":name})
 	var max_recoil=0.0
@@ -438,7 +467,7 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		check(actor.loose_lance.collision_mask==(32 if float(actor.fighter.lane_y)>=0 else 16),"Released weapon uses its actual lane collision mask",{"case":name})
 	cases.append({"name":name,"mode":mode_name,"zone":zone,"defender":defender,"defender_weapon_broken":broken,
 		"blood_toggle_exercised":test_blood_toggle,
-		"fixture_phase":fixture.phase,"fixture_steps":fixture.steps,"actual_event":actual_hit,"stages":stages,
+		"heavy147":heavy147,"fixture_phase":fixture.phase,"fixture_steps":fixture.steps,"actual_event":actual_hit,"stages":stages,
 		"rest":record_rest145,"body_age":actor.age,"physics_game_seconds":game_physics_time,"wall_msec":Time.get_ticks_msec()-start_wall,
 		"max_recoil":max_recoil,"grounded":actor.grounded,"settled":actor.settled,"released":is_instance_valid(actor.loose_lance)})
 	await restart_contract(battle,actor,name)
@@ -451,6 +480,7 @@ func run() -> void:
 		if arg.begins_with("--capture-dir="): capture_dir = arg.trim_prefix("--capture-dir=")
 		if arg.begins_with("--case-limit="): case_limit = maxi(0,int(arg.trim_prefix("--case-limit=")))
 		if arg.begins_with("--focus-zone="):focus_zone=arg.trim_prefix("--focus-zone=")
+		if arg=="--heavy147":heavy147=true
 		if arg=="--whole-only":whole_only=true
 		if arg=="--no-captures": captures_enabled = false
 		if arg=="--blood-toggle-only": blood_toggle_only = true

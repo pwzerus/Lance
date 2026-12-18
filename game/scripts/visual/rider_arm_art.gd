@@ -68,3 +68,68 @@ static func relaxed_fingers145(c:CanvasItem,arm:Dictionary,tint:Color,side:float
 		c.draw_polyline(PackedVector2Array([origin,joint,end]),Color("291a14")*tint,3.2)
 		c.draw_line(origin,joint,Color("ab6739")*tint,1.8)
 	c.draw_line(palm-axis*4+normal*4,palm+normal*(4+3*opened),Color("c58443")*tint,3.0)
+
+
+# Shoulder lames wrap the fixed armhole. The lower edge tracks the
+# humerus; the collar edge stays over the chest even in high guard.
+static func shoulder147(c:CanvasItem,arm:Dictionary,tint:Color,kit:String,weapon:bool,facing:float)->void:
+	var out=(-1.0 if weapon else 1.0)*facing
+	var root=Vector2((36.0 if weapon else 32.0)*out,-65.0)
+	var axis=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
+	var shear=clampf(axis.x*out,-.85,.85)
+	var gilded=kit.ends_with("_5") or kit=="eng_armor_4" or kit=="fr_armor_3"
+	var dark=kit=="de_armor_5" or kit=="fr_armor_2"
+	var mail=kit in ["mail_basic","eng_armor_2","eng_armor_3","it_armor_2","fr_armor_2"] or kit.ends_with("_0") or kit.ends_with("_1")
+	var rim=Color("201c29")*tint
+	var shade=(Color("323043") if dark else Color("474458"))*tint
+	var steel=(Color("525264") if dark else Color("707892"))*tint
+	var lit=(Color("898da4") if dark else Color("a4b1cb"))*tint
+	var edge=(Color("edb850") if gilded else Color("d8e0ef"))*tint
+	var trim=(Color("96552a") if gilded else Color("383748"))*tint
+	var frame=Transform2D(Vector2(out,-shear*.20),Vector2(out*shear*.28,1),root)
+	var shell=frame*PackedVector2Array([Vector2(-15,-5),Vector2(-12,-12),Vector2(-5,-17),Vector2(3,-17),Vector2(10,-13),Vector2(14,-6),Vector2(14,7),Vector2(10,15),Vector2(0,12),Vector2(-11,13)])
+	c.draw_colored_polygon(shell,shade)
+	shell.append(shell[0])
+	c.draw_polyline(shell,rim,2.0)
+	if mail:
+		# Map the upper sleeve's own mail across the socket. The leather seam
+		# overlaps both the chest edge and the moving upper sleeve.
+		var ring=PackedVector2Array([Vector2(-14,3),Vector2(-14,-5),Vector2(-10,-12),Vector2(-3,-16),Vector2(3,-16),Vector2(10,-12),Vector2(14,-4),Vector2(14,5),Vector2(11,13),Vector2(4,10),Vector2(-4,9),Vector2(-11,11)])
+		var weave=PackedVector2Array()
+		for q in ring:
+			weave.append(Vector2(390.0+q.x*6.5,222.0+q.y*5.8-q.x*1.75)/ATLAS.get_size())
+		c.draw_polygon(frame*ring,PackedColorArray([tint]),weave,ATLAS)
+		var arc=frame*ring.slice(0,8)
+		c.draw_polyline(arc,rim,4.0)
+		c.draw_polyline(arc,Color("854626")*tint,2.5)
+		c.draw_polyline(arc.slice(1,6),Color("c68852")*tint,1.2)
+		c.draw_polyline(frame*ring.slice(8,12),rim,2.1)
+		c.draw_line(frame*Vector2(-11,10),frame*Vector2(-4,8),Color("93562b")*tint,1.6)
+		for x in [-13,13]:
+			c.draw_circle(frame*Vector2(x,-3),2.4,rim)
+			c.draw_circle(frame*Vector2(x,-3),1.5,Color("d48b32")*tint)
+			c.draw_circle(frame*Vector2(x,-4),.8,Color("ffe693")*tint)
+		return
+	c.draw_colored_polygon(frame*PackedVector2Array([Vector2(-13,-5),Vector2(-10,-11),Vector2(-4,-15),Vector2(3,-15),Vector2(9,-11),Vector2(11,-5),Vector2(10,6),Vector2(2,2),Vector2(-11,4)]),steel)
+	c.draw_colored_polygon(frame*PackedVector2Array([Vector2(-11,-6),Vector2(-5,-13),Vector2(2,-14),Vector2(5,-11),Vector2(-1,-8),Vector2(-4,1),Vector2(-10,2)]),lit)
+	c.draw_polyline(frame*PackedVector2Array([Vector2(-10,-8),Vector2(-5,-13),Vector2(2,-14)]),edge,2)
+	# Fluting catches the light at different widths around the dome.
+	c.draw_polyline(frame*PackedVector2Array([Vector2(-12,-4),Vector2(-6,-12),Vector2(2,-15),Vector2(8,-11),Vector2(11,-6)]),trim,1.6)
+	for x in [-7,-2,4,9]:
+		var ridge=PackedVector2Array([Vector2(x*.48,-12),Vector2(x*.85,-7),Vector2(x,1)])
+		c.draw_polyline(frame*ridge,shade if x>0 else steel,1.0)
+		for i in 3:ridge[i].x-=1
+		c.draw_polyline(frame*ridge,lit if x>0 else Color("e3e3ed")*tint,1.0)
+	c.draw_line(frame*Vector2(-7,-10),frame*Vector2(-10,-4),Color("f3f7ff")*tint,1.5)
+	for offset in [0,6]:
+		var band=frame*PackedVector2Array([Vector2(-11,5+offset),Vector2(-4,3+offset),Vector2(4,4+offset),Vector2(11,8+offset)])
+		c.draw_polyline(band,rim,3.4)
+		c.draw_polyline(band,trim if gilded else steel,1.9)
+		c.draw_line(band[0],band[1],edge,1.4)
+		c.draw_line(band[1],band[2],edge,1.1)
+		c.draw_line(band[2],band[3],trim,1.2)
+		c.draw_circle(band[2].lerp(band[3],.6),1.1,edge)
+	for x in [-9,9]:
+		var stud=frame*Vector2(x,-1)
+		c.draw_circle(stud,1.8,rim)
+		c.draw_circle(stud,1.0,edge)

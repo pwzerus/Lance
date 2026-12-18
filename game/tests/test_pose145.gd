@@ -13,6 +13,22 @@ var ink_checks=0
 var crowded=0
 var overlaps=0
 var min_space=INF
+var exposed147=0
+var equipment147=false
+var movie147=false
+var counter147=false
+var loadout147={}
+var loadouts147=[]
+var chains147=[]
+# Chest, visor, shield and lance come from the player catalogue.
+const KITS147={
+	"eng":["eng",2,0,"light",0],
+	"black":["de",5,5,"stout",5],
+	"silver":["it",4,3,"long",4],
+	"gold":["fr",5,1,"light",5],
+	"fluted":["de",4,3,"long",2],
+	"cloth":["eng",-1,5,"stout",4]
+}
 
 # Draw the real sleeves, gloves and armour twice in the same coordinates.
 # A front arm cannot hide a collision from this test. No shield or shaft
@@ -31,7 +47,10 @@ class ArmMask extends Rider:
 
 func ink_trial146():
 	var state=root.get_node("GameState")
-	for shirt in ["tunic_linen139","tunic_wool139","tunic_quilt139","tunic_leather139","mail_basic","eng_armor_2"]:
+	var shirts=["tunic_linen139","tunic_wool139","tunic_quilt139","tunic_leather139","mail_basic"]
+	for region in ["eng","de","fr","it"]:
+		for tier in 6:shirts.append("%s_armor_%d"%[region,tier])
+	for shirt in shirts:
 		var gear=state.default_profile().equipped
 		gear.armor=shirt
 		var stats=Catalogue.stats(state.items,gear)
@@ -75,6 +94,16 @@ func ink_trial146():
 					if a:rear=maxf(rear,at)
 					if b:front=minf(front,at)
 					if a and b:count+=1
+			# Check the central opening in the chest artwork, including
+			# the outer half that the old shoulder seal failed to reach.
+			if not shirt.begins_with("tunic_"):
+				for layer in 2:
+					var offset=-36 if layer==0 else 32
+					var centre=start+Vector2i(88+offset*actors[cell].fighter.direction,74)
+					for dy in range(-9,10):
+						for dx in range(-6,7):
+							if dx*dx+dy*dy*.44<=36 and masks[layer].get_pixelv(centre+Vector2i(dx,dy))==bg:
+								exposed147+=1
 			if not is_finite(rear+front):failed.append(["empty mask",shirt,cell])
 			min_space=minf(min_space,front-rear-1)
 			if count>0:overlaps+=1
@@ -83,6 +112,7 @@ func ink_trial146():
 		for actor in actors:actor.queue_free()
 		await process_frame
 	print("ARM_INK146 ",ink_checks," overlap ",overlaps," crowded ",crowded," gap ",min_space)
+	if exposed147:failed.append(["open socket",exposed147])
 	if crowded>0 or overlaps>0:failed.append(["sleeve clearance",crowded,overlaps,min_space])
 
 
@@ -95,7 +125,12 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 	if armor:
 		gear.armor="eng_armor_2"
 		gear.helmet="eng_helmet_2"
+	if equipment147:
+		for key in loadout147:gear[key]=loadout147[key]
 	var stats=Catalogue.stats(state.items,gear)
+	if equipment147:
+		if float(stats.shield_scale)!=float(1.18 if loadout147.shield.right(1)!="0" else .85) or stats.lance_type!=loadout147.lance.split("_")[2]:failed.append(["catalogue",label])
+		loadouts147.append([label,stats.armor_art,stats.shield_shape,stats.shield_scale,stats.lance_type,stats.reach])
 	if label=="plate":
 		stats.lance_era=3
 		stats.lance_quality=4
@@ -134,6 +169,11 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 		rows.append([stage,actor,area])
 	var tick=0
 	var col=0
+	var stills=ticks.duplicate()
+	if movie147:
+		for frame in range(0,stills[-1]+1,5):
+			if frame not in ticks:ticks.append(frame)
+		ticks.sort()
 	for stop in ticks:
 		while tick<stop:
 			tick+=1
@@ -142,7 +182,8 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 			else:
 				for i in 2:
 					var raised=tick<130
-					model.set_controls(i,-.38 if raised else .27,-.65 if raised else .5,false,1.0/120,1.0 if raised else .0)
+					var lean=-.65 if raised!=counter147 else .5
+					model.set_controls(i,-.38 if raised else .27,lean,false,1.0/120,1.0 if raised else .0)
 				model.step(1.0/120)
 		for i in 2:
 			var f=model.fighters[i]
@@ -158,6 +199,19 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 				row[1]._process(.016)
 				row[1].queue_redraw()
 				samples.append([tick,i,f.guard,f.lean,f.aim])
+				if equipment147:
+					var pose=Rider.arm_pose(f)
+					var inv=pose.torso_transform.affine_inverse()
+					for side in ["left","right"]:
+						var arm=Rider._arm_in_space(pose[side],inv)
+						row[1]._tailor_arm140(side,arm,inv)
+						var vec=Vector2(f.direction,1)
+						var a=Vector2(arm.shoulder)*vec
+						var b=Vector2(arm.elbow)*vec
+						var c=Vector2(arm.palm140)*vec
+						var degree=absf(rad_to_deg((a-b).angle_to(c-b)))
+						chains147.append([label,tick,i,side,a.x,a.y,b.x,b.y,c.x,c.y,b.distance_to(c),degree])
+						if b.distance_to(c)<15 or degree<24:failed.append(["pinch",label,tick,side])
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var image=root.get_texture().get_image()
@@ -169,8 +223,12 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 				for y in range(45,315,12):
 					if image.get_pixel(x,y+360*side)!=image.get_pixel(1,1):occupied+=1
 			if occupied<26:failed.append(["blank",label,col,side])
-		sheet.blit_rect(image,Rect2i(0,0,360,720),Vector2i(col*360,0))
-		col+=1
+		if movie147 and tick%5==0:
+			var clip=image.get_region(Rect2i(0,0,360,720))
+			if clip.save_png(folder+"/%s_%03d.png"%[label,int(tick/5)])!=OK:failed.append("clip")
+		if tick in stills:
+			sheet.blit_rect(image,Rect2i(0,0,360,720),Vector2i(col*360,0))
+			col+=1
 	if sheet.save_png(folder+"/"+label+".png")!=OK:failed.append(label)
 	sheets.append(label)
 	for row in rows:row[2].queue_free()
@@ -178,6 +236,9 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 
 func run():
 	for arg in OS.get_cmdline_user_args():
+		if arg=="--kits147":equipment147=true
+		if arg=="--movie147":movie147=true
+		if arg=="--counter147":counter147=true
 		if arg.begins_with("--folder="):folder=arg.trim_prefix("--folder=")
 	if folder=="" or DirAccess.dir_exists_absolute(folder) or DisplayServer.get_name()=="headless" or not root.get_node("GameState").save_path.contains("qa_") or OS.get_environment("GALUMU_MEMORY_BOUND")!="1024":
 		quit(2)
@@ -187,13 +248,23 @@ func run():
 	root.content_scale_size=Vector2i(720,720)
 	RenderingServer.set_default_clear_color(Color("435253"))
 	await process_frame
-	await ink_trial146()
-	await strip("raise",[0,21,53,115],false,false)
-	await strip("lower",[130,163,197,260],false,false)
-	await strip("armor",[42,111,173,260],false,true)
-	await strip("plate",[0,113,169,259],false,true)
-	await strip("release",[0,12,23,40],true,false)
-	await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space}))
+	if equipment147:
+		for label in KITS147:
+			var k=KITS147[label]
+			loadout147={"shield":"%s_shield_%d"%[k[0],k[2]],"lance":"%s_lance_%s_%d"%[k[0],k[3],k[4]]}
+			if k[1]>=0:
+				loadout147.armor="%s_armor_%d"%[k[0],k[1]]
+				loadout147.helmet="%s_helmet_%d"%[k[0],k[1]]
+			await strip(label,[42,111,173,260],false,false)
+			await strip(label+"_fall",[8,23,43,155],true,false)
+	else:
+		await ink_trial146()
+		await strip("raise",[0,21,53,115],false,false)
+		await strip("lower",[130,163,197,260],false,false)
+		await strip("armor",[42,111,173,260],false,true)
+		await strip("plate",[0,113,169,259],false,true)
+		await strip("release",[0,12,23,40],true,false)
+		await strip("land",[35,65,107,240],true,true)
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"exposed":exposed147,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

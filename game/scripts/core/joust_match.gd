@@ -1063,6 +1063,12 @@ func _apply_contact(contact: Dictionary) -> void:
 			var approach = smoothstep(.10,.61,speed/float(tuning.full_closing_speed))
 			var exposed = committed_line*drive*approach
 			contact["exposed_load139"] = exposed
+			# Square, committed hits compress thin clothing. The added injury
+			# disappears at mail. The seat impulse and all shield paths are separate.
+			var clothing := float(defender.stats.get("armor",.10))
+			if clothing < .10 and not glanced:
+				var gap := clampf((.10-clothing)/.09,0.0,1.0)
+				damage *= 1.0+.068*gap*exposed
 			damage *= 1.0+load133*(.30 if zone=="flank" else .21)+exposed*.40
 			# An oblique hit near the lower rim can still hurt. Its lateral
 			# deflection does less work against the saddle than a square

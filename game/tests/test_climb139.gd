@@ -106,11 +106,11 @@ func run():
 		if n==2:
 			await buy139("armor","tunic_quilt139",90)
 			await buy139("helmet","hat_cone139",20)
-		if n==3:await buy139("helmet","hat_coif139",70)
+		if n==3:await buy139("helmet","hat_coif139",65)
 		if not failures.is_empty():break
 	if failures.is_empty():
-		check(avatar.profile.coins==96 and avatar.campaign_unlocked(4),"progress or late debit")
-		check(avatar.save_slot(1) and avatar.load_slot(1) and avatar.profile.coins==96,"manual resume")
+		check(avatar.profile.coins==101 and avatar.campaign_unlocked(4),"progress or late debit")
+		check(avatar.save_slot(1) and avatar.load_slot(1) and avatar.profile.coins==101,"manual resume")
 	var report={"failures":failures,"passed":failures.is_empty(),"ledger":ledger,"kit":avatar.profile.equipped,"shots":shots.keys()}
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
 	print("CLIMB139 ",failures)

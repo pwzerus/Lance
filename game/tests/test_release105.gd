@@ -22,14 +22,16 @@ class ReleaseProbe extends Fallen:
 		var shield=Rider._arm_in_space(pose.left,inv)
 		visual._tailor_arm140("left",shield,inv)
 		for point in [shield.shoulder,shield.elbow,shield.palm140]:
-			gap146=minf(gap146,(point.x-(inv*Vector2(held.palm)).x)*fighter.direction)
+			gap146=minf(gap146,((inv*Vector2(held.palm)).x-point.x)*fighter.direction)
 		if previous_center.is_finite():
 			measured_velocity=(center-previous_center)/STEP_SECONDS
 			measured_spin=previous_ray.angle_to(ray)/STEP_SECONDS
 		previous_center=center;previous_ray=ray
 	func _release_lance()->void:
+		var stock=visual.held_lance145().stock
 		super._release_lance()
 		release_record={"age":age,"velocity_error":loose_lance.linear_velocity.distance_to(measured_velocity),"angular_error":absf(loose_lance.angular_velocity-measured_spin),"measured_velocity":[measured_velocity.x,measured_velocity.y],"released_velocity":[loose_lance.linear_velocity.x,loose_lance.linear_velocity.y],"measured_spin":measured_spin,"released_spin":loose_lance.angular_velocity,"center_error":loose_lance.position.distance_to(previous_center),"ray_error":absf(previous_ray.angle_to(Vector2.from_angle(loose_lance.rotation)))}
+		release_record["stock_error"]=absf(loose_lance.get_child(-1).stock_depth148-stock)
 		release_record["cloth_clock_error"]=absf(float(loose_lance.get_child(-1).clock)-float(visual.clock))
 
 var failures=[]
@@ -67,6 +69,7 @@ func run()->void:
 							check(record.velocity_error<18.0,"Release retains carried linear motion: "+str([facing,zone,speeds,impulse]))
 							check(record.angular_error<.25,"Release retains carried rotation: "+str([facing,zone,speeds,impulse]))
 							check(record.center_error<.002 and record.ray_error<.0001,"Release keeps exact center and direction")
+							check(record.stock_error<.001,"Release preserves visible butt length")
 							check(record.cloth_clock_error<.000001,"Release preserves the carried pennon's animation phase")
 						rows.append(record)
 						if is_instance_valid(actor.loose_lance):actor.loose_lance.free()

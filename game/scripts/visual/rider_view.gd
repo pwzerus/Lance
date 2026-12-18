@@ -45,12 +45,24 @@ const PARTS = {
 	"coronel":Rect2(630,994,287,169),"point":Rect2(935,1048,298,87)}
 var detached_lance_visible = true
 var lance_only = false
+var stock_depth148=Lance.BUTT145
+var release_clock148=0.0
 var detached_pose: Dictionary = {}
 var detached_legs: Dictionary = {}
 var detached_far_only = false
 var detached_far_visible = true
 var stirrup_alpha = 1.0
 var arm_support145 = 1.0
+# Presentation-space correction for the OTHER rider's shield. Never used
+# for aiming, damage or collision. Keep it through the hit stop.
+var tip_offset148=Vector2.ZERO
+var guard_target148=Vector2.ZERO
+var guard_age148=INF
+var slip148=0.0
+var guard_local148=Vector2.ZERO
+var strike_age148=INF
+var strike_vector148=Vector2.ZERO
+var strike_roll148=0.0
 var free_swing146 = 0.0
 var hand_open145 = 0.0
 var horse_opacity = 1.0
@@ -109,6 +121,15 @@ func _process_measured106(delta: float) -> void:
 	if WindowActivity.suspended():
 		return
 	clock += maxf(0.0,delta)
+	if strike_age148<.32:
+		strike_age148+=delta
+	if guard_age148<.56:
+		guard_age148+=delta
+	# During the initial compression follow the deflecting face. As the
+	# riders pass, sweep the point clear instead of stabbing twice.
+	if guard_age148>0.0 and tip_offset148!=guard_target148:
+		var speed=1850.0 if guard_age148<.56 else 960.0
+		tip_offset148=tip_offset148.move_toward(guard_target148,delta*speed)
 	if not contact_mark.is_empty():
 		contact_mark.age += maxf(0.0,delta)
 		if contact_mark.age>.62:
@@ -396,10 +417,10 @@ func contact_trace122(pose: Dictionary, origin: Vector2 = Vector2.ZERO) -> Dicti
 				strokes.append(PackedVector2Array([point+direction*4,point+direction*10]))
 	return {"zone":zone,"style":style,"point":point,"surface":surface,"color":color,"alpha":alpha,"strokes":strokes}
 
-func _draw_contact_trace(pose: Dictionary, origin: Vector2) -> void:
+func _draw_contact_trace(pose: Dictionary, origin: Vector2, offset148:=Vector2.ZERO) -> void:
 	# A confirmed surface mark, never a prediction. Follow the struck part
 	# through recoil AND the same-body fall instead of losing the strongest hit.
-	var trace = contact_trace122(pose,origin)
+	var trace = contact_trace122(pose,origin-offset148)
 	if trace.is_empty(): return
 	draw_set_transform_matrix(trace.surface)
 	for stroke in trace.strokes:
@@ -423,7 +444,9 @@ func _draw_measured099() -> void:
 	if fighter.is_empty():
 		return
 	if lance_only:
-		_draw_lance(Vector2.ZERO,0.0,Model.lance_render_length(fighter),bool(fighter.broken))
+		# The stock clears the sleeve progressively as the fingers open.
+		var exposed=lerpf(stock_depth148,Lance.BUTT145,smoothstep(.0,.10,clock-release_clock148))
+		_draw_lance(Vector2.ZERO,0.0,Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.WHOLE,exposed)
 		return
 	var tier = int(fighter.stats.get("armor_tier",0))
 	var head_tier = int(fighter.stats.get("helmet_tier",0))
@@ -547,7 +570,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_torso115=Trace099.begin()
 	if not cloth_colors139.is_empty():
-		shoulder_lift140=Vector2(Common.lift140(right_arm),Common.lift140(left_arm))
+		shoulder_lift140=Vector2(Common.lift140(left_arm),Common.lift140(right_arm))
 	_draw_impact_torso()
 	if not cloth_colors139.is_empty():
 		Common.tailoring143(self,cloth_id139,_torso_surface_point)
@@ -565,7 +588,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	# The butt passes over the torso, under the weapon arm on either side.
 	if detached_lance_visible:
 		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
-		_draw_lance(hand_local,shaft_angle,shaft_length,bool(fighter.broken),Lance.Layer.REAR)
+		_draw_lance(hand_local,shaft_angle,shaft_length,bool(fighter.broken),Lance.Layer.REAR,right_arm.pocket_depth148)
 	draw_set_transform_matrix(torso_transform)
 	_draw_anatomical_arm("right",right_arm,Color.WHITE if facing>0 else far_tint,true,false)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
@@ -606,10 +629,10 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 		_draw_anatomical_arm("left",left_arm,Color.WHITE,true,true)
 	# Left hand grips the rear handle. The shield face then occludes fingers
 	# naturally; the independently drawn palm is visible around the inner rim.
-	draw_line(left_arm.hand+Vector2(-3,-9),left_arm.hand+Vector2(-3,10),Color("30251e"),5)
-	var brace_axis: Vector2 = (left_arm.hand-left_arm.elbow).normalized()
+	draw_line(left_arm.palm140+Vector2(-3,-9),left_arm.palm140+Vector2(-3,10),Color("30251e"),5)
+	var brace_axis: Vector2 = (left_arm.palm140-left_arm.elbow).normalized()
 	var brace_side = Vector2(-brace_axis.y,brace_axis.x)
-	var brace = left_arm.hand-brace_axis*14
+	var brace = left_arm.palm140-brace_axis*14
 	draw_line(brace-brace_side*8,brace+brace_side*8,Color("533925"),5)
 	draw_line(brace-brace_side*7,brace+brace_side*7,Color("b08a4b"),2)
 	_draw_grip("left",left_arm,Color(.86,.88,.90) if facing==1 else Color.WHITE)
@@ -620,7 +643,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 			var stain = Vector2(0,-106 if head_tier==0 else -84) if wound.zone=="head" else Vector2(-8,-48)
 			for offset in [Vector2.ZERO,Vector2(7,7),Vector2(-4,13)]:
 				draw_circle(stain+offset,2.5,Color("69251e"))
-	var shield_transform = shield_pose_transform(pose,fighter)
+	var shield_transform = visible_shield148(pose,left_arm)
 	shield_transform.origin -= origin
 	draw_set_transform_matrix(shield_transform)
 	var draw_shield115=Trace099.begin()
@@ -628,7 +651,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	Trace099.measure("draw_shield115",draw_shield115)
 	# Shield contact marks alone are drawn on top of the shield face. The
 	# far-only renderer exits before _draw_rider, so no second mark is drawn.
-	if mark_zone=="shield": _draw_contact_trace(pose,origin)
+	if mark_zone=="shield": _draw_contact_trace(pose,origin,shield_transform.origin+origin-shield_pose_transform(pose,fighter).origin)
 	if facing>0:
 		# Right arm and shaft are nearer the camera than the left shield.
 		if detached_lance_visible:
@@ -927,7 +950,47 @@ func held_lance145() -> Dictionary:
 	var inverse=frame.affine_inverse()
 	var arm=_arm_in_space(detached_pose.right,inverse)
 	_tailor_arm140("right",arm,inverse)
-	return {"palm":frame*arm.palm140,"axis":frame.basis_xform(arm.shaft140).normalized(),"length":arm.weapon_length145,"contact":arm.get("floor_lever145",0.0)}
+	return {"palm":frame*arm.palm140,"axis":frame.basis_xform(arm.shaft140).normalized(),"length":arm.weapon_length145,"stock":arm.pocket_depth148,"contact":arm.get("floor_lever145",0.0)}
+
+# On the near breast the wrist grips the inboard strap. The simulated
+# handle is in lane space, so do not simply translate the painted face.
+const STRAP148=Vector2(13,4)
+static func guard_hand148(raw:Vector2,facing:float,plated:bool=true)->Vector2:
+	var depth=clampf((raw.x*facing-38.0)*.11,-2.5,1.25)
+	return Vector2(((-15.0 if plated else -14.5)+depth)*facing,raw.y)
+
+static func guard_offset148(value:Dictionary)->Vector2:
+	var pose=arm_pose(value)
+	var torso:Transform2D=pose.torso_transform
+	var raw=torso.affine_inverse()*Vector2(pose.left.hand)
+	var plated=not Common.CLOTH.has(str(value.stats.get("armor_art","")))
+	var shield=shield_pose_transform(pose,value)
+	return torso*guard_hand148(raw,value.direction,plated)-shield*STRAP148
+
+func loaded_offset148()->Vector2:
+	# The aim controller can already point at another height on the
+	# next frame. Unload from the struck line before tracking again.
+	if strike_age148>=.32 or not fighter.acted or fighter.broken:return tip_offset148
+	var roll=strike_roll148*smoothstep(.0,.13,strike_age148)
+	var carry=strike_vector148.rotated(roll*float(fighter.direction))
+	var current=Model.tip_position(fighter)-Model.hand_position(fighter)
+	return (carry-current)*(1.0-smoothstep(.035,.32,strike_age148))
+
+func follow_guard148(target:Dictionary,shift:Vector2)->void:
+	guard_target148=Vector2.ZERO
+	if guard_age148>=.56 or fighter.broken or not fighter.acted:return
+	var slide=smoothstep(.0,.12,guard_age148)
+	var release=smoothstep(.03,.16,guard_age148)
+	var rise=slip148*slide*(1.0-smoothstep(.32,.56,guard_age148))
+	if target.shield>0 and not target.get("unseated",false) and release<1.0:
+		var entry=Model.shield_transform(target)*guard_local148+shift
+		guard_target148=(entry-Model.tip_position(fighter))*(1.0-release)
+	guard_target148.y+=rise
+
+func visible_shield148(pose:Dictionary,arm:Dictionary)->Transform2D:
+	var shield=shield_pose_transform(pose,fighter)
+	shield.origin=pose.torso_transform*arm.palm140-shield.basis_xform(STRAP148)
+	return shield
 
 # Pin the visible fingers to the shaft. A gloved palm is behind the front
 # knuckles along the lance. This is separate from the vertical shield handle.
@@ -935,91 +998,112 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var facing=float(fighter.direction)
 	var anchor:Vector2=arm.hand
 	var tucked=1.0 if detached_pose.is_empty() else arm_support145
-	# Armour's painted armhole is centred about 36 px from its centre.
-	# Project the root on the opening, preserving physical force anchors.
+	# 3/4 camera: lead with the lance shoulder. The buckler belongs on
+	# the other breast. Only the projection changes, never the hit sweep.
 	var plated=not Common.CLOTH.has(str(fighter.stats.get("armor_art","")))
-	if plated:
-		var root_offset=Vector2((-10.5 if side=="right" else 6.5)*facing,-1.0)
-		arm.shoulder+=root_offset*tucked
-	if side=="right" and not detached_lance_visible and free_swing146>0.0:
-		# Once the stock leaves the hand, swing the open arm down on its
-		# own side. Rotate both bones together, preserving their lengths
-		# and the elbow bend. Ground contact returns control to the body.
-		var shoulder:Vector2=arm.shoulder
-		var reach=anchor-shoulder
-		var across=reach.x*facing
-		var sweep=clampf(atan2(across,reach.y)-.16,0.0,1.65)
-		var turn=sweep*smoothstep(9.0,25.0,across)*facing*free_swing146
-		arm.elbow=shoulder+(Vector2(arm.elbow)-shoulder).rotated(turn)
-		anchor=shoulder+reach.rotated(turn)
-	if side=="right" and (detached_lance_visible or tucked>0.0):
-		# The simulated anchor sits forward of the glove. Re-project the shaft
-		# from the armpit to the exact contact tip, even on a pitched torso.
+	var weapon=side=="right"
+	var sign_x=facing if weapon else -facing
+	var radius=(32.0 if weapon else 36.0) if plated else 30.5
+	var recoil=clampf(impact_recoil,0,1.35)
+	var brace=clampf(lance_recoil if weapon else shield_recoil,0,1.25)
+	var root=Vector2(radius*sign_x,-65.0)
+	var shoulder=root+Vector2(-facing*(brace*4.0+recoil*1.6),-brace*3.4+recoil*1.4)*tucked
+	# Keep the articulated free limbs on these same shoulders when
+	# support fades. Mirror directions, not the whole rider or equipment.
+	var raw_upper=(Vector2(arm.elbow)-Vector2(arm.shoulder))*Vector2(-1,1)
+	var raw_lower=(anchor-Vector2(arm.elbow))*Vector2(-1,1)
+	if tucked<1.0:
+		# A rolled torso can make a forward reach project through the ribs.
+		# Swing the elbow out into the visible half plane, then unfold.
+		var swing=raw_upper.x*sign_x
+		raw_upper.x=sign_x*maxf(swing,-radius*.35)
+		var free_hand=shoulder+raw_upper+raw_lower
+		raw_lower.x+=sign_x*maxf(0.0,11.0-free_hand.x*sign_x)
+		# Reflection in the rotating chest flips gravity on the top arm.
+		# Feed its downward component back as ground support takes over.
+		if free_swing146<1.0 and is_instance_valid(get_parent()):
+			var world=Transform2D(get_parent().rotation,Vector2.ZERO)*frame.affine_inverse()
+			var down=world.affine_inverse().basis_xform(Vector2.DOWN)
+			var load=(1.0-free_swing146)*smoothstep(.08,.90,-sign_x*down.x)
+			# The upper arm rests on the ribs; the forearm can drape farther.
+			raw_upper=resting_bone148(raw_upper,down,load,.38)
+			raw_lower=resting_bone148(raw_lower,down,load,.70)
+	arm.shoulder=shoulder
+	if weapon and (detached_lance_visible or tucked>0.0):
 		var angle=Model.lance_render_angle(fighter)
 		var ray=frame.basis_xform(Vector2(cos(angle)*facing,sin(angle))).normalized()
-		var reach=Model.lance_render_length(fighter)
-		# Keep the weapon against the ribs. The arm presses OVER the stock,
-		# with the elbow sweeping aft as the torso pitches away from the tip.
-		var shoulder:Vector2=arm.shoulder
-		var tip=Vector2(arm.hand)+ray*reach
-		var pitch=(tip-shoulder-Vector2(-4.0*facing,18.0)).normalized().y
+		var tip=Vector2(arm.hand)+ray*Model.lance_render_length(fighter)
+		if not fighter.broken:
+			tip+=frame.basis_xform(loaded_offset148())
+		var pitch=(tip-shoulder-Vector2(0,18)).normalized().y
 		var load=clampf(float(fighter.get("lance_compression",0)),0.0,14.0)
-		var sweep=smoothstep(.16,.98,pitch)
-		# Opposing lean and aim project the forearm directly onto the
-		# upper arm. Bring the elbow around the rib cage as the tip rises.
-		var lift=smoothstep(.10,.68,-pitch)
-		var back_offset=5.5+22.5*sweep+load*.23-(16.5 if plated else 13.5)*lift
-		var upper_length=39.0+2.0*pitch-5.5*lift
-		var bend=shoulder+Vector2(-back_offset*facing,sqrt(upper_length*upper_length-back_offset*back_offset))
+		var sweep=smoothstep(.06,.94,pitch)
+		var lift=smoothstep(.10,.76,-pitch)
+		# Roll the humerus around the ribs. On contact the stock drives
+		# the elbow back first, then the shoulder and the bent forearm.
+		var aft=2.5+12.0*sweep+2.6*smoothstep(.86,1.0,pitch)+load*.18+brace*4.2-12.0*lift
+		var upper=38.0+2.0*pitch-6.0*lift
+		var bend=shoulder+Vector2(-aft*facing,sqrt(upper*upper-aft*aft))
 		var pocket=shoulder.lerp(bend,.48)
 		var span=tip-pocket
 		var line=span.normalized() if span.length_squared()>.000001 else ray
-		# The rear grip stays inside the weapon-side half of the torso.
-		# Leave room for a foreshortened stub after a break.
-		var lead=minf((31.0 if plated else 22.0)+5.0*sweep-load*.2,span.length()-Lance.GRIP_BACK144-6.0)
-		if line.x*facing>.001:
-			lead=minf(lead,(-4.5-pocket.x*facing)/(line.x*facing))
+		var lead=minf(31.0+3.5*sweep-load*.24-3.0*brace,span.length()-Lance.GRIP_BACK144-6.0)
 		if detached_lance_visible:
 			arm.elbow=bend
 			anchor=pocket+line*lead
 			arm.weapon_length145=span.length()-lead-Lance.GRIP_BACK144
-			# Floor contact only affects a defeated or detached rider.
 			if not detached_pose.is_empty() or bool(fighter.get("ko",false)):
 				line=_grounded_axis145(frame,anchor,line,arm.weapon_length145,arm)
 			arm.shaft140=line
 			arm.weapon_base145=anchor+line*Lance.GRIP_BACK144
+			# The rear shaft disappears under the armpit into depth.
+			# The loose rigid body still has its full butt and inertia.
+			arm.pocket_depth148=Lance.GRIP_BACK144+lead+1.0
 		else:
-			var lower=anchor-Vector2(arm.elbow)
-			arm.elbow=shoulder+(Vector2(arm.elbow)-shoulder).slerp(bend-shoulder,tucked)
-			anchor=arm.elbow+lower.slerp(pocket+line*lead-bend,tucked)
-	elif side=="left" and tucked>0.0:
-		# At low guard the arm bends in depth. Project the elbow down the
-		# outside of the ribcage instead of folding it across the belt.
-		var shoulder:Vector2=arm.shoulder
-		var rise=smoothstep(-31.0,32.0,shoulder.y-anchor.y)
-		var forward=smoothstep(12.0,36.0,(anchor.x-shoulder.x)*facing)
-		# Swing the elbow from the ribs toward the leading rim. The
-		# upper arm describes an arc even as the hand crosses eye level.
-		var low=(-.14 if plated else .14)+.12*forward
-		var angle=lerpf(low,1.12,rise)+.33*smoothstep(13.0,41.0,shoulder.y-anchor.y)
-		var abduction=Vector2(facing*sin(angle),cos(angle))
-		var drop=smoothstep(37.0,57.0,anchor.y-shoulder.y)
-		var joint=shoulder+abduction*(lerpf(32.0,29.5,rise)+drop*6.0)
-		# When the hand passes the belt the elbow moves slightly into depth.
-		# Reserve enough projected forearm for the cuff and wrist strap.
-		var pinch=maxf(0.0,25.0-joint.distance_to(anchor))
-		joint-=abduction*pinch*smoothstep(24.0,42.0,anchor.y-shoulder.y)
-		arm.elbow=Vector2(arm.elbow).lerp(joint,tucked)
-	if side=="right" and not detached_lance_visible and free_swing146>0.0 and cloth_floor117!=INF:
+			arm.elbow=shoulder+raw_upper.slerp(bend-shoulder,tucked)
+			anchor=arm.elbow+raw_lower.slerp(pocket+line*lead-bend,tucked)
+	elif not weapon and tucked>0.0:
+		var grip=guard_hand148(anchor,facing,plated)
+		var rise=smoothstep(-21.0,42.0,shoulder.y-grip.y)
+		var drop=smoothstep(20.0,65.0,grip.y-shoulder.y)
+		# Roll the elbow forward beneath a high guard, without ever
+		# bringing the wrist back across the upper arm.
+		var angle=.46-1.36*rise+.14*brace
+		var joint=shoulder+Vector2(-facing*sin(angle),cos(angle))*(28.0+drop*10.0-6.0*rise)
+		arm.elbow=joint.lerp(shoulder+raw_upper,1.0-tucked)
+		anchor=grip.lerp(shoulder+raw_upper+raw_lower,1.0-tucked)
+	else:
+		arm.elbow=shoulder+raw_upper
+		anchor=arm.elbow+raw_lower
+	if not detached_pose.is_empty() and cloth_floor117!=INF and is_instance_valid(get_parent()):
 		# Account for the radius of the glove and sleeve. Ease into the
 		# floor without lifting the entire falling rider by a drawn hand.
 		var world=Transform2D(get_parent().rotation,get_parent().position)*frame.affine_inverse()
 		var up=world.affine_inverse().basis_xform(Vector2.UP)
 		arm.elbow+=up*_arm_contact146((world*Vector2(arm.elbow)).y)
 		anchor+=up*_arm_contact146((world*anchor).y)
+		if not weapon and tucked<1.0:
+			# The strapped rim follows the wrist as the rider rolls. Allow
+			# the forearm to flex at the floor without moving the pelvis.
+			var face=Transform2D(get_parent().rotation,Vector2.ZERO)*shield_pose_transform(detached_pose,fighter)
+			var edge=-INF
+			var outline=ShieldArt.remnant_polygon(fighter.stats) if fighter.shield<=0 else ShieldArt.Shield.polygon(fighter.stats.get("shield_shape","kite"),fighter.stats.get("shield_scale",1.0))
+			for point in outline:
+				edge=maxf(edge,face.basis_xform(point-STRAP148).y)
+			anchor+=up*maxf(0.0,(world*anchor).y+edge-cloth_floor117)
 	arm.palm140=anchor
 	var back=(Vector2(arm.elbow)-anchor).normalized()
 	arm.wrist140=anchor+back*minf(10.0,anchor.distance_to(arm.elbow)*.38)
+
+static func resting_bone148(bone:Vector2,down:Vector2,load:float,slope:float)->Vector2:
+	if load<=0.0:return bone
+	var axis=bone.normalized()
+	var fall=axis.dot(down)
+	if fall>=slope:return bone
+	var tangent=Vector2(down.y,-down.x)
+	if tangent.dot(axis)<0.0:tangent=-tangent
+	var supported=tangent*sqrt(1.0-slope*slope)+down*slope
+	return bone.slerp(supported*bone.length(),load)
 
 func _arm_contact146(y:float)->float:
 	var depth=y+9.0-cloth_floor117
@@ -1109,8 +1193,8 @@ static func mirrored_transform(origin: Vector2, angle: float, facing: int) -> Tr
 	var mirror = Vector2(facing,1)
 	return Transform2D(Vector2.RIGHT.rotated(angle)*mirror,Vector2.DOWN.rotated(angle)*mirror,origin*mirror)
 
-func _draw_lance(hand: Vector2, angle: float, length: float, broken: bool, layer: int = Lance.Layer.WHOLE) -> void:
-	Lance.draw(self,fighter.stats,hand,angle,length,broken,lance_recoil,mode,layer,clock)
+func _draw_lance(hand: Vector2, angle: float, length: float, broken: bool, layer: int = Lance.Layer.WHOLE, pocket_depth:float=Lance.BUTT145) -> void:
+	Lance.draw(self,fighter.stats,hand,angle,length,broken,lance_recoil,mode,layer,clock,pocket_depth)
 
 func _lance_surface_point(hand: Vector2, angle: float, length: float, broken: bool, distance: float) -> Vector2:
 	return Lance.surface(hand,angle,distance,0,length,broken,lance_recoil)

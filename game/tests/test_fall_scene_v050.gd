@@ -16,6 +16,19 @@ var capture_dir = "E:/GALUMU/docs/development/screenshots/v050/fall-scene01"
 var captures_enabled = true
 var case_limit = 0
 var heavy147 = false
+var movie148=false
+var sequence148=""
+var frame148=0
+var last148=-1
+
+func movie_frame148():
+	if sequence148.is_empty() or frame148>=150:return
+	var now=Time.get_ticks_msec()
+	if now-last148<24:return
+	last148=now
+	var path=capture_dir+"/"+sequence148+"_%04d.jpg"%frame148
+	check(root.get_texture().get_image().save_jpg(path,.95)==OK,"Write battle motion",{"path":path})
+	frame148+=1
 var blood_toggle_only = false
 var blood_toggle_both_lanes = false
 var blood_toggle_results: Array = []
@@ -363,6 +376,10 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 	prepare_model(battle.match_model,attacker,zone,broken,float(fixture.phase))
 	var actual_hit: Dictionary = {}
 	var prepared_camera=false
+	if movie148:
+		sequence148=name
+		frame148=0
+		for k in 50:battle._update_camera(1.0/60.0,Time.get_ticks_msec())
 	for tick in range(int(fixture.steps)+2):
 		if tick==int(fixture.steps)-(4 if heavy147 else 1):
 			prepared_camera=true
@@ -373,6 +390,11 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 				battle._update_camera(1.0/60.0,Time.get_ticks_msec())
 			battle._update_hud()
 			await capture(battle,null,name,"pre_contact")
+		if movie148 and tick%4==0:
+			battle._update_camera(4*PHYSICS_DT,Time.get_ticks_msec())
+			battle._update_hud()
+			await process_frame
+			await RenderingServer.frame_post_draw
 		var pending = step_model(battle.match_model,attacker,zone)
 		if not pending.is_empty():
 			battle._consume_events(pending)
@@ -400,6 +422,9 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 			battle._update_views()
 			for view in battle.riders:view._process(PHYSICS_DT)
 			max_recoil=maxf(max_recoil,absf(battle.riders[defender].impact_recoil))
+			if movie148 and step%3==0:
+				await process_frame
+				await RenderingServer.frame_post_draw
 			if step==7:await capture(battle,null,name,"recoil")
 	check(battle.effects.bodies.size()==1,"One real terminal event creates one complete fallen rider",{"case":name,"count":battle.effects.bodies.size()})
 	if battle.effects.bodies.size()!=1:
@@ -435,6 +460,7 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 	var start_wall = Time.get_ticks_msec()
 	for tick in range(1200):
 		await physics_frame
+		if movie148 and actor.age>1.1:sequence148=""
 		game_physics_time += float(Engine.time_scale)/float(Engine.physics_ticks_per_second)
 		max_recoil = maxf(max_recoil,absf(float(actor.visual.impact_recoil)))
 		check(actor.position.is_finite() and is_finite(actor.rotation),"Scene fall stays finite",{"case":name})
@@ -472,6 +498,111 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		"max_recoil":max_recoil,"grounded":actor.grounded,"settled":actor.settled,"released":is_instance_valid(actor.loose_lance)})
 	await restart_contract(battle,actor,name)
 
+# A nonterminal, full-HP exchange. Exercise the actual swept entry,
+# the strapped wrist, the incoming tip and the shoulder response together.
+func guarded148(attacker:int,fracture:bool):
+	var battle=await create_battle("arena")
+	var m=battle.match_model
+	var defender=1-attacker
+	var name=("break%d" if fracture else "guard%d")%defender
+	var state=root.get_node("GameState")
+	for f in m.fighters:
+		var gear=state.default_profile().equipped
+		gear.armor="de_armor_5"
+		gear.helmet="de_helmet_5"
+		gear.shield="de_shield_5"
+		gear.lance="de_lance_stout_5"
+		var stats=preload("res://scripts/core/catalogue.gd").stats(state.items,gear)
+		var fresh=m._make_fighter(f.x,f.direction,stats)
+		f.clear()
+		f.merge(fresh)
+	m._reset_positions()
+	m.phase="charge"
+	m.events.clear()
+	var a=m.fighters[attacker]
+	var d=m.fighters[defender]
+	# Fix the first fracture draw instead of relying on the wall clock.
+	var probe=RandomNumberGenerator.new()
+	for seed148 in 512:
+		probe.seed=seed148
+		var roll=probe.randf()
+		if (roll<.02 if fracture else roll>.94):
+			m.rng.seed=seed148
+			break
+	for f in m.fighters:
+		f.x=-550.0*f.direction
+		f.speed=390.0
+		f.guard=.43
+		f.guard_target=.43
+		f.aim=-.03
+		f.lean=0
+		f.durability=1000.0
+		f.gait_moving=true
+		f.acted=f.direction==d.direction
+		m._cache_pose(f)
+	var striker=battle.riders[attacker]
+	var victim=battle.riders[defender]
+	var contact=-1
+	var gap=INF
+	var peak=0.0
+	var peak_step=0.0
+	var after_step=0.0
+	var previous=Vector2.INF
+	battle._update_views()
+	for k in 50:battle._update_camera(1.0/60.0,Time.get_ticks_msec())
+	if movie148:
+		sequence148=name
+		frame148=0
+	for tick in 300:
+		var aim=asin(clampf((Model.shield_position(d).y-Model.hand_position(a).y)/Model.lance_length(a),-.52,.48))
+		m.set_controls(attacker,aim,0,true,PHYSICS_DT,.43)
+		m.set_controls(defender,-.03,0,true,PHYSICS_DT,.43)
+		m.step(PHYSICS_DT)
+		var events=m.drain_events()
+		battle._consume_events(events)
+		battle._update_views()
+		for r in battle.riders:r._process(PHYSICS_DT)
+		peak=maxf(peak,victim.shield_recoil)
+		var tip=Model.tip_position(a)+striker.tip_offset148
+		if previous.is_finite() and contact<0 and not a.broken:peak_step=maxf(peak_step,tip.distance_to(previous))
+		if contact>=0 and not a.broken:after_step=maxf(after_step,tip.distance_to(previous))
+		previous=tip
+		for e in events:
+			if e.type!="hit":continue
+			check(e.zone=="shield" and e.defender==defender and bool(e.broke)==fracture,"Real guard contact and expected fracture",{"event":e})
+			if e.zone!="shield":break
+			contact=tick
+			var pose=Rider.arm_pose(d)
+			var inv=pose.torso_transform.affine_inverse()
+			var arm=Rider._arm_in_space(pose.left,inv)
+			victim._tailor_arm140("left",arm,inv)
+			var face=victim.visible_shield148(pose,arm)
+			var attack=Rider.arm_pose(a)
+			var inverse=attack.torso_transform.affine_inverse()
+			var hand=Rider._arm_in_space(attack.right,inverse)
+			striker._tailor_arm140("right",hand,inverse)
+			var actual=attack.torso_transform*(hand.weapon_base145+hand.shaft140*hand.weapon_length145)
+			if fracture:
+				var fragment=battle.effects.debris.back()
+				var sprite=fragment.get_child(1)
+				actual=fragment.position+Vector2.from_angle(fragment.rotation)*float(sprite.length)*.5
+			gap=actual.distance_to(face*Vector2(e.contact_local))
+			check(gap<.25,"Visible tip touches the shield",{"gap":gap,"case":name})
+			await capture(battle,null,name,"contact")
+		if tick%3==0:
+			battle._update_camera(3*PHYSICS_DT,Time.get_ticks_msec())
+			battle._update_hud()
+			await process_frame
+			await RenderingServer.frame_post_draw
+		if contact>=0 and tick==contact+9:await capture(battle,null,name,"compression")
+		if contact>=0 and tick>=contact+72:break
+	check(contact>=0 and peak>.05,"Guard takes and sheds load",{"case":name})
+	check(peak_step<15.0 and after_step<24.0,"Bound the in-flight tip step through deflection",{"case":name,"before":peak_step,"after":after_step})
+	cases.append({"name":name,"gap":gap,"peak_step":peak_step,"after_step":after_step,"recoil":peak,"contact_tick":contact})
+	sequence148=""
+	main._close_battle()
+	await process_frame
+
 func run() -> void:
 	var focus_zone=""
 	var whole_only=false
@@ -481,6 +612,7 @@ func run() -> void:
 		if arg.begins_with("--case-limit="): case_limit = maxi(0,int(arg.trim_prefix("--case-limit=")))
 		if arg.begins_with("--focus-zone="):focus_zone=arg.trim_prefix("--focus-zone=")
 		if arg=="--heavy147":heavy147=true
+		if arg=="--movie148":movie148=true
 		if arg=="--whole-only":whole_only=true
 		if arg=="--no-captures": captures_enabled = false
 		if arg=="--blood-toggle-only": blood_toggle_only = true
@@ -517,7 +649,13 @@ func run() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	main.set_process(false)
+	if movie148:RenderingServer.frame_post_draw.connect(movie_frame148)
 	var selected = 0
+	if focus_zone=="shield":
+		for i in 2:
+			for fractured in [false,true]:
+				await guarded148(i,fractured)
+				selected+=1
 	for mode_name in ["arena","war"]:
 		for attacker in [0,1]:
 			for zone in ["head","body","flank"]:
@@ -544,6 +682,7 @@ func run() -> void:
 		"case_limit":case_limit,"blood_toggle_only":blood_toggle_only,"blood_toggle_both_lanes":blood_toggle_both_lanes,"blood_toggle_results":blood_toggle_results,
 		"captures":captures,"captures_enabled":captures_enabled,"project_version":ProjectSettings.get_setting("application/config/version","unknown"),
 		"evidence":"Actual Model.step swept hit replayed from selected initial state, formal Battle consumer and ordinary post-contact process/physics. Initial defender 1HP, no shield, no reciprocal attack, explicit whole/broken weapon state are contract fixtures, not natural AI balance. First selected head/left/whole case in each mode starts blood-on and switches it off through the existing pause-menu CheckButton toggled callback after a real wound and fall; other cases start blood-off. Every case invokes formal replay and checks freed rider/weapon. Step through the real exchange to support loss. The first detached pose is captured at age zero. ImpactFX advances the fall and the physics server advances the released lance. Captures fit actual FallenRider.world_body_rect plus held/loose weapon with a QA camera override, so no claim that production camera framing or player feel passed. Scripted engine integration and UI signals, no OS input or human verdict."}
+	if focus_zone=="shield":report.evidence="Four mounted shield contacts with intact and breaking lances via Model.step and Battle. Scripted controls, no OS input."
 	var file = FileAccess.open(report_path,FileAccess.WRITE)
 	if file==null:
 		push_error("Could not create fall scene report: "+report_path)

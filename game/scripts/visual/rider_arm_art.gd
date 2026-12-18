@@ -73,8 +73,9 @@ static func relaxed_fingers145(c:CanvasItem,arm:Dictionary,tint:Color,side:float
 # Shoulder lames wrap the fixed armhole. The lower edge tracks the
 # humerus; the collar edge stays over the chest even in high guard.
 static func shoulder147(c:CanvasItem,arm:Dictionary,tint:Color,kit:String,weapon:bool,facing:float)->void:
-	var out=(-1.0 if weapon else 1.0)*facing
-	var root=Vector2((36.0 if weapon else 32.0)*out,-65.0)
+	var out=(1.0 if weapon else -1.0)*facing
+	var root=Vector2((32.0 if weapon else 36.0)*out,-65.0)
+	root=root.lerp(arm.shoulder,.55)
 	var axis=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
 	var shear=clampf(axis.x*out,-.85,.85)
 	var gilded=kit.ends_with("_5") or kit=="eng_armor_4" or kit=="fr_armor_3"

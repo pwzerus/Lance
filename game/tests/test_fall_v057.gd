@@ -16,7 +16,7 @@ class Probe extends Fallen:
 		var inv=pose.torso_transform.affine_inverse()
 		var edges=[-INF,INF]
 		for i in 2:
-			var side=["right","left"][i]
+			var side=["left","right"][i]
 			var arm=Rider._arm_in_space(pose[side],inv)
 			visual._tailor_arm140(side,arm,inv)
 			for p in [arm.shoulder,arm.elbow,arm.palm140]:

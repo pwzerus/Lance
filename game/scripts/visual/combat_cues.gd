@@ -6,6 +6,8 @@ const COLORS = {"head":Color("f18d83"),"body":Color("7bd9e3"),"flank":Color("efb
 const NAMES = {"head":"头部","body":"胸部","flank":"腰腹","shield":"盾牌格挡","miss":"偏离骑手"}
 var match_model: JoustMatch
 var enabled = true
+var source148:Node2D
+var shield_offset148=Vector2.ZERO
 var reading: Dictionary = {"zone":"miss","point":Vector2.ZERO}
 
 static func contact_name(event: Dictionary) -> String:
@@ -100,6 +102,7 @@ func _draw() -> void:
 		return
 	var color = COLORS[reading.zone]
 	var tip = Vector2(reading.tip)
+	if is_instance_valid(source148):tip+=source148.tip_offset148
 	# A hollow diamond leaves the actual point and the opponent silhouette visible.
 	draw_polyline(PackedVector2Array([tip+Vector2(0,-9),tip+Vector2(9,0),tip+Vector2(0,9),tip+Vector2(-9,0),tip+Vector2(0,-9)]),color,2)
 	if reading.zone=="miss":
@@ -107,6 +110,7 @@ func _draw() -> void:
 	# Mark the projected entry height, not a centred head bracket which
 	# falsely makes an edge-height graze look like a clean centre strike.
 	var point = Vector2(reading.get("entry",reading.point))
+	if reading.zone=="shield":point+=shield_offset148
 	if reading.zone=="head" and float(reading.get("incidence",1))<.60:color=Color("8fc3d1")
 	draw_line(point+Vector2(-8,-5),point+Vector2(-8,5),Color(color,.85),2)
 	draw_line(point+Vector2(-8,0),point+Vector2(8,0),Color(color,.85),2)

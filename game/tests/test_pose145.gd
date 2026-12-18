@@ -20,6 +20,25 @@ var counter147=false
 var loadout147={}
 var loadouts147=[]
 var chains147=[]
+var minimum_lane148=INF
+var moving_checks148=0
+func check_motion148(actor,pose,inv,label,tick):
+	var guard=Rider._arm_in_space(pose.left,inv)
+	var weapon=Rider._arm_in_space(pose.right,inv)
+	actor._tailor_arm140("left",guard,inv)
+	actor._tailor_arm140("right",weapon,inv)
+	var face=inv*actor.visible_shield148(pose,guard)
+	var stats=actor.fighter.stats
+	var facing=actor.fighter.direction
+	var edge=-INF
+	for point in Model.Shield.polygon(stats.shield_shape,stats.shield_scale):
+		edge=maxf(edge,(face*point).x*facing)
+	var stock=weapon.weapon_base145-weapon.shaft140*weapon.pocket_depth148
+	var tip=weapon.weapon_base145+weapon.shaft140*weapon.weapon_length145
+	var lane=minf(stock.x*facing,tip.x*facing)-edge
+	if lane<6.0:failed.append(["shaft versus rim",label,tick,facing,lane])
+	minimum_lane148=minf(minimum_lane148,lane)
+	moving_checks148+=1
 # Chest, visor, shield and lance come from the player catalogue.
 const KITS147={
 	"eng":["eng",2,0,"light",0],
@@ -31,8 +50,8 @@ const KITS147={
 }
 
 # Draw the real sleeves, gloves and armour twice in the same coordinates.
-# A front arm cannot hide a collision from this test. No shield or shaft
-# is included in the two masks: both intentionally occlude parts of a hand.
+# Separate passes include the visible shaft, guard, rim and full shield.
+# Each side is clipped to a single cell so a long lance cannot leak next door.
 class ArmMask extends Rider:
 	var mask_side="right"
 	func _draw():
@@ -42,6 +61,17 @@ class ArmMask extends Rider:
 		var inverse=pose.torso_transform.affine_inverse()
 		var arm=_arm_in_space(pose[mask_side],inverse)
 		_tailor_arm140(mask_side,arm,inverse)
+		var mirror=Vector2(fighter.direction,1)
+		if mask_side=="right":
+			draw_set_transform(Vector2.ZERO,0,mirror)
+			var angle=(arm.shaft140*mirror).angle()
+			_draw_lance(arm.weapon_base145*mirror,angle,arm.weapon_length145,false,Lance.Layer.REAR,arm.pocket_depth148)
+			_draw_lance(arm.weapon_base145*mirror,angle,arm.weapon_length145,false,Lance.Layer.FRONT)
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_set_transform_matrix(inverse*visible_shield148(pose,arm))
+			_draw_shield(Vector2.ZERO,"bend")
+			draw_set_transform(Vector2.ZERO)
 		_draw_anatomical_arm(mask_side,arm,Color.WHITE,true,true)
 		_draw_grip(mask_side,arm,Color.WHITE)
 
@@ -53,6 +83,8 @@ func ink_trial146():
 	for shirt in shirts:
 		var gear=state.default_profile().equipped
 		gear.armor=shirt
+		gear.shield="de_shield_5"
+		gear.lance="de_lance_stout_5"
 		var stats=Catalogue.stats(state.items,gear)
 		var model=Model.new("arena",stats,stats,146)
 		var actors=[]
@@ -65,9 +97,14 @@ func ink_trial146():
 			f.aim=[.26,-.08,.15,-.08,-.24,.06,.24,-.38][i]
 			f.lean=[.5,0.,.45,0.,-.7,.0,.28,-.6][i]
 			var actor=ArmMask.new()
-			actor.position=Vector2(cell%4*180+88,cell/4*180+139)
+			var pane=Control.new()
+			pane.clip_contents=true
+			pane.position=Vector2(cell%4,cell/4)*180
+			pane.size=Vector2.ONE*180
+			root.add_child(pane)
+			actor.position=Vector2(88,139)
 			actor.fighter=f
-			root.add_child(actor)
+			pane.add_child(actor)
 			actor.set_process(false)
 			actors.append(actor)
 		var masks=[]
@@ -84,21 +121,21 @@ func ink_trial146():
 			var start=Vector2i(cell%4,cell/4)*180
 			var rear=-INF
 			var front=INF
-			var bg=masks[0].get_pixel(0,0)
+			var bg=masks[0].get_pixel(88,2)
 			var count=0
 			for y in range(start.y,start.y+180):
 				for x in range(start.x,start.x+180):
 					var at=(x-start.x-88)*actors[cell].fighter.direction
 					var a=masks[0].get_pixel(x,y)!=bg
 					var b=masks[1].get_pixel(x,y)!=bg
-					if a:rear=maxf(rear,at)
-					if b:front=minf(front,at)
+					if b:rear=maxf(rear,at)
+					if a:front=minf(front,at)
 					if a and b:count+=1
 			# Check the central opening in the chest artwork, including
 			# the outer half that the old shoulder seal failed to reach.
 			if not shirt.begins_with("tunic_"):
 				for layer in 2:
-					var offset=-36 if layer==0 else 32
+					var offset=32 if layer==0 else -36
 					var centre=start+Vector2i(88+offset*actors[cell].fighter.direction,74)
 					for dy in range(-9,10):
 						for dx in range(-6,7):
@@ -107,9 +144,11 @@ func ink_trial146():
 			if not is_finite(rear+front):failed.append(["empty mask",shirt,cell])
 			min_space=minf(min_space,front-rear-1)
 			if count>0:overlaps+=1
-			if front-rear-1<3:crowded+=1
+			if front-rear-1<3:
+				crowded+=1
+				if crowded<5:failed.append(["guard versus grip",shirt,cell,front,rear])
 			ink_checks+=1
-		for actor in actors:actor.queue_free()
+		for actor in actors:actor.get_parent().queue_free()
 		await process_frame
 	print("ARM_INK146 ",ink_checks," overlap ",overlaps," crowded ",crowded," gap ",min_space)
 	if exposed147:failed.append(["open socket",exposed147])
@@ -185,6 +224,10 @@ func strip(label:String, ticks:Array, falling:bool, armor:bool):
 					var lean=-.65 if raised!=counter147 else .5
 					model.set_controls(i,-.38 if raised else .27,lean,false,1.0/120,1.0 if raised else .0)
 				model.step(1.0/120)
+				if equipment147:
+					for row in rows:
+						var current=Rider.arm_pose(row[1].fighter)
+						check_motion148(row[1],current,current.torso_transform.affine_inverse(),label,tick)
 		for i in 2:
 			var f=model.fighters[i]
 			var row=rows[i]
@@ -265,6 +308,6 @@ func run():
 		await strip("plate",[0,113,169,259],false,true)
 		await strip("release",[0,12,23,40],true,false)
 		await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"exposed":exposed147,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

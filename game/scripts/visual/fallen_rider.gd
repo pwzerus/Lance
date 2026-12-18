@@ -181,6 +181,7 @@ func _create_renderers115(mounted: RiderView) -> void:
 			if not far_only:renderer.take_fabric140(mounted)
 			renderer.impact_recoil = mounted.impact_recoil
 			renderer.lance_recoil = mounted.lance_recoil
+			renderer.tip_offset148 = mounted.loaded_offset148().rotated(-rotation)
 			renderer.shield_recoil = mounted.shield_recoil
 			renderer.impact_velocity = mounted.impact_velocity
 			renderer.lance_velocity = mounted.lance_velocity
@@ -794,6 +795,8 @@ func _release_lance() -> void:
 	renderer.fighter.aim = 0.0
 	renderer.mode = visual.mode
 	renderer.lance_only = true
+	renderer.stock_depth148 = carried.stock
+	renderer.release_clock148 = visual.clock
 	renderer.clock = visual.clock
 	renderer.position.x = Rider.Lance.GRIP_BACK144-center_from_grip
 	renderer.lance_recoil = visual.lance_recoil

@@ -231,6 +231,7 @@ func _build_battle_details() -> void:
 	zone_overlay.visible = false
 	world.add_child(zone_overlay)
 	combat_cues = Cues.new()
+	combat_cues.source148=riders[0]
 	combat_cues.match_model = match_model
 	combat_cues.z_index = 19
 	world.add_child(combat_cues)
@@ -818,9 +819,37 @@ func _handle_event(event: Dictionary) -> void:
 			riders[index].receive_impact(strength,event.zone=="shield")
 			riders[index].receive_contact(event)
 			riders[int(event.attacker)].receive_lance_contact(strength)
-			effects.hit(event.position,int(match_model.fighters[int(event.attacker)].direction),event.damage,event.zone=="shield",event.broke,event.zone,strength,event)
+			# Resolve depth on the actual shield, without overwriting the
+			# exchange log or the world-space impulse passed into the body.
+			var shown=event
+			var striker=riders[int(event.attacker)]
+			striker.guard_target148=Vector2.ZERO
+			striker.tip_offset148=Vector2.ZERO
+			striker.strike_age148=INF
+			striker.guard_age148=INF
+			if event.zone!="shield" and not event.broke and not striker.fighter.broken:
+				striker.strike_age148=0.0
+				striker.strike_vector148=Vector2(event.position)-Model.hand_position(striker.fighter)
+				striker.strike_roll148=(-1.0 if event.zone=="head" else 1.0)*lerpf(.055,.22,strength)
+			if event.zone=="shield":
+				shown=event.duplicate()
+				var target=match_model.fighters[index]
+				var shift=Rider.guard_offset148(target)
+				shown.position=Model.shield_transform(target)*Vector2(event.contact_local)+shift if event.has("contact_local") else Vector2(event.position)+shift
+				shown.guard_offset148=shift
+				if event.broke and event.has("break_hand"):
+					var vector=(shown.position-Vector2(event.break_hand))*Vector2(event.break_direction,1)
+					shown.break_angle=vector.angle()
+					shown.break_reach=vector.length()
+				elif not event.broke:
+					striker.tip_offset148=shown.position-Model.tip_position(striker.fighter)
+					striker.guard_local148=event.get("contact_local",Vector2.ZERO)
+					striker.guard_age148=0.0
+					var sign_y=1.0 if striker.guard_local148.y>12.0 else -1.0
+					striker.slip148=sign_y*lerpf(54.0,118.0,strength)
+			effects.hit(shown.position,int(match_model.fighters[int(event.attacker)].direction),event.damage,event.zone=="shield",event.broke,event.zone,strength,shown)
 			if bool(event.get("shield_broke",false)):
-				effects.break_shield(match_model.fighters[index],event)
+				effects.break_shield(match_model.fighters[index],shown)
 			# FEEL-097: a horse knocked back onto its haunches skids its hinds,
 			# spraying dirt forward; the slower horse of the pair skids hardest.
 			for jolted in [int(event.attacker),index]:
@@ -832,7 +861,7 @@ func _handle_event(event: Dictionary) -> void:
 					effects.dust(hinds,-facing,skid)
 					effects.dust(hinds,facing,skid*.6)
 			if event.broke:
-				effects.break_lance(event,mode,match_model.fighters[int(event.attacker)].stats)
+				effects.break_lance(shown,mode,match_model.fighters[int(event.attacker)].stats)
 			var now = Time.get_ticks_msec()
 			contact_audio.append(sound.impact_cue(event,match_model.fighters[index].stats))
 			if event.broke:
@@ -1237,6 +1266,19 @@ func _update_views() -> void:
 		# that pose on both the horse renderer and the model-driven saddle;
 		# switching only the renderer to standing disconnected their geometry.
 		riders[i].moving = match_model.phase=="charge" or (match_model.phase=="turn" and fighter.gait_moving) or (match_model.phase=="ended" and float(fighter.speed)>.5)
+		# Approach the shield plane gradually on an intercepted line.
+		# The scoring ray stays in the original lane throughout.
+		var target=match_model.fighters[1-i]
+		var close=absf(fighter.x-target.x)<830.0
+		var guard_visible=target.shield>0.0 and not target.get("unseated",false)
+		var shift=Rider.guard_offset148(target) if guard_visible and (i==0 or close) else Vector2.ZERO
+		if i==0:combat_cues.shield_offset148=shift
+		var rider=riders[i]
+		rider.follow_guard148(target,shift)
+		if not fighter.acted and not fighter.broken and not shift.is_zero_approx() and close:
+			var line=Cues.project(match_model,i)
+			if line.zone=="shield":
+				rider.guard_target148=shift*(1.0-smoothstep(0.0,240.0,absf(line.tip.x-line.entry.x)))
 		riders[i].visible = true
 		riders[i].blood_enabled = GameState.profile.settings.blood
 	effects.blood_enabled = GameState.profile.settings.blood

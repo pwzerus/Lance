@@ -115,7 +115,7 @@ static func _tinctures(stats: Dictionary) -> Array:
 const GRIP_BACK144 = 43.0
 const BUTT145 = 118.0
 
-static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: float, length: float, broken: bool, recoil: float, mode: String, layer: int = Layer.WHOLE, motion_time: float = 0.0) -> void:
+static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: float, length: float, broken: bool, recoil: float, mode: String, layer: int = Layer.WHOLE, motion_time: float = 0.0, pocket_depth:float=BUTT145) -> void:
 	var quality = clampi(int(stats.get("lance_quality",0)),0,5)
 	var era = int(stats.get("lance_era",0))
 	var full_length = maxf(120.0,float(stats.get("reach",247.0)))
@@ -123,7 +123,7 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	var shaft_end = length if broken else length-16.0
 	# Mounted riders occlude the butt with their neck/head. Detached lances
 	# retain the whole draw path. Both sections use the same hand/axis/bend.
-	var section_start = -GRIP_BACK144 if layer==Layer.FRONT else -BUTT145
+	var section_start = -GRIP_BACK144 if layer==Layer.FRONT else -pocket_depth
 	var section_end = -GRIP_BACK144 if layer==Layer.REAR else shaft_end
 	var upper: Array = []
 	var lower: Array = []
@@ -155,6 +155,7 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	if layer!=Layer.FRONT:
 		# Ferrule and leather bolster lie behind the elbow, clear of the hand.
 		for d in [-BUTT145+3.0,-88.0]:
+			if d<section_start+2.0:continue
 			var r=radius(stats,d,full_length)
 			canvas.draw_line(map.call(d,-r),map.call(d,r),Color("39231b"),6)
 			canvas.draw_line(map.call(d,-r+.5),map.call(d,r-.5),Color("a16437"),3)

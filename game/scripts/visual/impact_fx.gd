@@ -198,6 +198,7 @@ func dust(point: Vector2, direction: int, pace: float = 0.0) -> void:
 func break_shield(fighter: Dictionary, event: Dictionary) -> void:
 	if not bool(event.get("shield_broke",false)):return
 	var transform=Model.shield_transform(fighter)
+	transform.origin+=Vector2(event.get("guard_offset148",Vector2.ZERO))
 	var field=Color(str(ShieldArt.ShieldArms.record(ShieldArt.device(fighter.stats)).field))
 	var heading=int(fighter.direction)
 	for polygon in ShieldArt.fracture_parts(fighter.stats):

@@ -17,7 +17,7 @@ func run() -> void:
 		var hand=Vector2(rng.randf_range(-75,75),rng.randf_range(-270,-190))
 		var recoil=rng.randf_range(-1,1)
 		var rear=i%3==0
-		var start=-67.0 if rear else -Lance.GRIP_BACK144
+		var start=-Lance.BUTT145 if rear else -Lance.GRIP_BACK144
 		var end=-Lance.GRIP_BACK144 if rear else length-16
 		var upper=[]
 		var lower=[]

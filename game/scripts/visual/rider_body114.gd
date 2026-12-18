@@ -718,6 +718,16 @@ func _solve_joint(joint: Joint115, h: float) -> void:
 	if value<soft_start:
 		var torque:float=minf(1200000.0,80000000.0*pow(soft_start-value,2))
 		_project_angle115(joint,soft_start-value,-1.0,torque*motor_step115*h)
+	# Once the seat has taken the landing load, an unconscious rider
+	# cannot lock a grounded glove under the shoulder like a crutch.
+	# Let the compressed hinge buckle. Apply a reciprocal angular
+	# impulse only while loaded, never a world-space trunk rotation.
+	if joint.kind_code116==1 and not conscious and not mounted_torso_control122 and grounded_age>.14 and pelvis_contact115 and not chest_contact115:
+		var loaded=contacts.has(PARTICLE_NAMES[joint.child]) or (joint.child==HAND_L and contacts.has("shield"))
+		if loaded and value<1.6:
+			var extension=smoothstep(.0,.65,down_axis().y)*smoothstep(.14,.68,grounded_age)
+			var yield_torque=760000.0*extension*(1.0-smoothstep(.9,1.6,value))
+			if yield_torque>0.0:_project_angle115(joint,4.0*h,-1.0,yield_torque*motor_step115*h)
 	if joint.kind_code116==0 and value<-.90:
 		var torque:float=minf(1200000.0,18000000.0*pow(-.90-value,2))
 		_project_angle115(joint,-.90-value,-1.0,torque*motor_step115*h)

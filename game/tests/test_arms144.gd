@@ -30,7 +30,10 @@ func sample(view,pose,context):
 		if side=="left":
 			fail_if(hand.distance_to(arm.hand)>.01,"shield handle",context)
 		else:
-			fail_if(absf((arm.hand-hand).cross(arm.shaft140))>.01,"off shaft",context)
+			fail_if(absf((arm.weapon_base145-hand).cross(arm.shaft140))>.01,"off shaft",context)
+			var pocket=shoulder+Vector2(view.fighter.direction,17)
+			var tail=arm.weapon_base145-arm.shaft140*View.Lance.BUTT145
+			fail_if(absf((hand-pocket).cross(arm.shaft140))>.01 or (pocket-tail).dot(arm.shaft140)<25,"unsupported",context)
 		arms.append([shoulder,elbow,hand])
 	var gap=INF
 	for i in 2:
@@ -70,6 +73,20 @@ func run():
 						f.aim=aim
 						f.guard=g*.05
 						sample(view,View.arm_pose(f),[kit,f.direction,lean,aim,f.guard])
+	# Relative pitch can approach vertical just before detachment.
+	# Inspect a whole sweep including stubs, not just the control limits.
+	var shortest=INF
+	for f in dynamic_extremes145(state):
+		view.fighter=f
+		var pose=View.arm_pose(f)
+		var inv=pose.torso_transform.affine_inverse()
+		var arm=View._arm_in_space(pose.right,inv)
+		view._tailor_arm140("right",arm,inv)
+		var distance=Vector2(arm.elbow).distance_to(arm.palm140)
+		shortest=minf(shortest,distance)
+		fail_if(distance<18.0 or Vector2(arm.elbow).distance_to(arm.shoulder)<16.0,"end-on collapse",[f.direction,f.aim,f.broken,distance])
+		var target=arm.hand+inv.basis_xform(Vector2.from_angle(f.aim)*Vector2(f.direction,1))*Model.lance_render_length(f)
+		fail_if(target.distance_to(arm.weapon_base145+arm.shaft140*arm.weapon_length145)>.03,"end-on tip",[f.direction,f.aim,f.broken])
 	var static_samples=samples
 	var largest_move=0.0
 	var previous=[{},{}]
@@ -94,7 +111,21 @@ func run():
 				fail_if(delta>7.0,"elbow jump",[tick,side,i,delta])
 				previous[i][side]=arm.elbow
 	view.free()
-	var result={"static":static_samples,"max_step":largest_move,"samples":samples,"closest":closest,"hands":min_hands,"counts":counts,"failures":failures,"passed":failures.is_empty()}
+	var result={"extreme_min":shortest,"static":static_samples,"max_step":largest_move,"samples":samples,"closest":closest,"hands":min_hands,"counts":counts,"failures":failures,"passed":failures.is_empty()}
 	FileAccess.open(file,FileAccess.WRITE).store_string(JSON.stringify(result))
 	print("ARMS144 ",samples," ",counts," ",closest," ",min_hands)
 	quit(0 if failures.is_empty() else 1)
+
+func dynamic_extremes145(state)->Array:
+	var cases=[]
+	var model=Model.new("arena",state.player_stats(),state.player_stats(),145)
+	for source in model.fighters:
+		for broken in [false,true]:
+			for step in range(-16,17):
+				var f=source.duplicate()
+				f.x=0.0
+				f.aim=step*.09
+				f.broken=broken
+				f.lance_render_length120=Model.lance_length(f)
+				cases.append(f)
+	return cases

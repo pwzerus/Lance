@@ -2,6 +2,7 @@ extends SceneTree
 ## Projected shaft continuity across the real same-body ownership transfer.
 ## Numerical contract only; rendered-game tests remain separate.
 const Model=preload("res://scripts/core/joust_match.gd")
+const Lance=preload("res://scripts/visual/lance_art.gd")
 const Fallen=preload("res://scripts/visual/fallen_rider.gd")
 var failures=[]
 func _initialize()->void:call_deferred("run")
@@ -46,9 +47,17 @@ func run()->void:
 				var tip_error=tip.distance_to(shown_hand(actor)+shown_ray(actor)*Model.lance_render_length(actor.fighter))
 				check(actor.body.p==positions and actor.body.vel==velocities,"Visual transfer changed physical positions or velocities")
 				check(hand_error<.01 and tip_error<.15,"Projected lance jumped at shared-body transfer: "+str([side,broken,aim,hand_error,tip_error]))
-				var center=shown_hand(actor)+shown_ray(actor)*(Model.lance_render_length(actor.fighter)-67.0)*.5
-				var ray=shown_ray(actor)
+				var carried=actor.visual.held_lance145()
+				var ray=Vector2(carried.axis).rotated(actor.rotation)
+				var palm=actor.to_global(carried.palm)
+				var end=palm+ray*(carried.length+Lance.GRIP_BACK144)
+				var tail=palm-ray*(Lance.BUTT145-Lance.GRIP_BACK144)
+				var center=(end+tail)*.5
+				check(end.distance_to(tip)<.15,"Visible point missed physical tip "+str([side,aim,broken,end.distance_to(tip),carried.length]))
 				actor._release_lance()
+				var renderer=actor.loose_lance.get_child(-1)
+				check(renderer.to_global(Vector2(-Lance.GRIP_BACK144,0)).distance_to(palm)<.01,"Grip moved at release")
+				check(renderer.to_global(Vector2(Model.lance_render_length(renderer.fighter),0)).distance_to(end)<.01,"Tip moved at release")
 				var release_error=center.distance_to(actor.loose_lance.position)
 				var angle_error=absf(ray.angle_to(Vector2.from_angle(actor.loose_lance.rotation)))
 				check(release_error<.002 and angle_error<.0001,"Released lance changes its visible ray")

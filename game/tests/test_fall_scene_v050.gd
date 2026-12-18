@@ -63,6 +63,9 @@ func target_aim(model, attacker: int, zone: String) -> float:
 	return asin(clampf((target.y-Model.hand_position(a).y)/Model.lance_length(a),-.629,.548))
 
 func prepare_model(model, attacker: int, zone: String, broken: bool, phase: float) -> void:
+	# Battle prewarms the mounted bodies at the start line. Drop those
+	# snapshots before placing both fixtures at the shorter test distance.
+	model._reset_positions()
 	model.phase = "charge"
 	model.rng.seed = 50051
 	model.events.clear()
@@ -138,11 +141,11 @@ func weapon_rect(actor) -> Rect2:
 				for corner in [Vector2(half.x,-half.y),half,Vector2(-half.x,half.y)]:
 					result = result.expand(body.to_global(corner))
 				return result.grow(3.0)
-	var grip = actor.to_global(Vector2(actor.visual.detached_pose.right.hand))
-	var facing = int(actor.fighter.direction)
-	var ray = Vector2(cos(float(actor.fighter.aim))*facing,sin(float(actor.fighter.aim))).rotated(float(actor.rotation))
-	var result = Rect2(grip-ray*67.0,Vector2.ZERO)
-	return result.expand(grip+ray*Model.lance_length(actor.fighter)).grow(5.0)
+	var carried=actor.visual.held_lance145()
+	var grip=actor.to_global(carried.palm)
+	var ray=Vector2(carried.axis).rotated(actor.rotation)
+	var result=Rect2(grip-ray*(Rider.Lance.BUTT145-Rider.Lance.GRIP_BACK144),Vector2.ZERO)
+	return result.expand(grip+ray*(carried.length+Rider.Lance.GRIP_BACK144)).grow(5.0)
 
 func fit_actor_camera(battle, actor) -> Rect2:
 	# Use the production actor's own live bounds, plus its actual held/loose
@@ -160,6 +163,8 @@ func fit_actor_camera(battle, actor) -> Rect2:
 
 func capture(battle, actor, name: String, stage: String) -> void:
 	var restore_process = battle.is_processing()
+	var restore_effects = battle.effects.is_processing()
+	battle.effects.set_process(false)
 	battle.set_process(false)
 	var before_camera = {"position":str(battle.camera.position),"zoom":str(battle.camera.zoom),"offset":str(battle.camera.offset)}
 	if is_instance_valid(actor):
@@ -184,6 +189,7 @@ func capture(battle, actor, name: String, stage: String) -> void:
 		record.path = path
 	captures.append(record)
 	battle.set_process(restore_process)
+	battle.effects.set_process(restore_effects)
 	print("FALL_SCENE_CAPTURE ",name," ",stage)
 
 func assert_blood_off(battle, actor, name: String) -> void:
@@ -288,16 +294,16 @@ func assert_first_pose(battle, actor, defender: int, name: String) -> void:
 	var seated = Rider.seated_leg_pose(fighter)
 	for side in ["left","right"]:
 		for joint in ["shoulder","elbow","hand"]:
-			check((actor.position+Vector2(actor.visual.detached_pose[side][joint])).distance_to(pose[side][joint])<.001,"Actual contact preserves the first detached arm pose",{"case":name,"side":side,"joint":joint})
+			check((actor.position+Vector2(actor.visual.detached_pose[side][joint]).rotated(actor.rotation)).distance_to(pose[side][joint])<.001,"Actual contact preserves the first detached arm pose",{"case":name,"side":side,"joint":joint})
 	var mirror = Vector2(int(fighter.direction),1)
 	var mounted_origin = Vector2(float(fighter.x),float(fighter.lane_y))
 	for side in ["near","far"]:
 		for joint in ["hip","knee","ankle","foot"]:
-			var detached = actor.position+Vector2(actor.visual.detached_legs[side][joint])*mirror
+			var detached = actor.position+(Vector2(actor.visual.detached_legs[side][joint])*mirror).rotated(actor.rotation)
 			var mounted = mounted_origin+Vector2(seated[side][joint])*mirror
 			check(detached.distance_to(mounted)<.001,"Actual contact preserves the first detached straddling legs",{"case":name,"side":side,"joint":joint,"distance":detached.distance_to(mounted)})
 	check(actor.visual.fighter.stats==fighter.stats,"Actual fall retains equipped armor, heraldry and appearance",{"case":name})
-	check(actor.visual.impact_velocity>0.0,"Same-frame terminal contact transfers impact velocity to the fallen renderer",{"case":name})
+	check(is_equal_approx(actor.visual.impact_recoil,battle.riders[defender].impact_recoil),"Delayed fall inherits current recoil",{"case":name})
 	check(is_equal_approx(actor.visual.impact_velocity,battle.riders[defender].impact_velocity),"Fallen renderer inherits the exact pending impact velocity",{"case":name})
 	check(not actor.visual.detached_far_visible and actor.far_leg.detached_far_only,"Detached renderers draw the far leg only once",{"case":name})
 
@@ -351,16 +357,35 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		for view in battle.riders:
 			view._process(PHYSICS_DT)
 	check(not actual_hit.is_empty() and actual_hit.get("zone","")==zone and int(actual_hit.get("defender",-1))==defender,"Formal Battle receives the requested real hit",{"case":name,"event":actual_hit})
+	check(battle.riders[defender].impact_velocity>0.0,"Real impact initiates recoil before the solver releases the seat",{"case":name})
+	var max_recoil=0.0
+	# A knockout may precede loss of support. Wait for the actual
+	# solver event, keeping the pre-fall hit frame as separate evidence.
+	if not actual_hit.is_empty() and battle.effects.bodies.is_empty():
+		battle._update_views()
+		await capture(battle,null,name,"impact")
+		for step in 360:
+			battle.match_model.step(PHYSICS_DT)
+			battle._consume_events(battle.match_model.drain_events())
+			if not battle.effects.bodies.is_empty():break
+			battle._update_views()
+			for view in battle.riders:view._process(PHYSICS_DT)
+			max_recoil=maxf(max_recoil,absf(battle.riders[defender].impact_recoil))
+			if step==7:await capture(battle,null,name,"recoil")
 	check(battle.effects.bodies.size()==1,"One real terminal event creates one complete fallen rider",{"case":name,"count":battle.effects.bodies.size()})
 	if battle.effects.bodies.size()!=1:
 		main._close_battle()
 		await process_frame
 		return
 	var actor = battle.effects.bodies[0]
+	battle.effects.set_process(false)
 	actor.set_process(false)
 	actor.visual.set_process(false)
 	actor.far_leg.set_process(false)
 	assert_first_pose(battle,actor,defender,name)
+	battle._update_views()
+	await capture(battle,actor,name,"first_contact_detached")
+	check(is_zero_approx(float(actor.age)),"First detached capture occurs before fall advancement",{"case":name,"age":actor.age})
 	check(bool(actual_hit.ko) and bool(actual_hit.dead)==(mode_name=="war"),"Arena remains nonfatal and war allows death independently of blood setting",{"case":name,"event":actual_hit})
 	check(bool(actor.fighter.broken)==broken,"Fallen fighter preserves the fixture's whole/broken weapon state",{"case":name})
 	if test_blood_toggle:
@@ -368,16 +393,15 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 	assert_blood_off(battle,actor,name)
 	battle._process(0.0)
 	battle._update_views()
-	await capture(battle,actor,name,"first_contact_detached")
-	check(is_zero_approx(float(actor.age)),"First detached capture occurs before fall advancement",{"case":name,"age":actor.age})
-	actor.set_process(true)
+	# ImpactFX advances the shared body. Enabling the child doubled time.
+	battle.effects.set_process(true)
 	actor.visual.set_process(true)
 	actor.far_leg.set_process(true)
 	for view in battle.riders:
 		view.set_process(true)
 	battle.set_process(true)
+	var record_rest145={}
 	var stages = {"first_contact":true}
-	var max_recoil = 0.0
 	var game_physics_time = 0.0
 	var start_wall = Time.get_ticks_msec()
 	for tick in range(1200):
@@ -385,7 +409,7 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		game_physics_time += float(Engine.time_scale)/float(Engine.physics_ticks_per_second)
 		max_recoil = maxf(max_recoil,absf(float(actor.visual.impact_recoil)))
 		check(actor.position.is_finite() and is_finite(actor.rotation),"Scene fall stays finite",{"case":name})
-		check(actor.position.y+actor.lowest_body_point()<=actor.ground_y+.05,"Scene body and shield remain above their lane floor",{"case":name,"age":actor.age})
+		check(actor.position.y+actor.lowest_body_point()<=actor.ground_y+.05,"Scene body and shield remain above their lane floor",{"case":name,"age":actor.age,"depth":actor.position.y+actor.lowest_body_point()-actor.ground_y})
 		assert_blood_off(battle,actor,name)
 		if actor.age>=.06 and not stages.has("airborne"):
 			stages.airborne = true
@@ -400,11 +424,14 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 		if actor.settled and game_physics_time>=2.8:
 			stages.settled = true
 			await capture(battle,actor,name,"settled")
+			var core=actor.body
+			check(core.conscious or core.chest_contact115 or core.down_axis().y<.74,"Unconscious rider must not sit propped on rigid arms",{"case":name,"axis":str(core.down_axis())})
+			record_rest145={"awake":core.conscious,"chest":core.chest_contact115,"torso_vertical":core.down_axis().y,"contacts":core.contacts.keys()}
 			break
 		if Time.get_ticks_msec()-start_wall>15000:
 			break
 	check(actor.settled and stages.has("settled") and stages.has("released") and stages.has("landed"),"Actual scene fall releases, lands and settles within the bounded observation",{"case":name,"stages":stages,"age":actor.age})
-	check(max_recoil>.001,"A terminal hit produces visible nonzero inherited recoil",{"case":name,"max_recoil":max_recoil})
+	check(max_recoil>.001,"A terminal hit produces visible nonzero recoil during the exchange",{"case":name,"max_recoil":max_recoil})
 	if is_instance_valid(actor.loose_lance):
 		var floor_global = battle.effects.to_global(Vector2(0,actor.ground_y)).y
 		check(weapon_rect(actor).end.y<=floor_global+8.0,"Released weapon collides with its lane instead of remaining below ground",{"case":name,"bounds":str(weapon_rect(actor)),"ground_y":floor_global})
@@ -412,15 +439,19 @@ func run_case(mode_name: String, attacker: int, zone: String, broken: bool, test
 	cases.append({"name":name,"mode":mode_name,"zone":zone,"defender":defender,"defender_weapon_broken":broken,
 		"blood_toggle_exercised":test_blood_toggle,
 		"fixture_phase":fixture.phase,"fixture_steps":fixture.steps,"actual_event":actual_hit,"stages":stages,
-		"body_age":actor.age,"physics_game_seconds":game_physics_time,"wall_msec":Time.get_ticks_msec()-start_wall,
+		"rest":record_rest145,"body_age":actor.age,"physics_game_seconds":game_physics_time,"wall_msec":Time.get_ticks_msec()-start_wall,
 		"max_recoil":max_recoil,"grounded":actor.grounded,"settled":actor.settled,"released":is_instance_valid(actor.loose_lance)})
 	await restart_contract(battle,actor,name)
 
 func run() -> void:
+	var focus_zone=""
+	var whole_only=false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--report-path="): report_path = arg.trim_prefix("--report-path=")
 		if arg.begins_with("--capture-dir="): capture_dir = arg.trim_prefix("--capture-dir=")
 		if arg.begins_with("--case-limit="): case_limit = maxi(0,int(arg.trim_prefix("--case-limit=")))
+		if arg.begins_with("--focus-zone="):focus_zone=arg.trim_prefix("--focus-zone=")
+		if arg=="--whole-only":whole_only=true
 		if arg=="--no-captures": captures_enabled = false
 		if arg=="--blood-toggle-only": blood_toggle_only = true
 		if arg=="--blood-toggle-both-lanes": blood_toggle_both_lanes = true
@@ -461,6 +492,8 @@ func run() -> void:
 		for attacker in [0,1]:
 			for zone in ["head","body","flank"]:
 				for broken in [false,true]:
+					if whole_only and broken:continue
+					if not focus_zone.is_empty() and zone!=focus_zone:continue
 					var test_blood_toggle = (attacker==0 or blood_toggle_both_lanes) and zone=="head" and not broken
 					if blood_toggle_only and not test_blood_toggle:
 						continue
@@ -469,13 +502,18 @@ func run() -> void:
 					selected += 1
 					await run_case(mode_name,attacker,zone,broken,test_blood_toggle)
 	main._close_battle()
+	await process_frame
 	main.queue_free()
 	await process_frame
 	AudioServer.set_bus_volume_db(0,original_master_db)
+	# Let the dummy audio mixer drop outstanding playback references.
+	await create_timer(.35,true,false,true).timeout
+	check(selected>0,"At least one matching physics fixture runs")
+	await process_frame
 	var report = {"passed":failures.is_empty(),"failures":failures,"examples":examples,"cases":cases,"selected_cases":selected,"full_matrix_cases":24,
 		"case_limit":case_limit,"blood_toggle_only":blood_toggle_only,"blood_toggle_both_lanes":blood_toggle_both_lanes,"blood_toggle_results":blood_toggle_results,
 		"captures":captures,"captures_enabled":captures_enabled,"project_version":ProjectSettings.get_setting("application/config/version","unknown"),
-		"evidence":"Actual Model.step swept hit replayed from selected initial state, formal Battle consumer and ordinary post-contact process/physics. Initial defender 1HP, no shield, no reciprocal attack, explicit whole/broken weapon state are contract fixtures, not natural AI balance. First selected head/left/whole case in each mode starts blood-on and switches it off through the existing pause-menu CheckButton toggled callback after a real wound and fall; other cases start blood-off. Every case invokes formal replay and checks freed rider/weapon. First contact freezes only for age0 evidence; subsequent fall and loose weapon use the real scene. Captures fit actual FallenRider.world_body_rect plus held/loose weapon with a QA camera override, so no claim that production camera framing or player feel passed. Scripted engine integration and UI signals, no OS input or human verdict."}
+		"evidence":"Actual Model.step swept hit replayed from selected initial state, formal Battle consumer and ordinary post-contact process/physics. Initial defender 1HP, no shield, no reciprocal attack, explicit whole/broken weapon state are contract fixtures, not natural AI balance. First selected head/left/whole case in each mode starts blood-on and switches it off through the existing pause-menu CheckButton toggled callback after a real wound and fall; other cases start blood-off. Every case invokes formal replay and checks freed rider/weapon. Step through the real exchange to support loss. The first detached pose is captured at age zero. ImpactFX advances the fall and the physics server advances the released lance. Captures fit actual FallenRider.world_body_rect plus held/loose weapon with a QA camera override, so no claim that production camera framing or player feel passed. Scripted engine integration and UI signals, no OS input or human verdict."}
 	var file = FileAccess.open(report_path,FileAccess.WRITE)
 	if file==null:
 		push_error("Could not create fall scene report: "+report_path)

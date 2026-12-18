@@ -9,14 +9,17 @@ const Catalogue = preload("res://scripts/core/catalogue.gd")
 class Probe extends Fallen:
 	var release_record: Dictionary = {}
 	func _release_lance() -> void:
-		var facing = int(fighter.direction)
-		var held_ray = Vector2(cos(float(fighter.aim))*facing,sin(float(fighter.aim))).rotated(rotation)
+		var held=visual.held_lance145()
+		var held_ray=Vector2(held.axis).rotated(rotation)
 		var held_grip = position+Vector2(visual.detached_pose.right.hand).rotated(rotation)
-		var center_offset = (Model.lance_length(fighter)-67.0)*.5
+		var center_offset = (Model.lance_render_length(fighter)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
 		super._release_lance()
 		var released_ray = Vector2.from_angle(loose_lance.rotation)
 		var released_grip = loose_lance.position-released_ray*center_offset
-		release_record = {"age":age,"grip_error":held_grip.distance_to(released_grip),"ray_error":absf(held_ray.angle_to(released_ray)),"held_hidden":not visual.detached_lance_visible,"far_hidden":not far_leg.detached_lance_visible,"broken":fighter.broken}
+		var renderer=loose_lance.get_child(-1)
+		var visible_grip=loose_lance.position+released_ray*(renderer.position.x-Rider.Lance.GRIP_BACK144)
+		var lowest=maxf((held_grip+held_ray*(held.length+Rider.Lance.GRIP_BACK144)).y,(held_grip+held_ray*(Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)).y)
+		release_record = {"age":age,"grip_error":maxf(held_grip.distance_to(released_grip),held_grip.distance_to(visible_grip)),"clearance":ground_y-lowest,"ray_error":absf(held_ray.angle_to(released_ray)),"held_hidden":not visual.detached_lance_visible,"far_hidden":not far_leg.detached_lance_visible,"broken":fighter.broken}
 
 var failures: Array[String] = []
 var failure_counts115: Dictionary = {}
@@ -176,6 +179,7 @@ func run_case(zone: String, facing: int, hz: int, blood: bool) -> void:
 	check(not actor.release_record.is_empty(),"Fall releases one independent lance",row)
 	if not actor.release_record.is_empty():
 		check(actor.release_record.grip_error<.002 and actor.release_record.ray_error<.0001,"Released lance begins on the exact held hand and ray",actor.release_record)
+		check(actor.release_record.clearance>=-.01,"Held shaft releases above its lane",actor.release_record)
 		check(actor.release_record.held_hidden and actor.release_record.far_hidden,"Release removes both held weapon layers")
 	row.release = actor.release_record
 	row.half_second_body = vector_rows(at_half_second)

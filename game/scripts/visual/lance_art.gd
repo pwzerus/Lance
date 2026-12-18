@@ -113,6 +113,7 @@ static func _tinctures(stats: Dictionary) -> Array:
 # Along the straight leather wrap, measured back from the gameplay
 # reference. Share the draw split and visible grip on both facings.
 const GRIP_BACK144 = 43.0
+const BUTT145 = 118.0
 
 static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: float, length: float, broken: bool, recoil: float, mode: String, layer: int = Layer.WHOLE, motion_time: float = 0.0) -> void:
 	var quality = clampi(int(stats.get("lance_quality",0)),0,5)
@@ -122,7 +123,7 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	var shaft_end = length if broken else length-16.0
 	# Mounted riders occlude the butt with their neck/head. Detached lances
 	# retain the whole draw path. Both sections use the same hand/axis/bend.
-	var section_start = -GRIP_BACK144 if layer==Layer.FRONT else -67.0
+	var section_start = -GRIP_BACK144 if layer==Layer.FRONT else -BUTT145
 	var section_end = -GRIP_BACK144 if layer==Layer.REAR else shaft_end
 	var upper: Array = []
 	var lower: Array = []
@@ -151,6 +152,13 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	if layer!=Layer.REAR:
 		canvas.draw_line(mapped[count-1],mapped[count],INK,2.0,false)
 	canvas.draw_polyline(highlight,LIGHT_WOOD if quality<3 else Color(1,1,1,.45),1.5,false)
+	if layer!=Layer.FRONT:
+		# Ferrule and leather bolster lie behind the elbow, clear of the hand.
+		for d in [-BUTT145+3.0,-88.0]:
+			var r=radius(stats,d,full_length)
+			canvas.draw_line(map.call(d,-r),map.call(d,r),Color("39231b"),6)
+			canvas.draw_line(map.call(d,-r+.5),map.call(d,r-.5),Color("a16437"),3)
+			canvas.draw_line(map.call(d,-r+.5),map.call(d,-r+2),Color("eac077"),3)
 	# Grip wrapping is different from a painted shaft; it remains on a stump.
 	for d in range(-53,-29,4):
 		var start = maxf(d,section_start)
@@ -162,7 +170,10 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 		canvas.draw_line(surface(hand,angle,start,start_y,length,broken,recoil),surface(hand,angle,end,end_y,length,broken,recoil),Color("5c3b2c"),2.4,false)
 	if layer==Layer.REAR:
 		return
-	_draw_guard(canvas,stats,map,era,kind,quality)
+	# The vamplate must travel with the visible glove, not the
+	# forward reference point used for targeting.
+	var guard_map = func(d:float,y:float)->Vector2: return map.call(d-GRIP_BACK144+5.0,y)
+	_draw_guard(canvas,stats,guard_map,era,kind,quality)
 	if broken:
 		canvas.draw_polyline(_mapped([Vector2(length-4,-4),Vector2(length,0),Vector2(length-5,1),Vector2(length,4)],hand,angle,length,true,0),Color("e7cb8d"),2,false)
 	else:

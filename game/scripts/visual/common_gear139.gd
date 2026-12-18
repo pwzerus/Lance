@@ -236,14 +236,29 @@ static func sleeve(c:CanvasItem, a:Vector2, b:Vector2, tones:Array, tint:Color, 
 static func bend(c:CanvasItem,arm:Dictionary,tones:Array,tint:Color,side:float,flex:float):
 	var joint:Vector2=arm.elbow
 	var first=(joint-Vector2(arm.shoulder)).normalized()
-	var last=(Vector2(arm.hand)-joint).normalized()
-	var outside=Vector2(-first.y,first.x)*side
-	var lower=Vector2(-last.y,last.x)*side
-	c.draw_circle(joint,8.8,tones[0]*tint)
-	c.draw_circle(joint,7.6,tones[2]*tint)
-	c.draw_polyline(PackedVector2Array([joint+outside*7-first*4,joint+(outside+lower).normalized()*7.8,joint+lower*7+last*3]),tones[1]*tint,2.4)
+	var last=(Vector2(arm.palm140)-joint).normalized()
+	# A soft turn over both segment ends. The long fold follows the
+	# outside of the elbow, while the inner pleat deepens as it closes.
+	var turn=signf(first.cross(last))
+	if turn==0:turn=side
+	var n=Vector2(first.y,-first.x)*turn
+	var m=Vector2(last.y,-last.x)*turn
+	var outer=n.lerp(m,.5).normalized()
+	var spread=first.angle_to(last)
+	if outer.length_squared()<.01:outer=first
+	c.draw_circle(joint,8.6,tones[0]*tint)
+	c.draw_circle(joint,7.7,tones[2]*tint)
+	c.draw_line(joint-first*8,joint,tones[2]*tint,13.6)
+	c.draw_line(joint,joint+last*minf(7,joint.distance_to(arm.wrist140)*.33),tones[2]*tint,13.6)
+	var arc=PackedVector2Array([joint+n*6.4-first*6])
+	for i in 5:arc.append(joint+n.rotated(spread*i*.25)*6.7)
+	arc.append(joint+m*6.0+last*5)
+	c.draw_polyline(arc,tones[1]*tint,2.1)
+	c.draw_line(joint+n*4-first*5,joint+outer*4,tones[3]*tint,2.6)
 	if flex>.15:
-		c.draw_line(joint-outside*5-first*5,joint+lower*2,tones[1]*tint,2)
+		var crease=joint-outer*(2+4*flex)
+		c.draw_line(crease-first*4,joint+last*2,tones[1]*tint,1.7)
+		c.draw_line(crease+last*5,joint+last*3,tones[3]*tint,1.6)
 
 static func fabric(canvas:CanvasItem, a:Vector2, b:Vector2, radius:float, tones:Array, tint:Color, cuff:bool, quilt:bool=false):
 	# Every strip is a convex, joint-relative quadrilateral. Crossing wrists

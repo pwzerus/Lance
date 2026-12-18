@@ -74,7 +74,10 @@ func run():
 						var palm=Vector2(local.palm140)
 						if not wrist.is_finite() or joint.distance_to(start)<15 or wrist.distance_to(joint)<10:failures.append(["collapsed sleeve",frame,side])
 						if side=="right":
-							if absf((local.hand-palm).cross(local.shaft140))>.01 or absf(palm.distance_to(local.hand)-View.Lance.GRIP_BACK144)>.01:failures.append("shaft alignment")
+							if absf((local.weapon_base145-palm).cross(local.shaft140))>.01 or absf(palm.distance_to(local.weapon_base145)-View.Lance.GRIP_BACK144)>.01:failures.append("shaft alignment")
+							var ray=Vector2.from_angle(Model.lance_render_angle(f))*Vector2(f.direction,1)
+							var target=local.hand+inv.basis_xform(ray)*Model.lance_render_length(f)
+							if target.distance_to(local.weapon_base145+local.shaft140*local.weapon_length145)>.03:failures.append("tip mismatch")
 						elif palm.distance_to(local.hand)>.01:failures.append("shield grip")
 					var grip=Model.hand_position(f) if side=="right" else Model.shield_grip(f)
 					var err=grip.distance_to(arm.hand)

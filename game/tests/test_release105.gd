@@ -13,7 +13,7 @@ class ReleaseProbe extends Fallen:
 	func _update_pose()->void:
 		super._update_pose()
 		var ray=Vector2(cos(float(fighter.aim))*int(fighter.direction),sin(float(fighter.aim))).rotated(rotation)
-		var center=position+Vector2(visual.detached_pose.right.hand).rotated(rotation)+ray*(Model.lance_length(fighter)-67.0)*.5
+		var center=position+Vector2(visual.detached_pose.right.hand).rotated(rotation)+ray*(Model.lance_render_length(fighter)+2*Rider.Lance.GRIP_BACK144-Rider.Lance.BUTT145)*.5
 		if previous_center.is_finite():
 			measured_velocity=(center-previous_center)/STEP_SECONDS
 			measured_spin=previous_ray.angle_to(ray)/STEP_SECONDS

@@ -557,7 +557,15 @@ func finish_frame117() -> void:
 	# Keep the initial lane layering for capture continuity; promote once,
 	# without fading either person or moving the physical trajectory.
 	if age>.23 and ground_y<12.0: z_index=-7
-	if shared115:_apply_shared_render115()
+	if shared115:
+		_apply_shared_render115()
+		# Interpolating the local rotations between two safe fixed poses
+		# can still swing a rim or a boot below the floor. Correct only
+		# the final display node. The next step reads body.x, not this Y.
+		var visual_overlap=position.y+lowest_body_point()-ground_y
+		if visual_overlap>0.0:
+			surface_correction115=maxf(surface_correction115,visual_overlap)
+			position.y-=visual_overlap
 	visual.queue_redraw()
 	far_leg.queue_redraw()
 
@@ -653,6 +661,8 @@ func _update_pose() -> void:
 		renderer.detached_pose = pose
 		renderer.detached_legs = legs
 		renderer.stirrup_alpha = 1.0-smoothstep(.02,.18,age)
+		renderer.arm_support145 = 1.0-smoothstep(.025,.19,age)
+		renderer.hand_open145 = smoothstep(.22,.31,age)*(1.0-.55*smoothstep(.36,.72,age))
 		# A continuous wrist response follows the moving arm. Release reads
 		# this same hand and ray, rather than spawning a differently aimed lance.
 		renderer.fighter.aim = held_aim114
@@ -735,15 +745,21 @@ func _release_lance() -> void:
 	# Place a separate whole weapon on the exact final grip/ray, before hiding
 	# the held draw. Its own collision can rotate it onto the ground without
 	# lifting a rider by the tip or leaving a fixed shaft through the floor.
-	var facing = int(fighter.direction)
-	var ray = Vector2(cos(float(fighter.aim))*facing,sin(float(fighter.aim))).rotated(rotation)
-	var grip = position+Vector2(visual.detached_pose.right.hand).rotated(rotation)
-	var length = Model.lance_render_length(fighter)
-	var center_from_grip = (length-67.0)*.5
+	var carried=visual.held_lance145()
+	var ray=Vector2(carried.axis).rotated(rotation)
+	var grip=position+Vector2(carried.palm).rotated(rotation)
+	var length:float=carried.length
+	var center_from_grip = Rider.Lance.GRIP_BACK144+(length-Rider.Lance.BUTT145)*.5
 	# Carry the velocity of the HELD centre: the real hand velocity of the
 	# body plus the shaft's own turn (torso spin and the wrist response).
 	var world_hand_rate = body.point_velocity(Body.HAND_R)
 	var release_spin = angular_velocity+clampf(float(joints.right_upper.velocity)*.45+float(joints.right_elbow.velocity)*.25,-WRIST_RATE114,WRIST_RATE114)
+	# At contact the resting end cannot continue down through the lane.
+	# Keep the hand velocity and turn about that end until release.
+	if carried.contact!=0.0:
+		var horizontal=ray.x*float(carried.contact)
+		if absf(horizontal)>1.0:
+			release_spin=clampf(-world_hand_rate.y/horizontal,-WRIST_RATE114,WRIST_RATE114)
 	var center_rate = world_hand_rate+Vector2(-ray.y,ray.x)*center_from_grip*release_spin
 	loose_lance = RigidBody2D.new()
 	loose_lance.position = grip+ray*center_from_grip
@@ -759,17 +775,18 @@ func _release_lance() -> void:
 	loose_lance.angular_velocity = release_spin
 	var collider = CollisionShape2D.new()
 	var shape = RectangleShape2D.new()
-	shape.size = Vector2(length+67.0,7)
+	shape.size = Vector2(length+Rider.Lance.BUTT145,7)
 	collider.shape = shape
 	loose_lance.add_child(collider)
 	var renderer = Rider.new()
 	renderer.fighter = fighter.duplicate(true)
+	renderer.fighter.lance_render_length120 = length
 	renderer.fighter.direction = 1
 	renderer.fighter.aim = 0.0
 	renderer.mode = visual.mode
 	renderer.lance_only = true
 	renderer.clock = visual.clock
-	renderer.position.x = -center_from_grip
+	renderer.position.x = Rider.Lance.GRIP_BACK144-center_from_grip
 	renderer.lance_recoil = visual.lance_recoil
 	renderer.lance_velocity = visual.lance_velocity
 	loose_lance.add_child(renderer)

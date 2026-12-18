@@ -566,7 +566,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
 		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.REAR)
 	draw_set_transform_matrix(torso_transform)
-	_draw_anatomical_arm(near_side,near_arm,Color.WHITE,true,false)
+	if facing>0:_draw_anatomical_arm(near_side,near_arm,Color.WHITE,true,false)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_collar115=Trace099.begin()
 	if cloth_colors139.is_empty():
@@ -596,12 +596,12 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var draw_leg115=Trace099.begin()
 	if not drape_thigh:_draw_seated_leg(seated.near,Color.WHITE,true)
 	Trace099.measure("draw_leg115",draw_leg115)
-	if detached_lance_visible:
+	if facing<0 and detached_lance_visible:
 		_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.FRONT)
 	draw_set_transform_matrix(torso_transform)
 	if facing<0:
 		_draw_grip("right",right_arm,far_tint)
-		_draw_anatomical_arm("left",left_arm,Color.WHITE,false,true)
+		_draw_anatomical_arm("left",left_arm,Color.WHITE,true,true)
 	# Left hand grips the rear handle. The shield face then occludes fingers
 	# naturally; the independently drawn palm is visible around the inner rim.
 	draw_line(left_arm.hand+Vector2(-3,-9),left_arm.hand+Vector2(-3,10),Color("30251e"),5)
@@ -628,6 +628,10 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	# far-only renderer exits before _draw_rider, so no second mark is drawn.
 	if mark_zone=="shield": _draw_contact_trace(pose,origin)
 	if facing>0:
+		# Right arm and shaft are nearer the camera than the left shield.
+		if detached_lance_visible:
+			draw_set_transform(Vector2.ZERO)
+			_draw_lance(hand_local,Model.lance_render_angle(fighter),Model.lance_render_length(fighter),bool(fighter.broken),Lance.Layer.FRONT)
 		draw_set_transform_matrix(torso_transform)
 		_draw_anatomical_arm("right",right_arm,Color.WHITE,false,true)
 		_draw_grip("right",right_arm,Color.WHITE)
@@ -921,24 +925,27 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var facing=float(fighter.direction)
 	var anchor:Vector2=arm.hand
 	var tucked=1.0 if detached_pose.is_empty() else stirrup_alpha
-	if side=="right" and detached_lance_visible:
+	if side=="right" and (detached_lance_visible or tucked>0.0):
 		var angle=Model.lance_render_angle(fighter)
 		var axis=frame.basis_xform(Vector2(cos(angle)*facing,sin(angle))).normalized()
-		arm.shaft140=axis
-		# Draw the outside of the hanging elbow, not a stick ending at the
-		# centre of the two bones. Fade at full extension and during a fall.
-		if tucked>0.0:
-			var reach=Vector2(arm.shoulder).distance_to(anchor)
-			var slack=1.0-smoothstep(75.0,89.0,reach)
-			arm.elbow+=Vector2(-10*facing,-2.0)*slack*tucked
-		anchor-=axis*5.0
+		if detached_lance_visible:arm.shaft140=axis
+		# A couched lance sits under the right armpit. The fist closes on
+		# the straight wrap behind the physics reference, not near the shield.
+		# Keep the projected bend until the rider has actually left the saddle.
+		anchor-=axis*Lance.GRIP_BACK144*tucked
+		var upper:Vector2=arm.elbow-arm.shoulder
+		var down=clampf(upper.y+6.0,29.0,43.0)
+		var bend=Vector2(arm.shoulder)+Vector2(clampf(upper.x*facing-30.0,-9.0,8.0)*facing,down)
+		arm.elbow=Vector2(arm.elbow).lerp(bend,tucked)
 	elif side=="left" and tucked>0.0:
-		# The shield is on the outside of the body. Project the elbow
-		# in depth as the hand comes toward the chest instead of letting
-		# the forearm hang down to the hip at full length.
-		var center=Vector2(arm.shoulder).lerp(anchor,.5)
-		var tuck=tucked*(1.0-smoothstep(35.0,73.0,anchor.distance_to(arm.shoulder)))
-		arm.elbow=Vector2(arm.elbow).lerp(center,.19*tuck)+Vector2(3*facing,0)*tuck
+		# At low guard the arm bends in depth. Project the elbow down the
+		# outside of the ribcage instead of folding it across the belt.
+		var shoulder:Vector2=arm.shoulder
+		var joint:Vector2=arm.elbow
+		var rise=smoothstep(-17.0,33.0,shoulder.y-anchor.y)
+		var forward=smoothstep(21,38,(anchor.x-shoulder.x)*facing)
+		var side_bend=shoulder+Vector2((-1.0+10.0*forward)*facing,35.0)
+		arm.elbow=joint.lerp(side_bend,(1.0-rise)*tucked)
 	arm.palm140=anchor
 	var back=(Vector2(arm.elbow)-anchor).normalized()
 	arm.wrist140=anchor+back*minf(10.0,anchor.distance_to(arm.elbow)*.38)

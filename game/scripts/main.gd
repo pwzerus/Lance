@@ -262,6 +262,9 @@ func _add_preview(point: Vector2, preview_scale: float = 1.0, stats: Dictionary 
 	preview.fighter = Model.new("arena",GameState.player_stats() if stats.is_empty() else stats).fighters[0]
 	preview.fighter.x = 0.0
 	preview.fighter.aim = -0.16
+	# The fitting room shows a ready stance, independent of opening inputs.
+	preview.fighter.guard = .43
+	preview.fighter.guard_target = .43
 	preview.red = int(GameState.profile.region) == 1
 	preview.position = point
 	preview.scale = Vector2.ONE * preview_scale

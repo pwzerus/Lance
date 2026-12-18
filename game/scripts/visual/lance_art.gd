@@ -32,7 +32,10 @@ static func strip_indices(samples: int) -> PackedInt32Array:
 		result.append_array(PackedInt32Array([i,i+1,lower-1,i,lower-1,lower]))
 	return result
 
-static var _shaft_indices = strip_indices(25)
+const FRONT_SAMPLES144 = 29
+const REAR_SAMPLES144 = 2
+static var _shaft_indices = strip_indices(FRONT_SAMPLES144)
+static var _rear_indices144 = strip_indices(REAR_SAMPLES144)
 static var _fragment_indices = strip_indices(17)
 static var _pennon_devices: Dictionary = {}
 
@@ -107,6 +110,10 @@ static func _tinctures(stats: Dictionary) -> Array:
 	var paint = Color(str(stats.get("lance_color","d2b179")))
 	return [paint,paint.lightened(.55)]
 
+# Along the straight leather wrap, measured back from the gameplay
+# reference. Share the draw split and visible grip on both facings.
+const GRIP_BACK144 = 43.0
+
 static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: float, length: float, broken: bool, recoil: float, mode: String, layer: int = Layer.WHOLE, motion_time: float = 0.0) -> void:
 	var quality = clampi(int(stats.get("lance_quality",0)),0,5)
 	var era = int(stats.get("lance_era",0))
@@ -115,34 +122,37 @@ static func draw(canvas: CanvasItem, stats: Dictionary, hand: Vector2, angle: fl
 	var shaft_end = length if broken else length-16.0
 	# Mounted riders occlude the butt with their neck/head. Detached lances
 	# retain the whole draw path. Both sections use the same hand/axis/bend.
-	var section_start = 0.0 if layer==Layer.FRONT else -67.0
-	var section_end = 0.0 if layer==Layer.REAR else shaft_end
+	var section_start = -GRIP_BACK144 if layer==Layer.FRONT else -67.0
+	var section_end = -GRIP_BACK144 if layer==Layer.REAR else shaft_end
 	var upper: Array = []
 	var lower: Array = []
 	var highlight = PackedVector2Array()
-	for i in range(25):
-		var d = lerpf(section_start,section_end,float(i)/24.0)
+	# The butt has constant width and zero flex for every d < 0. One
+	# rectangle preserves that exact outline without redundant vertices.
+	var count = REAR_SAMPLES144 if layer==Layer.REAR else FRONT_SAMPLES144
+	for i in count:
+		var d = lerpf(section_start,section_end,float(i)/(count-1))
 		var r = radius(stats,d,full_length)
 		upper.append(Vector2(d,-r))
 		lower.push_front(Vector2(d,r))
 		highlight.append(surface(hand,angle,d,-r*.45,length,broken,recoil))
 	var silhouette = upper+lower
 	var mapped = _mapped(silhouette,hand,angle,length,broken,recoil)
-	draw_strip(canvas,mapped,_shaft_indices,WOOD if quality<3 else Color(_tinctures(stats)[0]).darkened(.05))
+	draw_strip(canvas,mapped,_rear_indices144 if layer==Layer.REAR else _shaft_indices,WOOD if quality<3 else Color(_tinctures(stats)[0]).darkened(.05))
 	var map = func(d: float, y: float) -> Vector2: return surface(hand,angle,d,y,length,broken,recoil)
 	if layer!=Layer.REAR:
 		_paint(canvas,stats,map,maxf(section_start,24.0),shaft_end-4.0,full_length)
 	# Do not draw an artificial end cap at the split inside the hand.
 	# The filled outline already contains both edges in their drawing order.
-	canvas.draw_polyline(mapped.slice(0,25),INK,2.0,false)
-	canvas.draw_polyline(mapped.slice(25,50),INK,2.0,false)
+	canvas.draw_polyline(mapped.slice(0,count),INK,2.0,false)
+	canvas.draw_polyline(mapped.slice(count,count*2),INK,2.0,false)
 	if layer!=Layer.FRONT:
 		canvas.draw_line(mapped[0],mapped[-1],INK,2.0,false)
 	if layer!=Layer.REAR:
-		canvas.draw_line(mapped[24],mapped[25],INK,2.0,false)
+		canvas.draw_line(mapped[count-1],mapped[count],INK,2.0,false)
 	canvas.draw_polyline(highlight,LIGHT_WOOD if quality<3 else Color(1,1,1,.45),1.5,false)
 	# Grip wrapping is different from a painted shaft; it remains on a stump.
-	for d in range(-13,9,4):
+	for d in range(-53,-29,4):
 		var start = maxf(d,section_start)
 		var end = minf(d+2,section_end)
 		if end<=start: continue

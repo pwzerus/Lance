@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## LOAD-152　骑枪承力与开面盔（Codex 已交出）
+
+7b1dd82，c27 发布包通过双向枪盾、六套装备、三场重甲对局。新增网格压力检查 6586cda 通过。Play-Latest.cmd 指向 c27。 见 handoffs/2026-12-21-LOAD-152-Codex.md，文件已释放。
+
+2026-12-21 14:00，codex/v0.6 @ 021f7c9。认领 game/scripts/core/{joust_match,lance_load152,mounted_body115,rider_rig115}.gd、game/scripts/visual/{rider_body114,fallen_rider}.gd、game/scripts/visual/{rider_view,rider_arm_art,head_fit,face_art,common_gear139}.gd、game/data/equipment_fit_v052.json、game/tests/test_{lance152,pose145,experience123_aim_rules,experience123_aim_limits}.gd，新增脚本相应 uid，game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c27.txt、Play-Latest.cmd、DESIGN_DECISIONS.md、HANDOFF.md、docs/collaboration/{TASK_BOARD,PROJECT_STATE,WORK_LOG}.md、handoffs/2026-12-21-LOAD-152-Codex.md、logs/load152-* 和 builds c27。验收轻重枪双向、换向和冲量、带盔脸部及连续动作，保护全开、独立桌面。
+
 ## ARM-151　盾背握持、托枪和四肢轮廓（Codex 已交出）
 
 87bf932，c26 正式包的分层、六套动作、四组盾击、四场重甲对局和 24 组落马通过，Play-Latest.cmd 已指向 c26。 见 handoffs/2026-12-21-ARM-151-Codex.md，文件已释放。

@@ -25,6 +25,8 @@ var moving_checks148=0
 var min_lead149=INF
 var shaft_cells149=0
 var covered149=0
+var sleeve_front150=0
+var rim_occlusions150=0
 var wood_pixels149=0
 func check_motion148(actor,pose,inv,label,tick):
 	var guard=Rider._arm_in_space(pose.left,inv)
@@ -68,11 +70,15 @@ class ArmMask extends Rider:
 		cloth_colors139=Common.CLOTH.get(cloth_id139,[])
 		var pose=arm_pose(fighter)
 		var inverse=pose.torso_transform.affine_inverse()
-		var side="right" if mask_side in ["right","loaded"] else "left"
+		var side="right" if mask_side in ["right","loaded","equipped"] else "left"
 		var arm=_arm_in_space(pose[side],inverse)
 		_tailor_arm140(side,arm,inverse)
 		var mirror=Vector2(fighter.direction,1)
-		if side=="right":
+		if mask_side=="equipped":
+			var guard=_arm_in_space(pose.left,inverse)
+			_tailor_arm140("left",guard,inverse)
+			draw_equipped150(arm,Transform2D.IDENTITY,arm.weapon_base145*mirror,(arm.shaft140*mirror).angle(),arm.weapon_length145,inverse*visible_shield148(pose,guard),"bend")
+		elif side=="right":
 			draw_weapon149(arm,Transform2D.IDENTITY,arm.weapon_base145*mirror,(arm.shaft140*mirror).angle(),arm.weapon_length145,mask_side=="loaded")
 		elif mask_side=="shield":
 			draw_set_transform_matrix(inverse*visible_shield148(pose,arm))
@@ -114,7 +120,7 @@ func ink_trial146():
 			actor.set_process(false)
 			actors.append(actor)
 		var masks=[]
-		for side in ["right","left","loaded","shield"]:
+		for side in ["right","left","loaded","shield","equipped"]:
 			for actor in actors:
 				actor.mask_side=side
 				actor.queue_redraw()
@@ -141,7 +147,12 @@ func ink_trial146():
 					if a and b:count+=1
 					if masks[2].get_pixel(x,y)!=masks[0].get_pixel(x,y):
 						wood+=1
-						if masks[3].get_pixel(x,y)!=bg:crossed+=1
+						if masks[3].get_pixel(x,y)!=bg:
+							# Compare the actual composite to a clean shield. A rear
+							# end hidden behind the rim must leave the device intact.
+							rim_occlusions150+=1
+							if masks[4].get_pixel(x,y)!=masks[3].get_pixel(x,y):crossed+=1
+						elif b:crossed+=1
 			# Keep the shield covering the sternum AND the leading side at
 			# mid guard. Moving it behind the body would pass clearance alone.
 			if cell%8 in [3,4]:
@@ -150,6 +161,25 @@ func ink_trial146():
 				if masks[3].get_pixelv(sternum)==bg or masks[3].get_pixelv(sternum+Vector2i(dir*19,0))==bg:
 					if failed.size()<6:failed.append(["uncovered chest",shirt,cell])
 				else:covered149+=1
+			# Compare the loaded and bare sleeve at the crossing, not just
+			# the space between left and right. The fist itself stays over wood.
+			var f=actors[cell].fighter
+			var pose=Rider.arm_pose(f)
+			var inv=pose.torso_transform.affine_inverse()
+			var arm=Rider._arm_in_space(pose.right,inv)
+			actors[cell]._tailor_arm140("right",arm,inv)
+			var pocket=Vector2(arm.shoulder).lerp(arm.elbow,.48)
+			var grip=start+Vector2i(88,139)+Vector2i(Vector2(arm.palm140).floor())
+			if masks[4].get_pixelv(grip)==bg or masks[4].get_pixelv(grip)!=masks[0].get_pixelv(grip):
+				if failed.size()<6:failed.append(["covered hand",shirt,cell])
+			var visible=0
+			for step in range(-4,5):
+				var pixel=start+Vector2i(88,139)+Vector2i((pocket+arm.shaft140*step).floor())
+				var bare=masks[0].get_pixelv(pixel)
+				if bare!=bg and masks[2].get_pixelv(pixel)!=bare:visible+=1
+			if visible<6:
+				if failed.size()<6:failed.append(["lance behind upper arm",shirt,cell,visible])
+			else:sleeve_front150+=1
 			wood_pixels149+=wood
 			if crossed>0 or wood==0:
 				shaft_cells149+=1
@@ -174,6 +204,7 @@ func ink_trial146():
 		for actor in actors:actor.get_parent().queue_free()
 		await process_frame
 	print("ARM_INK146 ",ink_checks," overlap ",overlaps," crowded ",crowded," gap ",min_space)
+	if sleeve_front150!=ink_checks:failed.append(["front layer",sleeve_front150,ink_checks])
 	if covered149!=shirts.size()*4:failed.append(["chest coverage",covered149])
 	if exposed147:failed.append(["open socket",exposed147])
 	if crowded>0 or overlaps>0:failed.append(["sleeve clearance",crowded,overlaps,min_space])
@@ -332,6 +363,6 @@ func run():
 		await strip("plate",[0,113,169,259],false,true)
 		await strip("release",[0,12,23,40],true,false)
 		await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"rim_pixels":rim_occlusions150,"front_layer":sleeve_front150,"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

@@ -583,8 +583,8 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var mark_zone = str(contact_mark.get("zone",""))
 	if mark_zone in ["body","flank"]: _draw_contact_trace(pose,origin)
 	draw_set_transform_matrix(torso_transform)
-	# The shield arm reaches across the breastplate. The weapon side
-	# stays nearest the camera in both mirrored three-quarter views.
+	# The shield arm reaches across the breastplate. The shield face
+	# comes forward of the stock on both mirrored three-quarter views.
 	_draw_anatomical_arm("left",left_arm,Color(.89,.91,.93),true,false)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_collar115=Trace099.begin()
@@ -635,33 +635,30 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 				draw_circle(stain+offset,2.5,Color("69251e"))
 	var shield_transform = visible_shield148(pose,left_arm)
 	shield_transform.origin -= origin
-	draw_set_transform_matrix(shield_transform)
+	draw_equipped150(right_arm,torso_transform,hand_local,shaft_angle,shaft_length,shield_transform,design)
+	if mark_zone=="shield": _draw_contact_trace(pose,origin,shield_transform.origin+origin-shield_pose_transform(pose,fighter).origin)
+	draw_set_transform(Vector2.ZERO)
+
+# The shield is in front of the breast. Its rim can cover the inboard
+# end of the stock, while the gripping hand stays clear on the outside.
+func draw_equipped150(arm:Dictionary,torso:Transform2D,base:Vector2,angle:float,length:float,shield:Transform2D,design:String)->void:
+	draw_weapon149(arm,torso,base,angle,length)
+	draw_set_transform_matrix(shield)
 	var draw_shield115=Trace099.begin()
 	_draw_shield(Vector2.ZERO,design)
 	Trace099.measure("draw_shield115",draw_shield115)
-	# Shield contact marks alone are drawn on top of the shield face. The
-	# far-only renderer exits before _draw_rider, so no second mark is drawn.
-	if mark_zone=="shield": _draw_contact_trace(pose,origin,shield_transform.origin+origin-shield_pose_transform(pose,fighter).origin)
-	draw_weapon149(right_arm,torso_transform,hand_local,shaft_angle,shaft_length)
-	draw_set_transform(Vector2.ZERO)
 
-# The tucked stock runs on the inside of the bicep but on top of
-# the bent forearm. Only the curled fingers close over the grip.
+# The lance runs in front of the complete right sleeve and elbow.
+# Fingers close over the grip in both views. A released hand is drawn bare.
 func draw_weapon149(arm:Dictionary,torso:Transform2D,base:Vector2,angle:float,length:float,wood:=true)->void:
 	draw_set_transform_matrix(torso)
-	if not detached_lance_visible:
-		_draw_anatomical_arm("right",arm,Color.WHITE,true,true)
-		_draw_grip("right",arm,Color.WHITE)
-		return
-	_draw_anatomical_arm("right",arm,Color.WHITE,false,true,false)
-	if wood:
+	_draw_anatomical_arm("right",arm,Color.WHITE,true,true)
+	if detached_lance_visible and wood:
 		var mirror=Vector2(fighter.direction,1)
 		draw_set_transform(Vector2.ZERO,0,mirror)
 		_draw_lance(base,angle,length,bool(fighter.broken),Lance.Layer.REAR,arm.pocket_depth148)
 		_draw_lance(base,angle,length,bool(fighter.broken),Lance.Layer.FRONT)
-	draw_set_transform_matrix(torso)
-	_draw_anatomical_arm("right",arm,Color.WHITE,true,false)
-	if cloth_colors139.is_empty():ArmArt.elbow_guard145(self,arm,Color.WHITE)
+		draw_set_transform_matrix(torso)
 	_draw_grip("right",arm,Color.WHITE)
 
 func _draw_flexible_horse_part(part: String, rectangle: Rect2, bend: float, tint: Color, head: bool) -> void:
@@ -1067,9 +1064,9 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 				line=_grounded_axis145(frame,anchor,line,arm.weapon_length145,arm)
 			arm.shaft140=line
 			arm.weapon_base145=anchor+line*Lance.GRIP_BACK144
-			# The rear shaft disappears under the armpit into depth.
-			# The loose rigid body still has its full butt and inertia.
-			arm.pocket_depth148=Lance.GRIP_BACK144+lead+1.0
+			# Carry the ferrule past the entire sleeve rather than
+			# ending the stock halfway across the upper arm.
+			arm.pocket_depth148=Lance.GRIP_BACK144+lead+19.0
 		else:
 			arm.elbow=shoulder+raw_upper.slerp(bend-shoulder,tucked)
 			anchor=arm.elbow+raw_lower.slerp(pocket+line*lead-bend,tucked)
@@ -1142,7 +1139,7 @@ func _grounded_axis145(inverse:Transform2D,palm:Vector2,axis:Vector2,length:floa
 	var flat=Vector2(sign_x*sqrt(maxf(0.0,1-y*y)),y)
 	return world.affine_inverse().basis_xform(flat).normalized()
 
-func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool, cap:=true) -> void:
+func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool) -> void:
 	var wrist:Vector2=arm.wrist140
 	if not cloth_colors139.is_empty():
 		var dir=float(fighter.direction)
@@ -1170,7 +1167,7 @@ func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: boo
 		if side=="left" and fighter.direction<0:
 			draw_line(arm.elbow,wrist,Color("211d29"),16.0)
 		ArmArt.draw_segment(self,side+"_forearm",arm.elbow,wrist,17,tint,fighter.direction<0)
-		if cap:ArmArt.elbow_guard145(self,arm,tint)
+		ArmArt.elbow_guard145(self,arm,tint)
 
 func _draw_grip(side: String, arm: Dictionary, tint: Color) -> void:
 	var wrist:Vector2=arm.wrist140

@@ -90,7 +90,49 @@ func reverse152():
 	model._reset_positions()
 	check(f.aim_rate==0.0 and f.support152==0.0,"inherited arm drive")
 
+# The historical 084 probe passes a 25-sample outline to the engine's
+# triangulator. Replay its seeds against the actual indexed ribbon instead.
+const Art152=preload("res://scripts/visual/lance_art.gd")
+func strip152():
+	var rng=RandomNumberGenerator.new()
+	rng.seed=830011
+	var smallest=INF
+	for i in 500000:
+		var length=rng.randf_range(150,330)
+		var angle=rng.randf_range(-3.14,3.14)
+		var hand=Vector2(rng.randf_range(-900,900),rng.randf_range(-900,900))
+		var recoil=rng.randf_range(-1,1)
+		var broken=i%4==0
+		var stats={"lance_type":["standard","long","stout","light"][i%4],"lance_quality":i%6}
+		var full=length
+		if broken:length=66.
+		var rear=i%3==0
+		var start=-Art152.GRIP_BACK144 if i%3==1 else -Art152.BUTT145
+		var end=-Art152.GRIP_BACK144 if rear else (length if broken else length-16.)
+		var count=Art152.REAR_SAMPLES144 if rear else Art152.FRONT_SAMPLES144
+		var triangles=Art152._rear_indices144 if rear else Art152._shaft_indices
+		var upper=[]
+		var lower=[]
+		for j in count:
+			var d=lerpf(start,end,float(j)/(count-1))
+			var r=Art152.radius(stats,d,full)
+			upper.append(Vector2(d,-r))
+			lower.push_front(Vector2(d,r))
+		var pts=Art152._mapped(upper+lower,hand,angle,length,broken,recoil)
+		if triangles.size()!=6*(count-1):
+			failed.append("missing strip indices")
+			return
+		for j in range(0,triangles.size(),3):
+			var origin=pts[triangles[j]]
+			var area=(pts[triangles[j+1]]-origin).cross(pts[triangles[j+2]]-origin)
+			if not is_finite(area) or area<=0.0:
+				failed.append(["reversed triangle",i,j,area])
+				return
+			smallest=minf(smallest,area*.5)
+	results.ribbon=[500000,smallest]
+
 func _initialize():
+	if "--strip152" in OS.get_cmdline_user_args():strip152()
 	for item in [["light",4.,247.],["heavy",7.,247.],["long",5.,283.],["standard",5.,247.],["stub",7.,247.]]:
 		for lift in [true,false]:
 			var key=item[0]+("_up" if lift else "_down")

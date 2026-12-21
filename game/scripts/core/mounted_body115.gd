@@ -236,7 +236,7 @@ func queue_hit(event: Dictionary, scale: float = 1.0) -> void:
 	direction=direction.normalized()
 	var magnitude=maxf(0.0,float(event.get("impulse",0.0)))*IMPULSE_SCALE*scale
 	if pending.size()<4:
-		pending.append({"part":part,"offset":lever,"impulse":direction*magnitude,"remaining":CONTACT_TIME})
+		pending.append({"part":part,"brace":float(event.get("brace_share152",0.0)),"offset":lever,"impulse":direction*magnitude,"remaining":CONTACT_TIME})
 	if magnitude>0.0:
 		# In a simultaneous exchange a smaller recoil through one's own lance
 		# must not replace the head/chest blow that is already moving the rider.
@@ -253,7 +253,7 @@ func _deliver(dt: float) -> void:
 		var portion=minf(dt,float(hit.remaining))/CONTACT_TIME
 		var part=str(hit.part)
 		var base=body.p[Body.HAND_L] if part=="shield" else body.p[Body.HEAD] if part=="head" else body.p[Body.HAND_R] if part=="lance" else body.pelvis_x if part=="flank" else body.x
-		body.apply_impulse115(part,base+Vector2(hit.offset),Vector2(hit.impulse)*portion)
+		body.apply_impulse115(part,base+Vector2(hit.offset),Vector2(hit.impulse)*portion,float(hit.get("brace",0.0)))
 		hit.remaining=float(hit.remaining)-dt
 		if float(hit.remaining)<=.000001:pending.remove_at(i)
 

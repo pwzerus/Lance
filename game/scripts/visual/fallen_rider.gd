@@ -262,7 +262,7 @@ func _deliver_pending115(dt: float) -> void:
 		var fraction=minf(dt,float(hit.remaining))/Model.Mounted115.CONTACT_TIME
 		var part=str(hit.part)
 		var base=body.p[Body.HAND_L] if part=="shield" else body.p[Body.HEAD] if part=="head" else body.p[Body.HAND_R] if part=="lance" else body.pelvis_x if part=="flank" else body.x
-		body.apply_impulse115(part,base+Vector2(hit.offset),Vector2(hit.impulse)*fraction)
+		body.apply_impulse115(part,base+Vector2(hit.offset),Vector2(hit.impulse)*fraction,float(hit.get("brace",0.0)))
 		hit.remaining-=dt
 		if hit.remaining<=.000001:pending115.remove_at(index)
 

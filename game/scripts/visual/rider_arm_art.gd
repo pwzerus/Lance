@@ -172,10 +172,11 @@ static func closed_grip149(c:CanvasItem,arm:Dictionary,tint:Color,facing:float)-
 
 # A padded crook under the stock connects the load to the upper arm.
 # It follows the shaft, not the hand, and the shaft covers its top edge.
+const Load152=preload("res://scripts/core/lance_load152.gd")
 static func stock_support151(c:CanvasItem,arm:Dictionary,facing:float,cloth:bool):
 	var axis:Vector2=arm.shaft140
 	var down=Vector2(-axis.y,axis.x)*facing
-	var pocket=Vector2(arm.shoulder).lerp(arm.elbow,.48)
+	var pocket=Vector2(arm.shoulder).lerp(arm.elbow,Load152.REST)
 	var frame=Transform2D(axis,down,pocket)
 	var contour=frame*PackedVector2Array([Vector2(-9,1),Vector2(10,2),Vector2(9,7),Vector2(3,10),Vector2(-6,9)])
 	c.draw_colored_polygon(contour,Color("6e4129") if cloth else Color("474350"))

@@ -2,6 +2,7 @@ class_name JoustMatch
 extends RefCounted
 const HorseSurface113 = preload("res://scripts/core/horse_surface.gd")
 
+const Load152=preload("res://scripts/core/lance_load152.gd")
 const MAX_PASSES = 3
 # EQUIP-069: post-armour damage a body/helm strike needs to score in full.
 # Estimated from balance068 hit data: helm hits on light kit average ~24-29,
@@ -247,6 +248,9 @@ func _reset_positions() -> void:
 		fighter.seat_drive = 0.0
 		fighter.seat_drive_velocity = 0.0
 		fighter.mount_velocity_y = 0.0
+		fighter.aim_rate=0.0
+		fighter.aim_velocity=0.0
+		fighter.support152=0.0
 		fighter.balance = minf(100.0,float(fighter.balance)+8.0)
 		fighter.acted = false
 		fighter.surge = 0.0
@@ -493,6 +497,7 @@ static func advance_reaction(fighter: Dictionary, delta: float) -> void:
 		var remaining115=clampf(delta,0.0,.25)
 		while remaining115>.000001:
 			var h115=minf(remaining115,1.0/120.0)
+			Load152.relax(fighter,h115)
 			var position115=float(fighter.get("reaction_horse",0.0))
 			var velocity115=float(fighter.get("reaction_horse_velocity",0.0))
 			velocity115+=(-55.0*position115-8.5*velocity115)*h115
@@ -648,7 +653,7 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	var depth=-2.0*float(fighter.get("lane_y",0.0))/lance_input_length122(fighter)
 	var before=snappedf(physical_aim134(previous_aim,depth),.000001)
 	var requested=snappedf(physical_aim134(clampf(aim,limits.x,limits.y),depth),.00001)
-	var aim_motion=eased(before,requested,float(fighter.get("aim_rate",0.0)),aim_max,delta)
+	var aim_motion=Load152.pitch(fighter,before,requested,aim_max,delta)
 	fighter.aim=asin(clampf(sin(aim_motion.x)+depth,-1,1))
 	fighter.aim_rate=aim_motion.y
 	fighter.aim_velocity=absf(aim_motion.x-before)/maxf(delta,.00001)
@@ -724,7 +729,7 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	fighter.sway_velocity = float(fighter.get("sway_velocity",0.0))+(-.16*lean_jerk+.05*aim_jerk*(1.0+float(fighter.get("unsteady",0.0))))*unsteady_scale
 	fighter.seat_velocity = float(fighter.get("seat_velocity",0.0))+(-lean_jerk*lerpf(4.0,9.0,reversal_load)+aim_jerk*2.5)*pace_load
 
-## Critically damped-ish follower used for lance aim and shield guard:
+## Shield guard follower. Lance pitch uses the separate arm torque model.
 ## desired speed shrinks near the target (ease-out) and speed changes at a
 ## limited rate (ease-in). Returns Vector2(new value, new velocity).
 static func eased(value: float, target: float, velocity: float, max_speed: float, delta: float) -> Vector2:
@@ -1227,7 +1232,12 @@ func _apply_contact(contact: Dictionary) -> void:
 		# The hand receives the opposite shaft reaction. The remaining load is
 		# absorbed by shaft flex/fracture and the mounted supports; the two
 		# riders must not both receive the old fixed upward presentation kick.
-		var reaction_hit={"zone":"lance","position":hand_position(attacker),"impulse":impulse*(.12 if broke_now else .22),"direction":int(defender.direction),"impulse_axis115":-force_axis115,"source":"weapon_reaction"}
+		var reaction=impulse*(.12 if broke_now else .22)
+		var brace_share=Load152.share(attacker,elevation115)
+		Load152.absorb(attacker,reaction,brace_share)
+		contact["stock_impulse152"]=reaction*brace_share
+		contact["grip_impulse152"]=reaction*(1.0-brace_share)
+		var reaction_hit={"zone":"lance","position":hand_position(attacker),"impulse":reaction,"brace_share152":brace_share,"direction":int(defender.direction),"impulse_axis115":-force_axis115,"source":"weapon_reaction"}
 		bodies115[int(contact.attacker)].queue_hit(reaction_hit)
 		# Preserve the first-hit shaft pose for the break event above, then
 		# carry an intact spent point clear through the same physical angle.
@@ -1328,6 +1338,9 @@ static func physical_targets115(fighter: Dictionary, in_stride_frame:bool=false)
 	var shift=origin-old_origin
 	var angle=float(desired.lean)*(deg_to_rad(25.0) if float(desired.lean)>=0 else deg_to_rad(45.0))+float(gait.rider_pitch)+float(desired.get("injury_pose",0.0))
 	var hand=_hand_at135(desired,angle,old_origin)
+	# A loaded lift brings the forearm up. Keep the grip on the same
+	# physical chain that generates the swept tip for both riders.
+	hand.y-=float(fighter.get("support152",0.0))*2.5
 	var center=_shield_at135(desired,angle,old_origin)
 	var shield_frame=Transform2D(Vector2(facing,0),Vector2.DOWN,center)*Transform2D(angle,Vector2.ZERO)
 	var pose=Rig115.arms(desired,Transform2D(angle*facing,origin),hand+shift,shield_frame*Vector2(-10,4)+shift,center+shift)

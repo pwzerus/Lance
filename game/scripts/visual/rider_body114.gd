@@ -93,6 +93,7 @@ class Joint115:
 enum {ELBOW_L, HAND_L, ELBOW_R, HAND_R, KNEE_N, ANKLE_N, KNEE_F, ANKLE_F, HEAD, COUNT}
 const HINGE_AXES115 = [Vector2.RIGHT,Vector2.DOWN]
 const FLOOR_PARTICLES115 = [ELBOW_L,HAND_L,ELBOW_R,HAND_R,KNEE_N,KNEE_F]
+const Load152=preload("res://scripts/core/lance_load152.gd")
 const SHOULDER_ANCHORS115 = ["shoulder_l","shoulder_r"]
 const SHOULDER_PARTS115 = ["left_shoulder","right_shoulder"]
 const PARTICLE_NAMES = ["left_elbow","left_hand","right_elbow","right_hand","near_thigh","near_shin","far_thigh","far_shin","head"]
@@ -1883,7 +1884,7 @@ func segment_spin(a, b: int) -> float:
 	var r: Vector2 = p[b]-start
 	return r.cross(vel[b]-start_velocity)/maxf(r.length_squared(),1.0)
 
-func apply_impulse115(part: String, point: Vector2, impulse: Vector2) -> void:
+func apply_impulse115(part: String, point: Vector2, impulse: Vector2, brace_share:=0.0) -> void:
 	# External impulse at the actual contact. In particular a shield-edge hit
 	# contributes its lever torque, instead of translating the hand alone.
 	if part=="shield" and extensions.has(part):
@@ -1893,7 +1894,15 @@ func apply_impulse115(part: String, point: Vector2, impulse: Vector2) -> void:
 		var data: Dictionary=extensions[part]
 		_impulse_segment115(data.a,data.b,point,impulse)
 	elif part=="lance":
-		_impulse_segment115(ELBOW_R,HAND_R,point,impulse)
+		# Two contact points on one shaft. Transfer the supported share
+		# to the upper arm and the residual couple to the torso so the
+		# original net impulse and torque about the rider are preserved.
+		var stock=impulse*clampf(brace_share,0.0,1.0)
+		if stock.length_squared()>0.0:
+			var pocket=end_position("shoulder_r").lerp(p[ELBOW_R],Load152.REST)
+			_impulse_segment115("shoulder_r",ELBOW_R,pocket,stock)
+			omega+=(point-pocket).cross(stock)/inertia
+		_impulse_segment115(ELBOW_R,HAND_R,point,impulse-stock)
 	elif part=="flank":
 		# A low hit loads both sides of the waist joint. Apply the two
 		# shares at the same contact point to preserve net force and torque.

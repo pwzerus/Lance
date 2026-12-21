@@ -17,7 +17,7 @@ func verify123()->bool:
 	if not body is Script or body.resource_path!="res://scripts/visual/rider_body114.gd" or not body.can_instantiate():return false
 	# Evidence records current files; these are observations, not pinned hashes.
 	var sources:Dictionary={}
-	for path in ["res://scripts/core/joust_match.gd","res://scripts/core/mounted_body115.gd","res://scripts/visual/rider_body114.gd",
+	for path in ["res://scripts/core/joust_match.gd","res://scripts/core/lance_load152.gd","res://scripts/core/mounted_body115.gd","res://scripts/visual/rider_body114.gd",
 		"res://scripts/core/catalogue.gd","res://scripts/core/rider_rig115.gd","res://scripts/core/horse_condition.gd",
 		"res://scripts/core/rider_condition.gd","res://scripts/core/shield_geometry.gd","res://scripts/visual/horse_gait.gd",
 		"res://tests/test_experience123_aim_limits.gd",get_script().resource_path]:

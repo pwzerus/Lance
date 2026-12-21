@@ -22,6 +22,8 @@ var loadouts147=[]
 var chains147=[]
 var minimum_lane148=INF
 var moving_checks148=0
+var stock_error152=0.0
+var tip_error152=0.0
 var min_lead149=INF
 var min_handle151=INF
 var shaft_cells149=0
@@ -50,6 +52,16 @@ func check_motion148(actor,pose,inv,label,tick):
 	if (not Geometry2D.is_point_in_polygon(handle,outline) or margin<8.0) and failed.size()<6:
 		failed.append(["grip on rim",label,tick,facing,margin])
 	var tip=weapon.weapon_base145+weapon.shaft140*weapon.weapon_length145
+	# The sleeve must actually meet the wood, and the weight response
+	# must not draw a different point from the swept contact model.
+	var rest=Vector2(weapon.shoulder).lerp(weapon.elbow,Model.Load152.REST)
+	var rear=weapon.weapon_base145-weapon.shaft140*weapon.pocket_depth148
+	var off=rest.distance_to(Geometry2D.get_closest_point_to_segment(rest,rear,weapon.palm140))
+	var tip_error=tip.distance_to(inv*Model.tip_position(actor.fighter))
+	stock_error152=maxf(stock_error152,off)
+	tip_error152=maxf(tip_error152,tip_error)
+	if (off>.01 or tip_error>.01) and failed.size()<8:
+		failed.append(["stock or tip drift",label,tick,facing,off,tip_error])
 	var lane=INF
 	var lead=face.origin.x*facing
 	for i in outline.size():
@@ -416,6 +428,6 @@ func run():
 		await strip("plate",[0,113,169,259],false,true)
 		await strip("release",[0,12,23,40],true,false)
 		await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"seam_checks":seams151,"open_seams":open151,"min_handle":min_handle151 if moving_checks148 else null,"rim_pixels":rim_occlusions150,"front_layer":sleeve_front150,"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"stock_error152":stock_error152,"tip_error152":tip_error152,"seam_checks":seams151,"open_seams":open151,"min_handle":min_handle151 if moving_checks148 else null,"rim_pixels":rim_occlusions150,"front_layer":sleeve_front150,"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

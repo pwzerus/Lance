@@ -86,16 +86,16 @@ func depth123(fighter:Dictionary)->float:
 	return -2.0*float(fighter.lane_y)/maxf(1.0,float(fighter.stats.reach))
 
 func command_physical123(fighter:Dictionary)->float:
-	# Read the actual resulting command via the unchanged shaft projection,
+	# Read the actual command via the production shaft projection,
 	# rather than comparing a helper against a duplicate inverse implementation.
 	var sample=fighter.duplicate()
 	sample.erase("_body_pose115")
 	var ray:Vector2=Model123.lance_projected_vector120(sample,float(sample.aim))
-	return Vector2(ray.x,ray.y-depth123(sample)*ray.x).angle()
+	return Vector2(ray.x,ray.y-depth123(sample)*(66.0 if sample.broken else float(sample.stats.reach))).angle()
 
 func actual_ray123(factory,fighter:Dictionary)->Dictionary:
 	var delta:Vector2=(factory.tip_position(fighter)-factory.hand_position(fighter))*Vector2(int(fighter.direction),1)
-	var physical=Vector2(delta.x,delta.y-depth123(fighter)*delta.x)
+	var physical=Vector2(delta.x,delta.y-depth123(fighter)*(66.0 if fighter.broken else float(fighter.stats.reach)))
 	return {"angle":physical.angle(),"length":physical.length(),"shaft_aim":factory.lance_angle(fighter)}
 
 func fixture123(key:String,config:Dictionary,stats:Dictionary)->Dictionary:
@@ -121,8 +121,15 @@ func fixture123(key:String,config:Dictionary,stats:Dictionary)->Dictionary:
 			var f:Dictionary=model.fighters[side]
 			previous_shafts.append(float(factory.lance_angle(f)))
 			var elevation=float(config.elevation)
-			var vertical=sin(elevation)+depth123(f)*cos(elevation)
-			check123(absf(vertical)<1.0,"Unrepresentable fixture height: "+str(config.id))
+			# Since the lane projection change, lane depth is a fixed displacement per length,
+			# independent of pitch, including a proportional stub.
+			var vertical=sin(elevation)+depth123(f)
+			# Outside-height probes deliberately request unreachable pixels on
+			# the near lane. Send the raw height to the input gate. Only the
+			# two prescribed physical stops must be representable on both lanes.
+			var endpoint=clampf(elevation,PHYSICAL_LIMITS123.x,PHYSICAL_LIMITS123.y)
+			check123(absf(sin(endpoint)+depth123(f))<1.0,"Unrepresentable fixture stop: "+str(config.id))
+			if absf(vertical)>=1.0:check123(config.entry=="height" and elevation!=endpoint,"Unexpected saturation: "+str(config.id))
 			var hand:Vector2=factory.hand_position(f)
 			var height=hand.y+float(f.stats.reach)*vertical
 			var requested=asin(clampf(vertical,-1.0,1.0))
@@ -189,8 +196,8 @@ func catalogue_mapping123(items:Array)->void:
 			var depth=-2.0*lane/reach
 			check123(bounds.x<bounds.y,"Equipment produced inverted input limits: "+str(item.id))
 			for target in [PHYSICAL_LIMITS123.x,0.0,PHYSICAL_LIMITS123.y]:
-				var vertical=sin(target)+depth*cos(target)
-				check123(absf(vertical)<1.0 and cos(target)-depth*sin(target)>0,"Equipment projection cannot encode physical interval: "+str(item.id))
+				var vertical=sin(target)+depth
+				check123(absf(vertical)<1.0 and cos(target)>0,"Equipment projection cannot encode physical interval: "+str(item.id))
 			catalogue123.append({"lance":item.id,"reach":reach,"lane_y":lane,"command_limits":[bounds.x,bounds.y]})
 	check123(catalogue123.size()>=12,"Catalogue mapping did not cover real equipment")
 

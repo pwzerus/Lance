@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## ARM-150　枪杆在右臂前方（Codex 已交出）
+
+545d319，发布包后台验证通过。见 handoffs/2026-12-21-ARM-150-Codex.md，文件释放。
+
+2026-12-21 11:06，codex/v0.6 @ 2c2e96a。认领 game/scripts/visual/{rider_view,lance_art,rider_arm_art}.gd、game/tests/test_pose145.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c25.txt、Play-Latest.cmd、HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md、handoffs/2026-12-21-ARM-150-Codex.md、logs/arm150-* 和 builds c25。枪在右臂前、手指绕枪，保留盾位与判定。
+
 ## ARM-149　胸前持盾与正握夹枪（Codex 已交出）
 
 源码 0e7c13a，c24 正式包完成后台复验，记录见 handoffs/2026-12-21-ARM-149-Codex.md。文件已释放。

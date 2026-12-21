@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## ARM-149　胸前持盾与正握夹枪（Codex 已交出）
+
+源码 0e7c13a，c24 正式包完成后台复验，记录见 handoffs/2026-12-21-ARM-149-Codex.md。文件已释放。
+
+2026-12-21 10:11，codex/v0.6 @ 0cc1ae6。登记 game/scripts/visual/{rider_view,rider_arm_art,common_gear139,lance_art,fallen_rider,impact_fx,combat_cues}.gd、game/scripts/battle.gd、game/tests/test_{arms144,rider140,pose145,release105,fall_v057,fall_scene_v050,paced_play139}.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c24.txt、Play-Latest.cmd、HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md、handoffs/2026-12-21-ARM-149-Codex.md，logs/arm149-*，builds c24。验收盾前置、夹枪层次、双向连续动作及实战。
+
 ## ARM-148　双侧枪盾分离与受击连续动作（Codex 已交出）
 
 2026-12-18 17:43 美东，codex/v0.6 4d2d006 → c5519d6。c23 已验证，[交接和实际改动](handoffs/2026-12-18-ARM-148-Codex.md)。原登记 game/scripts/visual/{rider_view,rider_arm_art,common_gear139,lance_art,fallen_rider,shield_art,impact_fx,combat_cues}.gd、game/scripts/core/{rider_rig115,joust_match,rider_condition}.gd、game/scripts/battle.gd、game/tests/test_{pose145,arms144,fall_scene_v050,fall_v057,release105,feel120_handoff,rider140,shield_visual113,paced_play139}.gd、game/project.godot、game/export_presets.cfg、Play-Latest.cmd、launcher/RELEASE-NOTES-v0.6.0-c23.txt、DESIGN_DECISIONS.md、HANDOFF.md、docs/collaboration/{PROJECT_STATE,WORK_LOG,TASK_BOARD}.md 与 handoffs/2026-12-18-ARM-148-Codex.md，logs/arm148-* 与 builds 下 c23 新包。验收第四格枪盾关系、双向连续受击与落马、正式包复验。

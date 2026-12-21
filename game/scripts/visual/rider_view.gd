@@ -599,9 +599,13 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	if not helmet_art.is_empty() and head_texture!=null:
 		var hat_id := str(fighter.stats.get("helmet_art",""))
 		Common.lining143(self,hat_id)
+		if hat_id=="de_helmet_5":HeadFit.lining152(self,head_box)
 		if bool(helmet_art.get("open_face",false)):
 			Face.draw_mounted_face(self,appearance,head_fit,bool(fighter.get("unconscious",false)))
-		draw_texture_rect(head_texture,head_box,false)
+		if hat_id=="de_helmet_5":
+			HeadFit.draw_burgonet152(self,head_texture,head_box)
+		else:
+			draw_texture_rect(head_texture,head_box,false)
 		Common.facing_trim143(self,hat_id)
 	elif head_tier==0:
 		Face.draw_head(self,appearance,head_tier,Color(str(fighter.stats.get("helmet_color","8e999c"))),head_box,bool(fighter.get("unconscious",false)))
@@ -1011,8 +1015,13 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var radius=(42.5 if plated else 40.5) if weapon else (35.0 if plated else 30.5)
 	var recoil=clampf(impact_recoil,0,1.35)
 	var brace=clampf(lance_recoil if weapon else shield_recoil,0,1.25)
+	var effort=float(fighter.get("support152",0.0)) if weapon else 0.0
+	if weapon and bool(fighter.get("physics115",false)):
+		# Let the compressed stock drive the shoulder; retain only the
+		# fast edge of the existing local vibration for the wood.
+		brace=clampf(float(fighter.get("lance_compression",0.0))*.115+.14*brace,0.0,1.25)
 	var root=Vector2(radius*sign_x,-65.0)
-	var shoulder=root+Vector2(-facing*(brace*4.0+recoil*1.6),-brace*3.4+recoil*1.4)*tucked
+	var shoulder=root+Vector2(-facing*(brace*4.0+recoil*1.6),-brace*3.4+recoil*1.4-3.0*effort)*tucked
 	# Keep the articulated free limbs on these same shoulders when
 	# support fades. Mirror directions, not the whole rider or equipment.
 	var raw_upper=(Vector2(arm.elbow)-Vector2(arm.shoulder))*Vector2(-1,1)
@@ -1048,10 +1057,10 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		# the elbow back first, then the shoulder and the bent forearm.
 		# As the tip dips towards vertical, pull the elbow back so the
 		# foreshortened forearm still supports a broken lance.
-		var aft=-8.0+6.0*sweep+9.0*smoothstep(.42,.89,pitch)+17.0*smoothstep(.67,1.0,pitch)+load*.15+brace*3.6-9.0*lift
+		var aft=-8.0+6.0*sweep+9.0*smoothstep(.42,.89,pitch)+17.0*smoothstep(.67,1.0,pitch)+load*.15+brace*3.6-9.0*lift-5.5*effort*tucked
 		var upper=36.0+4.0*pitch-4.0*lift
 		var bend=shoulder+Vector2(-aft*facing,sqrt(upper*upper-aft*aft))
-		var pocket=shoulder.lerp(bend,.48)
+		var pocket=shoulder.lerp(bend,Model.Load152.REST)
 		var span=tip-pocket
 		var line=span.normalized() if span.length_squared()>.000001 else ray
 		var lead=minf(30.0+6.0*sweep-load*.16-1.7*brace,span.length()-Lance.GRIP_BACK144-6.0)

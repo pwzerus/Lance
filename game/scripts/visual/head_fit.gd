@@ -126,3 +126,44 @@ static func draw_collar_lip(canvas: CanvasItem, fit: Dictionary, texture: Textur
 	for i in range(points.size()):
 		points[i] = deform.call(points[i])
 	canvas.draw_polygon(points,PackedColorArray([Color.WHITE]),uv,texture)
+
+# Only the three-comb open burgonet. Pull the articulated cheek edges
+# apart below the brow. Pin the outside silhouette, brim, crest and collar.
+# The same head-local mesh mirrors with the face in both directions.
+static var cheek_uv152:=PackedVector2Array()
+static var cheek_points152:=PackedVector2Array()
+static var cheek_indices152:=PackedInt32Array()
+static var cheek_rect152:=Rect2()
+
+static func lining152(canvas:CanvasItem,box:Rect2)->void:
+	# Leather under the hinges, behind the rider's jaw and neck. Bury the
+	# perimeter under the metal so open cheeks never show the sky through it.
+	var inside=Transform2D(Vector2(box.size.x,0),Vector2(0,box.size.y),box.position)
+	canvas.draw_colored_polygon(inside*PackedVector2Array([
+		Vector2(.32,.40),Vector2(.76,.40),Vector2(.775,.67),
+		Vector2(.707,.845),Vector2(.48,.845),Vector2(.33,.64)]),Color("221d24"))
+	canvas.draw_colored_polygon(inside*PackedVector2Array([
+		Vector2(.54,.48),Vector2(.72,.53),Vector2(.732,.696),
+		Vector2(.665,.796),Vector2(.59,.70)]),Color("3c3030"))
+
+static func draw_burgonet152(canvas:CanvasItem,texture:Texture2D,box:Rect2)->void:
+	if cheek_rect152!=box:
+		cheek_rect152=box
+		cheek_uv152.clear()
+		cheek_indices152.clear()
+		cheek_points152.clear()
+		var xs=[0.0,.245,.49,.70,.875,1.0]
+		var shifts=[0.0,0.0,-.081,.041,0.0,0.0]
+		var ys=[0.0,.42,.5,.62,.74,.81,.88,1.0]
+		var spread=[0.0,0.0,.62,1.0,1.0,.35,0.0,0.0]
+		for j in ys.size():
+			for i in xs.size():
+				var uv=Vector2(xs[i],ys[j])
+				cheek_uv152.append(uv)
+				uv.x+=shifts[i]*spread[j]
+				cheek_points152.append(box.position+uv*box.size)
+				if j==0 or i==0:continue
+				var k=j*xs.size()+i
+				var prev=k-xs.size()
+				cheek_indices152.append_array(PackedInt32Array([prev-1,prev,k,prev-1,k,k-1]))
+	RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(),cheek_indices152,cheek_points152,PackedColorArray([Color.WHITE]),cheek_uv152,PackedInt32Array(),PackedFloat32Array(),texture.get_rid())

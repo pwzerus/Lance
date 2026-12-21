@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## ARM-151　盾背握持、托枪和四肢轮廓（Codex 已交出）
+
+87bf932，c26 正式包的分层、六套动作、四组盾击、四场重甲对局和 24 组落马通过，Play-Latest.cmd 已指向 c26。 见 handoffs/2026-12-21-ARM-151-Codex.md，文件已释放。
+
+2026-12-21 11:28，codex/v0.6 @ 300006d。认领 game/scripts/core/rider_rig115.gd、game/scripts/visual/{rider_view,rider_arm_art,common_gear139,fallen_rider}.gd、game/tests/test_{arms144,rider140,pose145,fall_v057,rider_legs064}.gd、game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c26.txt、Play-Latest.cmd、HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md、handoffs/2026-12-21-ARM-151-Codex.md、logs/arm151-* 和 builds c26。保留内存保护、隔离桌面和 c25 持枪前后顺序。
+
 ## ARM-150　枪杆在右臂前方（Codex 已交出）
 
 545d319，发布包后台验证通过。见 handoffs/2026-12-21-ARM-150-Codex.md，文件释放。

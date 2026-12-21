@@ -1,8 +1,8 @@
 @echo off
 setlocal
-set "GALUMU_LAUNCH=%~dp0builds\LanceAndLaurel-v0.6.0-c25\LanceAndLaurel.exe"
+set "GALUMU_LAUNCH=%~dp0builds\LanceAndLaurel-v0.6.0-c26\LanceAndLaurel.exe"
 if not exist "%GALUMU_LAUNCH%" (
- echo The latest game package is missing. Restore the complete v0.6.0-c25 folder in builds.
+ echo The latest game package is missing. Restore the complete v0.6.0-c26 folder in builds.
  pause
  exit /b 2
 )

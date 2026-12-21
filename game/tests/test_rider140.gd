@@ -78,7 +78,7 @@ func run():
 							var ray=Vector2.from_angle(Model.lance_render_angle(f))*Vector2(f.direction,1)
 							var target=local.hand+inv.basis_xform(ray)*Model.lance_render_length(f)
 							if target.distance_to(local.weapon_base145+local.shaft140*local.weapon_length145)>.03:failures.append("tip mismatch")
-						elif palm.distance_to(View.guard_hand148(local.hand,f.direction,not View.Common.CLOTH.has(f.stats.armor_art)))>.01:failures.append("shield grip")
+						elif palm.distance_to(View.guard_hand148(local.hand,f.direction,not View.Common.CLOTH.has(f.stats.armor_art),f.lean))>.01:failures.append("shield grip")
 					var grip=Model.hand_position(f) if side=="right" else Model.shield_grip(f)
 					var err=grip.distance_to(arm.hand)
 					if err>.02 or not arm.elbow.is_finite():failures.append([frame,col,row,side,err])

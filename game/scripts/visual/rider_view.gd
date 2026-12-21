@@ -58,6 +58,7 @@ var arm_support145 = 1.0
 var tip_offset148=Vector2.ZERO
 var guard_target148=Vector2.ZERO
 var guard_age148=INF
+var guard_reach149=1.0
 var slip148=0.0
 var guard_local148=Vector2.ZERO
 var strike_age148=INF
@@ -544,7 +545,6 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var hand_local:Vector2=(torso_transform*Vector2(right_arm.get("weapon_base145",right_arm.hand)))*mirror145
 	var shaft_angle:float=(torso_transform.basis_xform(Vector2(right_arm.get("shaft140",Vector2.RIGHT)))*mirror145).angle()
 	var shaft_length:float=right_arm.get("weapon_length145",0.0)
-	var far_arm: Dictionary = left_arm if facing==1 else right_arm
 	var drape_thigh=not cloth_colors139.is_empty()
 	if drape_thigh:
 		# Hose underneath a split riding tunic fills the pelvis even when
@@ -560,7 +560,6 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 			draw_circle(hip,9,Common.HOSE[2])
 		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
 		_draw_seated_leg(seated.near,Color.WHITE,true)
-	var far_side = "left" if facing==1 else "right"
 	draw_set_transform_matrix(torso_transform)
 	var head_fit = HeadFit.layout(fighter.stats)
 	var head_draw_transform = head_transform(pose,fighter)
@@ -574,6 +573,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	_draw_impact_torso()
 	if not cloth_colors139.is_empty():
 		Common.tailoring143(self,cloth_id139,_torso_surface_point)
+		Common.yoke(self,facing,right_arm,cloth_colors139,Color.WHITE,true)
 	Trace099.measure("draw_torso115",draw_torso115)
 	var draw_armor115=Trace099.begin()
 	_draw_armor_detail()
@@ -583,14 +583,9 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var mark_zone = str(contact_mark.get("zone",""))
 	if mark_zone in ["body","flank"]: _draw_contact_trace(pose,origin)
 	draw_set_transform_matrix(torso_transform)
-	var far_tint=Color(.79,.81,.84)
-	if facing>0:_draw_anatomical_arm(far_side,far_arm,far_tint,true,true)
-	# The butt passes over the torso, under the weapon arm on either side.
-	if detached_lance_visible:
-		draw_set_transform(Vector2.ZERO,0,Vector2(facing,1))
-		_draw_lance(hand_local,shaft_angle,shaft_length,bool(fighter.broken),Lance.Layer.REAR,right_arm.pocket_depth148)
-	draw_set_transform_matrix(torso_transform)
-	_draw_anatomical_arm("right",right_arm,Color.WHITE if facing>0 else far_tint,true,false)
+	# The shield arm reaches across the breastplate. The weapon side
+	# stays nearest the camera in both mirrored three-quarter views.
+	_draw_anatomical_arm("left",left_arm,Color(.89,.91,.93),true,false)
 	_draw_pose_neck(pose,head_fit,appearance,facing)
 	var draw_collar115=Trace099.begin()
 	if cloth_colors139.is_empty():
@@ -620,13 +615,8 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var draw_leg115=Trace099.begin()
 	if not drape_thigh:_draw_seated_leg(seated.near,Color.WHITE,true)
 	Trace099.measure("draw_leg115",draw_leg115)
-	if facing<0 and detached_lance_visible:
-		_draw_lance(hand_local,shaft_angle,shaft_length,bool(fighter.broken),Lance.Layer.FRONT)
 	draw_set_transform_matrix(torso_transform)
-	if facing<0:
-		_draw_anatomical_arm("right",right_arm,far_tint,false,true)
-		_draw_grip("right",right_arm,far_tint)
-		_draw_anatomical_arm("left",left_arm,Color.WHITE,true,true)
+	_draw_anatomical_arm("left",left_arm,Color(.89,.91,.93),false,true)
 	# Left hand grips the rear handle. The shield face then occludes fingers
 	# naturally; the independently drawn palm is visible around the inner rim.
 	draw_line(left_arm.palm140+Vector2(-3,-9),left_arm.palm140+Vector2(-3,10),Color("30251e"),5)
@@ -652,15 +642,27 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	# Shield contact marks alone are drawn on top of the shield face. The
 	# far-only renderer exits before _draw_rider, so no second mark is drawn.
 	if mark_zone=="shield": _draw_contact_trace(pose,origin,shield_transform.origin+origin-shield_pose_transform(pose,fighter).origin)
-	if facing>0:
-		# Right arm and shaft are nearer the camera than the left shield.
-		if detached_lance_visible:
-			draw_set_transform(Vector2.ZERO)
-			_draw_lance(hand_local,shaft_angle,shaft_length,bool(fighter.broken),Lance.Layer.FRONT)
-		draw_set_transform_matrix(torso_transform)
-		_draw_anatomical_arm("right",right_arm,Color.WHITE,false,true)
-		_draw_grip("right",right_arm,Color.WHITE)
+	draw_weapon149(right_arm,torso_transform,hand_local,shaft_angle,shaft_length)
 	draw_set_transform(Vector2.ZERO)
+
+# The tucked stock runs on the inside of the bicep but on top of
+# the bent forearm. Only the curled fingers close over the grip.
+func draw_weapon149(arm:Dictionary,torso:Transform2D,base:Vector2,angle:float,length:float,wood:=true)->void:
+	draw_set_transform_matrix(torso)
+	if not detached_lance_visible:
+		_draw_anatomical_arm("right",arm,Color.WHITE,true,true)
+		_draw_grip("right",arm,Color.WHITE)
+		return
+	_draw_anatomical_arm("right",arm,Color.WHITE,false,true,false)
+	if wood:
+		var mirror=Vector2(fighter.direction,1)
+		draw_set_transform(Vector2.ZERO,0,mirror)
+		_draw_lance(base,angle,length,bool(fighter.broken),Lance.Layer.REAR,arm.pocket_depth148)
+		_draw_lance(base,angle,length,bool(fighter.broken),Lance.Layer.FRONT)
+	draw_set_transform_matrix(torso)
+	_draw_anatomical_arm("right",arm,Color.WHITE,true,false)
+	if cloth_colors139.is_empty():ArmArt.elbow_guard145(self,arm,Color.WHITE)
+	_draw_grip("right",arm,Color.WHITE)
 
 func _draw_flexible_horse_part(part: String, rectangle: Rect2, bend: float, tint: Color, head: bool) -> void:
 	# Skin the existing texture along the neck/tail. The neck base stays in
@@ -954,10 +956,17 @@ func held_lance145() -> Dictionary:
 
 # On the near breast the wrist grips the inboard strap. The simulated
 # handle is in lane space, so do not simply translate the painted face.
-const STRAP148=Vector2(13,4)
-static func guard_hand148(raw:Vector2,facing:float,plated:bool=true)->Vector2:
-	var depth=clampf((raw.x*facing-38.0)*.11,-2.5,1.25)
-	return Vector2(((-15.0 if plated else -14.5)+depth)*facing,raw.y)
+const STRAP148=Vector2(-15,4)
+static func guard_hand148(raw:Vector2,facing:float,plated:bool=true,lean:=0.0,reach:=1.0)->Vector2:
+	# The left fist sits behind the trailing edge. The shield's centre
+	# stays beyond the sternum while the elbow is still at the ribs.
+	var travel=clampf((raw.x*facing-38.0)*.075,-.6,1.5)
+	# Carry a high guard out beyond the visor, pivoting at the elbow.
+	# Start this reach only once the hand clears the shaft pocket.
+	# At full recline the shoulder girdle winds back towards the saddle.
+	var range_x=12.0-6.5*smoothstep(.54,.98,-lean)
+	var extension=range_x*reach*smoothstep(68.0,104.0,-raw.y)
+	return Vector2(((-5.0 if plated else -6.5)+travel+extension)*facing,raw.y)
 
 static func guard_offset148(value:Dictionary)->Vector2:
 	var pose=arm_pose(value)
@@ -965,7 +974,7 @@ static func guard_offset148(value:Dictionary)->Vector2:
 	var raw=torso.affine_inverse()*Vector2(pose.left.hand)
 	var plated=not Common.CLOTH.has(str(value.stats.get("armor_art","")))
 	var shield=shield_pose_transform(pose,value)
-	return torso*guard_hand148(raw,value.direction,plated)-shield*STRAP148
+	return torso*guard_hand148(raw,value.direction,plated,value.lean)-shield*STRAP148
 
 func loaded_offset148()->Vector2:
 	# The aim controller can already point at another height on the
@@ -1003,7 +1012,7 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var plated=not Common.CLOTH.has(str(fighter.stats.get("armor_art","")))
 	var weapon=side=="right"
 	var sign_x=facing if weapon else -facing
-	var radius=(32.0 if weapon else 36.0) if plated else 30.5
+	var radius=(42.5 if plated else 40.5) if weapon else (35.0 if plated else 30.5)
 	var recoil=clampf(impact_recoil,0,1.35)
 	var brace=clampf(lance_recoil if weapon else shield_recoil,0,1.25)
 	var root=Vector2(radius*sign_x,-65.0)
@@ -1041,13 +1050,15 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		var lift=smoothstep(.10,.76,-pitch)
 		# Roll the humerus around the ribs. On contact the stock drives
 		# the elbow back first, then the shoulder and the bent forearm.
-		var aft=2.5+12.0*sweep+2.6*smoothstep(.86,1.0,pitch)+load*.18+brace*4.2-12.0*lift
+		# As the tip dips towards vertical, pull the elbow back so the
+		# foreshortened forearm still supports a broken lance.
+		var aft=-6.0+4.0*sweep+9.0*smoothstep(.42,.89,pitch)+17.0*smoothstep(.67,1.0,pitch)+load*.15+brace*3.6-9.0*lift
 		var upper=38.0+2.0*pitch-6.0*lift
 		var bend=shoulder+Vector2(-aft*facing,sqrt(upper*upper-aft*aft))
 		var pocket=shoulder.lerp(bend,.48)
 		var span=tip-pocket
 		var line=span.normalized() if span.length_squared()>.000001 else ray
-		var lead=minf(31.0+3.5*sweep-load*.24-3.0*brace,span.length()-Lance.GRIP_BACK144-6.0)
+		var lead=minf(34.0+5.0*sweep-load*.24-3.0*brace,span.length()-Lance.GRIP_BACK144-6.0)
 		if detached_lance_visible:
 			arm.elbow=bend
 			anchor=pocket+line*lead
@@ -1063,13 +1074,13 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 			arm.elbow=shoulder+raw_upper.slerp(bend-shoulder,tucked)
 			anchor=arm.elbow+raw_lower.slerp(pocket+line*lead-bend,tucked)
 	elif not weapon and tucked>0.0:
-		var grip=guard_hand148(anchor,facing,plated)
+		var grip=guard_hand148(anchor,facing,plated,fighter.lean,guard_reach149)
 		var rise=smoothstep(-21.0,42.0,shoulder.y-grip.y)
 		var drop=smoothstep(20.0,65.0,grip.y-shoulder.y)
 		# Roll the elbow forward beneath a high guard, without ever
 		# bringing the wrist back across the upper arm.
-		var angle=.46-1.36*rise+.14*brace
-		var joint=shoulder+Vector2(-facing*sin(angle),cos(angle))*(28.0+drop*10.0-6.0*rise)
+		var angle=.035-1.05*rise+.17*brace-.28*drop
+		var joint=shoulder+Vector2(-facing*sin(angle),cos(angle))*(33.0+drop*5.0-6.0*rise)
 		arm.elbow=joint.lerp(shoulder+raw_upper,1.0-tucked)
 		anchor=grip.lerp(shoulder+raw_upper+raw_lower,1.0-tucked)
 	else:
@@ -1131,7 +1142,7 @@ func _grounded_axis145(inverse:Transform2D,palm:Vector2,axis:Vector2,length:floa
 	var flat=Vector2(sign_x*sqrt(maxf(0.0,1-y*y)),y)
 	return world.affine_inverse().basis_xform(flat).normalized()
 
-func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool) -> void:
+func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: bool, lower: bool, cap:=true) -> void:
 	var wrist:Vector2=arm.wrist140
 	if not cloth_colors139.is_empty():
 		var dir=float(fighter.direction)
@@ -1140,7 +1151,10 @@ func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: boo
 		var flex=clampf((1.0-first.dot(last))*.64,0,1)
 		if upper:
 			Common.sleeve(self,arm.shoulder,arm.elbow,cloth_colors139,tint,false,cloth_id139,flex,dir)
-			_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
+			if side=="right":
+				Common.sleeve_head149(self,arm,cloth_colors139,tint,dir)
+			else:
+				_draw_shoulder_seal(arm,tint,false)
 		if lower:
 			Common.sleeve(self,arm.elbow,wrist,cloth_colors139,tint,true,cloth_id139,flex,dir)
 			Common.bend(self,arm,cloth_colors139,tint,dir,flex)
@@ -1148,34 +1162,26 @@ func _draw_anatomical_arm(side: String, arm: Dictionary, tint: Color, upper: boo
 	if upper:
 		_draw_shoulder_seal(arm,tint,tint==Color.WHITE)
 		if side=="left" and fighter.direction<0:
-			# Continuous near-side occluder behind the mail, above the lance.
+			# Back the mail with a continuous shadow at the elbow.
 			draw_line(arm.shoulder,arm.elbow,Color("211d29"),19.0)
-			draw_line(arm.elbow,wrist,Color("211d29"),16.0)
 		ArmArt.draw_segment(self,side+"_upper",arm.shoulder,arm.elbow,28,tint,fighter.direction<0)
 		ArmArt.shoulder147(self,arm,tint,str(fighter.stats.get("armor_art","")),side=="right",fighter.direction)
 	if lower:
+		if side=="left" and fighter.direction<0:
+			draw_line(arm.elbow,wrist,Color("211d29"),16.0)
 		ArmArt.draw_segment(self,side+"_forearm",arm.elbow,wrist,17,tint,fighter.direction<0)
-		ArmArt.elbow_guard145(self,arm,tint)
+		if cap:ArmArt.elbow_guard145(self,arm,tint)
 
 func _draw_grip(side: String, arm: Dictionary, tint: Color) -> void:
 	var wrist:Vector2=arm.wrist140
 	var palm:Vector2=arm.palm140
+	if side=="right" and arm.has("shaft140"):
+		ArmArt.closed_grip149(self,arm,tint,float(fighter.direction))
+		return
 	if wrist.distance_squared_to(palm)>.25:
 		ArmArt.draw_segment(self,side+"_hand",wrist,palm,15,tint,fighter.direction<0)
-	if side!="right":return
-	if not arm.has("shaft140"):
-		if hand_open145>.01:ArmArt.relaxed_fingers145(self,arm,tint,float(fighter.direction),hand_open145)
-		return
-	var axis:Vector2=arm.shaft140
-	var up=Vector2(axis.y,-axis.x)*float(fighter.direction)
-	# Short leather knuckles overlap the wood. The thumb closes on the
-	# rider's side of the shaft rather than pointing out of the wrist.
-	draw_line(palm-axis*5,palm+axis*5,Color("2c1c16")*tint,13)
-	for i in 4:
-		var finger=palm+axis*(i*3-4.5)
-		draw_line(finger+up*(5-absf(i-1.5)),finger-up*3,Color("91532d")*tint,2.6)
-		draw_line(finger+up*3,finger+up,Color("d39151")*tint,1.9)
-	draw_line(palm-axis*5-up*2,palm+axis*2-up*5,Color("bd7640")*tint,3.5)
+	if side=="right" and hand_open145>.01:
+		ArmArt.relaxed_fingers145(self,arm,tint,float(fighter.direction),hand_open145)
 
 static func arm_elbow(shoulder: Vector2, hand: Vector2, upper: float, lower: float) -> Vector2:
 	return Rig115.arm_elbow(shoulder,hand,upper,lower)

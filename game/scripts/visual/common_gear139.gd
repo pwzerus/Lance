@@ -167,6 +167,19 @@ static func yoke(c:CanvasItem, side:float, arm:Dictionary, tones:Array, tint:Col
 	c.draw_line(s+Vector2(-2*side,-5),s+Vector2(5*side,-6),tones[3]*tint,1.7)
 	c.draw_line(s+Vector2(-5*side,7),s+Vector2(side,3),tones[1]*tint,1.8)
 
+# The yoke belongs to the tunic, behind the raised shield. Only the
+# rounded sleeve head can sit in front of the shield at this angle.
+static func sleeve_head149(c:CanvasItem, arm:Dictionary, tones:Array, tint:Color, side:float):
+	var limb=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
+	var frame=Transform2D(Vector2(limb.y,-limb.x)*side,limb,arm.shoulder)
+	var seam=frame*PackedVector2Array([Vector2(-12,6),Vector2(-13,-4),Vector2(-9,-11),Vector2(-4,-14),Vector2(5,-13),Vector2(12,-7),Vector2(13,4)])
+	c.draw_colored_polygon(seam,tones[2]*tint)
+	c.draw_polyline(seam,tones[0]*tint,2)
+	c.draw_polyline(frame*PackedVector2Array([Vector2(-10,-3),Vector2(-6,-10),Vector2(1,-11),Vector2(7,-9)]),tones[3]*tint,2)
+	c.draw_line(frame*Vector2(-10,5),frame*Vector2(-3,0),tones[1]*tint,2.4)
+	c.draw_line(frame*Vector2(-9,2),frame*Vector2(-1,-3),tones[3]*tint,2)
+	c.draw_line(frame*Vector2(8,-4),frame*Vector2(10,4),tones[1]*tint,2)
+
 # Four stations on each sleeve. The middle swells over the upper arm,
 # cloth bunches at the inside of the bend, and the wrist tapers to a cuff.
 static func sleeve(c:CanvasItem, a:Vector2, b:Vector2, tones:Array, tint:Color, fore:bool, id:String, flex:float, side:float):

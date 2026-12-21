@@ -670,6 +670,9 @@ func _update_pose() -> void:
 		renderer.detached_pose = pose
 		renderer.detached_legs = legs
 		renderer.stirrup_alpha = 1.0-smoothstep(.02,.18,age)
+		# Draw the extended shield back towards the face as saddle
+		# support fails. Start at the exact mounted grip, before release.
+		renderer.guard_reach149 = 1.0-smoothstep(.0,RELEASE146,age)
 		renderer.arm_support145 = 1.0-smoothstep(RELEASE146,RELEASE146+.15,age)
 		renderer.free_swing146 = 1.0-smoothstep(.0,.19,ground_age)
 		renderer.hand_open145 = smoothstep(RELEASE146,RELEASE146+.09,age)*(1.0-.55*smoothstep(.36,.72,age))

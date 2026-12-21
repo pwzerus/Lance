@@ -28,7 +28,7 @@ func sample(view,pose,context):
 		fail_if(not hand.is_finite() or not elbow.is_finite(),"nonfinite",context)
 		fail_if(elbow.distance_to(shoulder)<14 or elbow.distance_to(hand)<15,"collapsed",context)
 		if side=="left":
-			fail_if(hand.distance_to(View.guard_hand148(arm.hand,view.fighter.direction,not View.Common.CLOTH.has(view.fighter.stats.armor_art)))>.01,"shield handle",context)
+			fail_if(hand.distance_to(View.guard_hand148(arm.hand,view.fighter.direction,not View.Common.CLOTH.has(view.fighter.stats.armor_art),view.fighter.lean))>.01,"shield handle",context)
 		else:
 			fail_if(absf((arm.weapon_base145-hand).cross(arm.shaft140))>.01,"off shaft",context)
 			var pocket=shoulder.lerp(elbow,.48)

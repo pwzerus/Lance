@@ -9,6 +9,7 @@ const Catalogue = preload("res://scripts/core/catalogue.gd")
 class Probe extends Fallen:
 	var release_record: Dictionary = {}
 	var held_gap146=INF
+	var closest149={}
 	func _update_pose()->void:
 		super._update_pose()
 		if not visual.detached_lance_visible:return
@@ -22,7 +23,9 @@ class Probe extends Fallen:
 			for p in [arm.shoulder,arm.elbow,arm.palm140]:
 				var x=p.x*fighter.direction
 				edges[i]=maxf(edges[i],x) if i==0 else minf(edges[i],x)
-		held_gap146=minf(held_gap146,edges[1]-edges[0])
+		if edges[1]-edges[0]<held_gap146:
+			held_gap146=edges[1]-edges[0]
+			closest149={"age":age,"guard_x":edges[0],"weapon_x":edges[1],"aim":fighter.aim}
 	func _release_lance() -> void:
 		var held=visual.held_lance145()
 		var held_ray=Vector2(held.axis).rotated(rotation)
@@ -206,6 +209,7 @@ func run_case(zone: String, facing: int, hz: int, blood: bool) -> void:
 		check(actor.release_record.held_hidden and actor.release_record.far_hidden,"Release removes both held weapon layers")
 	check(row.arm_depth146<.1,"Free arm above lane",row)
 	row.held_gap146=actor.held_gap146
+	row.closest149=actor.closest149
 	check(actor.held_gap146>=27.0,"Separate arm chains before release",row)
 	row.release = actor.release_record
 	row.half_second_body = vector_rows(at_half_second)

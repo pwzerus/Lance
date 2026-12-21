@@ -8,6 +8,8 @@ var counts={}
 var samples=0
 var closest=INF
 var min_hands=INF
+var min_rim151=INF
+var max_reach151=0.0
 
 func _initialize():call_deferred("run")
 
@@ -28,10 +30,22 @@ func sample(view,pose,context):
 		fail_if(not hand.is_finite() or not elbow.is_finite(),"nonfinite",context)
 		fail_if(elbow.distance_to(shoulder)<14 or elbow.distance_to(hand)<15,"collapsed",context)
 		if side=="left":
+			var shield=view.visible_shield148(pose,arm)
+			var stats=view.fighter.stats
+			var outline=View.Shield.polygon(stats.shield_shape,stats.shield_scale)
+			var grip=shield.affine_inverse()*(pose.torso_transform*hand)
+			var margin=INF
+			for i in outline.size():
+				margin=minf(margin,Geometry2D.get_closest_point_to_segment(grip,outline[i-1],outline[i]).distance_to(grip))
+			min_rim151=minf(min_rim151,margin)
+			fail_if(not Geometry2D.is_point_in_polygon(grip,outline) or margin<8.0,"edge grip",context+[margin])
+			var impact=View.shield_pose_transform(pose,view.fighter).origin+View.guard_offset148(view.fighter)
+			fail_if(shield.origin.distance_to(impact)>.01,"contact drift",context)
 			fail_if(hand.distance_to(View.guard_hand148(arm.hand,view.fighter.direction,not View.Common.CLOTH.has(view.fighter.stats.armor_art),view.fighter.lean))>.01,"shield handle",context)
 		else:
 			fail_if(absf((arm.weapon_base145-hand).cross(arm.shaft140))>.01,"off shaft",context)
 			var pocket=shoulder.lerp(elbow,.48)
+			max_reach151=maxf(max_reach151,pocket.distance_to(hand))
 			var tail=arm.weapon_base145-arm.shaft140*View.Lance.BUTT145
 			var clamp_point=Geometry2D.segment_intersects_segment(shoulder,elbow,tail,hand)
 			fail_if(clamp_point==null or pocket.distance_to(clamp_point)>.1,"missed bicep",context)
@@ -114,7 +128,7 @@ func run():
 				fail_if(delta>7.0,"elbow jump",[tick,side,i,delta])
 				previous[i][side]=arm.elbow
 	view.free()
-	var result={"extreme_min":shortest,"static":static_samples,"max_step":largest_move,"samples":samples,"closest":closest,"hands":min_hands,"counts":counts,"failures":failures,"passed":failures.is_empty()}
+	var result={"min_rim":min_rim151,"max_stock_to_hand":max_reach151,"extreme_min":shortest,"static":static_samples,"max_step":largest_move,"samples":samples,"closest":closest,"hands":min_hands,"counts":counts,"failures":failures,"passed":failures.is_empty()}
 	FileAccess.open(file,FileAccess.WRITE).store_string(JSON.stringify(result))
 	print("ARMS144 ",samples," ",counts," ",closest," ",min_hands)
 	quit(0 if failures.is_empty() else 1)

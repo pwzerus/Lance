@@ -16,10 +16,15 @@ const TORSO_OUTLINE = [Vector2(-34,-84),Vector2(34,-84),Vector2(-41,-46),Vector2
 const BOOT_OUTLINE113 = [Vector2(744,736),Vector2(868,736),Vector2(873,900),Vector2(873,926),Vector2(872,928),Vector2(870,930),Vector2(798,930),Vector2(761,918),Vector2(749,912),Vector2(744,813)]
 static var _head_contacts115: Dictionary = {}
 static var _head_shapes115: Dictionary = {}
-const BOOT_ROWS115 = [736.0,835.0,847.0,860.0,875.0,933.0]
+const BOOT_ROWS115 = [736.0,770.0,795.0,820.0,835.0,847.0,860.0,875.0,933.0]
 const BOOT_COLUMNS115 = [744.0,784.0,823.0,852.0,892.0]
 static var _boot_skin_samples115: Array = []
 static var _boot_skin_sources115 = PackedVector2Array()
+# Atlas rows are shared by the renderer and the landing outline.
+# Broader calf under the cuff, then taper into the original shoe.
+static func boot_scale151(y:float)->float:
+	return .29+(.048+.066*smoothstep(744.0,793.0,y))*(1.0-smoothstep(799.0,860.0,y))
+
 static func ensure_boot_skin115() -> void:
 	# The rendered ankle is piecewise affine over explicit triangles. Clip
 	# the opaque hull against those triangles once; the old ten deformed
@@ -57,7 +62,7 @@ static func boot_skin_outline115(pose: Dictionary) -> PackedVector2Array:
 		var source_side=Vector2(-source_axis.y,source_axis.x)
 		for source in _boot_skin_sources115:
 			_boot_long116.append((source-source_a).dot(source_axis))
-			_boot_side116.append((source-source_a).dot(source_side))
+			_boot_side116.append((source-source_a).dot(source_side)*boot_scale151(source.y))
 	var knee:Vector2=pose.knee;var ankle:Vector2=pose.ankle
 	var axis:Vector2=(ankle-knee).normalized()
 	var side=Vector2(-axis.y,axis.x)
@@ -68,7 +73,7 @@ static func boot_skin_outline115(pose: Dictionary) -> PackedVector2Array:
 	var deform:bool=not is_zero_approx(turn)
 	var mapped=PackedVector2Array();var outline=PackedVector2Array()
 	for i in range(_boot_skin_sources115.size()):
-		var point:Vector2=knee+axis*_boot_long116[i]*longitudinal+side*_boot_side116[i]*.29
+		var point:Vector2=knee+axis*_boot_long116[i]*longitudinal+side*_boot_side116[i]
 		if deform:
 			var offset:Vector2=point-ankle
 			var weight:float=smoothstep(-.18,0.0,offset.dot(axis)/bone_length)
@@ -258,7 +263,7 @@ static func leg_patch_point113(point: Vector2, source_a: Vector2, source_b: Vect
 static func boot_outline113(pose: Dictionary) -> PackedVector2Array:
 	var points = PackedVector2Array()
 	for point in BOOT_OUTLINE113:
-		var mapped=leg_patch_point113(point,Vector2(823,748),Vector2(804,862),pose.knee,pose.ankle,.29)
+		var mapped=leg_patch_point113(point,Vector2(823,748),Vector2(804,862),pose.knee,pose.ankle,boot_scale151(point.y))
 		points.append(foot_deform115(mapped,pose))
 	return points
 
@@ -332,7 +337,7 @@ static func capture_data(value: Dictionary, pose: Dictionary, legs: Dictionary, 
 	for side in ["near","far"]:
 		var outline=PackedVector2Array()
 		for point in BOOT_OUTLINE113:
-			outline.append(leg_patch_point113(point,Vector2(823,748),Vector2(804,862),legs[side].knee,legs[side].ankle,.29*facing))
+			outline.append(leg_patch_point113(point,Vector2(823,748),Vector2(804,862),legs[side].knee,legs[side].ankle,boot_scale151(point.y)*facing))
 		boots[side]=outline
 	var shield=PackedVector2Array()
 	var shield_frame=shield_pose_transform(pose,value)

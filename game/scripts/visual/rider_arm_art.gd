@@ -43,7 +43,7 @@ static func elbow_guard145(c:CanvasItem,arm:Dictionary,tint:Color):
 	var along=Vector2(-outer.y,outer.x)
 	var rim=PackedVector2Array()
 	for xy in [Vector2(-4,-8),Vector2(2,-9),Vector2(7,-7),Vector2(10,-2),Vector2(9,3),Vector2(6,7),Vector2(-2,9),Vector2(-5,5)]:
-		rim.append(e+outer*xy.x+along*xy.y)
+		rim.append(e+outer*xy.x*1.16+along*xy.y*1.20)
 	c.draw_colored_polygon(rim,Color("41414c")*tint)
 	rim.append(rim[0])
 	c.draw_polyline(rim,Color("201a23")*tint,1.6)
@@ -151,7 +151,7 @@ static func closed_grip149(c:CanvasItem,arm:Dictionary,tint:Color,facing:float)-
 	var frame=Transform2D(axis,down,palm)
 	# Taper the cuff to the gauntlet. Keep the web of the thumb on
 	# the guard side as the wrist rotates past horizontal.
-	c.draw_line(wrist-cuff*2,palm+down*2,ink,15)
+	c.draw_line(wrist-cuff*3,palm+down*2,ink,17)
 	c.draw_line(wrist-cuff*2,palm+down*2,shadow,12)
 	c.draw_line(wrist-side*6,wrist+side*6,light,2)
 	var outline=frame*PackedVector2Array([Vector2(-8,-1),Vector2(-6,-6),Vector2(3,-8),Vector2(8,-5),Vector2(8,3),Vector2(5,7),Vector2(-3,8),Vector2(-8,5)])
@@ -168,3 +168,17 @@ static func closed_grip149(c:CanvasItem,arm:Dictionary,tint:Color,facing:float)-
 	c.draw_line(palm-axis*4-down*4,palm+axis*5-down*6,ink,5)
 	c.draw_line(palm-axis*4-down*5,palm+axis*5-down*7,light,3)
 	c.draw_line(palm+axis*5-down*7,palm+axis*7-down*4,Color("e6ad63")*tint,2)
+
+
+# A padded crook under the stock connects the load to the upper arm.
+# It follows the shaft, not the hand, and the shaft covers its top edge.
+static func stock_support151(c:CanvasItem,arm:Dictionary,facing:float,cloth:bool):
+	var axis:Vector2=arm.shaft140
+	var down=Vector2(-axis.y,axis.x)*facing
+	var pocket=Vector2(arm.shoulder).lerp(arm.elbow,.48)
+	var frame=Transform2D(axis,down,pocket)
+	var contour=frame*PackedVector2Array([Vector2(-9,1),Vector2(10,2),Vector2(9,7),Vector2(3,10),Vector2(-6,9)])
+	c.draw_colored_polygon(contour,Color("6e4129") if cloth else Color("474350"))
+	contour.append(contour[0])
+	c.draw_polyline(contour,Color("291d1d"),1.7)
+	c.draw_line(frame*Vector2(-6,7),frame*Vector2(6,7),Color("bf8450") if cloth else Color("b3a487"),2)

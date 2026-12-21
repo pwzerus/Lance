@@ -192,8 +192,8 @@ static func sleeve(c:CanvasItem, a:Vector2, b:Vector2, tones:Array, tint:Color, 
 	var vest := id=="tunic_leather139"
 	var wool := id=="tunic_wool139"
 	var ease := 1.4 if quilt else (.8 if wool else (-.45 if vest else 0.0))
-	var r=(8.5 if fore else 10.8)+ease
-	var end=(6.5 if fore else 8.0)+ease*.45
+	var r=(10.5 if fore else 13.1)+ease
+	var end=(7.7 if fore else 9.7)+ease*.45
 	var bump=flex*(1.1 if quilt else 2.6)
 	var centers=[a,a+delta*.29,a+delta*.76,b]
 	var radii=[r,r+1.2+(bump if fore else 0),end+.8+(.0 if fore else bump),end]
@@ -259,10 +259,10 @@ static func bend(c:CanvasItem,arm:Dictionary,tones:Array,tint:Color,side:float,f
 	var outer=n.lerp(m,.5).normalized()
 	var spread=first.angle_to(last)
 	if outer.length_squared()<.01:outer=first
-	c.draw_circle(joint,8.6,tones[0]*tint)
-	c.draw_circle(joint,7.7,tones[2]*tint)
-	c.draw_line(joint-first*8,joint,tones[2]*tint,13.6)
-	c.draw_line(joint,joint+last*minf(7,joint.distance_to(arm.wrist140)*.33),tones[2]*tint,13.6)
+	c.draw_circle(joint,10.3,tones[0]*tint)
+	c.draw_circle(joint,9.3,tones[2]*tint)
+	c.draw_line(joint-first*8,joint,tones[2]*tint,16.5)
+	c.draw_line(joint,joint+last*minf(7,joint.distance_to(arm.wrist140)*.33),tones[2]*tint,16.5)
 	var arc=PackedVector2Array([joint+n*6.4-first*6])
 	for i in 5:arc.append(joint+n.rotated(spread*i*.25)*6.7)
 	arc.append(joint+m*6.0+last*5)
@@ -314,3 +314,20 @@ static func donkey_ears(canvas:CanvasItem, root:Vector2, heading:float, stride:f
 		var a=ear_root+Vector2(0,5).rotated(angle)
 		var b=ear_root+Vector2(0,-30 if i==1 else -35).rotated(angle)
 		canvas.draw_polygon(PackedVector2Array([b-across,b+across,a+across,a-across]),PackedColorArray([tint.darkened(.22) if i==1 else tint]),PackedVector2Array([Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]),_ear)
+
+
+# Overlap the gaiter down to the leather cuff. Keep the fold on the
+# inside of the knee as the foot turns free of the stirrup.
+static func hose_knee151(c:CanvasItem,pose:Dictionary,tint:Color):
+	var axis=(Vector2(pose.ankle)-Vector2(pose.knee)).normalized()
+	var across=Vector2(axis.y,-axis.x)
+	var f=Transform2D(across,axis,pose.knee)
+	var bend=clampf((Vector2(pose.knee)-Vector2(pose.hip)).normalized().dot(axis),-.9,.9)
+	var crease=1.5+3.0*bend
+	var patch=f*PackedVector2Array([Vector2(-13,-6),Vector2(-6,-11),Vector2(7,-12),Vector2(13,-7),Vector2(13,5),Vector2(10,12),Vector2(-11,11)])
+	c.draw_colored_polygon(patch,HOSE[2]*tint)
+	c.draw_polyline(patch.slice(1),HOSE[0]*tint,1.7)
+	c.draw_colored_polygon(f*PackedVector2Array([Vector2(0,-9),Vector2(6,-10),Vector2(11,-6),Vector2(10,4),Vector2(4,7),Vector2(-3,3)]),HOSE[3]*tint)
+	c.draw_polyline(f*PackedVector2Array([Vector2(-12,-3),Vector2(-4,crease),Vector2(3,crease-2)]),HOSE[1]*tint,2.3)
+	c.draw_line(f*Vector2(-7,6),f*Vector2(2,crease+1),HOSE[4]*tint,1.8)
+	c.draw_line(f*Vector2(-11,10),f*Vector2(10,11),Color("6c3e27")*tint,2.6)

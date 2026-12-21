@@ -23,8 +23,11 @@ var chains147=[]
 var minimum_lane148=INF
 var moving_checks148=0
 var min_lead149=INF
+var min_handle151=INF
 var shaft_cells149=0
 var covered149=0
+var seams151=0
+var open151=0
 var sleeve_front150=0
 var rim_occlusions150=0
 var wood_pixels149=0
@@ -36,9 +39,16 @@ func check_motion148(actor,pose,inv,label,tick):
 	var face=inv*actor.visible_shield148(pose,guard)
 	var stats=actor.fighter.stats
 	var facing=actor.fighter.direction
-	# Measure the exposed weapon. Its tucked butt lies UNDER the sleeve,
-	# which can legitimately cover a rim. Ink passes test this hidden part.
+	# Measure the handle in the actual rotated shield, not along the
+	# horizontal axis. A side grip must fail even if the arms are apart.
 	var outline=Model.Shield.polygon(stats.shield_shape,stats.shield_scale)
+	var handle=face.affine_inverse()*guard.palm140
+	var margin=INF
+	for i in outline.size():
+		margin=minf(margin,Geometry2D.get_closest_point_to_segment(handle,outline[i-1],outline[i]).distance_to(handle))
+	min_handle151=minf(min_handle151,margin)
+	if (not Geometry2D.is_point_in_polygon(handle,outline) or margin<8.0) and failed.size()<6:
+		failed.append(["grip on rim",label,tick,facing,margin])
 	var tip=weapon.weapon_base145+weapon.shaft140*weapon.weapon_length145
 	var lane=INF
 	var lead=face.origin.x*facing
@@ -65,9 +75,17 @@ const KITS147={
 # Each side is clipped to a single cell so a long lance cannot leak next door.
 class ArmMask extends Rider:
 	var mask_side="right"
+	var leg_pose151={}
 	func _draw():
 		cloth_id139=str(fighter.stats.get("armor_art",""))
 		cloth_colors139=Common.CLOTH.get(cloth_id139,[])
+		if mask_side in ["near","far"]:
+			var leg=leg_pose151[mask_side]
+			stirrup_alpha=0.0 # Leather cannot conceal a missing knee.
+			var leg_mirror=Vector2(fighter.direction,1)
+			draw_set_transform(Vector2(0,-103)-leg.hip*leg_mirror,0,leg_mirror)
+			_draw_seated_leg(leg,Color.WHITE,mask_side=="near")
+			return
 		var pose=arm_pose(fighter)
 		var inverse=pose.torso_transform.affine_inverse()
 		var side="right" if mask_side in ["right","loaded","equipped"] else "left"
@@ -86,6 +104,22 @@ class ArmMask extends Rider:
 		else:
 			_draw_anatomical_arm(side,arm,Color.WHITE,true,true)
 			_draw_grip(side,arm,Color.WHITE)
+
+# Test the raster centreline on each limb separately. The body, lance,
+# shield and horse cannot fill a hole in one of these passes.
+func seam151(im:Image,origin:Vector2i,chain:Array,background:Color,context:Array):
+	seams151+=1
+	for j in range(1,chain.size()):
+		var a:Vector2=chain[j-1]
+		var b:Vector2=chain[j]
+		var n=ceili(a.distance_to(b))
+		for i in range(1,n+1):
+			var offset=Vector2i(a.lerp(b,float(i)/n).floor())
+			var point=origin+offset
+			if not Rect2i(Vector2i.ZERO,im.get_size()).has_point(point) or im.get_pixelv(point)==background:
+				open151+=1
+				if open151<=4:failed.append(["limb seam",context,j,i,n,str(offset)])
+				return
 
 func ink_trial146():
 	var state=root.get_node("GameState")
@@ -116,11 +150,16 @@ func ink_trial146():
 			root.add_child(pane)
 			actor.position=Vector2(88,139)
 			actor.fighter=f
+			var mount=f.duplicate()
+			mount.gait_moving=true
+			mount.gait_phase=i*TAU/8.0
+			mount.speed=[110.0,210.0,340.0,480.0][i%4]
+			actor.leg_pose151=Rider.seated_leg_pose(mount)
 			pane.add_child(actor)
 			actor.set_process(false)
 			actors.append(actor)
 		var masks=[]
-		for side in ["right","left","loaded","shield","equipped"]:
+		for side in ["right","left","loaded","shield","equipped","near","far"]:
 			for actor in actors:
 				actor.mask_side=side
 				actor.queue_redraw()
@@ -142,8 +181,10 @@ func ink_trial146():
 					var at=(x-start.x-88)*actors[cell].fighter.direction
 					var a=masks[0].get_pixel(x,y)!=bg
 					var b=masks[1].get_pixel(x,y)!=bg
-					if b:rear=maxf(rear,at)
-					if a:front=minf(front,at)
+					# A closed fist behind the shield now sits beneath its boss.
+					# Keep the raw overlap check, and measure the exposed sleeves.
+					if b and masks[3].get_pixel(x,y)==bg:rear=maxf(rear,at)
+					if a and masks[3].get_pixel(x,y)==bg:front=minf(front,at)
 					if a and b:count+=1
 					if masks[2].get_pixel(x,y)!=masks[0].get_pixel(x,y):
 						wood+=1
@@ -168,6 +209,18 @@ func ink_trial146():
 			var inv=pose.torso_transform.affine_inverse()
 			var arm=Rider._arm_in_space(pose.right,inv)
 			actors[cell]._tailor_arm140("right",arm,inv)
+			var left=Rider._arm_in_space(pose.left,inv)
+			actors[cell]._tailor_arm140("left",left,inv)
+			var origin=start+Vector2i(88,139)
+			seam151(masks[0],origin,[arm.shoulder,arm.elbow,arm.wrist140,arm.palm140],bg,[shirt,cell,"right"])
+			seam151(masks[1],origin,[left.shoulder,left.elbow,left.wrist140,left.palm140],bg,[shirt,cell,"left"])
+			var legs=actors[cell].leg_pose151
+			var mirror=Vector2(f.direction,1)
+			for layer in 2:
+				var leg=legs[["near","far"][layer]]
+				# The hip is overlapped by the coat. Check the exposed
+				# thigh down to the ankle through the whole knee and cuff.
+				seam151(masks[5+layer],start+Vector2i(88,36),[(leg.knee-leg.hip)*.48*mirror,(leg.knee-leg.hip)*mirror,(leg.ankle-leg.hip)*mirror],bg,[shirt,cell,layer])
 			var pocket=Vector2(arm.shoulder).lerp(arm.elbow,.48)
 			var grip=start+Vector2i(88,139)+Vector2i(Vector2(arm.palm140).floor())
 			if masks[4].get_pixelv(grip)==bg or masks[4].get_pixelv(grip)!=masks[0].get_pixelv(grip):
@@ -363,6 +416,6 @@ func run():
 		await strip("plate",[0,113,169,259],false,true)
 		await strip("release",[0,12,23,40],true,false)
 		await strip("land",[35,65,107,240],true,true)
-	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"rim_pixels":rim_occlusions150,"front_layer":sleeve_front150,"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"seam_checks":seams151,"open_seams":open151,"min_handle":min_handle151 if moving_checks148 else null,"rim_pixels":rim_occlusions150,"front_layer":sleeve_front150,"covered":covered149,"shaft_cells":shaft_cells149,"wood_pixels":wood_pixels149,"min_lead":min_lead149 if moving_checks148 else null,"exposed":exposed147,"motion_checks":moving_checks148,"minimum_lane":minimum_lane148 if moving_checks148 else null,"chains":chains147,"loadouts":loadouts147,"passed":failed.is_empty(),"failures":failed,"sheets":sheets,"samples":samples,"ink_checks":ink_checks,"overlaps":overlaps,"crowded":crowded,"min_space":min_space if ink_checks else null}))
 	print("POSE145 ",sheets," ",failed)
 	quit(0 if failed.is_empty() else 1)

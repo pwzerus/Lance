@@ -39,6 +39,13 @@ class Policy141 {
         Expect(MemoryBound.StopReason(500*m-1,512*m,900*m,900*m)=="ram");
         Expect(MemoryBound.StopReason(500*m,512*m-1,900*m,900*m)=="commit");
         Expect(MemoryBound.StopReason(500*m,512*m,900*m+1,900*m)=="process");
+        // Only the explicit short QA job uses 200 MiB. The next ordinary
+        // check must retain the default 500 MiB even in this process.
+        Expect(MemoryBound.StopReason(200*m,512*m,580*m,580*m,200)==null);
+        Expect(MemoryBound.StopReason(200*m-1,512*m,580*m,580*m,200)=="ram");
+        Expect(MemoryBound.StopReason(200*m,512*m-1,580*m,580*m,200)=="commit");
+        Expect(MemoryBound.StopReason(200*m,512*m,580*m+1,580*m,200)=="process");
+        Expect(MemoryBound.StopReason(200*m,512*m,580*m,580*m)=="ram");
         Console.WriteLine("PASS numeric checks "+count);
     }
 }

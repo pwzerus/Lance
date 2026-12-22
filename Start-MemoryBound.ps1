@@ -12,7 +12,8 @@ param(
     [switch]$GeometryDiagnostics,
     [switch]$RenderDiagnostics,
     [switch]$IsolatedDesktop,
-    [switch]$LongQa122
+    [switch]$LongQa122,
+    [switch]$Reserve200QA
 )
 $ErrorActionPreference = 'Stop'
 function Assert-LongQa122Arguments {
@@ -194,9 +195,9 @@ public static class MemoryBound {
         if (commit < requiredCommit) return "commit";
         return ram < requiredRam ? "ram" : null;
     }
-    internal static string StopReason(ulong ram, ulong commit, ulong owned, ulong limit) {
+    internal static string StopReason(ulong ram, ulong commit, ulong owned, ulong limit, ulong reserve = ReserveMiB) {
         if (commit < 512*MiB) return "commit";
-        if (ram < ReserveMiB*MiB) return "ram";
+        if (ram < reserve*MiB) return "ram";
         if (owned > limit) return "process";
         return null;
     }
@@ -231,7 +232,7 @@ public static class MemoryBound {
     }
     [DllImport("psapi.dll", SetLastError=true)]
     static extern bool GetProcessMemoryInfo(IntPtr process, out Counters141 counters, uint size);
-    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134 = false, bool playerLaunch141 = false) {
+    public static int Run(string app, string arguments, int seconds, string log, bool memoryMap, bool headlessDiagnostics, bool isolatedDesktop, bool geometryDiagnostics, bool renderDiagnostics, bool longQa122, bool leanHeadlessStartup123, bool leanRenderStartup123, bool compactExport134 = false, bool playerLaunch141 = false, bool reserve200QA = false) {
         LastStop141 = null;
         // Only the measured, finite, headless Windows release job may opt in.
         // Never combine it with diagnostic or lean-startup allowances.
@@ -268,7 +269,8 @@ public static class MemoryBound {
         // Recent Windows export peaks: 623-625 MiB. Tighten the OS job cap
         // and early-stop threshold, retaining both reserves and commit check.
         ulong childMiB = compactExport134 ? 736UL : geometryDiagnostics ? 256UL : ((headlessDiagnostics || renderDiagnostics) ? 512UL : 1024UL);
-        const ulong systemReserveMiB = ReserveMiB;
+        // Explicit, bounded QA only. The player launcher never opts in.
+        ulong systemReserveMiB = reserve200QA ? 200UL : ReserveMiB;
         ulong startupReserve = (systemReserveMiB+childMiB+256UL)*mib;
         if (leanHeadlessStartup123) {
             if (seconds < 1 || seconds > 600) throw new ArgumentException("Lean QA must have a finite timeout of at most 600 seconds.");
@@ -283,6 +285,18 @@ public static class MemoryBound {
             startupReserve = (childMiB+256UL)*mib;
         }
         ulong commitMiB = compactExport134 ? 1280UL : childMiB+256UL;
+        ulong softMiB = compactExport134 ? 680UL : geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL);
+        if (reserve200QA) {
+            if (playerLaunch141 || longQa122 || seconds < 1 || seconds > 600 ||
+                !(compactExport134 || leanHeadlessStartup123 || leanRenderStartup123 || renderDiagnostics) ||
+                !System.Text.RegularExpressions.Regex.IsMatch(arguments, @"(^|\s)--test-profile(\s|$)"))
+                throw new ArgumentException("Reserve200QA requires finite headless or isolated script QA or compact export.");
+            // Tighten the job as well. Charge its entire cap at startup,
+            // preserve the independent commit preflight and runtime floor.
+            if (leanHeadlessStartup123) { childMiB = 256UL; softMiB = 224UL; }
+            if (leanRenderStartup123) { childMiB = 640UL; softMiB = 580UL; }
+            startupReserve = (childMiB + systemReserveMiB)*mib;
+        }
         if (playerLaunch141) {
             startupReserve = PlayerStartMiB*mib;
             commitMiB = CommitStartMiB;
@@ -337,7 +351,7 @@ public static class MemoryBound {
             double nextLog = 1;
             ulong peakPrivate = 0, peakWorking = 0;
             uint size141 = (uint)Marshal.SizeOf(typeof(Counters141));
-            ulong softLimit = (compactExport134 ? 680UL : geometryDiagnostics ? 224UL : ((headlessDiagnostics || renderDiagnostics) ? 448UL : 900UL))*mib;
+            ulong softLimit = softMiB*mib;
             while (seconds == 0 || clock.Elapsed.TotalSeconds < seconds) {
                 wait = WaitForSingleObject(child.Process, 100);
                 if (wait != 258) break;
@@ -353,7 +367,7 @@ public static class MemoryBound {
                 peakPrivate = Math.Max(peakPrivate,privateBytes);
                 peakWorking = Math.Max(peakWorking,workingBytes);
                 Check(GlobalMemoryStatusEx(ref memory));
-                string reason = StopReason(memory.AvailablePhysical,memory.AvailablePageFile,privateBytes,softLimit);
+                string reason = StopReason(memory.AvailablePhysical,memory.AvailablePageFile,privateBytes,softLimit,systemReserveMiB);
                 double elapsed = clock.Elapsed.TotalSeconds;
                 if (reason!=null) {
                     // Close only our child job before performing potentially slow log I/O.
@@ -402,4 +416,4 @@ if ($InspectOnly) {
     if ($MemoryMap) { [MemoryBound]::InspectSelfMap() }
     exit 0
 }
-exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122, $LeanHeadlessStartup123, $LeanRenderStartup123, $CompactWindowsExport134)
+exit [MemoryBound]::Run($target, $Arguments, $TimeoutSeconds, $MemoryLog, $MemoryMap, $HeadlessDiagnostics, $IsolatedDesktop, $GeometryDiagnostics, $RenderDiagnostics, $LongQa122, $LeanHeadlessStartup123, $LeanRenderStartup123, $CompactWindowsExport134, $false, $Reserve200QA)

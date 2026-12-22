@@ -154,7 +154,10 @@ func run():
 					failures.append("missing reference fall "+str(i))
 				else:
 					for landed in contacts156:
-						if landed.age>contacts156[0].age+.0001:break
+						# Leave time for the conscious rider to brace after a hip landing.
+						if rows[-1].kit=="cloth" and landed.part=="head" and landed.age-contacts156[0].age<.08:
+							failures.append("cloth head follows hip too quickly")
+						if landed.age>contacts156[0].age+.0001:continue
 						if landed.part=="head":failures.append("helmet in first contact "+str(i))
 			if hit.is_empty() or battle.exchange_log.filter(func(e):return e.type=="hit").size()!=1:failures.append("invalid contact "+str(i))
 			continue

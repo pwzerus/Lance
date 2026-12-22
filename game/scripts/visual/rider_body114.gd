@@ -1522,10 +1522,13 @@ func _clear_saddle155(h:float)->void:
 	# Once the torso passes horizontal, less spare rotation is
 	# needed. Preserve the weaker, upright seat exits unchanged.
 	var back=smoothstep(.65,.95,down_axis().x*facing)
-	var allowance=lerpf(1.05,.24,back)
+	# Dampen only while the helmet has little clearance above the
+	# ribcage. The mass distribution changes with each loadout.
+	var exposed=back*smoothstep(-20.0,-6.0,p[HEAD].y-x.y)
+	var allowance=lerpf(1.05,.24,back)-.14*exposed
 	if rate<=allowance:return
 	var weight=rear_load155*(1.0-smoothstep(.055,.155,elapsed))
-	_change_spin155(centre,facing*(rate-allowance)*(1.0-exp(-24.0*weight*h)))
+	_change_spin155(centre,facing*(rate-allowance)*(1.0-exp(-(24.0+9.0*exposed)*weight*h)))
 
 func _change_spin155(centre:Vector2,correction:float)->void:
 	omega += correction

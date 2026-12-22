@@ -904,7 +904,15 @@ static func _look_past_rim155(value:Dictionary)->Vector2:
 	var broad=smoothstep(.85,1.18,float(value.stats.get("shield_scale",1.0)))
 	# Lean past the moving edge, then settle as the arm extends.
 	var passing=1.0-smoothstep(.87,1.0,float(value.get("guard",0.0)))
-	return Vector2(-(7.5+3.0*passing)*value.direction,-3.5)*raised*broad
+	var corner=_kite_clearance157(value)
+	return Vector2(-(7.5+3.0*passing+2.2*corner)*value.direction,-3.5-1.5*corner)*raised*broad
+
+# The square top of a wide kite passes the visor before the elbow
+# finishes opening. Lead with the inside rim and return at full guard.
+static func _kite_clearance157(value:Dictionary)->float:
+	if value.stats.get("shield_shape","kite")!="kite":return 0.0
+	var high=float(value.get("guard",0.0))
+	return smoothstep(.51,.73,high)*(1.0-smoothstep(.93,1.0,high))
 
 static func head_transform(pose: Dictionary, value: Dictionary) -> Transform2D:
 	var frame=Rig115.head_transform(pose,value,float(Model.gait_pose(value).rider_pitch))
@@ -1029,7 +1037,7 @@ static func guard_turn155(value:Dictionary,support:=1.0)->Transform2D:
 		# Angle the top edge away from the eye line during the lift.
 		# As the elbow extends, settle into the narrower facing angle.
 		var turn=1.0-smoothstep(.80,1.0,float(value.guard))
-		shield.y-=shield.x*(.23+.16*wide+.28*wide*turn)*lift
+		shield.y-=shield.x*(.23+.16*wide+.28*wide*turn+.23*wide*_kite_clearance157(value))*lift
 		shield.x*=1.0-(.18+.22*wide+.06*wide*turn)*lift
 	return shield
 

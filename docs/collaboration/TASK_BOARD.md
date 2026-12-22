@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## SEAT-153　盾击与支撑（Codex 阶段交出）
+
+02a2df1 → 142c5dc → 7eb68a1，codex/v0.6 已推送核对。A 完成固定盾心 192、临界步态 96、中路输入 24、左右及第 9–11 关同种子对照。B 新增练习场单枪防守、支撑 HUD 与延迟落马复盘。对照中继续后仰会在盾完整时离鞍，回正可守住。全程内存保护、隔离 QA 档，未接管桌面，无真人试玩。最终编译、界面归因、正常输入回零及高低防守已复验。内存预算不足，最终四次练习画面、六套装备连续动作复测和 c28 导出验包待办。Play-Latest.cmd 仍指向已验收的 c27。
+
+2026-12-22 14:13，codex/v0.6 @ 02a2df1。认领 game/scripts/core/{joust_match,mounted_body115,rider_condition,practice_guide,shield_support153}.gd、game/scripts/ui/{combat_status098,contact_review120,combat_report}.gd、game/scripts/core/contact_feedback.gd、game/scripts/{battle,main}.gd、game/scripts/visual/{rider_view,rider_body114}.gd，game/tests/test_{seat153,brace153,field153,play153}.gd 及相应 uid，game/project.godot、game/export_presets.cfg、launcher/RELEASE-NOTES-v0.6.0-c28.txt、Play-Latest.cmd、HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,PROJECT_STATE,WORK_LOG}.md、handoffs/2026-12-22-SEAT-153-Codex.md、docs/development/SEAT153_REVIEW.md、logs/seat153-* 及 c28 独立目录。A 重放镜像、步态与正常扫掠。B 盾臂与身体支撑、重试、结果反馈及动作复验。后台内存保护。
+
 ## LOAD-152　骑枪承力与开面盔（Codex 已交出）
 
 7b1dd82，c27 发布包通过双向枪盾、六套装备、三场重甲对局。新增网格压力检查 6586cda 通过。Play-Latest.cmd 指向 c27。 见 handoffs/2026-12-21-LOAD-152-Codex.md，文件已释放。

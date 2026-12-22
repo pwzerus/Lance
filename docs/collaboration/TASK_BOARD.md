@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## SEAT-154　B 阶段验收（Codex 已交出）
+
+基线 26d9ee1，保护器 3369bc1，打包源码 ec179d4。codex/v0.6。六套装备双向连续动作与两组实击已复核，回正六次留鞍，持续后仰六次落马。第 11 关新增 24 场无双落马、无平局，未改难度。复盘绘制实际盾面冲击方向。修正离鞍 HUD、专项眼缝遮挡与 QA 退出音频清理。全程独立桌面和隔离 QA 档，未接管，未做真人试玩。c28 正式启动器四次练习和六套连续动作均通过。Play-Latest.cmd 已指向 c28，旧包保留。
+
+2026-12-22，codex/v0.6 @ 26d9ee1。认领 Start-MemoryBound.ps1、launcher/Test-Memory141.ps1、game/tests/test_{pose145,play153,balance134,field153}.gd、game/scripts/core/joust_match.gd（只补复盘方向）、game/scripts/{battle,main,visual/rider_view,core/shield_support153,ui/combat_status098,ui/contact_review120}.gd、本轮新增脚本对应 uid、Play-Latest.cmd、HANDOFF.md、DESIGN_DECISIONS.md、docs/collaboration/{TASK_BOARD,WORK_LOG,PROJECT_STATE}.md、handoffs/2026-12-22-SEAT-154-Codex.md、docs/development/SEAT153_REVIEW.md、logs/seat154-* 与 c28 独立包。后台有限 QA 显式预留 200 MiB，六套连续动作、盾击与第 11 关复验。
+
 ## SEAT-153　盾击与支撑（Codex 阶段交出）
 
 02a2df1 → 142c5dc → 7eb68a1，codex/v0.6 已推送核对。A 完成固定盾心 192、临界步态 96、中路输入 24、左右及第 9–11 关同种子对照。B 新增练习场单枪防守、支撑 HUD 与延迟落马复盘。对照中继续后仰会在盾完整时离鞍，回正可守住。全程内存保护、隔离 QA 档，未接管桌面，无真人试玩。最终编译、界面归因、正常输入回零及高低防守已复验。内存预算不足，最终四次练习画面、六套装备连续动作复测和 c28 导出验包待办。Play-Latest.cmd 仍指向已验收的 c27。

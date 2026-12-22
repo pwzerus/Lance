@@ -251,6 +251,14 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	if zone=="shield" and float(event.get("rear_load153",0.0))>.35:
 		body.rear_release155=body.age
 		body.rear_load155=smoothstep(.35,.92,float(event.rear_load153))
+	elif zone=="head":
+		# A high hit can throw the rider after the original contact, with
+		# no shield-load field. Resist only fast, already rearward exits.
+		var centre156=body.system_centre()
+		var roll156=-fighter.direction*body.angular_momentum(centre156)/body._total_inertia(centre156)
+		var recline156=body.down_axis().x*fighter.direction
+		body.rear_load155=.64*smoothstep(1.4,3.1,roll156)*smoothstep(.30,.72,recline156)
+		if body.rear_load155>0.0:body.rear_release155=body.age
 	shield_contact_outline113=Rider.Shield.polygon(str(fighter.stats.get("shield_shape","kite")),float(fighter.stats.get("shield_scale",1.0))) if float(fighter.get("shield",0.0))>0 else Rider.ShieldArt.remnant_polygon(fighter.stats)
 	display114=body.display_points()
 	_sync_joints(0.0)

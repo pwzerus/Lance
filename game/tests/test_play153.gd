@@ -176,7 +176,14 @@ func run():
 			if review.pace_panel155.visible:failures.append("back")
 			review.closed.emit()
 			await process_frame
-		if i==2 and hit.get("zone")!="head":failures.append("high line")
+		if i==2:
+			if hit.get("zone")!="head":failures.append("high line")
+			if main.pending_result.get("player_unseated",false):
+				if contacts156.is_empty():failures.append("missing high-line landing")
+				else:
+					for first in contacts156:
+						if first.age>contacts156[0].age+.0001:break
+						if first.part=="head":failures.append("high-line helmet first")
 		if i==3:
 			if hit.get("zone")!="flank":failures.append("low line")
 			if not click("返回练习场"):break

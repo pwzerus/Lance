@@ -1510,7 +1510,7 @@ func _landing_thud() -> void:
 	var centre: Vector2 = system_centre()
 	_change_spin155(centre,-LANDING_THUD*angular_momentum(centre)/_total_inertia(centre))
 
-# On an overextended shield catch, the trailing boot and saddle drag
+# On a rearward shield catch or high hit, boot and saddle drag
 # briefly oppose backward roll as the rider comes free. Only the excess
 # bulk rotation is damped. Retain COM velocity and all relative joint
 # rates, including stock recoil. No target pose or ground assistance.

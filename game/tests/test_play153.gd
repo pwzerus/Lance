@@ -98,7 +98,19 @@ func run():
 	before=state.profile.duplicate(true)
 	var kits={}
 	if OS.get_cmdline_user_args().has("--kits154"):
-		kits=load("res://tests/test_pose145.gd").KITS147
+		# Release packages exclude tests. Resolve the fixture next to
+		# this external QA script, never silently run four default drills.
+		var sibling=get_script().resource_path.get_base_dir().path_join("test_pose145.gd")
+		var args=OS.get_cmdline_args()
+		var index=args.find("--script")
+		if index>=0 and index+1<args.size() and args[index+1].is_absolute_path():
+			sibling=args[index+1].get_base_dir().path_join("test_pose145.gd")
+		var fixture=load(sibling)
+		if fixture==null or fixture.KITS147.size()!=6:
+			push_error("Missing six-kit fixture")
+			quit(2)
+			return
+		kits=fixture.KITS147
 	var count=4 if kits.is_empty() else kits.size()
 	for i in count:
 		leaned=false

@@ -1,0 +1,137 @@
+extends SceneTree
+## Drive production UI on the QA desktop without touching OS input.
+var folder=""
+var failures=[]
+var rows=[]
+var battle
+var turn=-1
+var leaned=false
+var centered=false
+var main
+var before
+func _initialize():call_deferred("run")
+
+func _physics_process(_dt:float)->bool:
+	if turn>=0 and is_instance_valid(battle) and battle.presentation_ready:
+		var riders=battle.match_model.fighters
+		var eta=(absf(riders[0].x-riders[1].x)-330.0)/maxf(1.0,riders[0].speed+riders[1].speed)
+		if turn<2 and not leaned and eta<.34:
+			leaned=true
+			for i in 4:wheel(MOUSE_BUTTON_WHEEL_DOWN)
+			if battle.wheel_lean>-.99:failures.append("wheel down")
+		if turn==1 and not centered and eta<.20:
+			centered=true
+			wheel(MOUSE_BUTTON_MIDDLE)
+			if not is_zero_approx(battle.wheel_lean):failures.append("middle reset")
+	return false
+
+func wheel(button:int):
+	var event=InputEventMouseButton.new()
+	event.button_index=button
+	event.position=root.get_visible_rect().get_center()
+	event.pressed=true
+	root.push_input(event,true)
+	event=event.duplicate()
+	event.pressed=false
+	root.push_input(event,true)
+
+func snap(label):
+	await RenderingServer.frame_post_draw
+	if root.get_texture().get_image().save_png(folder+"/"+label+".png")!=OK:failures.append("capture failed")
+
+func click(text):
+	for button in main.screen.find_children("*","Button",true,false):
+		if button.text.begins_with(text) and button.is_visible_in_tree():
+			var event=InputEventMouseButton.new()
+			event.button_index=MOUSE_BUTTON_LEFT
+			event.pressed=true
+			event.position=button.get_global_rect().get_center()
+			root.push_input(event,true)
+			event=event.duplicate()
+			event.pressed=false
+			root.push_input(event,true)
+			return true
+	failures.append("button missing "+text)
+	return false
+
+func run():
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--folder="):folder=arg.trim_prefix("--folder=")
+	var state=root.get_node("GameState")
+	if folder=="" or DirAccess.dir_exists_absolute(folder) or not state.save_path.contains("qa_") or DisplayServer.get_name()=="headless" or OS.get_environment("GALUMU_MEMORY_BOUND")!="1024":
+		quit(2)
+		return
+	DirAccess.make_dir_recursive_absolute(folder)
+	state.save_path=folder+"/qa_test.json"
+	state.backup_path=folder+"/qa_backup.json"
+	state.load_profile()
+	state.profile.settings.mouse_only=true
+	AudioServer.set_bus_mute(0,true)
+	root.size=Vector2i(1280,720)
+	main=load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	current_scene=main
+	await create_timer(1.8).timeout
+	main.show_practice_setup()
+	await process_frame
+	await snap("menu")
+	before=state.profile.duplicate(true)
+	for i in 4:
+		leaned=false
+		centered=false
+		turn=i
+		var previous=main.battle
+		if not click(["盾击练习","重试同一枪","换一条来枪","换一条来枪"][i]):break
+		battle=main.battle
+		if not is_instance_valid(battle) or previous==battle or battle.defence_line153!=maxi(0,i-1):
+			failures.append("navigation "+str(i))
+			break
+		var since=Time.get_ticks_msec()
+		var near=false
+		var frame=0
+		var hit_at=-1
+		while not main.result_visible and Time.get_ticks_msec()-since<42000:
+			await process_frame
+			if not battle.presentation_ready:continue
+			var model=battle.match_model
+			var distance=model.fighters[1].x-model.fighters[0].x
+			if distance<720 and not near:
+				near=true
+				await snap("near"+str(i))
+			if not battle.exchange_log.is_empty() and hit_at==-1:hit_at=Time.get_ticks_msec()
+			if hit_at>=0 and frame<92:
+				if frame%4==0:await snap("contact%d_%03d"%[i,frame])
+				frame+=1
+		turn=-1
+		if not main.result_visible:
+			failures.append("timeout "+str(i))
+			break
+		await process_frame
+		await snap("result"+str(i))
+		var hit=preload("res://scripts/ui/combat_status098.gd").history_hit139(battle.exchange_log,1,1)
+		rows.append({"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
+		if i<2 and (hit.get("zone")!="shield" or hit.get("shield_broke",false) or bool(hit.get("unseated",false))!=(i==0)):failures.append("unexpected defence "+str(i))
+		if main.reward.get("coins",1)!=0 or state.profile!=before:failures.append("profile changed")
+		if i==0:
+			if not click("命中复盘"):break
+			await process_frame
+			await snap("review")
+			var review=main.screen.get_node_or_null("ContactReview120")
+			if review==null:failures.append("review missing");break
+			if review.defence_line153!=0 or review.explanations[1].text.find("后仰")==-1 or review.equipment_labels[1].text.contains("竞技场"):failures.append("review attribution")
+			review.closed.emit()
+			await process_frame
+		if i==2 and hit.get("zone")!="head":failures.append("high line")
+		if i==3:
+			if hit.get("zone")!="flank":failures.append("low line")
+			if not click("返回练习场"):break
+			if main.page!="practice_setup":failures.append("exit route")
+	if rows.size()!=4:failures.append("incomplete")
+	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"rows":rows,"failures":failures}, "  "))
+	print("PLAY153 ",rows.size()," ",failures)
+	main.set_meta("qa_shutdown_started",true)
+	main._close_battle()
+	main.queue_free()
+	await process_frame
+	await process_frame
+	quit(0 if failures.is_empty() else 1)

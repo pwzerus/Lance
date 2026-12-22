@@ -58,14 +58,18 @@ func click(text):
 
 # Source-only equipment sweep. Install the catalogue loadout before the
 # staged Battle builds either rider. Never force contact, HP or a fall.
-func equip_before_spawn(state,kit:Array):
+func equip_before_spawn(state,kit:Array,label:String):
 	if battle.presentation_ready or not battle.staged_startup:
 		failures.append("kit too late")
 		return
 	var gear=state.default_profile().equipped.duplicate()
 	gear.shield="%s_shield_%d"%[kit[0],kit[2]]
 	gear.lance="%s_lance_%s_%d"%[kit[0],kit[3],kit[4]]
-	if kit[1]>=0:
+	if OS.get_cmdline_user_args().has("--wardrobe158"):
+		gear.horse="horse_bay" # Hold mount constant at riding speed, independent of save defaults.
+		gear.armor="coat_"+label+"158"
+		gear.helmet="hat_"+label+"158"
+	elif kit[1]>=0:
 		gear.armor="%s_armor_%d"%[kit[0],kit[1]]
 		gear.helmet="%s_helmet_%d"%[kit[0],kit[1]]
 	var stats=preload("res://scripts/core/catalogue.gd").stats(state.items,gear)
@@ -110,7 +114,9 @@ func run():
 			push_error("Missing six-kit fixture")
 			quit(2)
 			return
-		kits=fixture.KITS147
+		kits=fixture.KITS158 if OS.get_cmdline_user_args().has("--wardrobe158") else fixture.KITS147
+		if OS.get_cmdline_user_args().has("--broken158"):
+			kits={"courier":fixture.KITS158.courier}
 	var count=4 if kits.is_empty() else kits.size()
 	for i in count:
 		leaned=false
@@ -123,7 +129,7 @@ func run():
 		if not is_instance_valid(battle) or previous==battle or battle.defence_line153!=maxi(0,turn-1):
 			failures.append("navigation "+str(i))
 			break
-		if not kits.is_empty():equip_before_spawn(state,kits.values()[i])
+		if not kits.is_empty():equip_before_spawn(state,kits.values()[i],kits.keys()[i])
 		var since=Time.get_ticks_msec()
 		var near=false
 		var frame=0
@@ -161,8 +167,15 @@ func run():
 			rows[-1]["kit"]=kits.keys()[i]
 			rows[-1]["centered"]=centered
 			if OS.get_cmdline_user_args().has("--center154") and not centered:failures.append("reset missing")
-			if not centered and not OS.get_cmdline_user_args().has("--center154"):
-				if not main.pending_result.get("player_unseated",false) or contacts156.is_empty():
+			var wardrobe=OS.get_cmdline_user_args().has("--wardrobe158")
+			if wardrobe or (not centered and not OS.get_cmdline_user_args().has("--center154")):
+				# The old loadouts are calibrated falls. Changing mass and
+				# speed changes how far the rider has rotated at contact.
+				# Verify both outcomes against the actual physics and render.
+				if wardrobe and not main.pending_result.get("player_unseated",false):
+					if not flight.is_empty() or not contacts156.is_empty() or hit.get("zone")!="shield" or float(hit.get("balance_left",0))<=0:
+						failures.append("inconsistent seated defence "+str(i))
+				elif not main.pending_result.get("player_unseated",false) or contacts156.is_empty():
 					failures.append("missing reference fall "+str(i))
 				else:
 					for landed in contacts156:
@@ -204,6 +217,14 @@ func run():
 			if not click("返回练习场"):break
 			if main.page!="practice_setup":failures.append("exit route")
 	if rows.size()!=count:failures.append("incomplete")
+	if OS.get_cmdline_user_args().has("--wardrobe158"):
+		var falls=rows.filter(func(r):return r.result.get("player_unseated",false)).size()
+		if OS.get_cmdline_user_args().has("--broken158") and falls!=1:failures.append("missing broken guard fall")
+		if OS.get_cmdline_user_args().has("--center154"):
+			for row in rows:
+				if row.result.get("player_unseated",false) and not row.events.any(func(e):return e.get("shield_broke",false)):
+					failures.append("unbroken centred guard lost saddle")
+		elif falls==0:failures.append("no shield falls exercised")
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"rows":rows,"failures":failures}, "  "))
 	print("PLAY153 ",rows.size()," ",failures)
 	# Keep the audio mixer alive for the same drain period as a player exit.

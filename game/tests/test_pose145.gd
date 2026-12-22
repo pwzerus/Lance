@@ -81,6 +81,14 @@ func check_motion148(actor,pose,inv,label,tick):
 	minimum_lane148=minf(minimum_lane148,lane)
 	moving_checks148+=1
 # Chest, visor, shield and lance come from the player catalogue.
+const KITS158={
+	"courier":["eng",-1,0,"light",0],
+	"dyer":["fr",-1,5,"stout",2],
+	"scout":["de",-1,3,"long",1],
+	"scale":["it",-1,0,"light",2],
+	"falcon":["fr",-1,1,"long",4],
+	"dawn":["de",-1,5,"stout",5]
+}
 const KITS147={
 	"eng":["eng",2,0,"light",0],
 	"black":["de",5,5,"stout",5],
@@ -146,6 +154,7 @@ func ink_trial146():
 	var shirts=["tunic_linen139","tunic_wool139","tunic_quilt139","tunic_leather139","mail_basic"]
 	for region in ["eng","de","fr","it"]:
 		for tier in 6:shirts.append("%s_armor_%d"%[region,tier])
+	for label in KITS158:shirts.append("coat_"+label+"158")
 	for shirt in shirts:
 		var gear=state.default_profile().equipped
 		gear.armor=shirt
@@ -259,7 +268,7 @@ func ink_trial146():
 				if shaft_cells149<6:failed.append(["visible shaft",shirt,cell,wood,crossed])
 			# Check the central opening in the chest artwork, including
 			# the outer half that the old shoulder seal failed to reach.
-			if not shirt.begins_with("tunic_"):
+			if not Rider.Common.CLOTH.has(shirt):
 				for layer in 2:
 					var offset=32 if layer==0 else -36
 					var centre=start+Vector2i(88+offset*actors[cell].fighter.direction,74)
@@ -420,12 +429,20 @@ func run():
 	RenderingServer.set_default_clear_color(Color("435253"))
 	await process_frame
 	if equipment147:
-		for label in KITS147:
-			var k=KITS147[label]
+		var kits=KITS158 if OS.get_cmdline_user_args().has("--wardrobe158") else KITS147
+		for label in kits:
+			var k=kits[label]
 			loadout147={"shield":"%s_shield_%d"%[k[0],k[2]],"lance":"%s_lance_%s_%d"%[k[0],k[3],k[4]]}
 			if k[1]>=0:
 				loadout147.armor="%s_armor_%d"%[k[0],k[1]]
 				loadout147.helmet="%s_helmet_%d"%[k[0],k[1]]
+			if label in KITS158:
+				loadout147.armor="coat_"+label+"158"
+				loadout147.helmet="hat_"+label+"158"
+				if OS.get_cmdline_user_args().has("--mix158"):
+					# Heavy visor over cloth and open civilian cap on plate.
+					var opposite=kits.keys()[kits.size()-1-kits.keys().find(label)]
+					loadout147.helmet="hat_"+opposite+"158"
 			await strip(label,[42,111,173,260],false,false)
 			await strip(label+"_fall",[8,23,43,155],true,false)
 	else:

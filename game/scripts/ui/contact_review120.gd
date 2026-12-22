@@ -17,6 +17,11 @@ var explanations=[]
 var actions=[]
 var equipment_labels=[]
 var round_pickers=[]
+var pace155:Array=[]
+var pace_panel155:Control
+var contact_nodes155:Array=[]
+var toggle155:Button
+var actions155:Array=[]
 
 func _input(event:InputEvent)->void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -114,8 +119,8 @@ func _ready()->void:
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	UI.panel(self,Rect2(Vector2.ZERO,size),Color(.025,.055,.045,.99))
-	UI.label(self,"命中复盘",Vector2(64,42),36,UI.GOLD)
-	UI.label(self,"白环标出枪尖首次接触的位置。盾面上的金色虚线表示冲击方向，每枪只结算一次。",Vector2(64,94),18,UI.MUTED,1310)
+	var header=UI.label(self,"命中复盘",Vector2(64,42),36,UI.GOLD)
+	var legend=UI.label(self,"白环标出枪尖首次接触的位置。盾面上的金色虚线表示冲击方向，每枪只结算一次。",Vector2(64,94),18,UI.MUTED,1310)
 	for side in range(2):
 		for event in contacts:
 			if event.get("type","hit")=="hit" and int(event.get("attacker",-1))==side:choices[side].append(event)
@@ -149,10 +154,70 @@ func _ready()->void:
 		equipment_labels.append(UI.label(card,"",Vector2(22,365),17,UI.MUTED,590))
 		_refresh_card(side)
 	var note="专项练习只接一枪。重试保留相同的装备、来枪与冲速。" if defence_line153>=0 else Report.review_cause120(contacts,mode)
-	UI.label(self,note,Vector2(64,612),17,UI.INK,1310)
+	var note_label=UI.label(self,note,Vector2(64,612),17,UI.INK,1310)
 	var practice=UI.button(self,"重试同一枪" if defence_line153>=0 else "专项练习：实击与格挡",Rect2(64,709,640,59),func():practice_requested.emit(),true)
 	var close_button=UI.button(self,"返回对局结果",Rect2(736,709,640,59),func():closed.emit())
-	UI.focus_actions(round_pickers+[practice,close_button])
+	var buttons=[practice,close_button]
+	if pace155.size()==2 and not pace155[0].is_empty():
+		var toggle=UI.button(self,"马力复盘",Rect2(1146,42,228,58),_toggle_pace155)
+		contact_nodes155=[header,legend,note_label]+cards
+		toggle155=toggle
+		buttons.push_front(toggle)
+		pace_panel155=Control.new()
+		pace_panel155.size=Vector2(1440,691)
+		pace_panel155.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		add_child(pace_panel155)
+		pace_panel155.hide()
+		# Leave the active toggle above the two page headings.
+		move_child(toggle,-1)
+	actions155=buttons
+	UI.focus_actions(round_pickers+buttons)
+
+func _toggle_pace155()->void:
+	var show_pace=not pace_panel155.visible
+	if show_pace and pace_panel155.get_child_count()==0:_draw_pace155()
+	for item in contact_nodes155:item.visible=not show_pace
+	pace_panel155.visible=show_pace
+	toggle155.text="命中复盘" if show_pace else "马力复盘"
+	UI.focus_actions(actions155 if show_pace else round_pickers+actions155,0 if show_pace else round_pickers.size())
+
+func _draw_pace155()->void:
+	var ledger=preload("res://scripts/core/pace_ledger155.gd")
+	UI.label(pace_panel155,"马力复盘",Vector2(64,42),36,UI.GOLD)
+	UI.label(pace_panel155,"交锋取双方首次接触时的数值。未命中时取交错时刻。马力低于 %d 时，冲速上限下降。"%int(ledger.Horse.TIRED),Vector2(64,94),18,UI.MUTED)
+	for side in 2:
+		var rows:Array=pace155[side]
+		if rows.is_empty():continue
+		var card=UI.panel(pace_panel155,Rect2(64+side*672,146,640,444))
+		var kit:Dictionary=rows[0]
+		UI.label(card,"我方坐骑" if side==0 else "对手坐骑",Vector2(24,21),26,UI.INK)
+		UI.label(card,"负重 %.1f / 承载 %.1f kg"%[kit.load,kit.capacity],Vector2(308,26),19,UI.GOLD if kit.load<=kit.capacity else Color("ef956b"))
+		var cols=[22,110,208,309,418,515]
+		var names=["轮次","起跑","交锋","轮末","催马","交锋速度"]
+		for j in cols.size():UI.label(card,names[j],Vector2(cols[j],82),18,UI.MUTED)
+		for j in rows.size():
+			var r:Dictionary=rows[j]
+			var y=119+j*96
+			UI.separator(card,Vector2(22,y-8),595)
+			var sampled=r.point!=""
+			var tired=sampled and r.reserve<ledger.Horse.TIRED
+			var ink=Color("f4a074") if tired else UI.GOLD
+			var start_points=floori(r.start)
+			var end_points=floori(r.finish)
+			var rest_points=start_points-floori(rows[j-1].finish) if j>0 else 0
+			var regain=roundi(r.recovered)
+			# Keep the integer identity exact. A value of 37.8 must never
+			# display as a fresh 38 beside a reduced gallop ceiling.
+			var cost=start_points+regain-end_points
+			if cost<0:regain-=cost;cost=0
+			var values=["第%d轮"%int(r.number),str(start_points),str(floori(r.reserve)) if sampled else "—",str(end_points),"%.1f 秒"%r.urged,str(roundi(r.speed)) if sampled else "—"]
+			for k in cols.size():UI.label(card,values[k],Vector2(cols[k],y),21,ink if k in [2,5] else UI.INK)
+			var cap="上限 %d%%"%roundi(100*r.ceiling) if sampled else "未交锋"
+			var reason="轮间 +%d    途中恢复 +%d    消耗 −%d    %s   %s"%[rest_points,regain,cost,r.point,cap]
+			UI.label(card,reason,Vector2(22,y+40),17,UI.MUTED)
+	UI.label(pace_panel155,ledger.advice(pace155[0]) if defence_line153<0 else "本项练习自动催马。双方使用固定借装，重试时马力恢复至满值。",Vector2(64,610),21,UI.GOLD,1300)
+	UI.label(pace_panel155,"马力满值 100。催马按整轮累计，速度单位为像素／秒。轮间恢复计入下一轮起跑马力。",Vector2(64,653),17,UI.MUTED)
+
 
 func _defence_card153(card:Control)->void:
 	var strike=preload("res://scripts/ui/combat_status098.gd").history_hit139(contacts,1,1)

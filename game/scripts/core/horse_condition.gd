@@ -15,7 +15,9 @@ const TACK_KG = 14.0
 # speed/load/overload multipliers exhausted some real kits in two seconds.
 # These are game pacing values, not equine physiology measurements.
 const DRAIN = 29.5
-const RECOVERY = 13.0
+# A moving horse recovers less than during the change of ends.
+# Coasting at full speed returns only a third of that trot allowance.
+const RECOVERY = 6.0
 const REST_RECOVERY = 6.5
 # Below this stamina the gallop ceiling starts to fall toward FLOOR.
 const TIRED = 38.0

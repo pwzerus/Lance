@@ -205,6 +205,7 @@ var mode = "arena"
 var phase = "ready"
 var phase_time = 2.6
 var pass_number = 1
+var pace155=preload("res://scripts/core/pace_ledger155.gd").new()
 var fighters: Array = []
 var bodies115: Array = [null,null]
 var events: Array = []
@@ -806,7 +807,10 @@ func step(delta: float) -> void:
 		for fighter in fighters:_cache_pose(fighter)
 		_consume_seat_exits113()
 		return
-	for fighter in fighters:
+	if pace155.tracks[0].is_empty() or pace155.tracks[0].back().number!=pass_number:
+		pace155.begin(pass_number,fighters)
+	for rider_index155 in fighters.size():
+		var fighter:Dictionary=fighters[rider_index155]
 		var old_mount_hand = hand_position(fighter) if not bool(fighter.get("physics115",false)) else Vector2.ZERO
 		# HORSE-065: load (rider, armour, helmet, shield, lance) against the
 		# horse's capacity sets drain, recovery and a small speed factor. A tired
@@ -836,6 +840,7 @@ func step(delta: float) -> void:
 			fighter.accel_command = ACCELERATION*.28
 		var old_speed = float(fighter.speed)
 		fighter.speed = move_toward(old_speed,target_speed,absf(float(fighter.accel_command))*delta)
+		pace155.tick(rider_index155,fighter,delta)
 		fighter.acceleration = (float(fighter.speed)-old_speed)/maxf(.00001,delta)
 		var old_drive = float(fighter.get("motion_drive",0.0))
 		advance_drive(fighter,float(fighter.acceleration)/ACCELERATION,delta)
@@ -856,6 +861,8 @@ func step(delta: float) -> void:
 			var contact = _detect_contact(i, delta)
 			if not contact.is_empty():
 				contacts.append(contact)
+	if not contacts.is_empty():pace155.mark(fighters,"接触")
+	elif fighters[0].x>=fighters[1].x:pace155.mark(fighters,"交错")
 	# Both strikes were already committed before this batch landed. Newly
 	# received injury cannot retroactively weaken the second enumerated hit.
 	# Existing injuries still affect strength; later physics steps recapture it.
@@ -1460,7 +1467,7 @@ func _finish(reason: String) -> void:
 			var difference = float(fighters[0].hp) - float(fighters[1].hp)
 			if absf(difference) > 0.01:
 				winner = 0 if difference > 0.0 else 1
-	result = {"winner": winner, "reason": reason, "passes": pass_number, "mode": mode,
+	result = {"pace155":pace155.tracks.duplicate(true),"winner": winner, "reason": reason, "passes": pass_number, "mode": mode,
 		"player_hp": fighters[0].hp, "enemy_hp": fighters[1].hp, "player_dead": fighters[0].dead, "enemy_dead": fighters[1].dead,
 		"player_unseated":fighters[0].get("unseated",false),"enemy_unseated":fighters[1].get("unseated",false),
 		"player_unconscious":fighters[0].get("unconscious",false),"enemy_unconscious":fighters[1].get("unconscious",false),

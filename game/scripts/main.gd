@@ -1336,6 +1336,7 @@ func _show_contact_review120(contacts:Array)->void:
 	if screen.has_node("ContactReview120"):return
 	var review=preload("res://scripts/ui/contact_review120.gd").new()
 	review.contacts=contacts.duplicate(true)
+	review.pace155=pending_result.get("pace155",[])
 	if practice_match and is_instance_valid(battle):
 		review.defence_line153=battle.defence_line153
 	review.mode=current_mode

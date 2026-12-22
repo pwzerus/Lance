@@ -184,7 +184,7 @@ func _toggle_pace155()->void:
 func _draw_pace155()->void:
 	var ledger=preload("res://scripts/core/pace_ledger155.gd")
 	UI.label(pace_panel155,"马力复盘",Vector2(64,42),36,UI.GOLD)
-	UI.label(pace_panel155,"交锋取双方首次接触时的数值。未命中时取交错时刻。马力低于 %d 时，冲速上限下降。"%int(ledger.Horse.TIRED),Vector2(64,94),18,UI.MUTED)
+	UI.label(pace_panel155,"交锋取首次接触或交错时刻。提前提速可展开步幅，马力低于 %d 时会限制冲速。"%int(ledger.Horse.TIRED),Vector2(64,94),18,UI.MUTED)
 	for side in 2:
 		var rows:Array=pace155[side]
 		if rows.is_empty():continue
@@ -212,7 +212,10 @@ func _draw_pace155()->void:
 			if cost<0:regain-=cost;cost=0
 			var values=["第%d轮"%int(r.number),str(start_points),str(floori(r.reserve)) if sampled else "—",str(end_points),"%.1f 秒"%r.urged,str(roundi(r.speed)) if sampled else "—"]
 			for k in cols.size():UI.label(card,values[k],Vector2(cols[k],y),21,ink if k in [2,5] else UI.INK)
-			var cap="上限 %d%%"%roundi(100*r.ceiling) if sampled else "未交锋"
+			var cap="未交锋"
+			if sampled:
+				var cause="疲劳" if ledger.Horse.gallop_ceiling(r.reserve)<ledger.Horse.stride_ceiling(r.stride) else ("步幅" if r.stride<ledger.Horse.STRIDE_READY else "全速")
+				cap="步幅已展开" if cause=="全速" else "%s上限 %d%%"%[cause,floori(100*r.ceiling)]
 			var reason="轮间 +%d    途中恢复 +%d    消耗 −%d    %s   %s"%[rest_points,regain,cost,r.point,cap]
 			UI.label(card,reason,Vector2(22,y+40),17,UI.MUTED)
 	UI.label(pace_panel155,ledger.advice(pace155[0]) if defence_line153<0 else "本项练习自动催马。双方使用固定借装，重试时马力恢复至满值。",Vector2(64,610),21,UI.GOLD,1300)

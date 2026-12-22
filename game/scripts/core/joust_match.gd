@@ -256,6 +256,7 @@ func _reset_positions() -> void:
 		fighter.speed = 0.0
 		fighter.acceleration = 0.0
 		fighter.accel_command = 0.0
+		fighter.stride156 = 0.0
 		fighter.motion_drive = 0.0
 		fighter.motion_drive_velocity = 0.0
 		fighter.seat_drive = 0.0
@@ -820,7 +821,8 @@ func step(delta: float) -> void:
 		var accelerating = bool(fighter.boost)
 		var stamina_rate = -Condition.urged_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier) if accelerating else Condition.recovery_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier)
 		fighter.stamina = clampf(float(fighter.stamina)+stamina_rate*delta,0.0,100.0)
-		var ceiling = Condition.gallop_ceiling(float(fighter.stamina))
+		fighter.stride156=Condition.stride_next(float(fighter.stride156),float(fighter.speed),GALLOP_SPEED*multiplier,delta)
+		var ceiling = minf(Condition.gallop_ceiling(float(fighter.stamina)),Condition.stride_ceiling(fighter.stride156))
 		var target_speed = (maxf(GALLOP_SPEED*ceiling,TROT_SPEED) if accelerating else TROT_SPEED) * multiplier
 		if float(fighter.surge) > 0.0 and not time_effect_active:
 			if accelerating:

@@ -30,6 +30,9 @@ static func begin(model,side:int=0)->void:
 	model.single_defence153=true
 	model.phase_time=1.25
 	for rider in model.fighters:
+		# Shortened drill enters mid-approach. Both mounts already ran
+		# the missing stretch, so preserve the fixed reference impact.
+		rider.stride156=1.0
 		rider.x=-rider.direction*1040.0
 		rider.prev_x=rider.x
 		rider.guard=.43

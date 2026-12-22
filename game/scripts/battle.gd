@@ -1369,14 +1369,14 @@ func _update_hud() -> void:
 		if phase=="ended" or stamina<=0.0 and rate<0.0 or stamina>=100.0 and rate>0.0:
 			rate = 0.0 # Display the clamped change, not impossible gain/loss at a limit.
 		var load_ratio = C.load_kg(f.stats)/maxf(1.0,C.capacity_kg(f.stats))
-		fatigue_label.text = "马力 %d · 全速上限 %d%% · %+.1f/秒 · 负重 %d/%dkg (%d%%)" % [roundi(stamina),roundi(C.gallop_ceiling(stamina)*100.0),rate,roundi(C.load_kg(f.stats)),roundi(C.capacity_kg(f.stats)),roundi(load_ratio*100.0)]
+		fatigue_label.text = "马力 %d · 全速上限 %d%% · %+.1f/秒 · 负重 %d/%dkg (%d%%)" % [roundi(stamina),roundi(minf(C.gallop_ceiling(stamina),C.stride_ceiling(f.stride156))*100.0),rate,roundi(C.load_kg(f.stats)),roundi(C.capacity_kg(f.stats)),roundi(load_ratio*100.0)]
 	else:
 		var pace_tip = "马力"
 		if phase=="charge":
 			if stamina<1 and f.boost:pace_tip = "马力耗尽 · 松开恢复"
-			elif not f.boost and stamina<99:pace_tip = "马力恢复"
+			elif not f.boost and stamina<99:pace_tip = "马力恢复 · 可再催马" if f.stride156>.35 else "马力恢复"
 			elif tired:pace_tip = "马力不足 · 冲速下降"
-			elif f.boost:pace_tip = "催马 · 消耗马力"
+			elif f.boost:pace_tip = "步幅已展开" if f.stride156>=C.STRIDE_READY else "催马 · 步幅渐展"
 		elif phase=="turn":pace_tip = "马力恢复"
 		fatigue_label.text = pace_tip
 	fatigue_label.add_theme_color_override("font_color",UI.INK if stamina>=C.TIRED else Color("f08a6a"))

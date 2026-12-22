@@ -104,6 +104,17 @@ static func load_speed_factor(stats: Dictionary) -> float:
 static func drive(own_speed: float, gallop: float) -> float:
 	return clampf(.55+.45*own_speed/maxf(1.0,gallop),.6,1.06)
 
+# A rolling approach lets the horse lengthen its stride. Only actual
+# forward motion builds it. It decays when the rider returns to a trot.
+# This is a pacing model, not an equine measurement.
+const STRIDE_READY=0.94
+static func stride_next(previous:float,speed:float,top:float,dt:float)->float:
+	var run=smoothstep(.55,.81,speed/maxf(1.0,top))
+	return clampf(previous+dt*lerpf(-.105*previous,.60,run),0.0,1.0)
+
+static func stride_ceiling(stride:float)->float:
+	return lerpf(.84,1.0,smoothstep(.33,STRIDE_READY,stride))
+
 static func gallop_ceiling(stamina: float) -> float:
 	# Fraction of the full gallop the horse can still reach.
 	# Keep a visible step at the tired marker. A spent mount can still

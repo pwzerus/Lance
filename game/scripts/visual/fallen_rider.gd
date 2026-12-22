@@ -248,6 +248,9 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	own_speed114=float(fighter.speed)*int(fighter.direction)
 	toppled=str(event.get("ko_reason","impact")) in ["seat","slip"]
 	body.guide_strength=0.0
+	if zone=="shield" and float(event.get("rear_load153",0.0))>.35:
+		body.rear_release155=body.age
+		body.rear_load155=smoothstep(.35,.92,float(event.rear_load153))
 	shield_contact_outline113=Rider.Shield.polygon(str(fighter.stats.get("shield_shape","kite")),float(fighter.stats.get("shield_scale",1.0))) if float(fighter.get("shield",0.0))>0 else Rider.ShieldArt.remnant_polygon(fighter.stats)
 	display114=body.display_points()
 	_sync_joints(0.0)

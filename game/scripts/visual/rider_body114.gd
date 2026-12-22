@@ -192,6 +192,8 @@ var last_theta: float = 0.0
 var has_last: bool = false
 var guide_angle: float = 0.0
 var guide_strength: float = 0.0
+var rear_release155:float=-1.0
+var rear_load155:float=0.0
 var shield_axis0: Vector2 = Vector2.RIGHT
 var torso_reach: float = 0.0
 # 0..1 extra energy loss once a body lies on the floor (armour, cloth and
@@ -1506,7 +1508,22 @@ func _landing_thud() -> void:
 	# the landing; this bounded impact loss does not choose a final pose.
 	thudded = true
 	var centre: Vector2 = system_centre()
-	var correction: float = -LANDING_THUD*angular_momentum(centre)/_total_inertia(centre)
+	_change_spin155(centre,-LANDING_THUD*angular_momentum(centre)/_total_inertia(centre))
+
+# On an overextended shield catch, the trailing boot and saddle drag
+# briefly oppose backward roll as the rider comes free. Only the excess
+# bulk rotation is damped. Retain COM velocity and all relative joint
+# rates, including stock recoil. No target pose or ground assistance.
+func _clear_saddle155(h:float)->void:
+	var elapsed=age-rear_release155
+	if elapsed<0.0 or elapsed>=.155 or grounded_age>=0.0:return
+	var centre=system_centre()
+	var rate=-facing*angular_momentum(centre)/_total_inertia(centre)
+	if rate<=1.05:return
+	var weight=rear_load155*(1.0-smoothstep(.055,.155,elapsed))
+	_change_spin155(centre,facing*(rate-1.05)*(1.0-exp(-22.0*weight*h)))
+
+func _change_spin155(centre:Vector2,correction:float)->void:
 	omega += correction
 	pelvis_omega+=correction
 	shield_omega115+=correction
@@ -1704,6 +1721,7 @@ func step(dt: float, support: Dictionary = {}) -> void:
 		trunk_impulse123=0.0
 		trunk_vector123=Vector2.ZERO
 		age += h
+		if rear_release155>=0.0 and age<rear_release155+.155:_clear_saddle155(h)
 		var previous_spine115: float =spine_flex()
 		if previous_flex115.size()!=fast_joints115.size():previous_flex115.resize(fast_joints115.size())
 		for index in range(fast_joints115.size()):previous_flex115[index]=_fast_flex115(fast_joints115[index])

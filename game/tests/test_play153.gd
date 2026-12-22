@@ -40,7 +40,9 @@ func snap(label):
 	if root.get_texture().get_image().save_png(folder+"/"+label+".png")!=OK:failures.append("capture failed")
 
 func click(text):
-	for button in main.screen.find_children("*","Button",true,false):
+	var scope=main.screen.get_node_or_null("ContactReview120")
+	if scope==null:scope=main.screen
+	for button in scope.find_children("*","Button",true,false):
 		if button.text.begins_with(text) and button.is_visible_in_tree():
 			var event=InputEventMouseButton.new()
 			event.button_index=MOUSE_BUTTON_LEFT
@@ -113,6 +115,7 @@ func run():
 		var since=Time.get_ticks_msec()
 		var near=false
 		var frame=0
+		var flight=[]
 		var hit_at=-1
 		while not main.result_visible and Time.get_ticks_msec()-since<42000:
 			await process_frame
@@ -123,7 +126,12 @@ func run():
 				near=true
 				await snap("near"+str(i))
 			if not battle.exchange_log.is_empty() and hit_at==-1:hit_at=Time.get_ticks_msec()
-			if hit_at>=0 and frame<92:
+			for fall in battle.effects.bodies:
+				if is_instance_valid(fall) and fall.body!=null and fall.fighter.direction==1:
+					var rig=fall.body
+					var com=rig.system_centre()
+					flight.append([fall.age,rig.down_axis().angle(),rig.omega,rig.angular_momentum(com)/rig._total_inertia(com),rig.grounded_age,com.x,com.y,rig.pelvis_omega])
+			if hit_at>=0 and frame<120:
 				if frame%4==0:await snap("contact%d_%03d"%[i,frame])
 				frame+=1
 		turn=-1
@@ -133,7 +141,7 @@ func run():
 		await process_frame
 		await snap("result"+str(i))
 		var hit=preload("res://scripts/ui/combat_status098.gd").history_hit139(battle.exchange_log,1,1)
-		rows.append({"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
+		rows.append({"flight":flight,"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
 		if main.reward.get("coins",1)!=0 or state.profile!=before:failures.append("practice affected profile")
 		if not kits.is_empty():
 			rows[-1]["kit"]=kits.keys()[i]
@@ -149,6 +157,14 @@ func run():
 			var review=main.screen.get_node_or_null("ContactReview120")
 			if review==null:failures.append("review missing");break
 			if review.defence_line153!=0 or review.explanations[1].text.find("后仰")==-1 or review.equipment_labels[1].text.contains("竞技场"):failures.append("review attribution")
+			if not click("马力复盘"):break
+			await process_frame
+			await snap("pace")
+			if review.pace155.size()!=2 or not review.pace_panel155.visible:failures.append("pace page")
+			elif not is_equal_approx(float(hit.mount_at_contact139),float(review.pace155[1][0].reserve)):failures.append("impact snapshot")
+			if not click("命中复盘"):break
+			await process_frame
+			if review.pace_panel155.visible:failures.append("back")
 			review.closed.emit()
 			await process_frame
 		if i==2 and hit.get("zone")!="head":failures.append("high line")

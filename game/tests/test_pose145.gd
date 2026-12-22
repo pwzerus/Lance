@@ -44,6 +44,14 @@ func check_motion148(actor,pose,inv,label,tick):
 	# Measure the handle in the actual rotated shield, not along the
 	# horizontal axis. A side grip must fail even if the arms are apart.
 	var outline=Model.Shield.polygon(stats.shield_shape,stats.shield_scale)
+	# The swept point and the actual rendered rim must use the same
+	# turn around the strap, for either direction and any guard height.
+	var f=actor.fighter
+	var plane=Model.shield_transform(f)
+	var hit=plane*outline[0]
+	var expected=hit+Rider.guard_offset148(f)+Rider.cue_delta155(f,hit)
+	if (inv*expected).distance_to(face*outline[0])>.05 and failed.size()<8:
+		failed.append(["rim drift",label,tick,facing])
 	var handle=face.affine_inverse()*guard.palm140
 	var margin=INF
 	for i in outline.size():

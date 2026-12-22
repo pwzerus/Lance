@@ -110,7 +110,9 @@ func _draw() -> void:
 	# Mark the projected entry height, not a centred head bracket which
 	# falsely makes an edge-height graze look like a clean centre strike.
 	var point = Vector2(reading.get("entry",reading.point))
-	if reading.zone=="shield":point+=shield_offset148
+	if reading.zone=="shield":
+		if is_instance_valid(source148) and match_model:point+=source148.cue_delta155(match_model.fighters[1],point)
+		point+=shield_offset148
 	if reading.zone=="head" and float(reading.get("incidence",1))<.60:color=Color("8fc3d1")
 	draw_line(point+Vector2(-8,-5),point+Vector2(-8,5),Color(color,.85),2)
 	draw_line(point+Vector2(-8,0),point+Vector2(8,0),Color(color,.85),2)

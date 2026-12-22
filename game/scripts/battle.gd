@@ -852,7 +852,7 @@ func _handle_event(event: Dictionary) -> void:
 			if event.zone=="shield":
 				shown=event.duplicate()
 				var target=match_model.fighters[index]
-				var shift=Rider.guard_offset148(target)
+				var shift=Rider.guard_offset148(target)+Rider.rim_delta155(target,event.get("contact_local",Vector2.ZERO))
 				shown.position=Model.shield_transform(target)*Vector2(event.contact_local)+shift if event.has("contact_local") else Vector2(event.position)+shift
 				shown.guard_offset148=shift
 				if event.broke and event.has("break_hand"):
@@ -1296,7 +1296,7 @@ func _update_views() -> void:
 		if not fighter.acted and not fighter.broken and not shift.is_zero_approx() and close:
 			var line=Cues.project(match_model,i)
 			if line.zone=="shield":
-				rider.guard_target148=shift*(1.0-smoothstep(0.0,240.0,absf(line.tip.x-line.entry.x)))
+				rider.guard_target148=(shift+Rider.cue_delta155(target,line.entry))*(1.0-smoothstep(0.0,240.0,absf(line.tip.x-line.entry.x)))
 		riders[i].visible = true
 		riders[i].blood_enabled = GameState.profile.settings.blood
 	effects.blood_enabled = GameState.profile.settings.blood

@@ -423,7 +423,9 @@ func _draw_contact_trace(pose: Dictionary, origin: Vector2, offset148:=Vector2.Z
 	# through recoil AND the same-body fall instead of losing the strongest hit.
 	var trace = contact_trace122(pose,origin-offset148)
 	if trace.is_empty(): return
-	draw_set_transform_matrix(trace.surface)
+	var surface:Transform2D=trace.surface
+	if contact_mark.zone=="shield":surface=surface*guard_turn155(fighter,arm_support145)
+	draw_set_transform_matrix(surface)
 	for stroke in trace.strokes:
 		draw_polyline(stroke,Color(.08,.10,.09,float(trace.alpha)),5)
 		draw_polyline(stroke,trace.color,2.5)
@@ -891,10 +893,21 @@ static func shield_pose_transform(pose: Dictionary, value: Dictionary) -> Transf
 const DETACHED_NECK_LIMIT113 = .34
 
 static func _head_hinge(pose: Dictionary, value: Dictionary) -> Transform2D:
-	return Rig115.head_hinge(pose,value,float(Model.gait_pose(value).rider_pitch))
+	var hinge=Rig115.head_hinge(pose,value,float(Model.gait_pose(value).rider_pitch))
+	hinge.origin+=_look_past_rim155(value)
+	return hinge
+
+# The rider looks past the inside edge. The jaw and the neck move
+# together, with the collar pinned. Use actual guard travel, not input.
+static func _look_past_rim155(value:Dictionary)->Vector2:
+	var raised=smoothstep(.49,.80,float(value.get("guard",0.0)))
+	var broad=smoothstep(.85,1.18,float(value.stats.get("shield_scale",1.0)))
+	return Vector2(-6.0*value.direction,-2.5)*raised*broad
 
 static func head_transform(pose: Dictionary, value: Dictionary) -> Transform2D:
-	return Rig115.head_transform(pose,value,float(Model.gait_pose(value).rider_pitch))
+	var frame=Rig115.head_transform(pose,value,float(Model.gait_pose(value).rider_pitch))
+	frame.origin+=pose.torso_transform.basis_xform(_look_past_rim155(value))
+	return frame
 
 static func neck_geometry(pose: Dictionary, value: Dictionary) -> Dictionary:
 	# A short continuous bridge: jaw end follows the head, root stays buried
@@ -964,9 +977,10 @@ static func guard_hand148(raw:Vector2,facing:float,plated:bool=true,lean:=0.0,re
 	# Start this reach only once the hand clears the shaft pocket.
 	# At full recline the shoulder girdle winds back towards the saddle.
 	var recline=smoothstep(.52,.98,-lean)
-	var range_x=6.0*(1.0-recline)
-	var extension=range_x*reach*smoothstep(68.0,104.0,-raw.y)
-	return Vector2(((5.0 if plated else 4.4)+travel+extension-3.0*recline)*facing,raw.y-3.0)
+	var range_x=6.5-2.5*recline+17.5*smoothstep(95.0,107.0,-raw.y)
+	var lift=smoothstep(56.0,89.0,-raw.y)
+	var extension=range_x*reach*lift
+	return Vector2(((5.0 if plated else 4.4)+travel+extension-3.0*recline)*facing,raw.y-3.0+5.0*lift)
 
 static func guard_offset148(value:Dictionary)->Vector2:
 	var pose=arm_pose(value)
@@ -974,7 +988,14 @@ static func guard_offset148(value:Dictionary)->Vector2:
 	var raw=torso.affine_inverse()*Vector2(pose.left.hand)
 	var plated=not Common.CLOTH.has(str(value.stats.get("armor_art","")))
 	var shield=shield_pose_transform(pose,value)
-	return torso*guard_hand148(raw,value.direction,plated,value.lean)-shield*STRAP148
+	return torso*guard_hand148(raw,value.direction,plated,value.lean)-shield*(guard_turn155(value)*STRAP148)
+
+# Reproject offsets from the boss, never the collision or damage.
+static func rim_delta155(value:Dictionary,local:Vector2)->Vector2:
+	return Model.shield_transform(value).basis_xform(guard_turn155(value)*local-local)
+
+static func cue_delta155(value:Dictionary,point:Vector2)->Vector2:
+	return rim_delta155(value,Model.shield_transform(value).affine_inverse()*point)
 
 func loaded_offset148()->Vector2:
 	# The aim controller can already point at another height on the
@@ -992,12 +1013,23 @@ func follow_guard148(target:Dictionary,shift:Vector2)->void:
 	var release=smoothstep(.03,.16,guard_age148)
 	var rise=slip148*slide*(1.0-smoothstep(.32,.56,guard_age148))
 	if target.shield>0 and not target.get("unseated",false) and release<1.0:
-		var entry=Model.shield_transform(target)*guard_local148+shift
+		var entry=Model.shield_transform(target)*guard_local148+shift+rim_delta155(target,guard_local148)
 		guard_target148=(entry-Model.tip_position(fighter))*(1.0-release)
 	guard_target148.y+=rise
 
+static func guard_turn155(value:Dictionary,support:=1.0)->Transform2D:
+	var shield=Transform2D.IDENTITY
+	# Turn the high shield edge toward the incoming lance around the
+	# existing back strap. Only foreshorten in the camera projection.
+	var lift=smoothstep(.48,.76,float(value.get("guard",0.0)))*support
+	if lift>0.0:
+		var wide=smoothstep(.86,1.18,float(value.stats.get("shield_scale",1.0)))
+		shield.y-=shield.x*(.23+.16*wide)*lift
+		shield.x*=1.0-(.18+.22*wide)*lift
+	return shield
+
 func visible_shield148(pose:Dictionary,arm:Dictionary)->Transform2D:
-	var shield=shield_pose_transform(pose,fighter)
+	var shield=shield_pose_transform(pose,fighter)*guard_turn155(fighter,arm_support145)
 	shield.origin=pose.torso_transform*arm.palm140-shield.basis_xform(STRAP148)
 	return shield
 

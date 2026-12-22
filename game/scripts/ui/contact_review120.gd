@@ -16,6 +16,7 @@ var diagrams=[]
 var explanations=[]
 var actions=[]
 var equipment_labels=[]
+var timing157=[]
 var round_pickers=[]
 var pace155:Array=[]
 var pace_panel155:Control
@@ -120,7 +121,7 @@ func _ready()->void:
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	UI.panel(self,Rect2(Vector2.ZERO,size),Color(.025,.055,.045,.99))
 	var header=UI.label(self,"命中复盘",Vector2(64,42),36,UI.GOLD)
-	var legend=UI.label(self,"白环标出枪尖首次接触的位置。盾面上的金色虚线表示冲击方向，每枪只结算一次。",Vector2(64,94),18,UI.MUTED,1310)
+	var legend=UI.label(self,"白环标记枪尖首次接触，金色虚线标记冲击方向。接触时间从该轮起跑算起。",Vector2(64,94),18,UI.MUTED,1310)
 	for side in range(2):
 		for event in contacts:
 			if event.get("type","hit")=="hit" and int(event.get("attacker",-1))==side:choices[side].append(event)
@@ -133,6 +134,7 @@ func _ready()->void:
 			explanations.append(null)
 			actions.append(null)
 			equipment_labels.append(null)
+			timing157.append(null)
 			continue
 		UI.label(card,"我方攻击" if side==0 else "对手攻击",Vector2(22,18),26,UI.INK)
 		var picker=OptionButton.new()
@@ -151,7 +153,8 @@ func _ready()->void:
 		UI.label(card,"接触示意 · 实际判定位置",Vector2(18,74),14,UI.MUTED,250)
 		explanations.append(UI.label(card,"",Vector2(284,92),21,UI.INK,334))
 		actions.append(UI.label(card,"",Vector2(284,230),18,UI.GOLD,334))
-		equipment_labels.append(UI.label(card,"",Vector2(22,365),17,UI.MUTED,590))
+		timing157.append(UI.label(card,"",Vector2(22,332),18,Color("a9ccbb"),598))
+		equipment_labels.append(UI.label(card,"",Vector2(22,373),17,UI.MUTED,590))
 		_refresh_card(side)
 	var note="专项练习只接一枪。重试保留相同的装备、来枪与冲速。" if defence_line153>=0 else Report.review_cause120(contacts,mode)
 	var note_label=UI.label(self,note,Vector2(64,612),17,UI.INK,1310)
@@ -217,9 +220,11 @@ func _draw_pace155()->void:
 				var cause="疲劳" if ledger.Horse.gallop_ceiling(r.reserve)<ledger.Horse.stride_ceiling(r.stride) else ("步幅" if r.stride<ledger.Horse.STRIDE_READY else "全速")
 				cap="步幅已展开" if cause=="全速" else "%s上限 %d%%"%[cause,floori(100*r.ceiling)]
 			var reason="轮间 +%d    途中恢复 +%d    消耗 −%d    %s   %s"%[rest_points,regain,cost,r.point,cap]
+			var start=r.get("first_spur157",-1.0)
+			if start>=0.0:reason+="   首次催马 %.1f 秒"%start
 			UI.label(card,reason,Vector2(22,y+40),17,UI.MUTED)
 	UI.label(pace_panel155,ledger.advice(pace155[0]) if defence_line153<0 else "本项练习自动催马。双方使用固定借装，重试时马力恢复至满值。",Vector2(64,610),21,UI.GOLD,1300)
-	UI.label(pace_panel155,"马力满值 100。催马按整轮累计，速度单位为像素／秒。轮间恢复计入下一轮起跑马力。",Vector2(64,653),17,UI.MUTED)
+	UI.label(pace_panel155,"首次催马从起跑时计时。催马按整轮累计，交锋速度单位为像素／秒。",Vector2(64,653),17,UI.MUTED)
 
 
 func _defence_card153(card:Control)->void:
@@ -234,6 +239,23 @@ func _defence_card153(card:Control)->void:
 		var damage=roundi(float(strike.get("damage",0)))
 		var loss=roundi(maxf(0,float(strike.get("shield_before",0))-float(strike.get("shield_after",0))))
 		UI.label(card,"生命损失 %d　·　盾牌耐久损失 %d"%[damage,loss],Vector2(24,337),20,UI.MUTED,585)
+
+# Read the selected contact only. Both cards can show different rounds.
+func _timing157(side:int,event:Dictionary)->Dictionary:
+	if pace155.size()!=2:return {}
+	var number=int(event.get("pass",1))
+	for row in pace155[side]:
+		if row.number!=number:continue
+		var hit:Dictionary=row.get("hit157",{})
+		if hit.get("zone","")!=event.get("zone",""):return {}
+		return hit
+	return {}
+
+static func _guard157(hit:Dictionary)->String:
+	if not hit.intact:return "守方无盾"
+	if absf(hit.rate)>.10:return "守方抬盾中" if hit.rate>0 else "守方降盾中"
+	if hit.guard>.715:return "守方高盾"
+	return "守方低盾" if hit.guard<.215 else "守方中盾"
 
 func _refresh_card(side:int)->void:
 	if choices[side].is_empty():
@@ -251,7 +273,30 @@ func _refresh_card(side:int)->void:
 			actions[side].text="白环落在盾的轮廓上。区分盾心和盾缘，要看冲击线离盾心有多远。"
 		elif float(event.get("guard_loss153",0.0))>.06:
 			actions[side].text="接触时盾臂疲劳，盾牌仍在移动。提前结束换防能减轻冲击。"
-	var weapon="这杆枪已断裂" if event.get("broke",false) else "这杆枪尚未断裂"
+	var hit=_timing157(side,event)
+	timing157[side].text=""
+	if not hit.is_empty():
+		var posture="调枪中" if hit.adjust else ("持枪未稳" if hit.stable<.65 else "枪线稳定")
+		var order="接触"
+		for opposite in pace155[1-side]:
+			if opposite.number!=event.get("pass",1) or not opposite.has("hit157"):continue
+			order="先接触" if hit.time<opposite.hit157.time else "后接触"
+			if hit.simultaneous:order="同时接触"
+			break
+		timing157[side].text="%s  %.2f 秒   ·   %s   ·   %s"%[order,hit.time,posture,_guard157(hit)]
+		if defence_line153<0:
+			if side==1 and hit.intact and event.zone!="shield" and absf(hit.rate)>.10:
+				actions[side].text="来枪到达时仍在换防。下次提前移盾，留出架稳的时间。"
+			elif side==0 and hit.adjust and hit.stable<.65 and not event.get("attacker_lance_broken_before",false):
+				actions[side].text="接触时仍在调枪，支撑不足。试着提前选定落点，最后只做小幅修正。"
+			if side==1 and not hit.intact:
+				actions[side].text="接枪时已无盾可用。观察来枪高度，提前俯仰避开枪线。"
+			elif side==0 and not hit.get("own_shield",true) and event.zone!="shield" and not event.get("glanced",false) and hit.stable>=.65:
+				actions[side].text="本轮已无盾可用。尽早定下枪线，留出俯仰避枪的时间。"
+	var weapon="本枪折断" if event.get("broke",false) else "骑枪未断"
+	if event.get("attacker_lance_broken_before",false):
+		weapon="残枪出击"
+		if side==0:actions[side].text="残枪较短。提前选定暴露部位，接近时再前倾出击。"
 	var shield=""
 	if event.get("zone","")=="shield":
 		var loss=maxf(0,float(event.get("shield_before",0))-float(event.get("shield_after",0)))

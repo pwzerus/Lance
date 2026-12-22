@@ -257,6 +257,7 @@ func _reset_positions() -> void:
 		fighter.acceleration = 0.0
 		fighter.accel_command = 0.0
 		fighter.stride156 = 0.0
+		fighter.redirect157=false
 		fighter.motion_drive = 0.0
 		fighter.motion_drive_velocity = 0.0
 		fighter.seat_drive = 0.0
@@ -684,6 +685,7 @@ func set_controls(index: int, aim: float, lean: float, boost: bool, delta: float
 	movement = minf(movement,absf(signed_turn+mount_compensation))
 	# Small corrections are free. Large late redirects sacrifice the support
 	# behind the lance; the player keeps control instead of hitting an input lock.
+	fighter.redirect157=movement>.24
 	if movement>.24:
 		fighter.lance_stability = maxf(.12,float(fighter.lance_stability)-(movement-.24)*delta*1.9)
 	else:
@@ -863,7 +865,9 @@ func step(delta: float) -> void:
 			var contact = _detect_contact(i, delta)
 			if not contact.is_empty():
 				contacts.append(contact)
-	if not contacts.is_empty():pace155.mark(fighters,"接触")
+	if not contacts.is_empty():
+		pace155.mark(fighters,"接触")
+		pace155.record157(contacts,fighters)
 	elif fighters[0].x>=fighters[1].x:pace155.mark(fighters,"交错")
 	# Both strikes were already committed before this batch landed. Newly
 	# received injury cannot retroactively weaken the second enumerated hit.

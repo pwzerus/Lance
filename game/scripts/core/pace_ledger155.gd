@@ -12,10 +12,12 @@ func begin(number:int,riders:Array)->void:
 		var recovered=0.0 if track.is_empty() else float(f.stamina)-float(track.back().finish)
 		track.append({"number":number,"load":Horse.load_kg(f.stats),"capacity":Horse.capacity_kg(f.stats),
 			"start":f.stamina,"finish":f.stamina,"rest":recovered,"low":f.stamina,
-			"spent":0.0,"recovered":0.0,"urged":0.0,"tired":0.0,"peak":0.0,"point":""})
+			"elapsed157":0.0,"first_spur157":-1.0,"spent":0.0,"recovered":0.0,"urged":0.0,"tired":0.0,"peak":0.0,"point":""})
 
 func tick(index:int,f:Dictionary,dt:float)->void:
 	var row:Dictionary=tracks[index].back()
+	if f.boost and row.first_spur157<0.0:row.first_spur157=row.elapsed157
+	row.elapsed157+=dt
 	var used=float(row.finish)-float(f.stamina)
 	row.spent+=maxf(used,0.0)
 	row.recovered+=maxf(-used,0.0)
@@ -37,6 +39,22 @@ func mark(riders:Array,point:String)->void:
 		row.stride=float(riders[i].get("stride156",0.0))
 		row.ceiling=minf(Horse.gallop_ceiling(row.reserve),Horse.stride_ceiling(row.stride))
 		row.urged_to_point=row.urged
+
+# Snapshot both sides before any hit in this step applies recoil.
+# Keep one observation per weapon per pass, independent of draw rate.
+func record157(contacts:Array,riders:Array)->void:
+	for contact in contacts:
+		var side=int(contact.attacker)
+		if tracks[side].is_empty():continue
+		var row:Dictionary=tracks[side].back()
+		if row.has("hit157"):continue
+		var striker:Dictionary=riders[side]
+		var defender:Dictionary=riders[1-side]
+		row.hit157={"time":row.elapsed157,"speed":striker.speed,"zone":contact.zone,
+			"adjust":striker.get("redirect157",false),"stable":striker.lance_stability,
+			"guard":defender.guard,"rate":defender.guard_rate,"intact":defender.shield>0,
+			"own_shield":striker.shield>0,
+			"simultaneous":contacts.size()>1}
 
 static func advice(rows:Array)->String:
 	if rows.is_empty():return "尚未起跑。"

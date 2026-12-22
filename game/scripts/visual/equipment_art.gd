@@ -23,7 +23,7 @@ static func trim141()->void:
 
 static func descriptor(stats: Dictionary, slot: String) -> Dictionary:
 	var id=str(stats.get(slot+"_art",""))
-	if Common.HATS.has(id) or Common.CLOTH.has(id):
+	if Common.HATS.has(id) or Common.CLOTH.has(id) or id in Common.ARMOUR158:
 		return Common.descriptor(id)
 	if not _manifest_loaded:
 		_manifest_loaded = true
@@ -145,6 +145,7 @@ static func item_icon(item: Dictionary) -> Texture2D:
 			var gear = helmet_for(item.stats)
 			# Cropping the empty face area is shop-only. Keep the mounted
 			# brim registered against the player's eyes in both directions.
+			if item.id=="hat_courier158" and gear!=null:return region(gear,Rect2(0,0,78,30))
 			if item.id=="hat_straw139" and gear!=null:return region(gear,Rect2(0,0,82,31))
 			return gear
 		"crest": return shield(str(item.stats.get("heraldry","bend")))

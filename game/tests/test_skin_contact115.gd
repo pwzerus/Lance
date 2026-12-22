@@ -16,7 +16,14 @@ func run()->void:
 			for turn in [-.50,0.0,.65]:
 				var model=Model.new();var f:Dictionary=model.fighters[0]
 				f.x=0.0;f.lane_y=0.0;f.direction=facing;model._ensure_body115(0)
-				var wrapper=model.bodies115[0];var body=wrapper.body;var key="boot_n" if side=="near" else "boot_f"
+				var wrapper=model.bodies115[0]
+				# Mounted simulation uses one local direction. Compare the two
+				# *world* meshes only after the real release mirrors the body.
+				wrapper.detached=true
+				wrapper.release_to_world134(Model.physical_targets115(f))
+				var body=wrapper.body
+				if body.facing!=facing:failures.append("release facing")
+				var key="boot_n" if side=="near" else "boot_f"
 				var data:Dictionary=body.extensions[key];var foot:Dictionary=body.feet115[key];foot.angle=turn*facing
 				var frame=Model.Rig115.body_pose(body,wrapper.captured);var leg:Dictionary=frame.legs[side].duplicate(true)
 				var mirror=Vector2(facing,1)

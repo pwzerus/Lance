@@ -13,7 +13,7 @@ const SHIELD_MIDDLE_X = 68.0
 const SHIELD_SHOULDER = Vector2(25,-64)
 const DETACHED_NECK_LIMIT113 = .34
 const TORSO_OUTLINE = [Vector2(-34,-84),Vector2(34,-84),Vector2(-41,-46),Vector2(41,-46),Vector2(-31,-8),Vector2(31,-8),Vector2(-7,9),Vector2(7,9)]
-const BOOT_OUTLINE113 = [Vector2(744,736),Vector2(868,736),Vector2(873,900),Vector2(873,926),Vector2(872,928),Vector2(870,930),Vector2(798,930),Vector2(761,918),Vector2(749,912),Vector2(744,813)]
+const BOOT_OUTLINE113 = [Vector2(774,736),Vector2(868,736),Vector2(873,900),Vector2(873,926),Vector2(872,928),Vector2(870,930),Vector2(798,930),Vector2(761,918),Vector2(749,912),Vector2(744,860),Vector2(759,811)]
 static var _head_contacts115: Dictionary = {}
 static var _head_shapes115: Dictionary = {}
 const BOOT_ROWS115 = [736.0,770.0,795.0,820.0,835.0,847.0,860.0,875.0,933.0]
@@ -25,6 +25,13 @@ static var _boot_skin_sources115 = PackedVector2Array()
 static func boot_scale151(y:float)->float:
 	return .29+(.048+.066*smoothstep(744.0,793.0,y))*(1.0-smoothstep(799.0,860.0,y))
 
+# The tip of the blue tabard shares atlas rows with the knee. Keep the
+# first column inside the gutter until the calf clears it. The toe and
+# ankle retain the original width. Both the renderer and hull use this.
+static func boot_x158(column:int,y:float)->float:
+	if column==0:return maxf(744.0, minf(774.0, 770.0-(y-770.0)*.30))
+	return BOOT_COLUMNS115[column]
+
 static func ensure_boot_skin115() -> void:
 	# The rendered ankle is piecewise affine over explicit triangles. Clip
 	# the opaque hull against those triangles once; the old ten deformed
@@ -33,10 +40,10 @@ static func ensure_boot_skin115() -> void:
 		var sampled={}
 		for row in range(BOOT_ROWS115.size()-1):
 			for column in range(BOOT_COLUMNS115.size()-1):
-				var a=Vector2(BOOT_COLUMNS115[column],BOOT_ROWS115[row])
-				var b=Vector2(BOOT_COLUMNS115[column+1],BOOT_ROWS115[row])
-				var c=Vector2(BOOT_COLUMNS115[column+1],BOOT_ROWS115[row+1])
-				var d=Vector2(BOOT_COLUMNS115[column],BOOT_ROWS115[row+1])
+				var a=Vector2(boot_x158(column,BOOT_ROWS115[row]),BOOT_ROWS115[row])
+				var b=Vector2(boot_x158(column+1,BOOT_ROWS115[row]),BOOT_ROWS115[row])
+				var c=Vector2(boot_x158(column+1,BOOT_ROWS115[row+1]),BOOT_ROWS115[row+1])
+				var d=Vector2(boot_x158(column,BOOT_ROWS115[row+1]),BOOT_ROWS115[row+1])
 				for triangle in [PackedVector2Array([a,b,c]),PackedVector2Array([a,c,d])]:
 					for polygon in Geometry2D.intersect_polygons(PackedVector2Array(BOOT_OUTLINE113),triangle):
 						for point in polygon:

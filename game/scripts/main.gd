@@ -277,13 +277,13 @@ func show_outfit143(key: String="ride", confirming: bool=false, notice: String="
 	result_visible=false
 	trial_key143=""
 	trial_rows143.clear()
-	var offer:=Outfit143.quote(GameState.items,GameState.profile,key)
+	var offer:=Outfit143.quote(GameState.items,GameState.profile,key,true)
 	if offer.is_empty() or GameState.recovery_required:
 		show_home()
 		return
 	page="outfit143"
 	shop_key143=key
-	shop_confirm143=confirming and offer.price>0 and GameState.profile.coins>=offer.price
+	shop_confirm143=confirming and not offer.locked and offer.price>0 and GameState.profile.coins>=offer.price
 	_clear_screen()
 	_header("军械库  /  试配")
 	Outfitter143.render(self,GameState,offer,shop_confirm143,notice)
@@ -367,8 +367,9 @@ func show_home() -> void:
 	UI.label(screen,"你的骑士",Vector2(813,122),16,UI.GOLD)
 	var current_kit = GameState.profile.equipped
 	var garment = Catalogue.find(GameState.items,current_kit.armor)
-	var common_start = bool(garment.get("common139",false))
+	var common_start = bool(garment.get("common139",false)) or garment.has("outfit158")
 	var title = "乡野骑手" if common_start else Catalogue.ERA_NAMES[era]
+	if garment.has("outfit158"):title=garment.quality_name
 	var outfit = Catalogue.ERAS[era]+"   /   装备、坐骑与纹章随你出战"
 	if common_start:
 		var hat = Catalogue.find(GameState.items,current_kit.helmet)
@@ -1016,7 +1017,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	trial_same143=false
 	trial_key143=""
 	if practice and guide==null and mode=="arena" and Outfit143.KITS.has(try_kit):
-		var offer:=Outfit143.quote(GameState.items,GameState.profile,try_kit)
+		var offer:=Outfit143.quote(GameState.items,GameState.profile,try_kit,true)
 		if not offer.is_empty():
 			trial_key143=try_kit
 			trial_same143=offer.same

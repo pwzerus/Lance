@@ -393,7 +393,7 @@ func configure_feet115() -> void:
 		data.erase("broad132")
 		data.skin_weights115=PackedFloat64Array()
 		for source in SkinRig115._boot_skin_sources115:
-			var offset:Vector2=SkinRig115.leg_patch_point113(source,Vector2(823,748),Vector2(804,862),p[data.a],p[data.b],.29*facing)-p[data.b]
+			var offset:Vector2=SkinRig115.leg_patch_point113(source,Vector2(823,748),Vector2(804,862),p[data.a],p[data.b],SkinRig115.boot_scale151(source.y)*facing)-p[data.b]
 			data.skin_offsets115.append(offset)
 			data.skin_weights115.append(foot_weight115(data,offset))
 			data.reach=maxf(float(data.reach),offset.length())

@@ -547,7 +547,7 @@ func _draw_rider(pose: Dictionary, seated: Dictionary, origin: Vector2) -> void:
 	var hand_local:Vector2=(torso_transform*Vector2(right_arm.get("weapon_base145",right_arm.hand)))*mirror145
 	var shaft_angle:float=(torso_transform.basis_xform(Vector2(right_arm.get("shaft140",Vector2.RIGHT)))*mirror145).angle()
 	var shaft_length:float=right_arm.get("weapon_length145",0.0)
-	var drape_thigh=not cloth_colors139.is_empty()
+	var drape_thigh=not cloth_colors139.is_empty() or cloth_id139 in Common.ARMOUR158
 	if drape_thigh:
 		# Hose underneath a split riding tunic fills the pelvis even when
 		# the two thighs turn apart. Keep the waist socket inside the belt.
@@ -784,7 +784,9 @@ func _draw_seated_leg(pose: Dictionary, tint: Color, near: bool) -> void:
 	draw_line(strap_top+Vector2(1,0),stirrup+Vector2(1,0),Color("805b34")*stirrup_tint,2)
 	# Back the bend first, so the overlap never cuts through the rivet.
 	draw_circle(pose.knee,11.5,Color("241d22")*tint)
-	if cloth_colors139.is_empty():
+	if cloth_id139 in Common.ARMOUR158:
+		Common.thigh158(self,pose,cloth_id139,tint)
+	elif cloth_colors139.is_empty():
 		_draw_rider_leg_patch(Rect2(687,633,204,117),Vector2(749,663),Vector2(823,748),pose.hip,pose.knee,.35,tint,true)
 	else:
 		Common.fabric(self,pose.hip,pose.knee,16,Common.HOSE,tint,false)
@@ -809,7 +811,8 @@ func _draw_boot115(pose: Dictionary, tint: Color) -> void:
 		var source_axis := Vector2(-19,114)
 		var across := Vector2(-source_axis.y,source_axis.x).normalized()
 		for y in rows:
-			for x in columns:
+			for col in columns.size():
+				var x=Rig115.boot_x158(col,y)
 				var offset := Vector2(x,y)-Vector2(823,748)
 				var along := offset.dot(source_axis)/source_axis.length_squared()
 				boot_vertices115.append(Vector2(along,offset.dot(across)*Rig115.boot_scale151(y)))

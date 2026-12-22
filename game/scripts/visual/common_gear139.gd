@@ -2,8 +2,13 @@ extends RefCounted
 ## Original civilian sprites share the same joints, face and torso mesh
 ## in camp, mounted play and after separation. Hat brims are visual only.
 const ROOT = "res://assets/art/commons139/"
-const HATS = {"hat_straw139":82,"hat_cone139":86,"hat_hood139":62,"hat_coif139":55}
+const HATS = {"hat_straw139":82,"hat_cone139":86,"hat_hood139":62,"hat_coif139":55,
+	"hat_courier158":78,"hat_dyer158":62,"hat_scout158":78,"hat_scale158":58,
+	"hat_falcon158":58,"hat_dawn158":58}
+const ARMOUR158=["coat_scout158","coat_scale158","coat_falcon158","coat_dawn158"]
 const CLOTH = {
+	"coat_courier158":[Color("15292c"),Color("204138"),Color("34715b"),Color("67a376"),Color("b1cc89")],
+	"coat_dyer158":[Color("402a28"),Color("755238"),Color("aa805d"),Color("d4ad80"),Color("f9d79e")],
 	"tunic_linen139":[Color("503a2b"),Color("8e6c4d"),Color("be9f70"),Color("e4cc96"),Color("f1dda9")],
 	"tunic_wool139":[Color("35232a"),Color("572c2b"),Color("873e32"),Color("ad5537"),Color("cc8b51")],
 	"tunic_leather139":[Color("332c28"),Color("594a36"),Color("9f8762"),Color("b49a71"),Color("d5bb92")],
@@ -16,7 +21,7 @@ static var _ear: Texture2D
 
 static func descriptor(id:String) -> Dictionary:
 	if not _descriptors.has(id):
-		_descriptors[id]={"image_path":ROOT+id+".png","open_face":HATS.has(id)}
+		_descriptors[id]={"image_path":ROOT+id+".png","open_face":HATS.has(id) and id!="hat_dawn158"}
 	return _descriptors[id]
 
 static func hat_box(helmet:Rect2, id:String) -> Rect2:
@@ -24,7 +29,7 @@ static func hat_box(helmet:Rect2, id:String) -> Rect2:
 	var size=Vector2(float(HATS[id]),68.0)
 	return Rect2(helmet.get_center()-size*.5,size)
 
-const DRAPE140={"tunic_linen139":1.12,"tunic_wool139":.77,"tunic_leather139":.36,"tunic_quilt139":.53}
+const DRAPE140={"coat_courier158":.92,"coat_dyer158":.71,"tunic_linen139":1.12,"tunic_wool139":.77,"tunic_leather139":.36,"tunic_quilt139":.53}
 
 static func lift140(arm:Dictionary)->float:
 	return clampf((.88-(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized().y)*5.0,0,6)
@@ -84,6 +89,7 @@ static func facing_trim143(c: CanvasItem, id: String) -> void:
 # Use the same deformation as the hem for the folds below the belt.
 # The centre seam, buckle and lacing stay with the rider during recoil.
 static func tailoring143(c: CanvasItem, id: String, project: Callable) -> void:
+	if id.ends_with("158"):return # Trim and belt are baked into the moving mesh.
 	var linen := id == "tunic_linen139"
 	var wool := id == "tunic_wool139"
 	var vest := id == "tunic_leather139"
@@ -318,6 +324,34 @@ static func donkey_ears(canvas:CanvasItem, root:Vector2, heading:float, stride:f
 
 # Overlap the gaiter down to the leather cuff. Keep the fold on the
 # inside of the knee as the foot turns free of the stirrup.
+# Match each split skirt in the moving hip/knee basis, including the fall.
+# The padded underlayer covers the joint even in a foreshortened pose.
+const THIGH158={
+	"coat_scout158":[Color("15292c"),Color("204138"),Color("34715b"),Color("67a376"),Color("b1cc89")],
+	"coat_scale158":[Color("361e24"),Color("5d3027"),Color("975033"),Color("ce8243"),Color("efb56a")],
+	"coat_falcon158":[Color("371928"),Color("632035"),Color("a83440"),Color("dc604e"),Color("ffac6c")],
+	"coat_dawn158":[Color("202136"),Color("343951"),Color("596785"),Color("8ca5b7"),Color("e4eaf0")]
+}
+
+static func thigh158(c:CanvasItem,pose:Dictionary,id:String,tint:Color):
+	var tones=THIGH158[id]
+	var hip=Vector2(pose.hip)
+	var knee=Vector2(pose.knee)
+	fabric(c,hip,knee,16,tones,tint,false)
+	if knee.distance_to(hip)<10:return
+	var axis=hip.direction_to(knee)
+	var across=Vector2(-axis.y,axis.x)
+	var plated=id=="coat_scale158" or id=="coat_dawn158"
+	for pos in ([.36,.58,.8] if plated else [.72]):
+		var mid=hip.lerp(knee,pos)
+		var a=mid-across*12
+		var b=mid+across*12
+		var ridge=mid+axis*4
+		c.draw_polyline(PackedVector2Array([a,ridge,b]),tones[0]*tint,4)
+		c.draw_polyline(PackedVector2Array([a-axis,ridge-axis,b-axis]),(tones[4] if plated else Color("dba74e"))*tint,2)
+		if plated or id=="coat_falcon158":
+			for x in [-9,9]:c.draw_circle(mid+across*x-axis*2,1.25,Color("ffda82")*tint)
+
 static func hose_knee151(c:CanvasItem,pose:Dictionary,tint:Color):
 	var axis=(Vector2(pose.ankle)-Vector2(pose.knee)).normalized()
 	var across=Vector2(axis.y,-axis.x)

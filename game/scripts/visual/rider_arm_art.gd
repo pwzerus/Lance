@@ -78,15 +78,19 @@ static func shoulder147(c:CanvasItem,arm:Dictionary,tint:Color,kit:String,weapon
 	root=root.lerp(arm.shoulder,.36 if weapon else .55)
 	var axis=(Vector2(arm.elbow)-Vector2(arm.shoulder)).normalized()
 	var shear=clampf(axis.x*out,-.85,.85)
-	var gilded=kit.ends_with("_5") or kit=="eng_armor_4" or kit=="fr_armor_3"
-	var dark=kit=="de_armor_5" or kit=="fr_armor_2"
-	var mail=kit in ["mail_basic","eng_armor_2","eng_armor_3","it_armor_2","fr_armor_2"] or kit.ends_with("_0") or kit.ends_with("_1")
+	var gilded=kit in ["coat_dawn158","coat_falcon158","coat_scale158"] or kit.ends_with("_5") or kit=="eng_armor_4" or kit=="fr_armor_3"
+	var dark=kit=="coat_falcon158" or kit=="de_armor_5" or kit=="fr_armor_2"
+	var mail=kit in ["coat_scout158","mail_basic","eng_armor_2","eng_armor_3","it_armor_2","fr_armor_2"] or kit.ends_with("_0") or kit.ends_with("_1")
 	var rim=Color("201c29")*tint
 	var shade=(Color("323043") if dark else Color("474458"))*tint
 	var steel=(Color("525264") if dark else Color("707892"))*tint
 	var lit=(Color("898da4") if dark else Color("a4b1cb"))*tint
 	var edge=(Color("edb850") if gilded else Color("d8e0ef"))*tint
 	var trim=(Color("96552a") if gilded else Color("383748"))*tint
+	if kit=="coat_scale158":
+		shade=Color("5d3027")*tint
+		steel=Color("975033")*tint
+		lit=Color("ce8243")*tint
 	var frame=Transform2D(Vector2(out,-shear*.20),Vector2(out*shear*.28,1),root)
 	var shell=frame*PackedVector2Array([Vector2(-15,-5),Vector2(-12,-12),Vector2(-5,-17),Vector2(3,-17),Vector2(10,-13),Vector2(14,-6),Vector2(14,7),Vector2(10,15),Vector2(0,12),Vector2(-11,13)])
 	c.draw_colored_polygon(shell,shade)

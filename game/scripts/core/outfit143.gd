@@ -4,16 +4,23 @@ extends RefCounted
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Condition = preload("res://scripts/core/horse_condition.gd")
 const KITS = {
+	"courier":["hat_courier158","coat_courier158"],
+	"dyer":["hat_dyer158","coat_dyer158"],
+	"scout":["hat_scout158","coat_scout158"],
+	"scale":["hat_scale158","coat_scale158"],
+	"falcon":["hat_falcon158","coat_falcon158"],
+	"dawn":["hat_dawn158","coat_dawn158"],
 	"ride": ["horse_bay"],
 	"padded": ["hat_coif139","tunic_quilt139"],
 	"light": ["hat_cone139","tunic_wool139"],
 	"leather": ["hat_hood139","tunic_leather139"]
 }
 
-static func quote(items: Array, profile: Dictionary, key: String) -> Dictionary:
+static func quote(items: Array, profile: Dictionary, key: String, preview_only: bool=false) -> Dictionary:
 	if not KITS.has(key):return {}
 	var equipped: Dictionary = profile.equipped.duplicate()
 	var price := 0
+	var required := 0
 	var missing: Array[String] = []
 	var names: Array[String] = []
 	var slots := {}
@@ -21,8 +28,8 @@ static func quote(items: Array, profile: Dictionary, key: String) -> Dictionary:
 		var item := Catalogue.find(items,id)
 		if item.is_empty() or item.get("legacy",false) or item.get("award_only",false):return {}
 		if item.slot not in ["horse","helmet","armor"] or slots.has(item.slot):return {}
-		if Catalogue.unlock_era(item)>Catalogue.era_for_renown(int(profile.renown)):return {}
-		if int(profile.renown)<Catalogue.required_renown(item):return {}
+		required=maxi(required,Catalogue.required_renown(item))
+		if not preview_only and int(profile.renown)<required:return {}
 		slots[item.slot]=true
 		equipped[item.slot]=id
 		names.append(item.name)
@@ -31,7 +38,7 @@ static func quote(items: Array, profile: Dictionary, key: String) -> Dictionary:
 			if cost<0:return {}
 			price+=cost
 			missing.append(id)
-	return {"key":key,"equipment":equipped,"price":price,"missing":missing,"names":names,
+	return {"required":required,"locked":int(profile.renown)<required,"key":key,"equipment":equipped,"price":price,"missing":missing,"names":names,
 		"same":equipped==profile.equipped and missing.is_empty(),
 		"before":Catalogue.stats(items,profile.equipped),"after":Catalogue.stats(items,equipped)}
 

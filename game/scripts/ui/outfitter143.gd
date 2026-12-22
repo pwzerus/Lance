@@ -4,14 +4,30 @@ extends RefCounted
 const UI=preload("res://scripts/ui/ui_factory.gd")
 const Kits=preload("res://scripts/core/outfit143.gd")
 const Catalogue=preload("res://scripts/core/catalogue.gd")
-const TITLES={"ride":"褐色骑乘马","padded":"绗缝防具","light":"轻装行旅","leather":"牧人皮装"}
+const TITLES={
+	"courier":"林地信使",
+	"dyer":"河港行商",
+	"scout":"边境巡骑",
+	"scale":"山隘卫骑",
+	"falcon":"赤隼卫队",
+	"dawn":"晨星重骑",
+	"ride":"褐色骑乘马","padded":"绗缝防具","light":"轻装行旅","leather":"牧人皮装"}
 const HINTS={
+	"courier":"轻披肩配信囊，负重低，胸腹缺少硬衬。",
+	"dyer":"围裙内衬薄革，头巾保留完整视野。",
+	"scout":"短锁甲减轻负重，阔檐盔露出下颌。",
+	"scale":"密排鳞片加强胸腹，护鼻盔略收视野。",
+	"falcon":"铆钉甲片护身，开面盔便于观察来枪。",
+	"dawn":"闭面盔与沟槽重甲防护高，消耗马力较快。",
 	"ride":"保留现有衣甲。留意鞍上稳定与冲速的变化。",
 	"padded":"厚衬护住头胸，骑久了更费马力。",
 	"light":"轻便省力，正面受击时防护有限。",
 	"leather":"双扣皮背心搭配风帽，保留轻便布袖。"
 }
 const KEYS=["ride","padded","light","leather"]
+
+const GROUPS158=[KEYS,["courier","dyer"],["scout","scale"],["falcon","dawn"]]
+const LABELS158=["起步行装","平民","骑兵","进阶"]
 
 static func _action(parent: Control, id: String, text: String, box: Rect2, callback: Callable, primary=false) -> Button:
 	var b=UI.button(parent,text,box,callback,primary)
@@ -20,7 +36,7 @@ static func _action(parent: Control, id: String, text: String, box: Rect2, callb
 	return b
 
 static func _tab(main, key: String, index: int, current: String) -> void:
-	var b=_action(main.screen,"Look143_"+key,TITLES[key],Rect2(64+322*(index%2),145+103*floori(index*.5),308,94),
+	var b=_action(main.screen,"Look143_"+key,TITLES[key],Rect2(64+322*(index%2),175+98*floori(index*.5),308,94),
 		func():main.show_outfit143(key),current==key)
 	b.disabled=false
 	b.set_meta("chosen",current==key)
@@ -57,14 +73,30 @@ static func render(main, state, offer: Dictionary, confirm: bool, notice: String
 	camp.banner_color=Catalogue.REGION_COLORS[int(state.profile.region)]
 	root.add_child(camp)
 	var key: String=offer.key
-	UI.label(root,"行装试配",Vector2(64,81),35,UI.INK)
-	UI.label(root,"已购单件不重复计价" if not offer.missing.is_empty() and offer.missing.size()<offer.names.size() else "仅更换所列装备",Vector2(380,91),23,UI.MUTED)
-	for i in KEYS.size():_tab(main,KEYS[i],i,key)
-	_figures(UI.panel(root,Rect2(64,355,630,298)),offer)
+	for group in GROUPS158.size():
+		var choices=GROUPS158[group]
+		var first=choices[0]
+		_action(root,"Group158_"+str(group),LABELS158[group],Rect2(64+160*group,77,150,94),
+			func():main.show_outfit143(first),key in choices)
+		if key not in choices:continue
+		for i in choices.size():_tab(main,choices[i],i,key)
+		if choices.size()==2:
+			var info=UI.panel(root,Rect2(64,275,630,90))
+			var weight=float(stats.helmet_kg)+float(stats.armor_kg)
+			UI.label(info,"头盔与衣甲  %.1f kg      视野  %d%%" % [weight,roundi(stats.helmet_vision*100)],Vector2(24,9),23,UI.INK)
+			var note="已购单件已扣除" if offer.missing.size()==1 else "可在军械库单件购买"
+			if offer.locked:note="解锁后可单件购买"
+			var cost="合计 %d 银币"%offer.price if offer.price>0 else "两件均已拥有"
+			UI.label(info,"%s   ·   %s" % [cost,note],Vector2(24,48),19,UI.MUTED)
+	_figures(UI.panel(root,Rect2(64,373,630,286)),offer)
 	var card=UI.panel(root,Rect2(803,111,574,109),Color(.045,.085,.065,.94))
 	UI.label(card,"  ·  ".join(offer.names),Vector2(20,10),26,UI.INK,538).name="KitNames143"
 	UI.label(card,HINTS[key],Vector2(20,59),22,UI.MUTED,538)
 	main._add_preview(Vector2(1070,584),1.13,stats)
+	# Keep the live grip and shield in the same pose. Only the fitting
+	# room uses a low guard so the chest and its trim remain visible.
+	main.preview.fighter.guard=.04
+	main.preview.fighter.guard_target=.04
 	var price=int(offer.price)
 	var purse=int(state.profile.coins)
 	var gap=maxi(0,price-purse)
@@ -77,6 +109,9 @@ static func render(main, state, offer: Dictionary, confirm: bool, notice: String
 		if target>0:
 			var campaign=preload("res://scripts/core/campaign.gd")
 			status="第 %d 关首胜可得 %d 银币  ·  试骑免费" % [target,campaign.reward_coins(target,target%campaign.PER_CHAPTER==0)]
+	if offer.locked:
+		label="声望 %d 解锁" % offer.required
+		status="当前声望 %d   ·   可免费试骑，离场后恢复原装备" % state.profile.renown
 	if confirm:
 		label="确认购买"
 		status="花费 %d 银币，余额 %d → %d" % [price,purse,purse-price]
@@ -92,7 +127,7 @@ static func render(main, state, offer: Dictionary, confirm: bool, notice: String
 		if main.screen!=root or not root.is_visible_in_tree():return
 		if price>0 and not confirm:main.show_outfit143(key,true)
 		else:main.confirm_outfit143(key,price),true)
-	order.disabled=gap>0 or ready or state.profile_save_pending
+	order.disabled=offer.locked or gap>0 or ready or state.profile_save_pending
 	next.disabled=confirm
 	trial.disabled=confirm
 	if confirm:

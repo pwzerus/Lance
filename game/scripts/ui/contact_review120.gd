@@ -8,6 +8,7 @@ const Feedback=preload("res://scripts/core/contact_feedback.gd")
 const Report=preload("res://scripts/ui/combat_report.gd")
 var contacts:Array=[]
 var mode="arena"
+var defence_line153=-1
 var choices=[[],[]]
 var selected=[0,0]
 var cards=[]
@@ -101,6 +102,13 @@ func _ready()->void:
 		selected[side]=maxi(0,choices[side].size()-1)
 		var card=UI.panel(self,Rect2(64+side*672,146,640,444))
 		cards.append(card)
+		if defence_line153>=0 and side==0:
+			_defence_card153(card)
+			diagrams.append(null)
+			explanations.append(null)
+			actions.append(null)
+			equipment_labels.append(null)
+			continue
 		UI.label(card,"我方攻击" if side==0 else "对手攻击",Vector2(22,18),26,UI.INK)
 		var picker=OptionButton.new()
 		picker.position=Vector2(348,18);picker.size=Vector2(270,40)
@@ -120,10 +128,24 @@ func _ready()->void:
 		actions.append(UI.label(card,"",Vector2(284,230),18,UI.GOLD,334))
 		equipment_labels.append(UI.label(card,"",Vector2(22,365),17,UI.MUTED,590))
 		_refresh_card(side)
-	UI.label(self,Report.review_cause120(contacts,mode),Vector2(64,612),17,UI.INK,1310)
-	var practice=UI.button(self,"专项练习：实击与格挡",Rect2(64,709,640,59),func():practice_requested.emit(),true)
+	var note="专项练习只接一枪。重试保留相同的装备、来枪与冲速。" if defence_line153>=0 else Report.review_cause120(contacts,mode)
+	UI.label(self,note,Vector2(64,612),17,UI.INK,1310)
+	var practice=UI.button(self,"重试同一枪" if defence_line153>=0 else "专项练习：实击与格挡",Rect2(64,709,640,59),func():practice_requested.emit(),true)
 	var close_button=UI.button(self,"返回对局结果",Rect2(736,709,640,59),func():closed.emit())
 	UI.focus_actions(round_pickers+[practice,close_button])
+
+func _defence_card153(card:Control)->void:
+	var strike=preload("res://scripts/ui/combat_status098.gd").history_hit139(contacts,1,1)
+	var fallen=contacts.any(func(e):return e.get("type","")=="unseat" and int(e.get("defender",-1))==0)
+	var summary=preload("res://scripts/core/shield_support153.gd").outcome(strike,{"player_unseated":fallen})
+	UI.label(card,"防守复盘",Vector2(24,20),26,UI.INK)
+	UI.label(card,"失去鞍位" if fallen else ("守住鞍位" if strike.get("zone","")=="shield" and not strike.get("ko",false) else "未完成格挡"),Vector2(24,95),32,UI.GOLD)
+	UI.label(card,summary,Vector2(24,168),21,UI.INK,585)
+	if not strike.is_empty():
+		UI.separator(card,Vector2(24,300),580)
+		var damage=roundi(float(strike.get("damage",0)))
+		var loss=roundi(maxf(0,float(strike.get("shield_before",0))-float(strike.get("shield_after",0))))
+		UI.label(card,"生命损失 %d　·　盾牌耐久损失 %d"%[damage,loss],Vector2(24,337),20,UI.MUTED,585)
 
 func _refresh_card(side:int)->void:
 	if choices[side].is_empty():
@@ -134,9 +156,19 @@ func _refresh_card(side:int)->void:
 	diagrams[side].show_event(event)
 	explanations[side].text=Feedback.explanation(event)
 	actions[side].text=Feedback.next_attempt(event) if side==0 else "观察对手枪尖，提前移盾并前倾稳坐。盾挡住来枪，冲力仍会传给身体。"
+	if side==1 and event.get("zone","")=="shield":
+		var actual=preload("res://scripts/ui/combat_status098.gd").history_hit139(contacts,side,int(event.get("pass",1)))
+		if actual.get("unseated",false) and not actual.get("shield_broke",false) and float(actual.get("rear_load153",0.0))>.35:
+			explanations[side].text="盾牌挡住了枪尖。接触时躯干仍在后仰，冲击使骑手失去支撑。"
+			actions[side].text="下次提前收住后仰，在冲击前回正身体。"
+		elif float(event.get("guard_loss153",0.0))>.06:
+			actions[side].text="接触时盾臂疲劳，盾牌仍在移动。提前结束换防能减轻冲击。"
 	var weapon="这杆枪已断裂" if event.get("broke",false) else "这杆枪尚未断裂"
 	var shield=""
 	if event.get("zone","")=="shield":
 		var loss=maxf(0,float(event.get("shield_before",0))-float(event.get("shield_after",0)))
 		shield=" · 盾牌已被击破" if event.get("shield_broke",false) else (" · 盾已受损" if loss>0 else " · 盾牌仍在")
+	if defence_line153>=0:
+		equipment_labels[side].text=weapon+shield
+		return
 	equipment_labels[side].text=weapon+shield+("\n竞技场下一轮双方换新枪；盾牌不会恢复。" if mode=="arena" else "\n实战断枪跨轮保留，只能使用残柄。")

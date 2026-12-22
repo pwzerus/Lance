@@ -12,6 +12,7 @@ var history = false
 var attack_passes139: Array = []
 var arena = true
 var minimal113 = true
+var drill153 = ""
 var contact_active113 = false
 var _signature = ""
 var _backdrop: Node2D
@@ -44,6 +45,8 @@ func refresh(current: Array, contacts: Array, pass_index: int) -> void:
 	var values: Array = [history,arena,pass_number,contacts.size(),minimal113,contact_active113]
 	for f in fighters:
 		values.append(_guard_readout(f))
+		values.append(support_text153(f))
+		values.append(roundi(float(f.get("seat_support",1.0))*100))
 		values.append(roundi(float(f.get("guard_arm",100.0))))
 		values.append(bool(f.get("broken",false)))
 		for key in ["ko","dead","unseated","unconscious"]:values.append(bool(f.get(key,false)))
@@ -135,17 +138,21 @@ func _draw() -> void:
 		text("你的骑手" if i==0 else "对手",Vector2(x,73),MUTED,15)
 		if i==1: text(_guard_readout(f),Vector2(x+90,73),INK,14)
 		text("生命",Vector2(x,94),INK,15)
-		text("平衡",Vector2(x,116),INK,15)
+		text("支撑",Vector2(x,116),INK,15)
 		bar(Rect2(x+42,81,384,13),float(f.hp)/100,Color("b85d4c"),i==1)
-		bar(Rect2(x+42,103,384,9),float(f.balance)/100,Color("ed9168") if float(f.balance)<35 else Color("d2b16b"),i==1)
-		if arena:
+		var seat=float(f.get("seat_support",1.0))
+		bar(Rect2(x+42,103,384,9),seat,Color("ed9168") if seat<.35 else Color("d2b16b"),i==1)
+		if arena and drill153.is_empty():
 			pips(Vector2(x+(381 if i==1 else 46),130),int(f.get("score",0)),i==1)
 		var latest: Dictionary={}
 		for event in events:
 			if int(event.defender)==i: latest=event
 		figure(Vector2(521 if i==0 else 933,89),latest,.85)
-	for i in range(3):
-		draw_circle(Vector2(702+i*18,69),4,Color("e1c27a") if i<pass_number else Color("394a3e"))
+	if drill153.is_empty():
+		for i in range(3):
+			draw_circle(Vector2(702+i*18,69),4,Color("e1c27a") if i<pass_number else Color("394a3e"))
+	else:
+		text("防守",Vector2(706,74),INK,14)
 	_draw_equipment113()
 
 func _draw_equipment113() -> void:
@@ -163,6 +170,15 @@ static func rider_state113(f: Dictionary) -> String:
 	if float(f.get("hp",100))<35 or float(f.get("injury",0))>.60:return "重伤"
 	if float(f.get("injury",0))>.15:return "受创"
 	return ""
+
+static func support_text153(f:Dictionary)->String:
+	if f.get("ko",false):return ""
+	if float(f.get("seat_support",1.0))<.35:return "将离鞍"
+	var state=int(f.get("seat_warning153",0))
+	if state>0 and float(f.get("rear_motion153",0.0))>.32:return "重心后移"
+	if state==2:return "失稳"
+	if state==1:return "承压"
+	return "坐稳"
 
 static func _guard_readout(f: Dictionary) -> String:
 	if float(f.shield)<=0: return "盾碎"
@@ -187,8 +203,10 @@ func _draw_minimal113() -> void:
 		var shield_state="盾已碎" if shield_fraction<=0 else ("盾将破" if shield_fraction<.35 else ("盾受损" if shield_fraction<.85 else "盾完好"))
 		var weapon="断枪" if f.broken else ("枪受损" if float(f.durability)<float(f.stats.get("durability",100))*.5 else "枪完好")
 		if i==1:
-			var balance=float(f.balance)
-			text(_guard_readout(f)+" · "+("失稳" if balance<35 else ("承压" if balance<65 else "坐稳")),Vector2(x+88,77),INK,14)
+			var support=support_text153(f)
+			text(_guard_readout(f)+(" · "+support if not support.is_empty() else ""),Vector2(x+88,77),INK,14)
+		elif condition.is_empty() and int(f.get("seat_warning153",0))>0:
+			text(support_text153(f),Vector2(x+32,77),Color("ffca83"),14)
 		text(weapon+" · "+shield_state,Vector2(x+(235 if i==1 else 130),77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
 		if i==0 and shield_fraction>0:
 			# Local arm reserve is independent of shield durability and HP.
@@ -211,6 +229,10 @@ func _draw_minimal113() -> void:
 					draw_rect(Rect2(x+1+3.48*start,87,3.48*lost,8),Color("e8af79"))
 				var change:="生命 −%d"%roundi(lost) if lost>=.5 else ("轻伤 <1" if lost>0 else "未损生命")
 				text(change,Vector2(x,114),Color("f0c292"),14)
+	if not drill153.is_empty():
+		text(drill153,Vector2(680,84),INK,20)
+		text("单枪防守",Vector2(692,106),MUTED,14)
+		return
 	var middle="%d : %d"%[int(fighters[0].get("score",0)),int(fighters[1].get("score",0))] if arena else "实战"
 	var font=UIFactory.theme().default_font
 	text(middle,Vector2(720-font.get_string_size(middle,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)

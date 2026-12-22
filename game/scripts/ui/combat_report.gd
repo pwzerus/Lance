@@ -109,6 +109,8 @@ static func _terminal_cause(hit: Dictionary) -> String:
 	if zone=="lance":return who+"持枪承受反冲，失去鞍座支撑而落马。"
 	if zone=="shield":
 		if hit.get("shield_broke",false):return who+"的盾牌被击破，随后失去鞍座支撑而落马。"
+		if float(hit.get("rear_load153",0.0))>.35:return who+"在后仰途中挡住来枪，盾未破，仍因冲击落马。"
+		if float(hit.get("guard_loss153",0.0))>.06:return who+"换盾未稳，盾臂疲劳，受冲击后落马。"
 		return who+"虽用盾挡住来枪，仍被冲击掀下马。" if cause=="impact" else who+"持盾承压后失去平衡，落马出局。"
 	if cause=="impact": return who+"的"+part+"遭重击，被掀下马。"
 	if cause=="balance": return who+"的"+part+"受击后失去平衡，落马出局。"

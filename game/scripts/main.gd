@@ -759,6 +759,7 @@ func show_practice_setup() -> void:
 	UI.label(free,"自由对冲练习",Vector2(28,24),31,UI.GOLD)
 	UI.label(free,"完整的三轮对冲，对手会出枪并按轮次换盾。\n适合比较不同装备，练习提前瞄准和最后防守。",Vector2(28,88),21,UI.INK,592)
 	UI.button(free,"进入自由练习",Rect2(28,234,592,62),func():_begin_match("arena",true))
+	UI.button(screen,"盾击练习 · 稳住鞍位",Rect2(874,566,504,68),func():_start_match("arena",true,null,"",false,0))
 	UI.label(screen,"练习不计胜负，不消耗银币或装备。按 Esc 可暂停。",Vector2(64,589),21,UI.MUTED,1290)
 	UI.label(screen,"鼠标　按住左键催马，上下移动瞄准。提前调整枪线和盾位。",Vector2(64,650),19,UI.INK,1290)
 	UI.label(screen,"触屏　左侧按住催马，上下滑动倾身，向右滑收速。右侧上下调枪，轻触底栏换盾位。",Vector2(64,700),19,UI.INK,1290)
@@ -990,7 +991,7 @@ func _dismiss_brief() -> void:
 		brief_return_focus.grab_focus()
 	brief_return_focus=null
 
-func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null, try_kit: String = "", reference: bool = false) -> void:
+func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null, try_kit: String = "", reference: bool = false, line153: int = -1) -> void:
 	var trace_started = Trace099.begin()
 	_close_battle(false)
 	active_guide = guide if practice and mode=="arena" else null
@@ -1008,6 +1009,8 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	battle.staged_startup = true
 	battle.mode = mode
 	battle.practice = practice
+	if practice and guide==null and try_kit.is_empty() and mode=="arena" and line153>=0 and line153<Battle.Brace153.LINES.size():
+		battle.defence_line153=line153
 	if try_kit.is_empty() or try_kit!=trial_key143:trial_rows143.clear()
 	original143=false
 	trial_same143=false
@@ -1040,7 +1043,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 		if current_level.get("expedition",false):
 			if result_visible: show_journey()
 			return
-		_start_match(current_mode,practice_match,active_guide,trial_key143,original143))
+		_start_match(current_mode,practice_match,active_guide,trial_key143,original143,battle.defence_line153 if is_instance_valid(battle) else -1))
 	add_child(battle)
 	if not ResultPrewarm099.complete:
 		# This CanvasLayer is below Battle's fully opaque preparation layer.
@@ -1139,6 +1142,10 @@ func show_result() -> void:
 	var report = preload("res://scripts/ui/combat_report.gd")
 	var won = int(result.get("winner",-1)) == 0
 	var draw = int(result.get("winner",-1)) == -1
+	if practice_match and is_instance_valid(battle) and battle.defence_line153>=0:
+		_defence_result153(battle.defence_line153,contacts,result)
+		Trace099.end("show_result",trace_started)
+		return
 	sounds.play("win" if won else "lose",-9)
 	if not trial_key143.is_empty() and is_instance_valid(battle):
 		# Retain at most two small summaries for this series. No scene,
@@ -1307,16 +1314,39 @@ func show_result() -> void:
 		show_home())
 	Trace099.end("show_result",trace_started)
 
+func _defence_result153(line:int,contacts:Array,result:Dictionary)->void:
+	result_details=null
+	var hit=Status098.history_hit139(contacts,1,1)
+	var held=hit.get("zone","")=="shield" and not result.get("player_unseated",false) and not hit.get("ko",false)
+	sounds.play("win" if held else "lose",-9)
+	var panel=UI.panel(screen,Rect2(328,180,784,450),Color(.045,.085,.065,.98))
+	panel.name="DefenceResult153"
+	UI.label(panel,"盾击练习　/　"+Battle.Brace153.NAMES[line],Vector2(38,30),20,UI.GOLD)
+	UI.label(panel,"守住鞍位" if held else ("失去鞍位" if result.get("player_unseated",false) else "未完成格挡"),Vector2(38,82),40,UI.INK)
+	UI.label(panel,Battle.Brace153.outcome(hit,result),Vector2(38,158),22,UI.INK,700)
+	UI.separator(panel,Vector2(38,252),708)
+	UI.button(panel,"命中复盘",Rect2(38,279,218,58),func():_show_contact_review120(contacts))
+	UI.button(panel,"换一条来枪",Rect2(274,279,230,58),func():_start_match("arena",true,null,"",false,(line+1)%Battle.Brace153.LINES.size()))
+	UI.button(panel,"返回练习场",Rect2(522,279,224,58),func():
+		_close_battle()
+		show_practice_setup())
+	UI.button(panel,"重试同一枪　R",Rect2(38,357,708,62),func():_start_match("arena",true,null,"",false,line),true)
+
 func _show_contact_review120(contacts:Array)->void:
 	if screen.has_node("ContactReview120"):return
 	var review=preload("res://scripts/ui/contact_review120.gd").new()
 	review.contacts=contacts.duplicate(true)
+	if practice_match and is_instance_valid(battle):
+		review.defence_line153=battle.defence_line153
 	review.mode=current_mode
 	var previous_focus=get_viewport().gui_get_focus_owner()
 	review.closed.connect(func():
 		review.queue_free()
 		if is_instance_valid(previous_focus):previous_focus.grab_focus())
 	review.practice_requested.connect(func():
+		if review.defence_line153>=0:
+			_start_match("arena",true,null,"",false,review.defence_line153)
+			return
 		_close_battle()
 		current_level={}
 		var lesson=PracticeGuide.new()
@@ -2000,7 +2030,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				show_home()
 		elif KEY_R in keys and page == "battle" and result_visible:
 			if current_level.get("expedition",false): return
-			_start_match(current_mode,practice_match,active_guide,trial_key143,original143)
+			_start_match(current_mode,practice_match,active_guide,trial_key143,original143,battle.defence_line153 if is_instance_valid(battle) else -1)
 
 func _run_smoke() -> void:
 	if Time.get_ticks_msec()-smoke_last_report>5000:

@@ -140,6 +140,8 @@ var input_flash_until = 0
 var ready_panel: Control
 var runup_panel: Control
 var contact_panel: Control
+const Brace153=preload("res://scripts/core/shield_support153.gd")
+var defence_line153: int = -1
 var practice = false
 var trial_stats143: Dictionary = {}
 var trial_label143 := ""
@@ -179,7 +181,13 @@ func _ready() -> void:
 		if level.has("appearance"):
 			enemy_stats.appearance = preload("res://scripts/core/character_appearance.gd").sanitize(level.appearance)
 		ai_controller.configure(level.ai)
+	if defence_line153>=0:
+		player_stats=Brace153.kit(GameState.items)
+		player_stats.appearance=GameState.player_stats().appearance
+		enemy_stats=Brace153.kit(GameState.items)
+		demo_seed=Brace153.SEED
 	match_model = Model.new(mode, player_stats, enemy_stats, demo_seed if demo_seed else int(Time.get_ticks_usec()))
+	if defence_line153>=0:Brace153.begin(match_model)
 	_initialize_pointer_aim123()
 	if practice_guide: practice_guide.begin_attempt(match_model.fighters[0])
 	match_model.fighters[0].guard = GUARD_VALUES[guard_slot]
@@ -485,6 +493,7 @@ func _build_hud_bottom() -> void:
 	hud_speed_caption113=UI.label(bottom,"速度",Vector2(950,48),13,UI.MUTED,42)
 	status_gauges = Status098.new()
 	status_gauges.arena = mode=="arena"
+	if defence_line153>=0:status_gauges.drill153=Brace153.NAMES[defence_line153]
 	status_gauges.name = "CombatStatus"
 	status_gauges.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	status_gauges.size = Vector2(1440,810)
@@ -647,8 +656,11 @@ func _riding_step137(delta:float,lean:float,boost:bool,slot:int,aim:float,has_he
 		aim = Model.aim_for_height122(fighter,target.y)
 		boost = true
 		lean = 0.15
-	match_model.set_controls(0,aim,lean,boost,delta,GUARD_VALUES[slot])
-	_update_ai(delta)
+	if defence_line153>=0:
+		Brace153.controls(match_model,0,lean,GUARD_VALUES[slot],delta,Brace153.LINES[defence_line153])
+	else:
+		match_model.set_controls(0,aim,lean,boost,delta,GUARD_VALUES[slot])
+		_update_ai(delta)
 	match_model.time_effect_active = bool(exchange_state.impact_active)
 	match_model.step(delta)
 	if not trial_stats143.is_empty() and match_model.phase=="charge":
@@ -1307,7 +1319,7 @@ func _update_hud() -> void:
 	var f = match_model.fighters[0]
 	var projection = Cues.project(match_model)
 	var notice = _combat_notice()
-	var show_aim = bool(GameState.profile.settings.get("aim_cues",true))
+	var show_aim = defence_line153<0 and bool(GameState.profile.settings.get("aim_cues",true))
 	var aim_text = notice if not notice.is_empty() else (Cues.line_text(projection) if projection.active else _exchange_hint())
 	aim_label.add_theme_color_override("font_color",UI.GOLD if not notice.is_empty() else Cues.COLORS[projection.zone])
 	# Aim assistance is optional; weapon failure and an exhausted arm are
@@ -1379,7 +1391,7 @@ func _update_hud() -> void:
 		elif float(f.hp)<70: tactics_text += "　· 受伤"
 		# FEEL-094: flailing is the one balance problem the player can fix now.
 		if float(f.get("unsteady",0.0))>.45: tactics_text += "　· 重心不稳，减少急摆"
-		elif float(f.balance)<40: tactics_text += "　· 坐姿失衡"
+		elif int(f.get("seat_warning153",0))>0: tactics_text += "　· "+Status098.support_text153(f)
 		elif not f.broken and float(f.lance_stability)<.65: tactics_text += "　· 枪未稳住"
 	if f.broken:
 		tactics_text += "　· 枪已断"
@@ -1508,6 +1520,12 @@ func _update_hud() -> void:
 		if not practice_guide and not detailed and notice.is_empty() and phase=="ready":
 			aim_text="左按催马，右滑收速　·　右侧上下调枪"
 			aim_label.get_parent().visible=true
+	if defence_line153>=0 and not f.ko and phase!="ended":
+		aim_label.get_parent().visible=true
+		aim_text="自动催马 · 调整盾位，接枪前稳住重心"
+		if not notice.is_empty():aim_text=notice
+		hint.visible=true
+		hint.text="左侧上下滑动倾身，轻触底栏换盾" if using_touch132 else ("滚轮向下后仰 · 按中键回正 · 向上前倾" if GameState.profile.settings.mouse_only else "W 前倾　S 后仰　松开回正 · 提前架盾")
 	aim_label.text=aim_text
 	hud_brand113.visible=detailed
 	hud_context113.position.x=290 if detailed else 24
@@ -1547,7 +1565,8 @@ func _combat_notice() -> String:
 		if mode=="war": return "枪已断 · 残柄射程与冲力下降"
 		return "枪已断 · 下轮换新枪" if match_model.pass_number<match_model.MAX_PASSES else "枪已断 · 先护住身体"
 	if float(player.get("unsteady",0.0))>.45: return "重心不稳 · 减少急摆"
-	if float(player.get("balance",100.0))<35.0: return "坐姿失衡 · 稳住身体"
+	if float(player.get("rear_motion153",0.0))>.32: return "重心后移 · 收住后仰"
+	if int(player.get("seat_warning153",0))>0: return "鞍座承压 · 稳住身体"
 	if float(player.get("guard_arm",100.0))<40.0: return "移盾变慢 · 保持盾位恢复"
 	if float(player.get("arm",100.0))<40.0: return "枪臂疲劳 · 放缓调枪"
 	return ""

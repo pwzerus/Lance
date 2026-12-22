@@ -184,11 +184,23 @@ func _publish_pair123(index: int) -> void:
 	var lateral115=1.0-smoothstep(8.0,34.0,absf(offset.x))
 	var vertical115=1.0-smoothstep(6.0,24.0,absf(offset.y))
 	f.seat_support=0.0 if rider.detached else minf(lateral115,vertical115)
+	# Local frame, sampled after the fixed solver on both worker paths.
+	# A horse's vertical bob or a key tap alone cannot remove support.
+	var rear_speed=-rider.body.omega*rider.body.facing
+	var rear_tilt=rider.body.down_axis().x*rider.body.facing
+	var yielding=smoothstep(.045,.18,rear_tilt)*smoothstep(.30,1.0,rear_speed)
+	var extending=smoothstep(.12,.40,-float(f.lean))*smoothstep(.45,1.95,-float(f.lean_velocity))
+	f["rear_motion153"]=yielding*extending
+	# Only the warning has hysteresis. It never keeps a penalty alive.
+	var risk=maxf(float(f.rear_motion153),maxf(float(f.unsteady),1.0-float(f.seat_support)))
+	var old=int(f.get("seat_warning153",0))
+	f["seat_warning153"]=2 if risk>(.54 if old==2 else .70) else (1 if risk>(.19 if old>0 else .32) else 0)
 	if rider.detached and not bool(f.unseated):
 		f.unseated=true;f.ko=true;f.acted=true;f.boost=false
 		f.seat_exit_pending=true
 		f.seat_exit_reason="impact" if rider.impact_unrecovered else "slip" if bool(f.unconscious) else "seat"
 
+var single_defence153=false
 var mode = "arena"
 var phase = "ready"
 var phase_time = 2.6
@@ -266,6 +278,8 @@ func _reset_positions() -> void:
 		fighter.guard_stun = 0.0
 		for key in ["seat_offset","seat_velocity","seat_escape_time","seat_strain"]: fighter[key]=0.0
 		fighter.seat_support=1.0
+		fighter["rear_motion153"]=0.0
+		fighter["seat_warning153"]=0
 		for key in ["reaction_angle","reaction_angular_velocity","reaction_shift","reaction_shift_velocity","shield_compression","shield_compression_velocity","lance_compression","lance_compression_velocity","shield_twist","shield_twist_velocity","fidget","unsteady","sway","sway_velocity","reaction_legs","reaction_legs_velocity","reaction_horse","reaction_horse_velocity"]:
 			fighter[key] = 0.0
 		if mode == "arena":
@@ -854,7 +868,7 @@ func step(delta: float) -> void:
 	if fighters[0].ko or fighters[1].ko or fighters[0].dead or fighters[1].dead:
 		_finish("terminal")
 	elif float(fighters[0].x) > EXIT_X and float(fighters[1].x) < -EXIT_X:
-		if pass_number >= MAX_PASSES:
+		if single_defence153 or pass_number >= MAX_PASSES:
 			_finish("hp")
 		else:
 			pass_number += 1
@@ -1157,7 +1171,22 @@ func _apply_contact(contact: Dictionary) -> void:
 		var brace_loss=1.0-smoothstep(.02,.48,float(defender.lean))
 		var pressure=smoothstep(.60,1.0,float(contact.get("shield_transfer",0.0)))*smoothstep(.44,.96,impulse/maxf(1.0,threshold))
 		var carry=.42+pressure*(.09*brace_loss+.24*wear)
-		var transfer_to_seat=lerpf(carry,1.0,maxf(overload,.55*unsteady))
+		# Fatigue matters here only while the shield is still moving.
+		# A tired but planted guard retains its absorption. One pressure
+		# budget (max, not product) avoids taxing a reversal twice.
+		var moving_guard=smoothstep(.18,1.05,absf(float(defender.guard_rate)))
+		var tired_guard=1.0-smoothstep(12.0,62.0,float(defender.guard_arm))
+		var direct=smoothstep(.50,.95,float(contact.get("shield_transfer",0.0)))
+		var guard_loss=.20*moving_guard*tired_guard*direct
+		# Only a high axial load can carry a moving rider through the guard.
+		# Use solved trunk motion AND continuing lean, so a deliberate return
+		# to centre pays no stale fidget cost from this channel.
+		var momentum=float(defender.get("rear_motion153",0.0))*direct*smoothstep(30.0,55.0,impulse)
+		var support_loss=maxf(guard_loss,.94*momentum)
+		contact["rear_load153"]=momentum
+		contact["guard_loss153"]=guard_loss
+		contact["support_stress153"]=support_loss
+		var transfer_to_seat=lerpf(carry,1.0,maxf(overload,maxf(.55*unsteady,support_loss)))
 		seat_impulse*=lerpf(1.0,transfer_to_seat,blocked)
 		contact["shield_supported134"]=blocked
 	contact["seat_impulse"] = seat_impulse
@@ -1214,6 +1243,8 @@ func _apply_contact(contact: Dictionary) -> void:
 		var physical_hit=contact.duplicate(true)
 		var through_seat = smoothstep(.65,1.45,seat_impulse/maxf(1.0,threshold))
 		var fraction=lerpf(.42,1.0,through_seat)
+		if zone=="shield":
+			fraction=maxf(fraction,float(contact.get("rear_load153",0.0)))
 		if zone in ["body","flank"]:
 			fraction=lerpf(fraction,1.0,.73*float(contact.get("direct_load133",0.0)))
 		# At an intermediate pace the torso absorbs more of the load
@@ -1392,6 +1423,7 @@ func _consume_seat_exits113() -> void:
 		var physical=bodies115[index] if bool(f.get("physics115",false)) else null
 		var last_hit:Dictionary=physical.last_hit if physical!=null and reason=="impact" else {}
 		events.append({"type":"unseat","zone":last_hit.get("zone","seat"),"attacker":last_hit.get("attacker",-1),"defender":index,"position":rider_origin(f),"speed":f.speed,
+			"rear_load153":last_hit.get("rear_load153",0.0),"guard_loss153":last_hit.get("guard_loss153",0.0),
 			"damage":0.0,"impulse":last_hit.get("impulse",0.0),"points":0,"broke":false,"attaint":false,"ko":true,"dead":f.dead,"unseated":true,
 			"ko_reason":reason,"defender_speed":f.speed,"attacker_speed":0.0,"direction":direction,"balance_left":f.balance,
 			"unconscious":f.unconscious,"shield_broke":last_hit.get("shield_broke",false),"source":last_hit.get("source","contact"),

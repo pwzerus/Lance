@@ -155,6 +155,11 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 	if impact_unrecovered and impact_age<.58 and not last_hit.is_empty():
 		var zone=str(last_hit.get("zone",""))
 		var load133=smoothstep(10.0,65.0,float(last_hit.get("impulse",0.0)))
+		# An intact shield can move visibly while the rider stays in the saddle.
+		# Yield only through the existing joint motors; never add a second hit.
+		if zone=="shield":
+			var direct=smoothstep(.45,.93,float(last_hit.get("shield_transfer",0.0)))
+			load133=maxf(load133,.44*direct*smoothstep(4.0,17.0,float(last_hit.impulse)))
 		var recoil=load133*(1.0-smoothstep(.12,.56,impact_age))
 		if zone in ["body","flank","shield"]:
 			var bend=.52 if zone=="flank" else (-.36 if zone=="body" else -.26)
@@ -170,7 +175,8 @@ func _muscles(value: Dictionary, targets: Dictionary) -> void:
 					result[side+"_hip_tone"]*=1.0-.75*yield_amount
 					result[side+"_knee_tone"]*=1.0-.56*yield_amount
 			if zone=="shield":
-				result.left_elbow_tone*=1.0-.48*recoil
+				var release=1.0-smoothstep(.04,.24,impact_age)
+				result.left_elbow_tone*=1.0-recoil*(.48+.14*release)
 				result.left_upper_tone*=1.0-.36*recoil
 	body.set_muscles(1.0,result)
 

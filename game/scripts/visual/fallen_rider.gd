@@ -251,13 +251,15 @@ func _setup_shared115(value: Dictionary, event: Dictionary, mounted: RiderView, 
 	if zone=="shield" and float(event.get("rear_load153",0.0))>.35:
 		body.rear_release155=body.age
 		body.rear_load155=smoothstep(.35,.92,float(event.rear_load153))
-	elif zone=="head":
-		# A high hit can throw the rider after the original contact, with
-		# no shield-load field. Resist only fast, already rearward exits.
+	if zone=="head" or (zone=="shield" and float(fighter.get("shield",0.0))<=0):
+		# A shattered guard can pitch a centred rider backwards even with
+		# zero voluntary lean. Use measured momentum at the final saddle
+		# contact, independently of the earlier balance/score decision.
 		var centre156=body.system_centre()
 		var roll156=-fighter.direction*body.angular_momentum(centre156)/body._total_inertia(centre156)
 		var recline156=body.down_axis().x*fighter.direction
-		body.rear_load155=.64*smoothstep(1.4,3.1,roll156)*smoothstep(.30,.72,recline156)
+		var release=.64 if zone=="head" else 1.0
+		body.rear_load155=maxf(body.rear_load155,release*smoothstep(1.4,3.1,roll156)*smoothstep(.30,.72,recline156))
 		if body.rear_load155>0.0:body.rear_release155=body.age
 	shield_contact_outline113=Rider.Shield.polygon(str(fighter.stats.get("shield_shape","kite")),float(fighter.stats.get("shield_scale",1.0))) if float(fighter.get("shield",0.0))>0 else Rider.ShieldArt.remnant_polygon(fighter.stats)
 	display114=body.display_points()

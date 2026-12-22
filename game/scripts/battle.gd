@@ -1374,9 +1374,9 @@ func _update_hud() -> void:
 		var pace_tip = "马力"
 		if phase=="charge":
 			if stamina<1 and f.boost:pace_tip = "马力耗尽 · 松开恢复"
-			elif not f.boost and stamina<99:pace_tip = "马力恢复 · 可再催马" if f.stride156>.35 else "马力恢复"
+			elif not f.boost and stamina<99:pace_tip = "马力恢复 · 可再催马" if not tired and f.stride156>.35 else "马力恢复"
 			elif tired:pace_tip = "马力不足 · 冲速下降"
-			elif f.boost:pace_tip = "步幅已展开" if f.stride156>=C.STRIDE_READY else "催马 · 步幅渐展"
+			elif f.boost:pace_tip = "马力 · 步幅已展开" if f.stride156>=C.STRIDE_READY else "马力 · 步幅渐展"
 		elif phase=="turn":pace_tip = "马力恢复"
 		fatigue_label.text = pace_tip
 	fatigue_label.add_theme_color_override("font_color",UI.INK if stamina>=C.TIRED else Color("f08a6a"))

@@ -116,6 +116,7 @@ func run():
 		var near=false
 		var frame=0
 		var flight=[]
+		var contacts156=[]
 		var hit_at=-1
 		while not main.result_visible and Time.get_ticks_msec()-since<42000:
 			await process_frame
@@ -129,8 +130,9 @@ func run():
 			for fall in battle.effects.bodies:
 				if is_instance_valid(fall) and fall.body!=null and fall.fighter.direction==1:
 					var rig=fall.body
+					contacts156=fall.contact_history113.duplicate()
 					var com=rig.system_centre()
-					flight.append([fall.age,rig.down_axis().angle(),rig.omega,rig.angular_momentum(com)/rig._total_inertia(com),rig.grounded_age,com.x,com.y,rig.pelvis_omega])
+					flight.append([fall.age,rig.down_axis().angle(),rig.omega,rig.angular_momentum(com)/rig._total_inertia(com),rig.grounded_age,com.x,com.y,rig.pelvis_omega,rig.neck_angle(),rig.spine_flex(),rig.p[rig.HEAD].y-rig.x.y])
 			if hit_at>=0 and frame<120:
 				if frame%4==0:await snap("contact%d_%03d"%[i,frame])
 				frame+=1
@@ -141,12 +143,19 @@ func run():
 		await process_frame
 		await snap("result"+str(i))
 		var hit=preload("res://scripts/ui/combat_status098.gd").history_hit139(battle.exchange_log,1,1)
-		rows.append({"flight":flight,"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
+		rows.append({"flight":flight,"floor156":contacts156,"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
 		if main.reward.get("coins",1)!=0 or state.profile!=before:failures.append("practice affected profile")
 		if not kits.is_empty():
 			rows[-1]["kit"]=kits.keys()[i]
 			rows[-1]["centered"]=centered
 			if OS.get_cmdline_user_args().has("--center154") and not centered:failures.append("reset missing")
+			if not centered and not OS.get_cmdline_user_args().has("--center154"):
+				if not main.pending_result.get("player_unseated",false) or contacts156.is_empty():
+					failures.append("missing reference fall "+str(i))
+				else:
+					for landed in contacts156:
+						if landed.age>contacts156[0].age+.0001:break
+						if landed.part=="head":failures.append("helmet in first contact "+str(i))
 			if hit.is_empty() or battle.exchange_log.filter(func(e):return e.type=="hit").size()!=1:failures.append("invalid contact "+str(i))
 			continue
 		if i<2 and (hit.get("zone")!="shield" or hit.get("shield_broke",false) or bool(hit.get("unseated",false))!=(i==0)):failures.append("unexpected defence "+str(i))

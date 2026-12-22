@@ -1519,9 +1519,13 @@ func _clear_saddle155(h:float)->void:
 	if elapsed<0.0 or elapsed>=.155 or grounded_age>=0.0:return
 	var centre=system_centre()
 	var rate=-facing*angular_momentum(centre)/_total_inertia(centre)
-	if rate<=1.05:return
+	# Once the torso passes horizontal, less spare rotation is
+	# needed. Preserve the weaker, upright seat exits unchanged.
+	var back=smoothstep(.65,.95,down_axis().x*facing)
+	var allowance=lerpf(1.05,.24,back)
+	if rate<=allowance:return
 	var weight=rear_load155*(1.0-smoothstep(.055,.155,elapsed))
-	_change_spin155(centre,facing*(rate-1.05)*(1.0-exp(-22.0*weight*h)))
+	_change_spin155(centre,facing*(rate-allowance)*(1.0-exp(-24.0*weight*h)))
 
 func _change_spin155(centre:Vector2,correction:float)->void:
 	omega += correction

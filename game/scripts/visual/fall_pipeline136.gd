@@ -75,6 +75,10 @@ static func muscles(body,conscious114:bool,facing:int,is_toppled:bool,location:S
 		var air = brace.duplicate()
 		air.erase("left_upper")
 		air.erase("right_upper")
+		# Chin tuck is a finite neck motor, only for a conscious
+		# rider falling onto the back. Leave contact to the solver.
+		var back=smoothstep(.60,.95,down.x*facing)*smoothstep(.04,.18,t)
+		air.neck=lerpf(.22,.32,back)*facing
 		body.set_muscles(smoothstep(.06,.16,t)*.22*stunned,air)
 		return
 	var settle = smoothstep(0.0,.40,body.grounded_age)

@@ -900,9 +900,11 @@ static func _head_hinge(pose: Dictionary, value: Dictionary) -> Transform2D:
 # The rider looks past the inside edge. The jaw and the neck move
 # together, with the collar pinned. Use actual guard travel, not input.
 static func _look_past_rim155(value:Dictionary)->Vector2:
-	var raised=smoothstep(.49,.80,float(value.get("guard",0.0)))
+	var raised=smoothstep(.43,.70,float(value.get("guard",0.0)))
 	var broad=smoothstep(.85,1.18,float(value.stats.get("shield_scale",1.0)))
-	return Vector2(-6.0*value.direction,-2.5)*raised*broad
+	# Lean past the moving edge, then settle as the arm extends.
+	var passing=1.0-smoothstep(.87,1.0,float(value.get("guard",0.0)))
+	return Vector2(-(7.5+3.0*passing)*value.direction,-3.5)*raised*broad
 
 static func head_transform(pose: Dictionary, value: Dictionary) -> Transform2D:
 	var frame=Rig115.head_transform(pose,value,float(Model.gait_pose(value).rider_pitch))
@@ -977,7 +979,7 @@ static func guard_hand148(raw:Vector2,facing:float,plated:bool=true,lean:=0.0,re
 	# Start this reach only once the hand clears the shaft pocket.
 	# At full recline the shoulder girdle winds back towards the saddle.
 	var recline=smoothstep(.52,.98,-lean)
-	var range_x=6.5-2.5*recline+17.5*smoothstep(95.0,107.0,-raw.y)
+	var range_x=6.5-2.5*recline+18.0*smoothstep(91.0,104.0,-raw.y)
 	var lift=smoothstep(56.0,89.0,-raw.y)
 	var extension=range_x*reach*lift
 	return Vector2(((5.0 if plated else 4.4)+travel+extension-3.0*recline)*facing,raw.y-3.0+5.0*lift)
@@ -1021,11 +1023,14 @@ static func guard_turn155(value:Dictionary,support:=1.0)->Transform2D:
 	var shield=Transform2D.IDENTITY
 	# Turn the high shield edge toward the incoming lance around the
 	# existing back strap. Only foreshorten in the camera projection.
-	var lift=smoothstep(.48,.76,float(value.get("guard",0.0)))*support
+	var lift=smoothstep(.46,.70,float(value.get("guard",0.0)))*support
 	if lift>0.0:
 		var wide=smoothstep(.86,1.18,float(value.stats.get("shield_scale",1.0)))
-		shield.y-=shield.x*(.23+.16*wide)*lift
-		shield.x*=1.0-(.18+.22*wide)*lift
+		# Angle the top edge away from the eye line during the lift.
+		# As the elbow extends, settle into the narrower facing angle.
+		var turn=1.0-smoothstep(.80,1.0,float(value.guard))
+		shield.y-=shield.x*(.23+.16*wide+.28*wide*turn)*lift
+		shield.x*=1.0-(.18+.22*wide+.06*wide*turn)*lift
 	return shield
 
 func visible_shield148(pose:Dictionary,arm:Dictionary)->Transform2D:

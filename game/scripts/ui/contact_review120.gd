@@ -37,7 +37,7 @@ class ContactDiagram extends Control:
 		var data:Dictionary=event.get("contact_geometry",{})
 		if not data.has("body") or not data.get("point") is Vector2:return
 		var origin=Vector2(data.body)
-		var incoming=Vector2(data.get("incoming",Vector2.RIGHT)).normalized()
+		var incoming=Vector2(data.get("shield_axis154",data.get("incoming",Vector2.RIGHT))).normalized()
 		if incoming.length_squared()<.1:incoming=Vector2.RIGHT
 		var entry=Vector2(data.point)
 		var bounds=Rect2(origin-Vector2.ONE*32,Vector2.ONE*64)
@@ -65,6 +65,18 @@ class ContactDiagram extends Control:
 			for vertex in shield:center += mapping*vertex
 			center/=shield.size()
 			var label_at := center
+			if event.get("zone")=="shield" and data.has("shield_axis154"):
+				# Clip to the face. A dotted projection is not a second hit.
+				var start=mapping*entry
+				var span=project_line154(start,incoming,points)
+				if span>8.0:
+					var along=start+incoming*span
+					draw_line(start,along,Color("362e1b"),4.0)
+					draw_dashed_line(start,along,Color("ffdb6d"),2.5,5.0)
+					var normal=Vector2(-incoming.y,incoming.x)
+					var gap=(center-start).dot(normal)
+					if absf(gap)<14.0:
+						label_at+=normal*((15.0 if gap>=0.0 else -15.0)-gap)
 			for zone in ["head","body","flank"]:
 				if data.get(zone) is Vector2 and center.distance_to(mapping*Vector2(data[zone]))<32:
 					label_at.x=clampf(center.x-42*signf(incoming.x if absf(incoming.x)>.1 else 1.0),16,size.x-16)
@@ -82,6 +94,14 @@ class ContactDiagram extends Control:
 		draw_circle(hit,5,Color("dd7059") if not event.get("glanced",false) else Color("8fc3d1"))
 		draw_arc(hit,9,0,TAU,24,Color("fff1d1"),2)
 
+	static func project_line154(start:Vector2,direction:Vector2,closed:PackedVector2Array)->float:
+		var axis=direction.normalized()
+		var span=0.0
+		for i in range(1,closed.size()):
+			var crossing=Geometry2D.segment_intersects_segment(start-axis*2.0,start+axis*512.0,closed[i-1],closed[i])
+			if crossing is Vector2:span=maxf(span,(crossing-start).dot(axis))
+		return span
+
 	func _caption(center:Vector2, caption:String)->void:
 		var font=UI.theme().default_font
 		var baseline=center+Vector2(-15,6)
@@ -95,7 +115,7 @@ func _ready()->void:
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	UI.panel(self,Rect2(Vector2.ZERO,size),Color(.025,.055,.045,.99))
 	UI.label(self,"命中复盘",Vector2(64,42),36,UI.GOLD)
-	UI.label(self,"箭头表示来枪方向，白环标出枪尖首次接触的位置。每次出枪只结算一次接触。",Vector2(64,94),18,UI.MUTED,1310)
+	UI.label(self,"白环标出枪尖首次接触的位置。盾面上的金色虚线表示冲击方向，每枪只结算一次。",Vector2(64,94),18,UI.MUTED,1310)
 	for side in range(2):
 		for event in contacts:
 			if event.get("type","hit")=="hit" and int(event.get("attacker",-1))==side:choices[side].append(event)
@@ -160,7 +180,7 @@ func _refresh_card(side:int)->void:
 		var actual=preload("res://scripts/ui/combat_status098.gd").history_hit139(contacts,side,int(event.get("pass",1)))
 		if actual.get("unseated",false) and not actual.get("shield_broke",false) and float(actual.get("rear_load153",0.0))>.35:
 			explanations[side].text="盾牌挡住了枪尖。接触时躯干仍在后仰，冲击使骑手失去支撑。"
-			actions[side].text="下次提前收住后仰，在冲击前回正身体。"
+			actions[side].text="白环落在盾的轮廓上。区分盾心和盾缘，要看冲击线离盾心有多远。"
 		elif float(event.get("guard_loss153",0.0))>.06:
 			actions[side].text="接触时盾臂疲劳，盾牌仍在移动。提前结束换防能减轻冲击。"
 	var weapon="这杆枪已断裂" if event.get("broke",false) else "这杆枪尚未断裂"

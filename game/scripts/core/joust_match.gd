@@ -975,6 +975,10 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 		"tip_before":Vector2(attacker.prev_tip),"tip_after":tip_position(attacker),"incoming":tip_velocity-target_velocity,
 		"attacker_direction":int(attacker.direction),"shield":Shield.world_polygon(Vector2(defender.prev_shield).lerp(shield_position(defender),at),lerpf(float(defender.get("prev_shield_angle",current_shield_angle)),current_shield_angle,at),int(defender.direction),str(defender.stats.get("shield_shape","kite")),float(defender.stats.get("shield_scale",1.0))) if float(defender.shield)>0.0 else PackedVector2Array()}
 	if found.zone=="shield":
+		# Reconstruct the exact local ray used for shield-region classification.
+		# The outline entry by itself always looks like an edge strike.
+		var face_angle=lerpf(float(defender.get("prev_shield_angle",current_shield_angle)),current_shield_angle,at)
+		event.contact_geometry["shield_axis154"]=Vector2(sweep.local_incoming).rotated(face_angle)*Vector2(defender.direction,1)
 		event.contact_local = sweep.contact_local
 		event.merge(Shield.contact_region(sweep.contact_local,sweep.local_incoming,str(defender.stats.get("shield_shape","kite")),float(defender.stats.get("shield_scale",1.0))))
 	elif found.zone in ["body","flank"]:

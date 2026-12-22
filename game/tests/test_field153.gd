@@ -14,6 +14,11 @@ func run():
 	for path in ["res://scripts/main.gd","res://scripts/battle.gd","res://tests/test_play153.gd","res://tests/test_brace153.gd","res://tests/test_seat153.gd"]:
 		var script=load(path)
 		if script==null or not script.can_instantiate():failures.append(path)
+	var shape=PackedVector2Array([Vector2(0,0),Vector2(40,0),Vector2(40,40),Vector2(0,40),Vector2(0,0)])
+	for direction in [Vector2.LEFT,Vector2.RIGHT]:
+		var x=40 if direction.x<0 else 0
+		if absf(Review.ContactDiagram.project_line154(Vector2(x,20),direction,shape)-40)>.01:failures.append("projection")
+		if Review.ContactDiagram.project_line154(Vector2(x,20),-direction,shape)>.01:failures.append("outward")
 	var hit={"type":"hit","zone":"shield","attacker":1,"defender":0,"pass":1,"damage":3.0,"points":1,"shield_before":400.0,"shield_after":299.0,"shield_region":"center","shield_broke":false,"rear_load153":1.0,"unseated":false,"broke":true}
 	var fall={"type":"unseat","zone":"shield","attacker":1,"defender":0,"pass":1,"ko_reason":"impact","unseated":true}
 	for variant in ["late","held","slip","next","other","empty"]:

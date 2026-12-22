@@ -157,9 +157,15 @@ func _draw() -> void:
 
 func _draw_equipment113() -> void:
 	var player: Dictionary=fighters[0]
+	if player.get("unseated",false):return
 	var broken = bool(player.get("broken",false))
-	text("残枪" if broken else "枪稳",Vector2(404,772),Color("e0ae59") if broken else MUTED,13)
-	bar(Rect2(446,761,194,9),0.0 if broken else float(player.lance_stability),Color("a5b484"))
+	if drill153.is_empty():
+		text("残枪" if broken else "枪稳",Vector2(404,772),Color("e0ae59") if broken else MUTED,13)
+		bar(Rect2(446,761,194,9),0.0 if broken else float(player.lance_stability),Color("a5b484"))
+	else:
+		var support=clampf(float(player.get("seat_support",1.0)),0,1)
+		text("支撑",Vector2(404,772),MUTED,13)
+		bar(Rect2(446,761,194,9),support,Color("ed9168") if support<.35 else Color("a5b484"))
 	text("盾牌",Vector2(658,772),MUTED,13)
 	bar(Rect2(700,761,194,9),float(player.shield)/maxf(1,float(player.stats.get("shield_capacity",150))),Color("7da7a6"))
 
@@ -202,13 +208,15 @@ func _draw_minimal113() -> void:
 		var shield_fraction=float(f.shield)/maxf(1.0,float(f.stats.get("shield_capacity",95)))
 		var shield_state="盾已碎" if shield_fraction<=0 else ("盾将破" if shield_fraction<.35 else ("盾受损" if shield_fraction<.85 else "盾完好"))
 		var weapon="断枪" if f.broken else ("枪受损" if float(f.durability)<float(f.stats.get("durability",100))*.5 else "枪完好")
-		if i==1:
+		if f.get("unseated",false):
+			weapon="枪脱手"
+		elif i==1:
 			var support=support_text153(f)
 			text(_guard_readout(f)+(" · "+support if not support.is_empty() else ""),Vector2(x+88,77),INK,14)
 		elif condition.is_empty() and int(f.get("seat_warning153",0))>0:
 			text(support_text153(f),Vector2(x+32,77),Color("ffca83"),14)
 		text(weapon+" · "+shield_state,Vector2(x+(235 if i==1 else 130),77),Color("e0ae59") if f.broken or shield_fraction<.35 else MUTED,13)
-		if i==0 and shield_fraction>0:
+		if i==0 and shield_fraction>0 and not f.get("unseated",false):
 			# Local arm reserve is independent of shield durability and HP.
 			var reserve=clampf(float(f.get("guard_arm",100.0))*.01,0.0,1.0)
 			var ink=Color("d35d40") if reserve<.35 else (Color("e0ae59") if reserve<.65 else Color("7da7a6"))

@@ -54,6 +54,24 @@ func click(text):
 	failures.append("button missing "+text)
 	return false
 
+# Source-only equipment sweep. Install the catalogue loadout before the
+# staged Battle builds either rider. Never force contact, HP or a fall.
+func equip_before_spawn(state,kit:Array):
+	if battle.presentation_ready or not battle.staged_startup:
+		failures.append("kit too late")
+		return
+	var gear=state.default_profile().equipped.duplicate()
+	gear.shield="%s_shield_%d"%[kit[0],kit[2]]
+	gear.lance="%s_lance_%s_%d"%[kit[0],kit[3],kit[4]]
+	if kit[1]>=0:
+		gear.armor="%s_armor_%d"%[kit[0],kit[1]]
+		gear.helmet="%s_helmet_%d"%[kit[0],kit[1]]
+	var stats=preload("res://scripts/core/catalogue.gd").stats(state.items,gear)
+	var drill=preload("res://scripts/core/shield_support153.gd")
+	stats.appearance=state.player_stats().appearance
+	battle.match_model=preload("res://scripts/core/joust_match.gd").new("arena",stats,drill.kit(state.items),drill.SEED)
+	drill.begin(battle.match_model)
+
 func run():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--folder="):folder=arg.trim_prefix("--folder=")
@@ -76,16 +94,22 @@ func run():
 	await process_frame
 	await snap("menu")
 	before=state.profile.duplicate(true)
-	for i in 4:
+	var kits={}
+	if OS.get_cmdline_user_args().has("--kits154"):
+		kits=load("res://tests/test_pose145.gd").KITS147
+	var count=4 if kits.is_empty() else kits.size()
+	for i in count:
 		leaned=false
 		centered=false
-		turn=i
+		turn=i if kits.is_empty() else (1 if OS.get_cmdline_user_args().has("--center154") else 0)
 		var previous=main.battle
-		if not click(["盾击练习","重试同一枪","换一条来枪","换一条来枪"][i]):break
+		var action=["盾击练习","重试同一枪","换一条来枪","换一条来枪"][i] if kits.is_empty() else ("盾击练习" if i==0 else "重试同一枪")
+		if not click(action):break
 		battle=main.battle
-		if not is_instance_valid(battle) or previous==battle or battle.defence_line153!=maxi(0,i-1):
+		if not is_instance_valid(battle) or previous==battle or battle.defence_line153!=maxi(0,turn-1):
 			failures.append("navigation "+str(i))
 			break
+		if not kits.is_empty():equip_before_spawn(state,kits.values()[i])
 		var since=Time.get_ticks_msec()
 		var near=false
 		var frame=0
@@ -110,8 +134,14 @@ func run():
 		await snap("result"+str(i))
 		var hit=preload("res://scripts/ui/combat_status098.gd").history_hit139(battle.exchange_log,1,1)
 		rows.append({"result":main.pending_result.duplicate(true),"events":battle.exchange_log.duplicate(true),"line":battle.defence_line153})
+		if main.reward.get("coins",1)!=0 or state.profile!=before:failures.append("practice affected profile")
+		if not kits.is_empty():
+			rows[-1]["kit"]=kits.keys()[i]
+			rows[-1]["centered"]=centered
+			if OS.get_cmdline_user_args().has("--center154") and not centered:failures.append("reset missing")
+			if hit.is_empty() or battle.exchange_log.filter(func(e):return e.type=="hit").size()!=1:failures.append("invalid contact "+str(i))
+			continue
 		if i<2 and (hit.get("zone")!="shield" or hit.get("shield_broke",false) or bool(hit.get("unseated",false))!=(i==0)):failures.append("unexpected defence "+str(i))
-		if main.reward.get("coins",1)!=0 or state.profile!=before:failures.append("profile changed")
 		if i==0:
 			if not click("命中复盘"):break
 			await process_frame
@@ -126,12 +156,9 @@ func run():
 			if hit.get("zone")!="flank":failures.append("low line")
 			if not click("返回练习场"):break
 			if main.page!="practice_setup":failures.append("exit route")
-	if rows.size()!=4:failures.append("incomplete")
+	if rows.size()!=count:failures.append("incomplete")
 	FileAccess.open(folder+"/report.json",FileAccess.WRITE).store_string(JSON.stringify({"rows":rows,"failures":failures}, "  "))
 	print("PLAY153 ",rows.size()," ",failures)
-	main.set_meta("qa_shutdown_started",true)
-	main._close_battle()
-	main.queue_free()
-	await process_frame
-	await process_frame
-	quit(0 if failures.is_empty() else 1)
+	# Keep the audio mixer alive for the same drain period as a player exit.
+	await main._shutdown_and_quit()
+	if not failures.is_empty():quit(1)

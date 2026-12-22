@@ -142,6 +142,7 @@ var runup_panel: Control
 var contact_panel: Control
 const Brace153=preload("res://scripts/core/shield_support153.gd")
 var defence_line153: int = -1
+var drill_sight154: Control
 var practice = false
 var trial_stats143: Dictionary = {}
 var trial_label143 := ""
@@ -249,6 +250,7 @@ func _build_battle_details() -> void:
 	add_child(sight_layer)
 	var sight = preload("res://scripts/visual/helmet_view.gd").new()
 	sight.battle = self
+	if defence_line153>=0:drill_sight154=sight
 	sight_layer.add_child(sight)
 	# FEEL-097: bullet-time grade (edge vignette while the moment is held and
 	# one soft flash on the freeze), above the field and below the HUD.
@@ -826,6 +828,10 @@ func _handle_event(event: Dictionary) -> void:
 			recorded["pass"] = match_model.pass_number
 			exchange_log.append(recorded)
 			pass_connected = true
+			# In the single-contact lesson the strike is now fixed. Reveal the
+			# pelvis and stirrups during recovery without changing live defence.
+			if is_instance_valid(drill_sight154) and not paused:
+				drill_sight154.create_tween().tween_property(drill_sight154,"modulate:a",0.0,.20)
 			var index = int(event.defender)
 			var strength = clampf(Exchange.contact_strength(event),.15,1.0)
 			riders[index].receive_impact(strength,event.zone=="shield")
@@ -1381,7 +1387,8 @@ func _update_hud() -> void:
 		guard_text = "盾碎了，侧身避枪"
 	for i in range(guard_buttons.size()):
 		guard_buttons[i].button_pressed = i==guard_slot
-		guard_buttons[i].disabled = float(f.shield)<=0 or is_finished
+		guard_buttons[i].visible = not f.get("unseated",false)
+		guard_buttons[i].disabled = float(f.shield)<=0 or is_finished or f.get("unseated",false)
 	var tactics_text = "%s　|　枪稳 %d%%　|　平衡 %d%%　|　重心 %d%%　|　盾 %d%%　|　臂力 %d%%" % [guard_text,roundi(float(f.lance_stability)*100),roundi(f.balance),roundi((1.0-float(f.get("unsteady",0.0)))*100),roundi(float(f.shield)/float(f.stats.get("shield_capacity",78.0))*100),roundi(float(f.get("arm",100.0)))]
 	if not detailed:
 		tactics_text = guard_text
@@ -1526,6 +1533,18 @@ func _update_hud() -> void:
 		if not notice.is_empty():aim_text=notice
 		hint.visible=true
 		hint.text="左侧上下滑动倾身，轻触底栏换盾" if using_touch132 else ("滚轮向下后仰 · 按中键回正 · 向上前倾" if GameState.profile.settings.mouse_only else "W 前倾　S 后仰　松开回正 · 提前架盾")
+	if defence_line153>=0 and not exchange_log.is_empty() and not f.ko:
+		var first:Dictionary=exchange_log[0]
+		if first.get("zone","")=="shield":
+			aim_text="盾牌破裂 · 观察骑手能否坐稳" if first.get("shield_broke",false) else "来枪已挡住 · 留意鞍座支撑"
+		else:
+			aim_text="来枪越过盾牌 · "+Cues.contact_name(first)
+		hint.visible=false
+	if f.get("unseated",false):
+		hud_guard_help113.visible=false
+		hint.visible=false
+		aim_text=_terminal_notice113(f)
+		aim_label.get_parent().visible=true
 	aim_label.text=aim_text
 	hud_brand113.visible=detailed
 	hud_context113.position.x=290 if detailed else 24

@@ -257,6 +257,7 @@ func _build_battle_details() -> void:
 	impact_grade = Control.new()
 	impact_grade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	impact_grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	impact_grade.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	impact_grade.draw.connect(_draw_impact_grade)
 	sight_layer.add_child(impact_grade)
 	sound = SoundBank.new()
@@ -1052,6 +1053,21 @@ func _draw_ground_rush133() -> void:
 		if i%3==0:
 			impact_grade.draw_rect(Rect2(x+length,y-5,8,4),dark)
 
+static var vignette159: GradientTexture2D
+static func _impact_vignette159() -> GradientTexture2D:
+	if vignette159==null:
+		var falloff = Gradient.new()
+		falloff.offsets = PackedFloat32Array([0.0,.55,.80,1.0])
+		falloff.colors = PackedColorArray([Color(.03,.02,.02,0),Color(.03,.02,.02,0),Color(.03,.02,.02,.16),Color(.03,.02,.02,.46)])
+		vignette159 = GradientTexture2D.new()
+		vignette159.gradient = falloff
+		vignette159.width = 256
+		vignette159.height = 144
+		vignette159.fill = GradientTexture2D.FILL_RADIAL
+		vignette159.fill_from = Vector2(.5,.5)
+		vignette159.fill_to = Vector2(1.0,1.0)
+	return vignette159
+
 func _draw_impact_grade() -> void:
 	_draw_ground_rush133()
 	# FEEL-097: frames the held moment. Edge bands darken the arena while the
@@ -1063,18 +1079,14 @@ func _draw_impact_grade() -> void:
 	var strength = clampf(float(exchange_state.get("strength",0.0)),0.0,1.0)
 	var weight = 1.0-float(exchange_state.get("release",0.0)) if state=="release" else 1.0
 	var amount = weight*lerpf(.35,1.0,strength)*(1.15 if bool(exchange_state.get("ko",false)) else 1.0)
-	var safe = COMBAT_SAFE_RECT
-	for band in range(7):
-		var r = safe.grow(-band*14.0)
-		var color = Color(.03,.02,.02,.24*amount*(1.0-band/7.0))
-		impact_grade.draw_rect(Rect2(r.position,Vector2(r.size.x,14)),color)
-		impact_grade.draw_rect(Rect2(Vector2(r.position.x,r.end.y-14),Vector2(r.size.x,14)),color)
-		impact_grade.draw_rect(Rect2(r.position+Vector2(0,14),Vector2(14,r.size.y-28)),color)
-		impact_grade.draw_rect(Rect2(Vector2(r.end.x-14,r.position.y+14),Vector2(14,r.size.y-28)),color)
+	# VIEW-159: one continuous falloff over the whole arena. The old inset
+	# bands stopped short of the screen edge and read as a drawn rectangle.
+	var area = Rect2(Vector2.ZERO,impact_grade.size)
+	impact_grade.draw_texture_rect(_impact_vignette159(),area,false,Color(1,1,1,amount))
 	if state=="contact":
 		var flash = (1.0-smoothstep(0.0,.09,float(exchange_state.get("stage_elapsed",0.0))))*lerpf(.08,.20,strength)
 		if flash>.002:
-			impact_grade.draw_rect(safe,Color(1.0,.97,.88,flash))
+			impact_grade.draw_rect(area,Color(1.0,.97,.88,flash))
 
 func _safe_camera_offset(offset: Vector2) -> Vector2:
 	# Camera offsets bypass position framing. Bound the final kick as well,

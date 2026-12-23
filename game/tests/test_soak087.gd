@@ -47,7 +47,7 @@ func hide_and_check(label: String, seconds: float) -> void:
 		if not bool(after.paused) or not is_equal_approx(float(after.x),float(before.x)):failures.append("Hidden battle advanced or failed to pause")
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	await settle(1.2)
-	if not DisplayServer.window_can_draw() or Engine.max_fps!=60:failures.append(label+" failed to restore normal presentation")
+	if not DisplayServer.window_can_draw() or Engine.max_fps not in [60,120]:failures.append(label+" failed to restore normal presentation")
 
 func capture(tag: String) -> void:
 	await RenderingServer.frame_post_draw

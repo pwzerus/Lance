@@ -59,6 +59,11 @@ const LEG_KICK = {"head":11.0,"body":15.0,"flank":17.0,"shield":8.0}
 const HORSE_KICK = 13.0
 const START_X = 2200.0
 const EXIT_X = 850.0
+# PACE-159: a pass ends once the riders are clear of EACH OTHER. The former
+# fixed line at each end made a fast horse canter on alone, up to six extra
+# seconds, until a slow opponent met off-centre had also crossed the middle.
+const CLEAR_GAP159 = 1200.0
+const FULL_GAP159 = EXIT_X*2.0
 const TROT_SPEED = 210.0
 const GALLOP_SPEED = 480.0
 const SURGE_SPEED = 515.0
@@ -204,6 +209,7 @@ var single_defence153=false
 var mode = "arena"
 var phase = "ready"
 var phase_time = 2.6
+var ride_rate159: Array[float] = [0.0,0.0]
 var pass_number = 1
 var pace155=preload("res://scripts/core/pace_ledger155.gd").new()
 var fighters: Array = []
@@ -823,6 +829,7 @@ func step(delta: float) -> void:
 		var accelerating = bool(fighter.boost)
 		var stamina_rate = -Condition.urged_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier) if accelerating else Condition.recovery_rate(fighter.stats,float(fighter.speed),GALLOP_SPEED*multiplier,TROT_SPEED*multiplier)
 		fighter.stamina = clampf(float(fighter.stamina)+stamina_rate*delta,0.0,100.0)
+		ride_rate159[rider_index155] = stamina_rate
 		fighter.stride156=Condition.stride_next(float(fighter.stride156),float(fighter.speed),GALLOP_SPEED*multiplier,delta)
 		var ceiling = minf(Condition.gallop_ceiling(float(fighter.stamina)),Condition.stride_ceiling(fighter.stride156))
 		var target_speed = (maxf(GALLOP_SPEED*ceiling,TROT_SPEED) if accelerating else TROT_SPEED) * multiplier
@@ -880,14 +887,42 @@ func step(delta: float) -> void:
 		_cache_pose(fighter)
 	if fighters[0].ko or fighters[1].ko or fighters[0].dead or fighters[1].dead:
 		_finish("terminal")
-	elif float(fighters[0].x) > EXIT_X and float(fighters[1].x) < -EXIT_X:
+	elif ride_out_done159():
 		if single_defence153 or pass_number >= MAX_PASSES:
 			_finish("hp")
 		else:
+			_credit_ride_out159()
 			pass_number += 1
 			phase = "turn"
 			phase_time = 1.6
 			events.append({"type": "turn", "pass": pass_number})
+
+func ride_out_done159() -> bool:
+	var gap = float(fighters[0].x)-float(fighters[1].x)
+	# The single-lance drill keeps its longer look at the saddle recovering.
+	if gap>=FULL_GAP159: return true
+	if gap<CLEAR_GAP159 or single_defence153: return false
+	# Never cut away from a rider who is still sliding or slumping: the fall
+	# may yet decide this pass. FULL_GAP still bounds the wait.
+	for fighter in fighters:
+		if int(fighter.get("seat_warning153",0))>0 or float(fighter.get("slump",0.0))>0.0: return false
+	return true
+
+func _credit_ride_out159() -> void:
+	# Pay out the breath (or the spurring) of the ground no longer shown. The
+	# time is exactly what both riders needed to pass the former end lines, so
+	# a shorter wait changes neither horse's reserve for the next pass.
+	var seconds = 0.0
+	for fighter in fighters:
+		var left = EXIT_X-float(fighter.x)*int(fighter.direction)
+		seconds = maxf(seconds,left/maxf(60.0,float(fighter.speed)))
+	seconds = minf(seconds,12.0)
+	for i in range(2):
+		var fighter = fighters[i]
+		fighter.stamina = clampf(float(fighter.stamina)+ride_rate159[i]*seconds,0.0,100.0)
+		var arm = Condition.arm_rate(fighter.stats,0.0,0.0)*seconds
+		fighter.arm = minf(100.0,float(fighter.get("arm",100.0))+arm)
+		fighter.guard_arm = minf(100.0,float(fighter.get("guard_arm",100.0))+arm)
 
 static func swept_circle(old_tip: Vector2, new_tip: Vector2, old_center: Vector2, new_center: Vector2, radius: float) -> float:
 	var start = old_tip - old_center

@@ -37,6 +37,25 @@ func _poll141()->void:
 	# "available" reports a commit limit, not available physical memory.
 	_check_pressure141(int(OS.get_memory_info().get("free",-1)))
 
+# VIEW-159: show every 120 Hz riding step on a fast display. A 60 Hz display
+# is unchanged, and drawing beyond the simulation rate would add no motion.
+const BASE_FPS159 = 60
+const HIGH_FPS159 = 120
+static func target_fps159(high: bool, refresh: float) -> int:
+	if not high or not is_finite(refresh) or refresh<=BASE_FPS159: return BASE_FPS159
+	return mini(HIGH_FPS159,roundi(refresh))
+
+var frame_cap159 = BASE_FPS159
+var next_display159 = 0
+
+func _poll_display159() -> void:
+	var now = Time.get_ticks_msec()
+	if now<next_display159: return
+	next_display159 = now+500 # Also follows a window moved to another screen.
+	var refresh = DisplayServer.screen_get_refresh_rate(DisplayServer.window_get_current_screen())
+	var state = get_node_or_null("/root/GameState")
+	frame_cap159 = target_fps159(state==null or bool(state.profile.settings.get("high_fps",true)),refresh)
+
 static func suspended() -> bool:
 	return DisplayServer.get_name() != "headless" and not DisplayServer.window_can_draw()
 
@@ -57,7 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	_poll141()
 	var hidden = suspended()
-	Engine.max_fps = 10 if hidden else 60
+	_poll_display159()
+	Engine.max_fps = 10 if hidden else frame_cap159
 	var main = get_parent()
 	if was_suspended and not hidden:
 		# Pending redraws may have been cleared during minimize. Paused riders do

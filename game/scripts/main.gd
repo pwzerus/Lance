@@ -1852,7 +1852,10 @@ func show_settings() -> void:
 	difficulty.item_selected.connect(func(value):_change_setting("free_difficulty",value))
 	panel.add_child(difficulty)
 	UI.check(panel,"垂直同步 · 撕裂时开启",bool(GameState.profile.settings.get("vsync",false)),Vector2(28,452),func(value):_change_setting("vsync",value))
-	UI.label(panel,"关闭可减少显示等待；游戏仍限制为最高 60 帧。",Vector2(28,499),15,UI.MUTED,620)
+	var fast159 = UI.check(panel,"高刷新率 · 120 帧",bool(GameState.profile.settings.get("high_fps",true)),Vector2(376,452),func(value):_change_setting("high_fps",value))
+	fast159.custom_minimum_size.x = 0
+	fast159.set_deferred("size",Vector2(272,42))
+	UI.label(panel,"跟随屏幕刷新率。想省电或降低发热，可关闭并限制为 60 帧。",Vector2(28,499),15,UI.MUTED,620)
 	settings_notice = UI.label(panel,"修改后自动保存",Vector2(28,538),15,UI.MUTED,620)
 	UI.button(panel,"返回营地",Rect2(28,581,620,49),show_home,true)
 	UI.panel(screen,Rect2(810,123,565,656),Color(.055,.10,.08,.95))
@@ -1954,7 +1957,7 @@ func _settings_save_notice() -> void:
 		settings_notice.tooltip_text = GameState.save_error
 
 func _apply_display_settings() -> void:
-	# Keep the independent 60 FPS cap in WindowActivity. On this Windows/GL
+	# Keep the independent frame cap in WindowActivity. On this Windows/GL
 	# setup swap synchronization stalled isolated rendering far below budget.
 	# Players can restore sync if tearing is visible; no quality or RAM change.
 	if DisplayServer.get_name()=="headless": return

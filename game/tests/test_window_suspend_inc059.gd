@@ -60,7 +60,7 @@ func run() -> void:
 			check(main.battle.match_model.fighters[0].x==x,page+": simulation stayed paused")
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		await wait_real(1)
-		check(Engine.get_frames_drawn()>frames and Engine.max_fps==60,page+": display and frame cap restored")
+		check(Engine.get_frames_drawn()>frames and Engine.max_fps in [60,120],page+": display and frame cap restored")
 		if main.battle:
 			check(main.battle.paused and paused,page+": restore did not silently unpause")
 		if page in ["home","arena"]:

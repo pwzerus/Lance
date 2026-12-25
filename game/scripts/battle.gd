@@ -401,7 +401,7 @@ func _build_hud_top() -> void:
 	# Every normal HUD element stays in one of the edge bands. The middle
 	# rectangle belongs to the riders, including raised shields and hooves.
 	var top = UI.panel(hud,Rect2(0,0,1440,58),Color(.045,.08,.065,.96))
-	hud_brand113=UI.label(top,"LANCE & LAUREL",Vector2(20,12),22,UI.GOLD)
+	hud_brand113=UI.label(top,"Lance & Laurel",Vector2(20,6),30,UI.GOLD)
 	var title = "跟教练练习" if practice_guide else ("练习场" if practice else (("竞技场" if mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)]))
 	if not trial_stats143.is_empty():title = "试骑  ·  "+trial_label143+"  ·  不计奖励"
 	if not level.is_empty():
@@ -567,7 +567,7 @@ func _draw_fall_badge137()->void:
 	c.draw_colored_polygon(border,Color("095351"))
 	c.draw_polyline(border,ink,6)
 	c.draw_polyline(border,gold,2)
-	c.draw_string(hud.get_theme_default_font(),centre+Vector2(-20,8),"你",HORIZONTAL_ALIGNMENT_CENTER,40,23,Color("fff4cd"))
+	c.draw_string(hud.get_theme_default_font(),centre+Vector2(-20,8),UI.Lingo.say("你"),HORIZONTAL_ALIGNMENT_CENTER,40,23,Color("fff4cd"))
 
 func combat_safe_rect() -> Rect2:
 	return COMBAT_SAFE_RECT

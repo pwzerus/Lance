@@ -109,10 +109,13 @@ class ContactDiagram extends Control:
 		return span
 
 	func _caption(center:Vector2, caption:String)->void:
+		var english=UI.Lingo.english
+		caption=UI.Lingo.say(caption)
 		var font=UI.theme().default_font
-		var baseline=center+Vector2(-15,6)
-		draw_string_outline(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,30,17,3,Color("202820"))
-		draw_string(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,30,17,Color("fff3d6"))
+		var column=70 if english else 30
+		var baseline=center+Vector2(-column*.5,6)
+		draw_string_outline(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,column,17,3,Color("202820"))
+		draw_string(font,baseline,caption,HORIZONTAL_ALIGNMENT_CENTER,column,17,Color("fff3d6"))
 
 func _ready()->void:
 	size=Vector2(1440,810)

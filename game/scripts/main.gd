@@ -190,6 +190,7 @@ func _ready() -> void:
 		OS.alert("请从发布包最外层的 LanceAndLaurel.exe 启动，以启用内存保护。开发目录也可使用 Play-Latest.cmd。", "骑枪与桂冠")
 		get_tree().quit(2)
 		return
+	UI.set_language(str(GameState.profile.settings.get("language","zh")))
 	get_window().title = "骑枪与桂冠 · Lance & Laurel v"+build_version
 	print("GALUMU_BUILD v",build_version)
 	get_tree().auto_accept_quit = false
@@ -225,6 +226,8 @@ func _ready() -> void:
 
 func _clear_screen() -> void:
 	_flush_audio_settings()
+	# A loaded save may carry the other display language.
+	UI.set_language(str(GameState.profile.settings.get("language","zh")))
 	if screen:
 		# Deferred deletion keeps the old controls alive until frame end.
 		# Hide them immediately so a second queued click cannot hit stale UI.
@@ -248,12 +251,15 @@ func _clear_screen() -> void:
 	armory_cards.clear()
 
 func _header(subtitle: String) -> void:
-	UI.label(screen,"LANCE & LAUREL",Vector2(52,28),25,UI.GOLD)
+	UI.label(screen,"Lance & Laurel",Vector2(52,20),34,UI.GOLD)
 	UI.label(screen,subtitle,Vector2(340,36),16,UI.MUTED)
 	currency_label = UI.label(screen,"银币 %s   声望 %s" % [_short_number(int(GameState.profile.coins)),_short_number(int(GameState.profile.renown))],Vector2(1080,35),18,UI.GOLD)
-	UI.separator(screen,Vector2(52,76),1336)
+	UI.ornament(screen,Vector2(52,79),1336)
 
 func _short_number(value: int) -> String:
+	if UI.Lingo.english:
+		if value>=1000000: return "%.1fM" % (float(value)/1000000)
+		return "%.1fK" % (float(value)/1000) if value>=10000 else str(value)
 	if value>=100000000:
 		return "%.1f亿" % (float(value)/100000000)
 	if value>=10000:
@@ -336,13 +342,13 @@ func show_home() -> void:
 	screen.add_child(camp)
 	var save_caption = "进度待保存" if GameState.profile_save_pending else "自动保存已开启"
 	UI.label(screen,save_caption+"　v"+build_version,Vector2(532,33),18,UI.GOLD if GameState.profile_save_pending else UI.MUTED).name="HomeSaveStatus"
-	UI.label(screen,"骑枪与桂冠",Vector2(74,123),57,UI.INK)
+	UI.label(screen,"骑枪与桂冠",Vector2(74,104),76,UI.INK).name="HomeTitle162"
 	UI.label(screen,"尘土扬起之前，决定这一枪。",Vector2(80,211),23,UI.MUTED)
 	var cleared = GameState.profile.get("campaign_cleared",[]).size()
 	var campaign = UI.button(screen,"关卡挑战  %d/%d" % [cleared,Campaign.COUNT],Rect2(78,270,298,96),func():show_levels(),true)
-	campaign.add_theme_font_size_override("font_size",24)
+	UI.dress(campaign,"banner",Color("8c2f28"),"lance",27)
 	var start = UI.button(screen,"自由对战",Rect2(394,270,298,96),show_match_setup)
-	start.add_theme_font_size_override("font_size",24)
+	UI.dress(start,"banner",Color("2b567a"),"cross",27)
 	var route143="全部关卡已通关  ·  挑战远征，争取不败桂冠。"
 	var next143=next_number143()
 	if next143>0:
@@ -354,21 +360,24 @@ func show_home() -> void:
 				route143+="    ·    可配齐绗缝防具"
 		elif next143%Campaign.PER_CHAPTER==0:route143+="    ·    章节决战"
 	UI.label(screen,route143,Vector2(80,379),22,UI.INK,612).name="CampGoal143"
-	UI.button(screen,"军械库",Rect2(78,427,298,96),show_armory).add_theme_font_size_override("font_size",24)
-	UI.button(screen,"练习场",Rect2(394,427,298,96),show_practice_setup).add_theme_font_size_override("font_size",24)
+	UI.dress(UI.button(screen,"军械库",Rect2(78,427,298,96),show_armory),"banner",Color("2f5f45"),"helm",27)
+	UI.dress(UI.button(screen,"练习场",Rect2(394,427,298,96),show_practice_setup),"banner",Color("8a6524"),"target",27)
 	UI.label(screen,"换上你的纹章与装备",Vector2(88,532),18,UI.MUTED)
 	UI.label(screen,"补练实击与格挡" if _needs_combat_refresher122() else "分步上手与自由对冲",Vector2(404,532),18,UI.MUTED)
-	UI.button(screen,"存档 / 继续进度",Rect2(78,568,298,96),show_saves).add_theme_font_size_override("font_size",22)
+	UI.dress(UI.button(screen,"存档 / 继续进度",Rect2(78,568,298,96),show_saves),"banner",Color("4d5a63"),"scroll",23)
 	var travel = "骑士远征"
 	if not GameState.profile.journey.is_empty():
 		travel = "远征战报" if GameState.profile.journey.stage=="ended" else "继续远征 · %d 胜" % GameState.profile.journey.wins
 	var expedition=UI.button(screen,travel,Rect2(394,568,298,96),show_journey)
 	expedition.name="BeginJourney"
-	expedition.add_theme_font_size_override("font_size",22)
-	UI.button(screen,"历史手记",Rect2(78,681,136,94),show_history)
-	UI.button(screen,"设置",Rect2(226,681,108,94),show_settings)
-	UI.button(screen,"玩法与制作说明",Rect2(346,681,198,94),show_help)
-	UI.button(screen,"保存并退出",Rect2(556,681,136,94),_save_and_exit)
+	UI.dress(expedition,"banner",Color("5d3a6b"),"star",24)
+	var board = Color("5b4128")
+	UI.dress(UI.button(screen,"历史手记",Rect2(78,686,146,82),show_history),"plank",board,"book",19,30)
+	UI.dress(UI.button(screen,"设置",Rect2(234,686,118,82),show_settings),"plank",board,"shoe",19,30)
+	UI.dress(UI.button(screen,"玩法与制作说明",Rect2(362,686,178,82),show_help),"plank",board,"quill",17,30)
+	UI.dress(UI.button(screen,"保存并退出",Rect2(550,686,142,82),_save_and_exit),"plank",board,"tent",17,30)
+	var tongue = UI.button(screen,"中文" if UI.Lingo.english else "English",Rect2(966,26,96,34),toggle_language162)
+	tongue.name = "Language162"
 	UI.label(screen,"你的骑士",Vector2(813,122),16,UI.GOLD)
 	var current_kit = GameState.profile.equipped
 	var garment = Catalogue.find(GameState.items,current_kit.armor)
@@ -385,17 +394,17 @@ func show_home() -> void:
 	# With rivals the third entry shares the space of two, clear of the horse.
 	var has_rivals160 = Rivals160.numbers().any(func(n):return Rivals160.unlocked(GameState.profile,n))
 	var side_height160 = 62 if has_rivals160 else 94
-	UI.button(screen,"角色外观",Rect2(1130,95,240,side_height160),show_character).add_theme_font_size_override("font_size",22)
+	UI.dress(UI.button(screen,"角色外观",Rect2(1130,95,240,side_height160),show_character),"plank",board,"face",22,32)
 	var try_on=UI.button(screen,"行装试配",Rect2(1130,164 if has_rivals160 else 201,240,side_height160),func():show_outfit143("ride" if GameState.profile.equipped.horse=="horse_donkey" else "padded"))
 	try_on.name="OpenOutfit143"
-	try_on.add_theme_font_size_override("font_size",22)
+	UI.dress(try_on,"plank",board,"coat",22,32)
 	if has_rivals160:
 		var waiting160 = Rivals160.waiting(GameState.profile)
 		var feud160 = UI.button(screen,"宿敌名册"+("  ·  %d" % waiting160 if waiting160>0 else ""),Rect2(1130,233,240,side_height160),func():show_rivals160())
 		feud160.name = "OpenRivals160"
-		feud160.add_theme_font_size_override("font_size",22)
+		UI.dress(feud160,"plank",Color("6e2b22"),"swords",22,32)
 	_add_preview(Vector2(1072,660),1.30)
-	var champion = UI.panel(screen,Rect2(766,690,606,94),Color(.045,.085,.065,.96))
+	var champion = UI.sheet(screen,Rect2(766,690,606,94))
 	var next_era = era+1
 	var journey = "即将开放："+Catalogue.ERA_NAMES[next_era] if next_era<Catalogue.ERAS.size() else "历代工坊已开放"
 	UI.label(champion,journey,Vector2(22,12),18,UI.GOLD)
@@ -405,13 +414,13 @@ func show_home() -> void:
 	var progress = ColorRect.new()
 	progress.position=Vector2(22,49)
 	progress.size=Vector2(562,6)
-	progress.color=Color("27362b")
+	progress.color=Color("a08a5f")
 	progress.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	champion.add_child(progress)
 	var progress_fill=ColorRect.new()
 	var fraction=1.0 if next_era>=Catalogue.ERAS.size() else clampf(float(int(GameState.profile.renown)-Catalogue.ERA_REQUIREMENTS[era])/float(Catalogue.ERA_REQUIREMENTS[next_era]-Catalogue.ERA_REQUIREMENTS[era]),0,1)
 	progress_fill.size=Vector2(562*fraction,6)
-	progress_fill.color=UI.GOLD
+	progress_fill.color=Color("8c2f28")
 	progress_fill.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	progress.add_child(progress_fill)
 	var honor122=CampaignHonors122.highest_title(GameState.profile)
@@ -426,6 +435,11 @@ func show_home() -> void:
 	_queue_opponent_assets()
 	queue_redraw()
 
+func toggle_language162() -> void:
+	GameState.set_setting("language","zh" if UI.Lingo.english else "en")
+	if page=="settings": show_settings()
+	else: show_home()
+
 func show_save_recovery(notice: String = "") -> void:
 	page = "recovery"
 	_clear_screen()
@@ -436,7 +450,7 @@ func show_save_recovery(notice: String = "") -> void:
 	UI.label(screen,"选择恢复或开始新旅程时，游戏会先保留损坏文件副本；保留失败就不会替换原文件。",Vector2(104,312),19,UI.MUTED,1210)
 	for slot in range(1,4):
 		var data = GameState.read_slot(slot)
-		var card = UI.panel(screen,Rect2(104+(slot-1)*412,380,390,150))
+		var card = UI.sheet(screen,Rect2(104+(slot-1)*412,380,390,150))
 		UI.label(card,"手动存档 %d" % slot,Vector2(18,12),23,UI.GOLD)
 		UI.label(card,"没有可用的手动存档" if data.is_empty() else "%s · %s 场比赛" % [data.saved_at,_short_number(int(data.profile.matches))],Vector2(18,50),16,UI.MUTED,354)
 		var button = UI.button(card,"恢复此存档",Rect2(18,91,354,42),func():_confirm_slot_operation(slot,true))
@@ -482,7 +496,7 @@ func show_character() -> void:
 	character_face_preview.position = Vector2(737,272)
 	character_face_preview.appearance = appearance_draft.duplicate(true)
 	screen.add_child(character_face_preview)
-	UI.label(face_panel,"眼睛与眉须细节预览",Vector2(24,307),14,UI.MUTED,205)
+	UI.label(face_panel,"眼睛与眉须细节预览",Vector2(24,300),14,UI.MUTED,205)
 	UI.label(screen,"上马预览",Vector2(1010,222),18,UI.GOLD)
 	var stats = GameState.player_stats().duplicate(true)
 	stats["appearance"] = appearance_draft.duplicate(true)
@@ -546,10 +560,9 @@ func _level_card132(card:Panel, number:int, unlocked:bool) -> void:
 	var selected=number==level_selected
 	for visual in ["normal","hover","pressed","disabled","focus"]:
 		var active=visual in ["hover","pressed","focus"]
-		var border=UI.GOLD if selected or active else Color("566047")
+		var border=UI.GOLD if selected or active else Color("6b6544")
 		var fill=Color("23392e") if active and visual!="focus" else Color.TRANSPARENT
-		var style=UI.box(fill,border)
-		style.set_border_width_all(3 if selected else (2 if active else 1))
+		var style=UI.Surface.make("crest",fill,border,3 if selected else (2 if active else 1))
 		style.content_margin_top=117
 		style.content_margin_bottom=9
 		pick.add_theme_stylebox_override(visual,style)
@@ -575,7 +588,7 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	var cleared: Array = GameState.profile.get("campaign_cleared",[])
 	var completed122=CampaignHonors122.completed_chapters(GameState.profile)
 	_header("关卡挑战　已通过 %d / %d" % [cleared.size(),Campaign.COUNT])
-	UI.label(screen,("第 %d 章：%s" % [level_chapter+1,Campaign.CHAPTERS[level_chapter]])+(" · 已完成" if level_chapter in completed122 else ""),Vector2(60,100),34,UI.INK).name="ChapterHeading"
+	UI.label(screen,("第 %d 章：%s" % [level_chapter+1,Campaign.CHAPTERS[level_chapter]])+(" · 已完成" if level_chapter in completed122 else ""),Vector2(60,90),34,UI.INK).name="ChapterHeading"
 	UI.label(screen,Campaign.CHAPTER_NOTES[level_chapter],Vector2(64,148),17,UI.MUTED,1100)
 	UI.button(screen,"返回营地",Rect2(1208,100,175,48),show_home)
 	for c in range(Campaign.CHAPTERS.size()):
@@ -595,17 +608,26 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 		var unlocked = GameState.campaign_unlocked(number)
 		var done = number in cleared
 		var card = UI.panel(screen,Rect2(60+(i%5)*266,234+(i/5)*176,254,164),Color(.10,.16,.12,.96) if number==level_selected else Color(.045,.085,.065,.94))
+		card.add_theme_stylebox_override("panel",UI.Surface.make("crest",Color("4a2520") if number==level_selected else (Color("1a2c24") if unlocked else Color("141c19")),UI.GOLD,0))
 		_level_card132(card,number,unlocked)
 		UI.label(card,("第 %d 关" % number)+("（冠军）" if bool(level.boss) else ""),Vector2(14,8),18,UI.GOLD)
 		UI.label(card,"已通过" if done else ("可挑战" if unlocked else "未解锁"),Vector2(170,10),14,Color("9bd28a") if done else (UI.INK if unlocked else UI.MUTED))
-		UI.label(card,str(level.opponent) if unlocked else "？？？",Vector2(14,38),17,UI.INK if unlocked else UI.MUTED,226)
-		UI.label(card,"%s · %s" % [level.archetype_name,"实战" if level.mode=="war" else "竞技场"],Vector2(14,66),15,UI.MUTED,226)
+		UI.label(card,str(level.opponent) if unlocked else "？？？",Vector2(14,38),17 if str(level.opponent).length()<=10 else 14,UI.INK if unlocked else UI.MUTED,176)
+		UI.label(card,"%s · %s" % [level.archetype_name,"实战" if level.mode=="war" else "竞技场"],Vector2(14,66),15,UI.MUTED,166)
 		var grade = ["新手装","初级装","中级装","中高级装","高级装","最高级装"][clampi(int(level.quality),0,5)]
 		UI.label(card,"%s · %s" % [grade,Campaign.ai_label(level.ai)],Vector2(14,90),13,UI.MUTED,226)
+		if unlocked:
+			# Each rider is known by the arms on his shield.
+			var arms = ShieldIcon.new()
+			arms.equipment = Catalogue.stats(GameState.items,level.equipment)
+			arms.position = Vector2(192,31)
+			arms.size = Vector2(50,58)
+			arms.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(arms)
 		var purse = int(level.reward_coins) if not done else Campaign.replay_coins(number,bool(level.boss))
 		UI.label(card,("重玩 %d 银币" if done else "奖励 %d 银币") % purse,Vector2(14,126),15,UI.GOLD,130)
 	var selected: Dictionary = levels[level_selected-1]
-	var detail = UI.panel(screen,Rect2(60,594,1320,190),Color(.045,.085,.065,.98))
+	var detail = UI.sheet(screen,Rect2(60,594,1320,190))
 	UI.label(detail,"第 %d 关 · %s" % [int(selected.number),str(selected.opponent)],Vector2(22,12),24,UI.GOLD,508)
 	var opening=_opening_line132(selected.ai)
 	var format_name="实战" if selected.mode=="war" else "竞技场"
@@ -714,7 +736,14 @@ func show_match_setup() -> void:
 	UI.button(screen,"返回营地",Rect2(1208,98,175,60),show_home)
 	var descriptions = ["三轮比武，落马可提前决胜。\n每轮换枪，骑手不会阵亡。","重击可能致命，护甲可减轻损伤。\n断枪沿用至本场结束，装备保留。","分步练习催马、瞄准和换盾。\n也可自由对冲，不计胜负与奖励。"]
 	for i in range(3):
-		var card = UI.panel(screen,Rect2(60+i*449,183,430,260))
+		var card = UI.sheet(screen,Rect2(60+i*449,183,430,260))
+		var device = UI.Surface.Emblem.new()
+		device.kind = ["lance","swords","target"][i]
+		device.ink = Color(UI.PAPER_INK["c5a568"])
+		device.shade = Color(0,0,0,.12)
+		device.position = Vector2(344,16)
+		device.size = Vector2(56,56)
+		card.add_child(device)
 		UI.label(card,["竞技场","实战","练习场"][i],Vector2(24,22),30,UI.GOLD)
 		UI.label(card,descriptions[i],Vector2(24,83),19,UI.INK,382)
 		var selected = i
@@ -798,7 +827,7 @@ func show_practice_setup() -> void:
 	_header("催马、瞄准与格挡")
 	UI.label(screen,"练习场",Vector2(60,116),38,UI.INK)
 	UI.button(screen,"返回营地",Rect2(1208,105,175,60),show_home)
-	var guided = UI.panel(screen,Rect2(60,220,648,326))
+	var guided = UI.sheet(screen,Rect2(60,220,648,326))
 	UI.label(guided,"分步上马练习",Vector2(28,24),31,UI.GOLD)
 	var refresher = _needs_combat_refresher122()
 	var description = "旧练习记录已保留。补练实击，并在格挡后保持骑乘。\n也可从头重练八项，不影响收藏与关卡。" if refresher else "先练动作，再辨认擦过、盾挡和实击。\n教练先收枪，最后瞄胸出枪，让你练习格挡。"
@@ -810,7 +839,7 @@ func show_practice_setup() -> void:
 		_start_match("arena",true,lesson),true)
 	if refresher:
 		UI.button(guided,"从头重练八项",Rect2(28,176,250,40),func():_start_match("arena",true,_new_practice_guide122(true)))
-	var free = UI.panel(screen,Rect2(730,220,648,326))
+	var free = UI.sheet(screen,Rect2(730,220,648,326))
 	UI.label(free,"自由对冲练习",Vector2(28,24),31,UI.GOLD)
 	UI.label(free,"完整的三轮对冲，对手会出枪并按轮次换盾。\n适合比较不同装备，练习提前瞄准和最后防守。",Vector2(28,88),21,UI.INK,592)
 	UI.button(free,"进入自由练习",Rect2(28,234,592,62),func():_begin_match("arena",true))
@@ -856,7 +885,7 @@ func show_saves(notice: String = "") -> void:
 	for i in range(3):
 		var slot = i+1
 		var data = GameState.read_slot(slot)
-		var card = UI.panel(screen,Rect2(60+i*449,360,430,300))
+		var card = UI.sheet(screen,Rect2(60+i*449,360,430,300))
 		UI.label(card,"手动存档 %d" % slot,Vector2(24,20),26,UI.GOLD)
 		if data.is_empty():
 			UI.label(card,"空槽 / 暂无可读取的存档",Vector2(24,76),18,UI.MUTED,382)
@@ -1002,7 +1031,7 @@ func _begin_match(mode: String, practice: bool = false) -> void:
 	shade.size = Vector2(1440,810)
 	brief_overlay = shade
 	screen.add_child(shade)
-	var panel = UI.panel(shade,Rect2(270,95,900,620),Color(.045,.085,.065,.99))
+	var panel = UI.sheet(shade,Rect2(270,95,900,620))
 	UI.label(panel,"上场前记住这四个动作",Vector2(30,24),32,UI.GOLD)
 	UI.label(panel,"你在左侧。马匹自动前进，枪和盾都需要时间移动。",Vector2(30,78),20,UI.INK,840)
 	var controls = [
@@ -1938,6 +1967,8 @@ func show_settings() -> void:
 	_header("设置 · 操作、画面与声音")
 	var panel = UI.panel(screen,Rect2(70,123,680,656))
 	UI.label(panel,"游戏设置",Vector2(28,24),34,UI.GOLD)
+	var tongue = UI.button(panel,"语言 · 切换到中文" if UI.Lingo.english else "Language · English",Rect2(376,34,272,44),toggle_language162)
+	tongue.name = "Language162"
 	UI.check(panel,"显示血腥表现",GameState.profile.settings.blood,Vector2(28,104),func(value):_change_setting("blood",value))
 	UI.label(panel,"关闭只隐藏血迹与伤口；实战依然允许死亡。",Vector2(28,150),16,UI.MUTED)
 	UI.check(panel,"镜头震动",GameState.profile.settings.shake,Vector2(28,195),func(value):_change_setting("shake",value))
@@ -1967,7 +1998,7 @@ func show_settings() -> void:
 	UI.button(screen,"音量与材质试听",Rect2(1105,150,235,45),show_sound_settings)
 	var posture_controls = "滚轮上下　倾身；中键回正" if bool(GameState.profile.settings.mouse_only) else "W / S　　 前倾支撑 / 后仰避头"
 	UI.label(screen,"移动鼠标　瞄准；大幅改向会失稳\n左键 / 空格　按住催马，松开减速\n1 / 2 / 3　护头 / 护胸 / 护腹（右键循环）\n"+posture_controls+"\nEsc　　　 暂停；结算后返回营地\nR 重开　　F11 全屏\nH　　　　结算详情",Vector2(844,219),22,UI.INK,510)
-	UI.label(screen,"触屏　左侧按住催马，上下倾身，向右滑收速\n　　　右侧上下调枪，轻触底栏切换盾位",Vector2(844,468),17,UI.MUTED,510)
+	UI.label(screen,"触屏　左侧按住催马，上下倾身，向右滑收速\n　　　右侧上下调枪，轻触底栏切换盾位",Vector2(844,474),17,UI.MUTED,510)
 	# ART-090: closed helmets narrow the view during the charge.
 	UI.check(screen,"闭面头盔遮挡视野（眼缝效果）",bool(GameState.profile.settings.get("helmet_view",true)),Vector2(844,544),func(value):_change_setting("helmet_view",value))
 	UI.check(screen,"接近时放缓与命中慢动作",GameState.profile.settings.slow_motion,Vector2(844,600),func(value):_change_setting("slow_motion",value))
@@ -2084,7 +2115,7 @@ func show_history() -> void:
 		["我们的规则与历史边界", "竞技场非致死、先计分；实战允许致命伤。固定分道、最多三轮与平分决胜方式都是游戏改编，史实不存在统一的全欧洲计分或断枪率。", "项目考据档案 · 规则与器物分别说明", ""]]
 	for i in range(entries.size()):
 		var entry = entries[i]
-		var card = UI.panel(screen,Rect2(56+(i%3)*449,180+(i/3)*271,430,250))
+		var card = UI.sheet(screen,Rect2(56+(i%3)*449,180+(i/3)*271,430,250))
 		UI.label(card,entry[0],Vector2(20,17),23,UI.GOLD)
 		UI.label(card,entry[1],Vector2(20,66),17,UI.INK,389)
 		UI.label(card,entry[2],Vector2(20,190),13,UI.MUTED,389)

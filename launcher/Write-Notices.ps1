@@ -29,5 +29,8 @@ foreach ($license in $licenseData.licenses.PSObject.Properties | Sort-Object Nam
 }
 [IO.File]::WriteAllText((Join-Path $output 'GODOT-THIRD-PARTY.txt'), $text.ToString(), $utf8)
 Copy-Item -LiteralPath (Join-Path $repo 'game/assets/fonts/OFL.txt') -Destination (Join-Path $output 'NOTO-SANS-SC-OFL.txt')
+foreach ($face in 'ZhiMangXing','ZCOOLXiaoWei','PirataOne','Almendra','Alegreya') {
+    Copy-Item -LiteralPath (Join-Path $repo "game/assets/fonts/OFL-$face.txt") -Destination (Join-Path $output "OFL-$face.txt")
+}
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ASSET-NOTICES.txt') -Destination $output
 Write-Output "Wrote engine, third-party, font and asset notices to $output"

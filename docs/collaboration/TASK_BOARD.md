@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## 2026-12-25　UI-162　界面换形与英文版（Claude，进行中）
+
+codex/v0.6，基线 07f0528。用户指出界面全是长方形加同一种字体，并要求英文版。
+
+认领文件：新增 core/lingo162.gd、ui/style162.gd、data/lang/en.json、assets/fonts 下五款 OFL 字体；修改 ui_factory.gd、tournament_button.gd、home_camp.gd、main.gd、battle.gd、game_state.gd（语言设置）、combat_status098.gd、contact_review120.gd、rival_ui160.gd、help_pages.gd、expedition_ui131.gd、launcher/Write-Notices.ps1 与 Verify-Package.ps1。规则、伤害、AI、存档进度不改。
+
 ## 2026-12-25　WAGER-161　战利品与赌注（Claude）
 
 codex/v0.6，基线 1a42495。提交 8ed44d6 → 07deba8。新包 v0.6.0-c36。

@@ -19,7 +19,7 @@ static func render(main, state, notice: String) -> void:
 		var number: int = value
 		_card(main,state,number,Rect2(60+(i%2)*330,170+(i/2)*122,316,110),number in open)
 		i += 1
-	var panel = UI.panel(screen,Rect2(740,170,643,598),Color(.045,.085,.065,.98))
+	var panel = UI.sheet(screen,Rect2(740,170,643,598))
 	if main.rival_selected160==0:
 		UI.label(panel,"通过第 4 关，第一位宿敌就会登场。",Vector2(30,30),22,UI.INK,580)
 		return
@@ -29,14 +29,14 @@ static func _card(main, state, number: int, rect: Rect2, open: bool) -> void:
 	var entry = Rivals.record(state.profile,number)
 	var chosen = open and number==main.rival_selected160
 	var card = UI.panel(main.screen,rect,Color(.10,.16,.12,.96) if chosen else Color(.045,.085,.065,.94))
+	card.add_theme_stylebox_override("panel",UI.Surface.make("crest",Color("4a2520") if chosen else (Color("1a2c24") if open else Color("141c19")),UI.GOLD,0))
 	var pick = UI.button(card,"",Rect2(Vector2.ZERO,rect.size),func():
 		if number!=main.rival_selected160: main.show_rivals160(number))
 	pick.name = "Rival%d" % number
 	pick.disabled = not open
 	for visual in ["normal","hover","pressed","disabled","focus"]:
 		var active = visual in ["hover","pressed","focus"]
-		var style = UI.box(Color.TRANSPARENT,UI.GOLD if chosen or active else Color("566047"))
-		style.set_border_width_all(3 if chosen else (2 if active else 1))
+		var style = UI.Surface.make("crest",Color.TRANSPARENT,UI.GOLD if chosen or active else Color("6b6544"),3 if chosen else (2 if active else 1))
 		pick.add_theme_stylebox_override(visual,style)
 	if not open:
 		pick.focus_mode = Control.FOCUS_NONE
@@ -62,11 +62,11 @@ static func _detail(main, state, panel: Panel, number: int) -> void:
 	for slot in Rivals.STAKE_SLOTS:
 		var item = Catalogue.find(state.items,str(level.equipment.get(slot,"")))
 		if not item.is_empty(): kit.append(Rivals.short_name(item))
-	rows.append(["装备"," / ".join(kit)])
+	rows.append(["行装"," / ".join(kit)])
 	var y = [120,152,184,238]
 	for i in range(rows.size()):
 		UI.label(panel,rows[i][0],Vector2(30,y[i]),16,UI.GOLD)
-		var text = UI.label(panel,rows[i][1],Vector2(88,y[i]-1),18 if i<3 else 16,UI.INK if i<3 else UI.MUTED,528)
+		var text = UI.label(panel,rows[i][1],Vector2(100,y[i]-1),18 if i<3 else 16,UI.INK if i<3 else UI.MUTED,516)
 		if i==1: text.name = "RivalMemory160"
 	var growth = "三胜折服他，每胜一次他会更强" if not Rivals.settled(entry) else "他已心服口服，仍愿陪你再骑"
 	UI.label(panel,"获胜 +%d 银币%s　·　%s" % [Rivals.coins(number,entry)," +1 声望" if Rivals.renown(entry)>0 else "",growth],Vector2(30,294),17,UI.GOLD,583)

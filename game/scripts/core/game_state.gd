@@ -36,6 +36,9 @@ func _ready() -> void:
 	profile = default_profile()
 	load_profile()
 
+func _exit_tree() -> void:
+	preload("res://scripts/core/lingo162.gd").release()
+
 func default_profile() -> Dictionary:
 	return {"version": 1, "finishes131": true, "journey": {}, "records131": {}, "common_start139":true, "coins": 35, "renown": 0, "wins": 0, "matches": 0, "region": 0,
 		# LEVEL-092: cleared campaign level numbers (1..80). Older saves load empty.
@@ -47,7 +50,7 @@ func default_profile() -> Dictionary:
 		# saves without the slot load with an empty caparison slot unchanged.
 		"owned": ["tunic_linen139", "hat_straw139", "lance_ash", "horse_donkey", "crest_bend", "shield_basic", "caparison_none"],
 		"equipped": {"armor": "tunic_linen139", "helmet": "hat_straw139", "lance": "lance_ash", "horse": "horse_donkey", "crest": "crest_bend", "shield":"shield_basic", "caparison":"caparison_none"},
-		"settings": {"blood": false, "shake": true, "sound": true, "master_volume":1.0,"music_volume":1.0,"effects_volume":1.0,"ambience_volume":1.0,"mouse_only": false, "brief_seen":false,"combat_brief_v03":false,"combat_brief_v043":false,"combat_brief_v044":false,"guided_practice_v087":false,"guided_combat_v122":false,"aim_cues":true,"slow_motion":true,"vsync":false,"high_fps":true,"helmet_view":true,"detailed_combat":false, "difficulty": 1, "free_difficulty":0}}
+		"settings": {"blood": false, "shake": true, "sound": true, "master_volume":1.0,"music_volume":1.0,"effects_volume":1.0,"ambience_volume":1.0,"mouse_only": false, "brief_seen":false,"combat_brief_v03":false,"combat_brief_v043":false,"combat_brief_v044":false,"guided_practice_v087":false,"guided_combat_v122":false,"aim_cues":true,"slow_motion":true,"vsync":false,"high_fps":true,"helmet_view":true,"detailed_combat":false, "difficulty": 1, "free_difficulty":0, "language":"zh"}}
 
 func load_profile() -> void:
 	save_error = ""
@@ -157,6 +160,8 @@ func sanitize(raw: Dictionary) -> Dictionary:
 				clean.settings[key] = raw.settings[key]
 		clean.settings.difficulty = _safe_integer(raw.settings.get("difficulty"),1,0,2)
 		# Preserve the legacy AI field; new free-duel tiers start at the visible novice preset.
+		# UI-162: display language only. Saved text and rules stay unchanged.
+		if raw.settings.get("language") in ["zh","en"]: clean.settings.language = raw.settings.language
 		clean.settings.free_difficulty = _safe_integer(raw.settings.get("free_difficulty"),0,0,3)
 		for key in preload("res://scripts/core/audio_mix.gd").VOLUMES:
 			clean.settings[key] = preload("res://scripts/core/audio_mix.gd").volume(raw.settings,key)

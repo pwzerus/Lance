@@ -41,7 +41,7 @@ static func render(main, state, notice: String) -> void:
 	if not notice.is_empty(): UI.label(parent,notice,Vector2(366,734),18,Color("f6b584"),800)
 
 static func card(parent, index: int, heading: String, title: String, detail: String) -> Panel:
-	var panel = UI.panel(parent,Rect2(64+index*445,284,425,340),Color(.045,.085,.065,.97))
+	var panel = UI.sheet(parent,Rect2(64+index*445,284,425,340))
 	UI.label(panel,heading,Vector2(26,23),16,UI.GOLD,370)
 	UI.separator(panel,Vector2(26,60),372)
 	UI.label(panel,title,Vector2(26,83),27,UI.INK,374)
@@ -73,7 +73,7 @@ static func lobby(main,state) -> void:
 	for key in Journey.KITS:
 		var kit = Journey.KITS[key]
 		var panel = card(parent,i,"出征行装",kit[0],kit[1])
-		main._add_item_icon(panel,Catalogue.find(state.items,"eng_lance_"+key+"_0"),Vector2(159,70),Vector2(244,75))
+		main._add_item_icon(panel,Catalogue.find(state.items,"eng_lance_"+key+"_0"),Vector2(250,70),Vector2(156,66))
 		UI.label(panel,"三条命　·　150 远征银币",Vector2(26,201),17,UI.GOLD)
 		choice(main,panel,"选择并出征",key,-1)
 		i += 1
@@ -82,7 +82,7 @@ static func lobby(main,state) -> void:
 static func briefing(main,state,run: Dictionary) -> void:
 	var level = Journey.encounter(state.items,run)
 	var parent = main.screen
-	var panel = UI.panel(parent,Rect2(64,230,632,428),Color(.045,.085,.065,.97))
+	var panel = UI.sheet(parent,Rect2(64,230,632,428))
 	UI.label(panel,"第 %d 关　 / 　%s" % [level.number,level.archetype_name],Vector2(30,28),19,UI.GOLD,555)
 	UI.label(panel,level.opponent,Vector2(30,78),32,UI.INK,562)
 	UI.label(panel,Campaign.ai_label(level.ai),Vector2(30,151),18,UI.MUTED)
@@ -110,9 +110,8 @@ static func rewards(main,run: Dictionary) -> void:
 		var rank = Journey.rank_of(key)
 		var panel = card(parent,i,Journey.RANKS[rank],data[0],data[1])
 		if rank>0:
-			var fill = Color("182b35") if rank==1 else Color("352d1c")
-			var border = Color("80bbd8") if rank==1 else UI.GOLD
-			panel.add_theme_stylebox_override("panel",UI.box(fill,border))
+			# Rarity tints the sheet itself; the caption still names it.
+			panel.add_theme_stylebox_override("panel",UI.Surface.make("parchment",Color("b9c8cc") if rank==1 else Color("e3bd62"),UI.OCHRE))
 		choice(main,panel,"领取",key,run.turn)
 		i += 1
 	var reset = UI.button(parent,"刷新 · 60 远征银币" if run.reroll==0 else "本轮已刷新",Rect2(1080,208,297,48),func():main.choose_journey("reroll",run.turn))
@@ -165,7 +164,7 @@ static func crossroads(main,state,run: Dictionary) -> void:
 		i += 1
 
 static func summary(main,run: Dictionary) -> void:
-	var panel = UI.panel(main.screen,Rect2(276,258,888,380),Color(.045,.085,.065,.98))
+	var panel = UI.sheet(main.screen,Rect2(276,258,888,380))
 	var heading = "远征结束"
 	if run.wins>=15: heading = "不败桂冠" if run.losses==0 else "桂冠得主"
 	UI.label(panel,heading,Vector2(46,35),35,UI.GOLD)

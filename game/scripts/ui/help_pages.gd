@@ -16,14 +16,14 @@ static func build(parent: Control, credits: bool, on_rules: Callable, on_credits
 	if credits:
 		cards = [
 			["骑枪与桂冠","GALUMU 项目的历史题材单机骑枪游戏。\n四地区与年代构成收藏路线；\n跨时代配装并非同期原装复原。\n游戏数值不代表历史伤亡统计。"],
-			["引擎与字体","Godot Engine 4.5.1 · MIT\nNoto Sans SC · SIL Open Font License 1.1\n发布包的 licenses 文件夹保留完整版权声明和引擎第三方许可。"],
+			["引擎与字体","Godot Engine 4.5.1 · MIT\nNoto Sans SC、志莽行书、站酷小薇、Pirata One、Almendra、Alegreya · SIL OFL 1.1\n完整声明见发布包的 licenses 文件夹。"],
 			["美术与音频","美术包含 AI 辅助图像、程序绘制和分件动画整合，不宣称全部由人工逐像素绘制。\n音效与旋律由项目程序生成；未使用其他商业游戏的音频。"],
 			["考据与制作","装备结构与年代参考博物馆藏品和文献。历史手记说明参考来源与改编范围。\nCodex 与 Claude 参与开发、整理和验证；玩家无需安装这些工具。"],
 			["当前游玩范围","Windows 单机，使用鼠标与键盘。\n可选纯鼠标姿态操作。\n无联机、剧情战役或拔刀近战。\n无付费抽取或云存档。\n手机触控和手柄尚未验收。"],
 			["保存与隐私","进度存于你的 Windows 用户文件夹；自动档、备份及三个手动槽各自保留。\n游戏不要求联网账户。查阅博物馆来源时，才会打开你点击的外部网页。"]
 		]
 	for i in range(cards.size()):
-		var card = UI.panel(parent,Rect2(70+(i%3)*440,187+(i/3)*253,425,235))
+		var card = UI.sheet(parent,Rect2(70+(i%3)*440,187+(i/3)*253,425,235))
 		card.name = "help_card_%d" % i
 		UI.label(card,cards[i][0],Vector2(22,18),24,UI.GOLD,381)
 		UI.label(card,cards[i][1],Vector2(22,65),19,UI.INK,381)

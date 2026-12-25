@@ -61,6 +61,13 @@ func refresh(current: Array, contacts: Array, pass_index: int) -> void:
 
 func text(value: String, at: Vector2, color: Color=INK, font_size: int=14) -> void:
 	var font = UIFactory.theme().default_font
+	if UIFactory.Lingo.english:
+		# The gauges leave fixed gaps. English stays within the old column.
+		var room = UIFactory.face("body").get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x*1.22
+		room = maxf(room,40)
+		value = UIFactory.Lingo.say(value)
+		font_size += 1
+		while font_size>10 and font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x>room: font_size -= 1
 	draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
 
 func bar(rect: Rect2, fraction: float, color: Color, reverse: bool=false) -> void:
@@ -243,7 +250,7 @@ func _draw_minimal113() -> void:
 		return
 	var middle="%d : %d"%[int(fighters[0].get("score",0)),int(fighters[1].get("score",0))] if arena else "实战"
 	var font=UIFactory.theme().default_font
-	text(middle,Vector2(720-font.get_string_size(middle,HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)
+	text(middle,Vector2(720-font.get_string_size(UIFactory.Lingo.say(middle),HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)
 	for i in range(3):draw_circle(Vector2(702+i*18,102),3.5,Color("e1c27a") if i<pass_number else Color("394a3e"))
 
 # An impact may eject a rider several physics ticks after damage was

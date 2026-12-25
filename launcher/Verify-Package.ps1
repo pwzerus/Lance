@@ -19,7 +19,7 @@ foreach ($file in Get-ChildItem -LiteralPath $root -File -Recurse -Force) {
     $relative = $file.FullName.Substring($root.Length+1).Replace('\','/')
     if ($relative -ne 'build-manifest.json' -and !$seen.Contains($relative)) { throw "Unexpected bundle file: $relative" }
 }
-foreach ($required in @('LanceAndLaurel.exe','runtime/LanceAndLaurel.exe','runtime/LanceAndLaurel.pck','PLAYER-GUIDE.txt','RELEASE-NOTES.txt','licenses/GODOT-LICENSE.txt','licenses/GODOT-THIRD-PARTY.txt','licenses/NOTO-SANS-SC-OFL.txt','licenses/ASSET-NOTICES.txt')) {
+foreach ($required in @('LanceAndLaurel.exe','runtime/LanceAndLaurel.exe','runtime/LanceAndLaurel.pck','PLAYER-GUIDE.txt','RELEASE-NOTES.txt','licenses/GODOT-LICENSE.txt','licenses/GODOT-THIRD-PARTY.txt','licenses/NOTO-SANS-SC-OFL.txt','licenses/OFL-ZhiMangXing.txt','licenses/OFL-ZCOOLXiaoWei.txt','licenses/OFL-PirataOne.txt','licenses/OFL-Almendra.txt','licenses/OFL-Alegreya.txt','licenses/ASSET-NOTICES.txt')) {
     if (!$seen.Contains($required)) { throw "Required manifest entry missing: $required" }
 }
 $outer = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $root 'LanceAndLaurel.exe'))

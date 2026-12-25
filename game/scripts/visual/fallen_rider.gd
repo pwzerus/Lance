@@ -181,6 +181,7 @@ func _create_renderers115(mounted: RiderView) -> void:
 			if not far_only:renderer.take_fabric140(mounted)
 			renderer.impact_recoil = mounted.impact_recoil
 			renderer.lance_recoil = mounted.lance_recoil
+			renderer.snap163 = mounted.snap163
 			renderer.tip_offset148 = mounted.loaded_offset148().rotated(-rotation)
 			renderer.shield_recoil = mounted.shield_recoil
 			renderer.impact_velocity = mounted.impact_velocity
@@ -686,6 +687,7 @@ func _update_pose() -> void:
 		# Draw the extended shield back towards the face as saddle
 		# support fails. Start at the exact mounted grip, before release.
 		renderer.guard_reach149 = 1.0-smoothstep(.0,RELEASE146,age)
+		renderer.arm_clock163 = age
 		renderer.arm_support145 = 1.0-smoothstep(RELEASE146,RELEASE146+.15,age)
 		renderer.free_swing146 = 1.0-smoothstep(.0,.19,ground_age)
 		renderer.hand_open145 = smoothstep(RELEASE146,RELEASE146+.09,age)*(1.0-.55*smoothstep(.36,.72,age))

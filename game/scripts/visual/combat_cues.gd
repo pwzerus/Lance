@@ -44,7 +44,8 @@ static func project(model: JoustMatch, attacker_index: int = 0) -> Dictionary:
 	result.head_height=Model.head_position(defender).y
 	result.flank_height=Model.flank_position(defender).y
 	var nearest = INF
-	for zone in ["head","body","flank","shield"]:
+	for part in ["head","body","flank","neck","shield"]:
+		var zone = "body" if part=="neck" else part
 		if zone=="shield" and float(defender.shield)<=0:
 			continue
 		var center = Model.head_position(defender) if zone=="head" else (Model.body_position(defender) if zone=="body" else (Model.flank_position(defender) if zone=="flank" else Model.shield_position(defender)))
@@ -57,7 +58,8 @@ static func project(model: JoustMatch, attacker_index: int = 0) -> Dictionary:
 				result.point = center
 				result.entry=tip+Vector2(direction*20000,0)*fraction
 			continue
-		var radius = {"head":24.0,"body":30.0,"flank":22.0,"shield":38.0}[zone]
+		var radius = {"head":24.0,"body":30.0,"flank":22.0,"shield":38.0,"neck":Model.NECK_RADIUS163}[part]
+		if part=="neck": center = Model.neck_between163(Model.body_position(defender),Model.head_position(defender))
 		var dy = tip.y-center.y
 		if absf(dy)>radius:
 			continue

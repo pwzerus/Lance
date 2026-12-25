@@ -570,6 +570,13 @@ static func flank_position(fighter: Dictionary) -> Vector2:
 	if fighter.has("_body_pose115"):return fighter._body_pose115.flank
 	return body_position(fighter)+Vector2(-6.0*int(fighter.direction),34.0)
 
+# Head and chest circles leave 13 px of bare neck between them. A small one
+# there stops a level point from passing through the throat unnoticed; it is
+# scored as an oblique hit on the top of the chest, never as a head blow.
+const NECK_RADIUS163 = 12.0
+static func neck_between163(chest:Vector2,head:Vector2)->Vector2:
+	return chest.lerp(head,.545)
+
 static func lance_length(fighter: Dictionary) -> float:
 	return 66.0 if fighter.broken else float(fighter.stats.get("reach", 247.0))
 
@@ -978,7 +985,8 @@ func _detect_contact(index: int, delta: float) -> Dictionary:
 	var targets = [
 		{"zone": "head", "center": head_position(defender), "old": defender.prev_head, "radius": 24.0},
 		{"zone": "body", "center": body_position(defender), "old": defender.prev_body, "radius": 30.0},
-		{"zone":"flank","center":flank_position(defender),"old":defender.prev_flank,"radius":22.0}]
+		{"zone":"flank","center":flank_position(defender),"old":defender.prev_flank,"radius":22.0},
+		{"zone":"body","center":neck_between163(body_position(defender),head_position(defender)),"old":neck_between163(defender.prev_body,defender.prev_head),"radius":NECK_RADIUS163}]
 	if float(defender.shield) > 0.0:
 		# The circle is only a cheap broad phase; the shared outline resolves contact.
 		targets.append({"zone": "shield", "center": shield_position(defender), "old": defender.prev_shield, "radius": 60.0*float(defender.stats.get("shield_scale",1.0))})

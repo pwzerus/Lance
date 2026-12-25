@@ -53,6 +53,12 @@ var detached_far_only = false
 var detached_far_visible = true
 var stirrup_alpha = 1.0
 var arm_support145 = 1.0
+# Fall age and the last drawn free arm, for a finite limb speed.
+const ARM_SPEED163 = 900.0
+var arm_clock163 = -1.0
+# 0 when the lance has just broken, 1 once the fist follows the stub.
+var snap163 = 1.0
+var arm_trail163: Dictionary = {}
 # Presentation-space correction for the OTHER rider's shield. Never used
 # for aiming, damage or collision. Keep it through the hit stop.
 var tip_offset148=Vector2.ZERO
@@ -329,6 +335,7 @@ func _advance_armor_motion(delta: float, reset: bool = false) -> void:
 	armor_previous_velocity = velocity
 
 func _advance_recoil(delta: float) -> void:
+	snap163=minf(1.0,snap163+maxf(0.0,delta)/.25) if fighter.get("broken",false) else 0.0
 	# Contact adds momentum; the mesh never jumps to a new weapon/guard pose.
 	# Stable small game-time steps keep recoil independent of render rate.
 	var remaining = minf(delta,.25)
@@ -1088,13 +1095,17 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 			var down=world.affine_inverse().basis_xform(Vector2.DOWN)
 			var load=(1.0-free_swing146)*smoothstep(.08,.90,-sign_x*down.x)
 			# The upper arm rests on the ribs; the forearm can drape farther.
-			raw_upper=resting_bone148(raw_upper,down,load,.38)
-			raw_lower=resting_bone148(raw_lower,down,load,.70)
+			raw_upper=resting_bone148(raw_upper,down,load,.38,sign_x)
+			raw_lower=resting_bone148(raw_lower,down,load,.70,sign_x)
 	arm.shoulder=shoulder
 	if weapon and (detached_lance_visible or tucked>0.0):
 		var angle=Model.lance_render_angle(fighter)
 		var ray=frame.basis_xform(Vector2(cos(angle)*facing,sin(angle))).normalized()
-		var tip=Vector2(arm.hand)+ray*Model.lance_render_length(fighter)
+		# A snapped lance starts on the line of the whole one, then eases to
+		# its own short tip. Doing it at once moved the fist a palm's width.
+		var held_line=(1.0-smoothstep(0.0,1.0,snap163)) if fighter.broken else 0.0
+		var lost=held_line*Model.lance_render_length(fighter)*(Model.lance_input_length122(fighter)/Model.lance_length(fighter)-1.0)
+		var tip=Vector2(arm.hand)+ray*(Model.lance_render_length(fighter)+lost)
 		if not fighter.broken:
 			tip+=frame.basis_xform(loaded_offset148())
 		var pitch=(tip-shoulder-Vector2(0,18)).normalized().y
@@ -1115,7 +1126,7 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 		if detached_lance_visible:
 			arm.elbow=bend
 			anchor=pocket+line*lead
-			arm.weapon_length145=span.length()-lead-Lance.GRIP_BACK144
+			arm.weapon_length145=maxf(6.0,span.length()-lost-lead-Lance.GRIP_BACK144)
 			if not detached_pose.is_empty() or bool(fighter.get("ko",false)):
 				line=_grounded_axis145(frame,anchor,line,arm.weapon_length145,arm)
 			arm.shaft140=line
@@ -1141,11 +1152,33 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	else:
 		arm.elbow=shoulder+raw_upper
 		anchor=arm.elbow+raw_lower
+	if tucked<1.0 and arm_clock163>=0.0:
+		# Gravity, support and the released grip can each choose another
+		# side of the elbow. Swing there at a limb's speed, never in a frame.
+		var held:Dictionary=arm_trail163.get(side,{})
+		if held.is_empty() or arm_clock163<float(held.age):
+			held={"age":arm_clock163,"from":arm_clock163,"was":[arm.elbow,anchor],"now":[arm.elbow,anchor]}
+		elif arm_clock163>float(held.age):
+			held={"age":arm_clock163,"from":held.age,"was":held.now,"now":held.now}
+		var travel=ARM_SPEED163*(arm_clock163-float(held.from))
+		if travel>0.0:
+			arm.elbow=Vector2(held.was[0]).move_toward(arm.elbow,travel*.55)
+			anchor=Vector2(held.was[1]).move_toward(anchor,travel)
+			held.now=[arm.elbow,anchor]
+		arm_trail163[side]=held
+	var middle=lerpf(11.0,-34.0,tucked)
+	if tucked<1.0:
+		# Neither relaxed arm may cross the breastbone under its own weight.
+		arm.elbow.x=sign_x*maxf(arm.elbow.x*sign_x,middle)
+		anchor.x=sign_x*maxf(anchor.x*sign_x,middle)
 	if not detached_pose.is_empty() and cloth_floor117!=INF and is_instance_valid(get_parent()):
 		# Account for the radius of the glove and sleeve. Ease into the
 		# floor without lifting the entire falling rider by a drawn hand.
 		var world=Transform2D(get_parent().rotation,get_parent().position)*frame.affine_inverse()
 		var up=world.affine_inverse().basis_xform(Vector2.UP)
+		# The drawn shoulder is wider than the solver's. Lying on it presses
+		# it towards the chest instead of sinking the pauldron.
+		arm.shoulder+=up*minf(12.0,_arm_contact146((world*Vector2(arm.shoulder)).y+(8.0 if plated else 3.0)))
 		arm.elbow+=up*_arm_contact146((world*Vector2(arm.elbow)).y)
 		anchor+=up*_arm_contact146((world*anchor).y)
 		if not weapon and tucked<1.0:
@@ -1156,7 +1189,10 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 			var outline=ShieldArt.remnant_polygon(fighter.stats) if fighter.shield<=0 else ShieldArt.Shield.polygon(fighter.stats.get("shield_shape","kite"),fighter.stats.get("shield_scale",1.0))
 			for point in outline:
 				edge=maxf(edge,face.basis_xform(point-STRAP148).y)
-			anchor+=up*maxf(0.0,(world*anchor).y+edge-cloth_floor117)
+			var raise=maxf(0.0,(world*anchor).y+edge-cloth_floor117)
+			# The rim may lift the wrist up to the breastbone, not past it.
+			if up.x*sign_x<0.0:raise=minf(raise,maxf(0.0,(anchor.x*sign_x-middle)/(-up.x*sign_x)))
+			anchor+=up*raise
 	arm.palm140=anchor
 	var back=(Vector2(arm.elbow)-anchor).normalized()
 	# Run the bracer under the rim so a leather glove cannot read as
@@ -1164,13 +1200,15 @@ func _tailor_arm140(side:String,arm:Dictionary,frame:Transform2D) -> void:
 	var palm_length=10.0 if weapon else lerpf(10.0,6.0,tucked)
 	arm.wrist140=anchor+back*minf(palm_length,anchor.distance_to(arm.elbow)*.38)
 
-static func resting_bone148(bone:Vector2,down:Vector2,load:float,slope:float)->Vector2:
+static func resting_bone148(bone:Vector2,down:Vector2,load:float,slope:float,side:=0.0)->Vector2:
 	if load<=0.0:return bone
 	var axis=bone.normalized()
 	var fall=axis.dot(down)
 	if fall>=slope:return bone
 	var tangent=Vector2(down.y,-down.x)
-	if tangent.dot(axis)<0.0:tangent=-tangent
+	# Prefer the arm's own side, so a relaxed hand does not settle by
+	# sliding over the chest.
+	if tangent.dot(axis)+.6*tangent.x*side<0.0:tangent=-tangent
 	var supported=tangent*sqrt(1.0-slope*slope)+down*slope
 	return bone.slerp(supported*bone.length(),load)
 

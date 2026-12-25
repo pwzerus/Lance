@@ -25,6 +25,11 @@ const WAR_BACKGROUND = "res://assets/art/pixel_v03/campaign_field.png"
 var staged_startup = false
 var presentation_ready = false
 var preparation_pause_requested = false
+# WAGER-161: set by main for a staked rival bout.
+var staked161 = false
+
+func stake_live161() -> bool:
+	return not is_finished and match_model!=null and (match_model.phase!="ready" or match_model.pass_number>1)
 var preparation_stage = 0
 var preparation_frame = 0
 var preparation_layer: CanvasLayer
@@ -1897,6 +1902,7 @@ func _toggle_pause() -> void:
 			_update_hud();_update_views())
 		detail_switch.name="DetailedCombatPause"
 		pause_save_notice = UI.label(pause_panel,"",Vector2(28,238),14,Color("efb566"),454)
+		if staked161 and stake_live161() and match_model.phase!="ended": pause_save_notice.text = "本场押了赌注。重开或离场都算认输。"
 		var resume_button = UI.button(pause_panel,"继续对冲",Rect2(28,270,454,52),_toggle_pause,true)
 		var restart_button = UI.button(pause_panel,"重新比赛",Rect2(28,335,220,48),func():replay_requested.emit())
 		if level.get("expedition",false):

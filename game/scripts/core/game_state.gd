@@ -125,7 +125,6 @@ func sanitize(raw: Dictionary) -> Dictionary:
 				if number>=1 and number<=preload("res://scripts/core/campaign.gd").COUNT and number not in clean.campaign_cleared:
 					clean.campaign_cleared.append(number)
 		clean.campaign_cleared.sort()
-	clean.rivals160 = Rivals160.sanitize(raw.get("rivals160"))
 	clean.appearance = Appearance.sanitize(raw.get("appearance",{}))
 	# Older saves started with three different free pieces. Preserve even
 	# implicit ownership in early partial inventories; never replace a valid
@@ -149,6 +148,7 @@ func sanitize(raw: Dictionary) -> Dictionary:
 			var item = Catalogue.find(items, item_id)
 			if item_id in clean.owned and item.get("slot", "") == slot:
 				clean.equipped[slot] = item_id
+	clean.rivals160 = Rivals160.sanitize(raw.get("rivals160"),items,clean.owned)
 	if raw.get("settings") is Dictionary:
 		# The old tutorial marker includes pre-120 seven-step courses. Keep it,
 		# but never infer the revised clean-hit/supported-block completion.
@@ -327,6 +327,8 @@ func purchase(item_id: String) -> String:
 		return "物品不存在"
 	if item_id in profile.owned:
 		return "已经拥有"
+	if Rivals160.holder(profile,item_id)>0:
+		return "在宿敌手里，请到宿敌名册赎回"
 	# Old starter armour is now for existing collections only. A stale
 	# shortcut cannot turn a zero-price save identifier into a free upgrade.
 	if item.get("legacy",false) and int(item.price)==0:
@@ -336,7 +338,7 @@ func purchase(item_id: String) -> String:
 	if int(profile.renown)<Catalogue.required_renown(item):
 		return "需要 %d 声望" % Catalogue.required_renown(item)
 	if item.get("award_only",false):
-		return "远征十五胜后解锁"
+		return "从宿敌手里赢得" if item.has("trophy161") else "远征十五胜后解锁"
 	var price = Catalogue.purchase_price(profile.owned,item)
 	if int(profile.coins) < price:
 		return "银币不足"
@@ -455,7 +457,7 @@ func award_level(session_id: String, number: int, outcome: int) -> Dictionary:
 
 ## A rival pays only on a win. The bout, its purse and his memory of the
 ## player are written in one save, once per session.
-func award_rival(session_id: String, number: int, outcome: int, passes: Dictionary) -> Dictionary:
+func award_rival(session_id: String, number: int, outcome: int, passes: Dictionary, bet: Dictionary = {}) -> Dictionary:
 	if session_awarded.has(session_id) or not Rivals160.unlocked(profile,number): return {}
 	session_awarded[session_id] = true
 	var before = Rivals160.record(profile,number)
@@ -466,10 +468,51 @@ func award_rival(session_id: String, number: int, outcome: int, passes: Dictiona
 		profile.renown += result.renown
 		profile.wins += 1
 	profile.matches += 1
-	Rivals160.remember(profile,number,outcome,passes)
+	var entry = Rivals160.remember(profile,number,outcome,passes)
+	_settle_stake161(entry,number,outcome,bet,result)
 	save_profile()
 	profile_changed.emit()
 	return result
+
+## WAGER-161. A win brings home any piece he holds and, if staked, his
+## keepsake. A loss gives up the stake. A draw leaves everything in place.
+func _settle_stake161(entry: Dictionary, number: int, outcome: int, bet: Dictionary, result: Dictionary) -> void:
+	if outcome>0:
+		if entry.held!="":
+			if entry.held not in profile.owned: profile.owned.append(entry.held)
+			result.returned = entry.held
+			entry.held = ""
+		if not bet.is_empty() and not Rivals160.has_trophy(profile,number):
+			result.trophy = str(Rivals160.trophy(items,number).id)
+			profile.owned.append(result.trophy)
+	elif outcome<0 and not bet.is_empty():
+		if bet.kind=="coins":
+			result.lost_coins = mini(int(profile.coins),int(bet.amount))
+			profile.coins -= result.lost_coins
+		elif bet.item in profile.owned:
+			Rivals160.surrender(items,profile,bet.item)
+			entry.held = bet.item
+			result.lost_item = bet.item
+
+func ransom161(number: int) -> String:
+	var entry: Dictionary = Rivals160.record(profile,number)
+	var item = Catalogue.find(items,str(entry.held))
+	if item.is_empty(): return "他手里没有你的东西"
+	var price = Rivals160.ransom(profile.owned,item)
+	if int(profile.coins)<price: return "还差 %d 银币" % (price-int(profile.coins))
+	var before = profile.duplicate(true)
+	var was_pending = profile_save_pending
+	var prior_error = profile_save_error
+	profile.coins -= price
+	if item.id not in profile.owned: profile.owned.append(item.id)
+	entry.held = ""
+	if not save_profile():
+		profile = before
+		profile_save_pending = was_pending
+		profile_save_error = prior_error
+		return "赎回未完成：存档不可写，银币已退回"
+	profile_changed.emit()
+	return "已赎回「%s」，到军械库换上" % Rivals160.short_name(item)
 
 func player_stats() -> Dictionary:
 	var stats = Catalogue.stats(items, profile.equipped)

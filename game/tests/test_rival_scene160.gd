@@ -88,7 +88,7 @@ func run():
 	check(state.profile.rivals160["4"]==entry,"reload")
 	for n in main.Rivals160.numbers():
 		if n not in state.profile.campaign_cleared: state.profile.campaign_cleared.append(n)
-	state.profile.rivals160["80"] = {"wins":3,"losses":2,"draws":1,"last":1,"aims":[0,0,1],"guards":[1,1,2]}
+	state.profile.rivals160["80"] = {"wins":3,"losses":2,"draws":1,"last":1,"aims":[0,0,1],"guards":[1,1,2],"held":""}
 	await click(main.find_child("RivalHome160",true,false))
 	check(main.battle==null and main.page=="home","camp button left the bout open")
 	await page("home")

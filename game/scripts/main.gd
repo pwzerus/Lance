@@ -162,6 +162,8 @@ var current_level: Dictionary = {}
 var level_chapter = -1
 var level_selected = 0
 var rival_selected160 = 0
+var rival_stake161 = ""
+var wager161: Dictionary = {}
 var active_guide: PracticeGuide
 var appearance_draft: Dictionary = {}
 var character_options: Dictionary = {}
@@ -646,15 +648,39 @@ func show_rivals160(number: int = 0, notice: String = "") -> void:
 	result_visible = false
 	_clear_screen()
 	_header("宿敌名册")
-	if number>0: rival_selected160 = number
+	if number>0 and number!=rival_selected160:
+		rival_selected160 = number
+		rival_stake161 = ""
+	if Rivals160.unlocked(GameState.profile,rival_selected160) and Rivals160.wager(GameState.items,GameState.profile,rival_selected160,rival_stake161).is_empty(): rival_stake161 = ""
 	RivalUI160.render(self,GameState,notice)
 	queue_redraw()
 
-func fight_rival160(number: int) -> void:
+func fight_rival160(number: int, choice: String = "") -> void:
 	if not Rivals160.unlocked(GameState.profile,number): return
+	var bet = Rivals160.wager(GameState.items,GameState.profile,number,choice)
+	if not choice.is_empty() and bet.is_empty():
+		show_rivals160(number,"赌注已不成立，请重新选择。")
+		return
 	rival_selected160 = number
+	rival_stake161 = ""
 	current_level = Rivals160.encounter(GameState.items,GameState.profile,number)
-	_start_match("arena")
+	_start_match("arena",false,null,"",false,-1,bet)
+
+## Leaving a staked bout after the first charge concedes it. Quitting the
+## whole game records nothing, so a crash never costs a stake.
+func _concede_wager161() -> bool:
+	if wager161.is_empty() or not is_instance_valid(battle) or not battle.stake_live161(): return false
+	var number = int(current_level.number)
+	var bet = wager161
+	wager161 = {}
+	# Once the last blow has decided the bout, its true result stands.
+	var decided: bool = battle.match_model.phase=="ended"
+	var winner = int(battle.match_model.result.get("winner",1)) if decided else 1
+	reward = GameState.award_rival(session_id,number,0 if winner==-1 else (1 if winner==0 else -1),battle.ai_controller.passes160,bet)
+	var told = _spoils_text161()
+	if told.is_empty(): told = "平局，赌注原样归还"
+	show_rivals160(number,("比赛已分胜负：" if decided else "中途离场算认输：")+told+"。")
+	return true
 
 func show_journey(notice: String = "") -> void:
 	_close_battle()
@@ -1020,14 +1046,16 @@ func _dismiss_brief() -> void:
 		brief_return_focus.grab_focus()
 	brief_return_focus=null
 
-func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null, try_kit: String = "", reference: bool = false, line153: int = -1) -> void:
+func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = null, try_kit: String = "", reference: bool = false, line153: int = -1, bet161: Dictionary = {}) -> void:
 	var trace_started = Trace099.begin()
 	_close_battle(false)
+	# A rematch is always free of stakes. Each wager is chosen on his page.
+	wager161 = bet161
 	active_guide = guide if practice and mode=="arena" else null
 	practice_match = practice
 	current_mode = mode
 	# A rematch must face the memory saved by the bout that just ended.
-	if current_level.has("rival160"): current_level = Rivals160.encounter(GameState.items,GameState.profile,int(current_level.number))
+	if current_level.has("rival160"): current_level = Rivals160.encounter(GameState.items,GameState.profile,int(current_level.number),not wager161.is_empty())
 	page = "battle"
 	_clear_screen()
 	if sounds:
@@ -1040,6 +1068,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	battle.staged_startup = true
 	battle.mode = mode
 	battle.practice = practice
+	battle.staked161 = not wager161.is_empty()
 	if practice and guide==null and try_kit.is_empty() and mode=="arena" and line153>=0 and line153<Battle.Brace153.LINES.size():
 		battle.defence_line153=line153
 	if try_kit.is_empty() or try_kit!=trial_key143:trial_rows143.clear()
@@ -1067,6 +1096,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	battle.lesson_exit_requested.connect(_finish_lesson)
 	battle.exit_requested.connect(func():
 		if not trial_key143.is_empty():show_outfit143(trial_key143)
+		elif _concede_wager161(): return
 		else:
 			_close_battle()
 			show_home())
@@ -1074,6 +1104,7 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 		if current_level.get("expedition",false):
 			if result_visible: show_journey()
 			return
+		if _concede_wager161(): return
 		_start_match(current_mode,practice_match,active_guide,trial_key143,original143,battle.defence_line153 if is_instance_valid(battle) else -1))
 	add_child(battle)
 	if not ResultPrewarm099.complete:
@@ -1131,7 +1162,8 @@ func _on_match_finished(result: Dictionary) -> void:
 	elif current_level.get("expedition",false):
 		reward = GameState.award_journey(session_id,outcome)
 	elif current_level.has("rival160"):
-		reward = GameState.award_rival(session_id,int(current_level.number),outcome,battle.ai_controller.passes160)
+		reward = GameState.award_rival(session_id,int(current_level.number),outcome,battle.ai_controller.passes160,wager161)
+		wager161 = {}
 	elif not current_level.is_empty():
 		reward = GameState.award_level(session_id,int(current_level.number),outcome)
 	else:
@@ -1160,6 +1192,13 @@ func _new_equipment_available122(won: bool) -> bool:
 		var gate = Catalogue.required_renown(item)
 		if before<gate and gate<=after: return true
 	return false
+
+func _spoils_text161() -> String:
+	var parts = PackedStringArray()
+	for key in ["trophy","returned","lost_item"]:
+		if reward.has(key): parts.append({"trophy":"夺得「%s」","returned":"拿回「%s」","lost_item":"「%s」被他拿走"}[key] % Rivals160.short_name(Catalogue.find(GameState.items,reward[key])))
+	if reward.has("lost_coins"): parts.append("输掉 %d 银币" % reward.lost_coins)
+	return " · ".join(parts)
 
 func show_result() -> void:
 	var trace_started = Trace099.begin()
@@ -1268,6 +1307,8 @@ func show_result() -> void:
 	if current_level.has("rival160"):
 		var feud160 = Rivals160.record(GameState.profile,int(current_level.number))
 		reward_text = ("银币 +%d%s" % [int(reward.get("coins",0))," · 声望 +1" if int(reward.get("renown",0))>0 else ""] if won else "未取胜，不计奖励。")+"　交手 %d 胜 %d 负 %d 平" % [feud160.wins,feud160.losses,feud160.draws]
+		var spoils161 = _spoils_text161()
+		if not spoils161.is_empty(): reward_text = spoils161+(" · "+reward_text if won else "　交手 %d 胜 %d 负 %d 平" % [feud160.wins,feud160.losses,feud160.draws])
 	if current_level.get("expedition",false):
 		var run = GameState.profile.journey
 		reward_text = "远征银币 +%d" % reward.silver if won else ("平局重赛 · 不扣命" if draw else "失去一条命")
@@ -1333,7 +1374,8 @@ func show_result() -> void:
 		return
 	if current_level.has("rival160"):
 		var rival160 = int(current_level.number)
-		UI.button(panel,"立即复赛  R",Rect2(35,470,166,56),func():_start_match("arena"),true).name = "Rematch160"
+		var held161 = Rivals160.record(GameState.profile,rival160).held!=""
+		UI.button(panel,"夺回装备  R" if held161 else "立即复赛  R",Rect2(35,470,166,56),func():_start_match("arena"),true).name = "Rematch160"
 		UI.button(panel,"换装再战",Rect2(215,470,166,56),func():
 			_close_battle()
 			show_armory())
@@ -1535,7 +1577,7 @@ func show_armory() -> void:
 	var filtered: Array = []
 	var families = {}
 	for item in GameState.items:
-		if bool(item.get("legacy",false)) and item.id not in GameState.profile.owned:
+		if (bool(item.get("legacy",false)) or item.has("trophy161")) and item.id not in GameState.profile.owned:
 			continue
 		var region_match = family_arms or selected_region==0 or item.region==("欧洲共通" if selected_region==5 else Catalogue.REGIONS[maxi(0,selected_region-1)])
 		var quality_match = family_arms or selected_quality==0 or int(item.get("quality",-1))==selected_quality-1
@@ -1549,6 +1591,9 @@ func show_armory() -> void:
 					continue
 				families[item.family] = filtered.size()
 			filtered.append(item)
+	# Keepsakes won from rivals lead their slot.
+	var keepsakes161 = filtered.filter(func(item):return item.has("trophy161"))
+	if not keepsakes161.is_empty(): filtered = keepsakes161+filtered.filter(func(item):return not item.has("trophy161"))
 	var build_queue = preload("res://scripts/ui/build_queue.gd").new()
 	screen.add_child(build_queue)
 	if not filtered.has(selected_item): selected_item = {}
@@ -1866,6 +1911,8 @@ func _update_item_panel() -> void:
 		action_text = "装备"
 	elif item.get("award_only",false):
 		action_text = "远征十五胜解锁"
+	elif Rivals160.holder(GameState.profile,str(item.id))>0:
+		action_text = "在宿敌手里 · 去名册赎回"
 	elif not era_unlocked:
 		action_text = "需要 %d 声望" % Catalogue.required_renown(item)
 	elif not can_afford:
@@ -1883,7 +1930,7 @@ func _update_item_panel() -> void:
 			message_label.text = notice
 			sounds.play("click",-12),true)
 	action.name = "PurchaseOrEquip"
-	action.disabled = equipped or (not owned and (item.get("award_only",false) or not era_unlocked or not can_afford))
+	action.disabled = equipped or (not owned and (item.get("award_only",false) or Rivals160.holder(GameState.profile,str(item.id))>0 or not era_unlocked or not can_afford))
 
 func show_settings() -> void:
 	page = "settings"

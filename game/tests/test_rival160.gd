@@ -48,7 +48,7 @@ func rules():
 	check(state.sanitize(old).rivals160.is_empty(),"old save")
 	var dirty = p.duplicate(true)
 	dirty.rivals160 = {"4":{"wins":2.0,"losses":-3,"draws":"x","last":9,"aims":[0.0,1,7,2,2,2],"guards":"no"},"5":{"wins":1},"x":3}
-	check(state.sanitize(dirty).rivals160=={"4":{"wins":2,"losses":0,"draws":0,"last":1,"aims":[0,1,2],"guards":[]}},"sanitize "+str(state.sanitize(dirty).rivals160))
+	check(state.sanitize(dirty).rivals160=={"4":{"wins":2,"losses":0,"draws":0,"last":1,"aims":[0,1,2],"guards":[],"held":""}},"sanitize "+str(state.sanitize(dirty).rivals160))
 	check(Rivals.habit([])==-1 and Rivals.habit([0,1])==-1 and Rivals.habit([2,1,2])==2 and Rivals.habit([1])==1,"habit")
 	var seen = []
 	for n in Rivals.numbers():
@@ -56,7 +56,7 @@ func rules():
 		p.campaign_cleared.append(n)
 		var before = Campaign.level(state.items,n).duplicate(true)
 		for wins in [0,1,2,3]:
-			p.rivals160[str(n)] = {"wins":wins,"losses":0,"draws":0,"last":1,"aims":[1,1],"guards":[0,0]}
+			p.rivals160[str(n)] = {"wins":wins,"losses":0,"draws":0,"last":1,"aims":[1,1],"guards":[0,0],"held":""}
 			var level = Rivals.encounter(state.items,p,n)
 			for slot in level.equipment: check(Catalogue.find(state.items,level.equipment[slot]).get("slot")==slot,"kit %d %s" % [n,slot])
 			check(level.mode=="arena" and level.ai.skill<=2.0 and level.ai.awareness<=2.0,"profile")
@@ -79,7 +79,7 @@ func rules():
 	check(p.rivals160["4"].aims==[2,2] and p.rivals160["4"].guards==[0],"memory order")
 	check(state.award_rival("z",5,1,{}).is_empty(),"unlisted level")
 	state.load_profile()
-	check(state.profile.rivals160["4"]=={"wins":4,"losses":1,"draws":0,"last":1,"aims":[2,2],"guards":[0]},"round trip")
+	check(state.profile.rivals160["4"]=={"wins":4,"losses":1,"draws":0,"last":1,"aims":[2,2],"guards":[0],"held":""},"round trip")
 
 func run():
 	state = root.get_node("GameState")

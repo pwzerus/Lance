@@ -9,6 +9,7 @@ const ERA_REQUIREMENTS = [0, 6, 16, 30, 48]
 const SLOT_NAMES = {"armor": "胸甲", "helmet": "头盔", "lance": "骑枪", "shield": "盾牌", "horse": "坐骑", "caparison": "马衣", "crest": "家族纹章"}
 const HISTORY_FILES = ["res://data/history_v051_en_fr.json","res://data/history_v051_de_it.json"]
 const CAPARISON_FILE = "res://data/caparisons_v066.json"
+const Spoils161 = preload("res://scripts/core/spoils161.gd")
 const CRESTS_FILE = "res://data/crests_v093.json"
 const WEIGHTS_FILE = "res://data/equipment_weights_v066.json"
 const HORSE_COATS = {"horse_bay":"bay","horse_grey":"grey","horse_chestnut":"flaxen",
@@ -56,6 +57,7 @@ static func load_items() -> Array:
 			item.stats["horse_coat"] = HORSE_COATS.get(str(item.id),"bay")
 	_apply_weights(items)
 	_apply_vision(items)
+	Spoils161.append_to(items)
 	# These pieces carry explicit cloth weights/vision and original art.
 	# Keep old metal IDs (including saved legacy pieces) intact.
 	var common = JSON.parse_string(FileAccess.get_file_as_string("res://data/commons139.json"))

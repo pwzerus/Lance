@@ -1514,6 +1514,10 @@ func _update_hud() -> void:
 					var attacks=match_model.pass_number in FreeDuel120.PROFILES[free_tier].attack_passes
 					if not attacks:aim_text="对手收枪护头 · 试攻露出的胸腹"
 					else:aim_text="末轮对手瞄胸 · 提前护胸稳住身体" if free_tier==0 else "对手开始出枪 · 看枪尖高度提前移盾"
+			# RIVAL-160: say what he remembers while there is still time to adapt.
+			if notice.is_empty() and level.has("rival160") and match_model.pass_number==1:
+				var gap160=float(match_model.fighters[1].x)-float(f.x)
+				if phase=="ready" or (phase=="charge" and gap160>2600.0):aim_text=str(level.rival160.callout)
 			if notice.begins_with("鞍座失稳"):aim_text="失稳 · 回正身体"
 			aim_label.get_parent().visible=not aim_text.is_empty()
 		# If the notice is absent, the weapon gauges remain readable without

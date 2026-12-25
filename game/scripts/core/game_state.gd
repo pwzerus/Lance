@@ -3,6 +3,7 @@ extends Node
 signal profile_changed
 
 const Journey = preload("res://scripts/core/expedition131.gd")
+const Rivals160 = preload("res://scripts/core/rivals160.gd")
 const Trace099 = preload("res://scripts/core/frame_trace099.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Appearance = preload("res://scripts/core/character_appearance.gd")
@@ -39,6 +40,8 @@ func default_profile() -> Dictionary:
 	return {"version": 1, "finishes131": true, "journey": {}, "records131": {}, "common_start139":true, "coins": 35, "renown": 0, "wins": 0, "matches": 0, "region": 0,
 		# LEVEL-092: cleared campaign level numbers (1..80). Older saves load empty.
 		"campaign_cleared": [],
+		# RIVAL-160: results and observed habits per rival. Older saves load empty.
+		"rivals160": {},
 		"appearance": Appearance.defaults(),
 		# EQUIP-066: "caparison_none" (bare horse) is owned by everyone, so older
 		# saves without the slot load with an empty caparison slot unchanged.
@@ -122,6 +125,7 @@ func sanitize(raw: Dictionary) -> Dictionary:
 				if number>=1 and number<=preload("res://scripts/core/campaign.gd").COUNT and number not in clean.campaign_cleared:
 					clean.campaign_cleared.append(number)
 		clean.campaign_cleared.sort()
+	clean.rivals160 = Rivals160.sanitize(raw.get("rivals160"))
 	clean.appearance = Appearance.sanitize(raw.get("appearance",{}))
 	# Older saves started with three different free pieces. Preserve even
 	# implicit ownership in early partial inventories; never replace a valid
@@ -445,6 +449,24 @@ func award_level(session_id: String, number: int, outcome: int) -> Dictionary:
 		profile.coins += int(result.coins)
 		profile.renown += int(result.renown)
 		profile.wins += 1
+	save_profile()
+	profile_changed.emit()
+	return result
+
+## A rival pays only on a win. The bout, its purse and his memory of the
+## player are written in one save, once per session.
+func award_rival(session_id: String, number: int, outcome: int, passes: Dictionary) -> Dictionary:
+	if session_awarded.has(session_id) or not Rivals160.unlocked(profile,number): return {}
+	session_awarded[session_id] = true
+	var before = Rivals160.record(profile,number)
+	var result = {"coins":0,"renown":0}
+	if outcome>0:
+		result = {"coins":Rivals160.coins(number,before),"renown":Rivals160.renown(before)}
+		profile.coins += result.coins
+		profile.renown += result.renown
+		profile.wins += 1
+	profile.matches += 1
+	Rivals160.remember(profile,number,outcome,passes)
 	save_profile()
 	profile_changed.emit()
 	return result

@@ -74,6 +74,27 @@ var late_line136:=-1
 var late_since136:=-1.0
 var learned_low136:=false
 var expect_feint136:=false
+# RIVAL-160. The last visible lance and shield line of each approach, kept for
+# a rival's next meeting. Empty and unused for every other opponent.
+var passes160:Dictionary={}
+
+func _observe_pass160(model:JoustMatch,ai:Dictionary,enemy:Dictionary,seen:Dictionary)->void:
+	if model.phase!="charge" or enemy.acted or enemy.get("ko",false):return
+	var gap:=(float(enemy.x)-float(ai.x))*int(ai.direction)-Model.lance_length(enemy)-40.0
+	if gap<0.0 or gap/maxf(100.0,float(ai.speed)+float(seen.speed))>.55:return
+	var chest:float=Model.body_position(ai).y
+	var line:=1
+	if seen.tip<(Model.head_position(ai).y+chest)*.5:line=0
+	elif seen.tip>(Model.flank_position(ai).y+chest)*.5:line=2
+	var shield_line:=-1
+	if float(seen.shield_hp)>0.0:
+		shield_line=1
+		if seen.shield<(seen.head+seen.body)*.5:shield_line=0
+		elif seen.shield>(seen.flank+seen.body)*.5:shield_line=2
+	passes160[pass_id]={"aim":line,"guard":shield_line}
+
+func _remembered160(key:String)->int:
+	return int(profile.get("remember160",{}).get(key,-1)) if pass_id==1 else -1
 
 func _observe_finish136(seen:Dictionary)->void:
 	if not seen.get("finish_window136",false):return
@@ -170,12 +191,17 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 		lesson_ready=false
 		lesson_error=0.0
 		if profile.has("guard_lesson135"):_open_guard135()
+		if _remembered160("aim")>=0:
+			chosen_guard135=_remembered160("aim")
+			guard=GUARDS[chosen_guard135]
+			guard_line=chosen_guard135
 	var steady_aim = smoothstep(STEADY_RANGE.x,STEADY_RANGE.y,skill) if steady_tracking else 0.0
 	var steady_read = smoothstep(STEADY_RANGE.x,STEADY_RANGE.y,awareness) if steady_tracking else 0.0
 	elapsed += delta
 	history.append({"time":elapsed,"head":Model.head_position(enemy).y,"body":Model.body_position(enemy).y,
 		"flank":Model.flank_position(enemy).y,"shield":Model.shield_position(enemy).y,"shield_hp":enemy.shield,
 		"tip":Model.tip_position(enemy).y,"speed":enemy.speed,"lean":enemy.lean})
+	if profile.has("remember160"):_observe_pass160(model,ai,enemy,history.back())
 	if profile.has("guard_lesson135"):
 		# Compare the visible point and the defender at the SAME instant.
 		# Sample the display, never the commanded aim or a future collision.
@@ -250,6 +276,10 @@ func update(model: JoustMatch, index: int, difficulty: int, delta: float, rng: R
 			var held = nearest
 			if guard_line>=0 and absf(options[guard_line]-incoming)<absf(options[nearest]-incoming)+GUARD_MARGIN*steady_read:
 				held = guard_line
+			# He expects last time's line and needs clearer evidence to leave it.
+			var expected160=_remembered160("aim")
+			if expected160>=0 and absf(options[expected160]-incoming)<absf(options[nearest]-incoming)+30.0:
+				held=expected160
 			guard_line = held
 			if profile.has("guard_lesson135"):
 				_watch_guard135(last_seen,contact_time,float(ai.shield)<=0.0)
@@ -354,6 +384,7 @@ func _choose_target(seen: Dictionary, skill: float, rng: RandomNumberGenerator) 
 		var separation = absf(float(seen[candidate])-float(seen.shield))
 		var exposure = clampf((separation-28)/42,0,1) if float(seen.shield_hp)>0 else 1.0
 		var score = exposure*2.5+({"head":.35+head_bias,"body":.15,"flank":.05}[candidate])+rng.randf_range(0,curve(TARGET_NOISE,skill))
+		if _remembered160("guard")>=0 and candidate==["head","body","flank"][_remembered160("guard")]:score-=.9
 		if score>best_score:
 			best_score = score
 			best_zone = candidate

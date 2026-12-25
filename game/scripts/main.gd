@@ -27,6 +27,8 @@ var result_timeline: Control
 var result_debug = false
 var result_detail_text = ""
 const Campaign = preload("res://scripts/core/campaign.gd")
+const Rivals160 = preload("res://scripts/core/rivals160.gd")
+const RivalUI160 = preload("res://scripts/ui/rival_ui160.gd")
 const CampaignHonors122 = preload("res://scripts/core/campaign_honors122.gd")
 const BACKGROUND = preload("res://assets/art/pixel_v03/tournament_field.png")
 
@@ -159,6 +161,7 @@ var shop_confirm143 := false
 var current_level: Dictionary = {}
 var level_chapter = -1
 var level_selected = 0
+var rival_selected160 = 0
 var active_guide: PracticeGuide
 var appearance_draft: Dictionary = {}
 var character_options: Dictionary = {}
@@ -377,10 +380,18 @@ func show_home() -> void:
 		outfit = "%s  ·  %s  ·  %s" % [hat.get("name",""),garment.name,mount.get("name","")]
 	UI.label(screen,Catalogue.REGIONS[region]+" · "+title,Vector2(813,161),25,UI.INK)
 	UI.label(screen,outfit,Vector2(813,201),15,UI.INK,314)
-	UI.button(screen,"角色外观",Rect2(1130,95,240,94),show_character).add_theme_font_size_override("font_size",22)
-	var try_on=UI.button(screen,"行装试配",Rect2(1130,201,240,94),func():show_outfit143("ride" if GameState.profile.equipped.horse=="horse_donkey" else "padded"))
+	# With rivals the third entry shares the space of two, clear of the horse.
+	var has_rivals160 = Rivals160.numbers().any(func(n):return Rivals160.unlocked(GameState.profile,n))
+	var side_height160 = 62 if has_rivals160 else 94
+	UI.button(screen,"角色外观",Rect2(1130,95,240,side_height160),show_character).add_theme_font_size_override("font_size",22)
+	var try_on=UI.button(screen,"行装试配",Rect2(1130,164 if has_rivals160 else 201,240,side_height160),func():show_outfit143("ride" if GameState.profile.equipped.horse=="horse_donkey" else "padded"))
 	try_on.name="OpenOutfit143"
 	try_on.add_theme_font_size_override("font_size",22)
+	if has_rivals160:
+		var waiting160 = Rivals160.waiting(GameState.profile)
+		var feud160 = UI.button(screen,"宿敌名册"+("  ·  %d" % waiting160 if waiting160>0 else ""),Rect2(1130,233,240,side_height160),func():show_rivals160())
+		feud160.name = "OpenRivals160"
+		feud160.add_theme_font_size_override("font_size",22)
 	_add_preview(Vector2(1072,660),1.30)
 	var champion = UI.panel(screen,Rect2(766,690,606,94),Color(.045,.085,.065,.96))
 	var next_era = era+1
@@ -627,6 +638,23 @@ func _start_level(number: int) -> void:
 	level_selected = number
 	level_chapter = (number-1)/Campaign.PER_CHAPTER
 	_begin_match(str(current_level.mode))
+
+func show_rivals160(number: int = 0, notice: String = "") -> void:
+	_close_battle()
+	current_level = {}
+	page = "rivals160"
+	result_visible = false
+	_clear_screen()
+	_header("宿敌名册")
+	if number>0: rival_selected160 = number
+	RivalUI160.render(self,GameState,notice)
+	queue_redraw()
+
+func fight_rival160(number: int) -> void:
+	if not Rivals160.unlocked(GameState.profile,number): return
+	rival_selected160 = number
+	current_level = Rivals160.encounter(GameState.items,GameState.profile,number)
+	_start_match("arena")
 
 func show_journey(notice: String = "") -> void:
 	_close_battle()
@@ -998,6 +1026,8 @@ func _start_match(mode: String, practice: bool = false, guide: PracticeGuide = n
 	active_guide = guide if practice and mode=="arena" else null
 	practice_match = practice
 	current_mode = mode
+	# A rematch must face the memory saved by the bout that just ended.
+	if current_level.has("rival160"): current_level = Rivals160.encounter(GameState.items,GameState.profile,int(current_level.number))
 	page = "battle"
 	_clear_screen()
 	if sounds:
@@ -1100,6 +1130,8 @@ func _on_match_finished(result: Dictionary) -> void:
 		reward = {"coins":0,"renown":0}
 	elif current_level.get("expedition",false):
 		reward = GameState.award_journey(session_id,outcome)
+	elif current_level.has("rival160"):
+		reward = GameState.award_rival(session_id,int(current_level.number),outcome,battle.ai_controller.passes160)
 	elif not current_level.is_empty():
 		reward = GameState.award_level(session_id,int(current_level.number),outcome)
 	else:
@@ -1170,10 +1202,12 @@ func show_result() -> void:
 	var heading = "练习结束，不计奖励" if practice_match else (("竞技场" if current_mode=="arena" else "实战")+" · "+FreeDuel120.NAMES[FreeDuel120.difficulty(GameState.profile)])
 	if not current_level.is_empty():
 		heading = "第 %d 关 · %s · %s · %s" % [int(current_level.number),"竞技场" if current_mode=="arena" else "实战",str(current_level.opponent),str(current_level.archetype_name)]
+	if current_level.has("rival160"):
+		heading = "宿敌 · %s · %s" % [current_level.opponent,current_level.archetype_name]
 	if current_level.get("expedition",false):
 		heading = "远征第 %d 关 · %s" % [current_level.number,current_level.opponent]
 	UI.label(panel,heading,Vector2(35,22),16,UI.GOLD,520)
-	var campaign_complete = not current_level.get("expedition",false) and int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
+	var campaign_complete = not current_level.get("expedition",false) and not current_level.has("rival160") and int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
 	var title = "八章挑战完成" if campaign_complete else ("平局" if draw else ("本场获胜" if won else "本场落败"))
 	UI.label(panel,title,Vector2(35,62),42,UI.INK).name="ResultTitle"
 	if current_mode=="arena":
@@ -1231,6 +1265,9 @@ func show_result() -> void:
 		reward_text = "练习不计奖励"
 	elif not current_level.is_empty():
 		reward_text = (("首次通关 · " if reward.get("first_clear",false) else "重玩 · ")+reward_text) if won else "本关未通过，不计奖励。"
+	if current_level.has("rival160"):
+		var feud160 = Rivals160.record(GameState.profile,int(current_level.number))
+		reward_text = ("银币 +%d%s" % [int(reward.get("coins",0))," · 声望 +1" if int(reward.get("renown",0))>0 else ""] if won else "未取胜，不计奖励。")+"　交手 %d 胜 %d 负 %d 平" % [feud160.wins,feud160.losses,feud160.draws]
 	if current_level.get("expedition",false):
 		var run = GameState.profile.journey
 		reward_text = "远征银币 +%d" % reward.silver if won else ("平局重赛 · 不扣命" if draw else "失去一条命")
@@ -1246,6 +1283,8 @@ func show_result() -> void:
 	var advice = "八章已完成，可重玩挑战或继续收集装备。" if campaign_complete else report.next_action(contacts,bool(GameState.profile.settings.get("mouse_only",false)),result)
 	var earned_honor122=CampaignHonors122.earned_title(GameState.profile,int(current_level.get("number",0)),reward,won and not practice_match)
 	if not earned_honor122.is_empty():advice="章节荣誉 · "+earned_honor122
+	if current_level.has("rival160"):
+		advice = Rivals160.memory_text(Rivals160.record(GameState.profile,int(current_level.number)),true)+"\n"+advice
 	if advice==explanation: advice=""
 	result_progress = UI.label(panel,advice,Vector2(35,408),15,UI.MUTED,706)
 	result_progress.name="ResultAdvice"
@@ -1259,9 +1298,15 @@ func show_result() -> void:
 	if not suggested.is_empty():
 		var slot_rect := Rect2(307,530,280,42) if first_mount else Rect2(35,530,550,42)
 		UI.button(panel,"试配防具与坐骑" if first_mount else "继续试配  ·  "+Outfitter143.TITLES[suggested],slot_rect,func():show_outfit143(suggested),true).name="FirstChoice143"
+	# The first victory over a listed rider opens his page in the register.
+	var new_rival160: bool = won and reward.get("first_clear",false)==true and not GameState.profile_save_pending and not current_level.has("rival160") and Rivals160.RIVALS.has(int(current_level.get("number",0)))
+	if new_rival160:
+		var rival_number160 = int(current_level.number)
+		UI.button(panel,"他想再战 · 宿敌名册",Rect2(35,530,266,42),func():show_rivals160(rival_number160)).name="NewRival160"
 	if not current_level.get("expedition",false) and (first_mount or (suggested.is_empty() and _new_equipment_available122(won))):
 		var notice = "查看骑乘马  ·  %d"%int(bay.price) if first_mount else "新装备已开放 · 前往军械库"
-		UI.button(panel,notice,Rect2(35,530,258 if first_mount else 550,42),func():
+		if new_rival160: notice = "新装备 · 前往军械库"
+		UI.button(panel,notice,Rect2(319 if new_rival160 else 35,530,266 if new_rival160 else (258 if first_mount else 550),42),func():
 			_close_battle()
 			if first_mount:
 				selected_slot="horse"
@@ -1284,6 +1329,18 @@ func show_result() -> void:
 		UI.button(panel,"返回营地",Rect2(397,470,344,56),func():
 			_close_battle()
 			show_home())
+		Trace099.end("show_result",trace_started)
+		return
+	if current_level.has("rival160"):
+		var rival160 = int(current_level.number)
+		UI.button(panel,"立即复赛  R",Rect2(35,470,166,56),func():_start_match("arena"),true).name = "Rematch160"
+		UI.button(panel,"换装再战",Rect2(215,470,166,56),func():
+			_close_battle()
+			show_armory())
+		UI.button(panel,"宿敌名册",Rect2(395,470,166,56),func():show_rivals160(rival160))
+		UI.button(panel,"返回营地",Rect2(575,470,166,56),func():
+			_close_battle()
+			show_home()).name = "RivalHome160"
 		Trace099.end("show_result",trace_started)
 		return
 	if not current_level.is_empty():

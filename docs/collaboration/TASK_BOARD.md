@@ -1,10 +1,21 @@
 # 任务、审查建议与文件认领
 
-## 2026-12-25　UI-162　界面换形与英文版（Claude，进行中）
+## 2026-12-25　UI-162　界面换形与英文版（Claude）
 
-codex/v0.6，基线 07f0528。用户指出界面全是长方形加同一种字体，并要求英文版。
+codex/v0.6，基线 07f0528。提交 d7a6601 → 32d4339。新包 v0.6.0-c37。
 
-认领文件：新增 core/lingo162.gd、ui/style162.gd、data/lang/en.json、assets/fonts 下五款 OFL 字体；修改 ui_factory.gd、tournament_button.gd、home_camp.gd、main.gd、battle.gd、game_state.gd（语言设置）、combat_status098.gd、contact_review120.gd、rival_ui160.gd、help_pages.gd、expedition_ui131.gd、launcher/Write-Notices.ps1 与 Verify-Package.ps1。规则、伤害、AI、存档进度不改。
+- 界面：主菜单改为挂旗和木牌，说明页用羊皮纸，关卡与宿敌用盾形卡片，设置和结算用包铁角的皮面。形状由 ui/style162.gd 绘制，没有新增贴图。
+- 字体：中文标题志莽行书，小标题站酷小薇；英文标题 Pirata One，小标题 Almendra，正文 Alegreya；中文正文仍是 Noto Sans SC。五款新字体均为 SIL OFL 1.1，声明随包提供。站酷小薇的「回」字原文件内圈方向有误，会显示成实心方块，仓库里的副本已修正这一个字。
+- 英文版：营地右上角或设置里切换，立即生效并写入 settings.language。译文只在显示层替换（core/lingo162.gd 与 data/lang/en.json），规则、存档和比较仍用中文原文，切换不影响进度。
+- 新增文字时须同时补 en.json，并跑 test_lingo162。它会列出漏译和靠碎片拼出的句子。
+
+验证：test_lingo162 送入 26555 条规则与页面文字，漏译 0、拼凑 0。test_tour162 在独立桌面走完中英文各页并截图人工查看，无溢出。layout110（80 关与全部装备）、levels092、rules115、save098、save_ui087、catalog_ui082、frontdoor110、wager161、rival_scene160、wager_scene161、expedition 三项均通过；其中赌注、远征、布局、教程、触屏、试配等页面另在英文下复跑并收集漏译。均为后台渲染或引擎注入，未接管屏幕，未碰正式存档。
+
+未通过或未跑完：test_experience122_lesson_hud 报教程第 7 步文字与旧断言不同，教程文字本次未改，只在英文强制模式下跑过，未与旧版对照。test_result_gallery110 缺少参数未运行。test_rival160 全量跑超过 500 秒时限；抽第 4、80 关两位宿敌各 2 组跑完并通过，其余八位本次未复跑，规则与 AI 未改。发布包自带冒烟流程 112 秒正常退出，9 张截图齐全。
+
+Windows c37 用 Godot 4.5.1 官方引擎与模板导出，包源 32d4339，完整性校验通过，Play-Latest.cmd 指向 c37，保留 c36。发布包在独立桌面跑完中英文巡览和押注流程，采样私有内存峰值约 700 MiB，比 c36 的 620 MiB 高，属同类但不同流程的采样，低于 1 GiB 上限。
+
+剩余：英文未经母语者校对。无真人试玩。
 
 ## 2026-12-25　WAGER-161　战利品与赌注（Claude）
 

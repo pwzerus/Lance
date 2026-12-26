@@ -212,6 +212,9 @@ var phase = "ready"
 var phase_time = 2.6
 var ride_rate159: Array[float] = [0.0,0.0]
 var pass_number = 1
+# LEVEL-167 house rules. Bouts 1 to 80 keep these defaults.
+var max_passes167 = MAX_PASSES
+var shield_scores167 = true
 var pace155=preload("res://scripts/core/pace_ledger155.gd").new()
 var fighters: Array = []
 var bodies115: Array = [null,null]
@@ -254,6 +257,7 @@ func _make_fighter(x: float, direction: int, stats: Dictionary) -> Dictionary:
 	return fighter
 
 func _reset_positions() -> void:
+	Knacks164.watch(fighters)
 	bodies115=[null,null]
 	for f in fighters:f.erase("_body_pose115")
 	for i in range(2):
@@ -296,7 +300,7 @@ func _reset_positions() -> void:
 		if mode == "arena":
 			fighter.broken = false
 			fighter.durability = float(fighter.stats.get("durability", 100.0))
-		var renewed164 = Knacks164.rerack(fighter)
+		var renewed164 = Knacks164.rerack(fighter,pass_number)
 		if renewed164!="": events.append({"type":"knack","key":renewed164,"fighter":i})
 		_cache_pose(fighter)
 
@@ -890,6 +894,7 @@ func step(delta: float) -> void:
 	# Both strikes were already committed before this batch landed. Newly
 	# received injury cannot retroactively weaken the second enumerated hit.
 	# Existing injuries still affect strength; later physics steps recapture it.
+	if not contacts.is_empty(): Knacks164.watch(fighters)
 	for contact in contacts:
 		contact["attacker_strength113"] = RiderCondition.strength_factor(fighters[int(contact.attacker)])
 		contact["knack164"] = Knacks164.strike(fighters[int(contact.attacker)],contact,pass_number)
@@ -900,7 +905,7 @@ func step(delta: float) -> void:
 	if fighters[0].ko or fighters[1].ko or fighters[0].dead or fighters[1].dead:
 		_finish("terminal")
 	elif ride_out_done159():
-		if single_defence153 or pass_number >= MAX_PASSES:
+		if single_defence153 or pass_number >= max_passes167:
 			_finish("hp")
 		else:
 			_credit_ride_out159()
@@ -1183,9 +1188,7 @@ func _apply_contact(contact: Dictionary) -> void:
 			defender.shield = maxf(0.0, float(defender.shield) - damage * (0.7 if glanced else 1.15))
 			damage *= float(tuning.shield_glance_damage) if glanced else float(tuning.shield_rider_damage)
 			impulse *= float(tuning.shield_glance_impulse) if glanced else float(tuning.shield_impulse)
-	if zone=="shield" and shield_before>0.0 and float(defender.shield)<=0.0 and Knacks164.has(defender,"shatter"):
-		contact["shatter164"] = true
-		damage = 0.0
+	damage = Knacks164.spare(defender,contact,damage)
 	if mode == "war" and zone != "shield":
 		damage *= 1.32
 	if mode=="war" and zone=="head":
@@ -1298,6 +1301,7 @@ func _apply_contact(contact: Dictionary) -> void:
 				points = 1
 		if broke_now:
 			points += 1
+	if zone=="shield" and not shield_scores167: points = 0
 	points = Knacks164.points(attacker,contact,zone,glanced,broke_now,points)
 	attacker.score = int(attacker.get("score",0))+points
 	attacker.surge = 0.20
@@ -1528,7 +1532,7 @@ func _finish(reason: String) -> void:
 			var difference = float(fighters[0].hp) - float(fighters[1].hp)
 			if absf(difference) > 0.01:
 				winner = 0 if difference > 0.0 else 1
-	result = {"pace155":pace155.tracks.duplicate(true),"winner": winner, "reason": reason, "passes": pass_number, "mode": mode,
+	result = {"pace155":pace155.tracks.duplicate(true),"winner": winner, "reason": reason, "passes": pass_number, "pass_limit167": max_passes167, "mode": mode,
 		"player_hp": fighters[0].hp, "enemy_hp": fighters[1].hp, "player_dead": fighters[0].dead, "enemy_dead": fighters[1].dead,
 		"player_unseated":fighters[0].get("unseated",false),"enemy_unseated":fighters[1].get("unseated",false),
 		"player_unconscious":fighters[0].get("unconscious",false),"enemy_unconscious":fighters[1].get("unconscious",false),

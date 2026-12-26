@@ -8,6 +8,7 @@ const MUTED = Color("9fae9f")
 var fighters: Array = []
 var events: Array = []
 var pass_number = 1
+var pass_limit167 = 3
 var history = false
 var attack_passes139: Array = []
 var arena = true
@@ -156,8 +157,8 @@ func _draw() -> void:
 			if int(event.defender)==i: latest=event
 		figure(Vector2(521 if i==0 else 933,89),latest,.85)
 	if drill153.is_empty():
-		for i in range(3):
-			draw_circle(Vector2(702+i*18,69),4,Color("e1c27a") if i<pass_number else Color("394a3e"))
+		for i in range(pass_limit167):
+			draw_circle(Vector2(720+(i-(pass_limit167-1)*.5)*18,69),4,Color("e1c27a") if i<pass_number else Color("394a3e"))
 	else:
 		text("防守",Vector2(706,74),INK,14)
 	_draw_equipment113()
@@ -251,7 +252,7 @@ func _draw_minimal113() -> void:
 	var middle="%d : %d"%[int(fighters[0].get("score",0)),int(fighters[1].get("score",0))] if arena else "实战"
 	var font=UIFactory.theme().default_font
 	text(middle,Vector2(720-font.get_string_size(UIFactory.Lingo.say(middle),HORIZONTAL_ALIGNMENT_LEFT,-1,22).x*.5,82),INK,22)
-	for i in range(3):draw_circle(Vector2(702+i*18,102),3.5,Color("e1c27a") if i<pass_number else Color("394a3e"))
+	for i in range(pass_limit167):draw_circle(Vector2(720+(i-(pass_limit167-1)*.5)*18,102),3.5,Color("e1c27a") if i<pass_number else Color("394a3e"))
 
 # An impact may eject a rider several physics ticks after damage was
 # recorded. Show the final outcome on that strike, keeping its original
@@ -272,22 +273,27 @@ static func history_hit139(log_entries:Array, attacker:int, round_id:int) -> Dic
 	return strike
 
 func _draw_history() -> void:
+	# LEVEL-167: five narrow columns drop the figure and keep every word.
+	var narrow = pass_limit167>3
+	var column = 706.0/pass_limit167 if narrow else 234.0
+	var left = 9 if narrow else 67
 	for attacker in range(2):
-		for pass_index in range(1,4):
-			var at=Vector2((pass_index-1)*234,attacker*79)
-			draw_rect(Rect2(at,Vector2(226,72)),Color("182b23"))
+		for pass_index in range(1,pass_limit167+1):
+			var at=Vector2((pass_index-1)*column,attacker*79)
+			draw_rect(Rect2(at,Vector2(column-(5 if narrow else 8),72)),Color("182b23"))
 			var hit=history_hit139(events,attacker,pass_index)
-			figure(at+Vector2(36,31),hit,.72)
-			text(("你出枪" if attacker==0 else "对手出枪")+"  "+["首轮","次轮","末轮"][pass_index-1],at+Vector2(67,18),MUTED,14)
-			var description = ("未进行" if pass_index>pass_number else "未命中") if hit.is_empty() else contact_text(hit)
+			if not narrow: figure(at+Vector2(36,31),hit,.72)
+			var turn = "末轮" if pass_index==3 and pass_limit167==3 else ["首轮","次轮","三轮","四轮","五轮"][pass_index-1]
+			text(("你出枪" if attacker==0 else "对手出枪")+"  "+turn,at+Vector2(left,18),MUTED,14)
+			var description = ("未进行" if pass_index>pass_number else "未命中") if hit.is_empty() else (_contact_text120(hit) if narrow else contact_text(hit)) # The score line below already names a broken lance.
 			if attacker==1 and hit.is_empty() and pass_index<=pass_number and not attack_passes139.is_empty() and pass_index not in attack_passes139:
 				description="仅防守"
 			# Keep all three outcomes within the 159px text column.
 			if hit.get("unseated",false) and hit.get("shield_broke",false) and hit.get("broke",false) and not hit.get("dead",false):
 				description="破盾击落 · 断枪"
-			text(description,at+Vector2(67,39),INK,17)
+			text(description,at+Vector2(left,39),INK,14 if narrow else 17)
 			if arena:
-				text(score_text(hit),at+Vector2(67,61),Color("dfc485"),14)
+				text(score_text(hit),at+Vector2(left,61),Color("dfc485"),14)
 			else:
-				text("损伤",at+Vector2(67,61),MUTED,11)
-				bar(Rect2(at+Vector2(97,52),Vector2(114,8)),float(hit.get("damage",0))/100,Color("cc7457"))
+				text("损伤",at+Vector2(left,61),MUTED,11)
+				bar(Rect2(at+Vector2(left+30,52),Vector2(90 if narrow else 114,8)),float(hit.get("damage",0))/100,Color("cc7457"))

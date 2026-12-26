@@ -20,6 +20,7 @@ const ZONE_NAMES = ["头","胸","腹"]
 # attacking habit over three passes; riders without it choose for themselves.
 # RIVAL-165: one at level 5, then every chapter's champion. The former ten
 # crowded levels 4, 8, 10 and 18, 20, then left twenty levels before the last.
+# LEVEL-167 keeps that rhythm to level 200.
 const RIVALS = {
 	5:{"title":"抢跑的轻骑","habit":"冲得早，先胸后头。","lines":["body","head","body"]},
 	10:{"title":"乡间冠军","habit":"三轮换三条线，从胸口开始。","lines":["body","head","flank"]},
@@ -29,7 +30,19 @@ const RIVALS = {
 	50:{"title":"金枪得主","habit":"没有固定枪线，看准空当才出手。","lines":[]},
 	60:{"title":"王家重骑","habit":"没有固定枪线，重枪压人。","lines":[]},
 	70:{"title":"夺盔的猎手","habit":"追着头盔打，末轮可能变线。","lines":["head","head","body"],"change":[3]},
-	80:{"title":"桂冠守护者","habit":"没有固定枪线，会用假动作试探。","lines":[]}
+	80:{"title":"桂冠守护者","habit":"没有固定枪线，会用假动作试探。","lines":[]},
+	90:{"title":"守城的队长","habit":"爱打下路，中间换一次胸口。","lines":["flank","body","flank"]},
+	100:{"title":"平原飞骑","habit":"一开场就全速，先头后胸。","lines":["head","body","head"]},
+	110:{"title":"砸门的重枪","habit":"每轮都瞄胸口，靠力气取胜。","lines":["body","body","body"]},
+	120:{"title":"赶长路的老手","habit":"没有固定枪线，等你先露空当。","lines":[]},
+	130:{"title":"摘盔的刺客","habit":"只有一枪，直奔头盔。","lines":["head"]},
+	140:{"title":"磨人的老龟","habit":"五轮由低打到高。","lines":["flank","flank","body","head","head"]},
+	150:{"title":"变戏法的人","habit":"每轮都先亮一枪，再变线。","lines":["head","flank","body"],"change":[1,2,3]},
+	160:{"title":"抢先的长枪","habit":"没有固定枪线，靠枪长先碰到你。","lines":[]},
+	170:{"title":"黑羽猎手","habit":"先头后胸再打头，第二轮起会变线。","lines":["head","body","head"],"change":[2,3]},
+	180:{"title":"一锤定音","habit":"只有一枪，直撞胸口。","lines":["body"]},
+	190:{"title":"渡鸦骑士","habit":"没有固定枪线，假动作很多。","lines":[]},
+	200:{"title":"桂冠之主","habit":"没有固定枪线，五轮都在找你的破绽。","lines":[]}
 }
 
 static func numbers() -> Array:

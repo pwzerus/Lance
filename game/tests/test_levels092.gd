@@ -1,6 +1,6 @@
 extends SceneTree
 ## LEVEL-092 check (isolated desktop, QA profile, memory bound):
-##  1. Campaign data: 80 levels, valid kits, AI ranges, rewards, variety.
+##  1. Campaign data: 200 levels, valid kits, AI ranges, rewards, variety.
 ##  2. Progress and rewards on a scratch copy of the QA profile: unlock order,
 ##     first clear vs replay vs loss, save sanitising. The QA profile is
 ##     restored and re-saved afterwards.
@@ -31,7 +31,7 @@ func run() -> void:
 	# 1. Data.
 	var items = state.items
 	var levels = Campaign.levels(items)
-	check(levels.size()==80,"expected 80 levels, got %d" % levels.size())
+	check(levels.size()==200,"expected 200 levels, got %d" % levels.size())
 	var kinds = {}
 	var war = 0
 	var bosses = 0
@@ -46,12 +46,12 @@ func run() -> void:
 		for slot in ["armor","helmet","shield","lance","horse"]:
 			check(level.equipment.has(slot) and not Catalogue.find(items,str(level.equipment[slot])).is_empty(),"level %d missing %s" % [level.number,slot])
 		check(float(level.ai.skill)>=0.0 and float(level.ai.skill)<=2.0 and float(level.ai.awareness)>=0.0 and float(level.ai.awareness)<=2.0,"level %d AI out of range" % level.number)
-		if int(level.position)==1:
+		if int(level.position)==1 and int(level.number)<=Campaign.TAUGHT:
 			chapter_skill.append(float(level.ai.skill))
 	for i in range(1,chapter_skill.size()):
 		check(chapter_skill[i]>=chapter_skill[i-1],"chapter %d opens easier than chapter %d" % [i+1,i])
 	check(kinds.size()>=6,"only %d archetypes used" % kinds.size())
-	check(bosses==8,"expected 8 champion levels")
+	check(bosses==20,"expected 20 champion levels")
 	check(float(levels[0].ai.skill)<.3 and float(levels[79].ai.skill)>1.8,"difficulty curve does not span beginner to veteran")
 	report["archetypes"] = kinds
 	report["war_levels"] = war
@@ -73,7 +73,7 @@ func run() -> void:
 	check(int(lost.coins)==0 and int(state.profile.coins)==coins_before and not state.campaign_unlocked(3),"loss pays nothing and opens nothing")
 	check(state.award_level("t3",2,1).is_empty(),"same session cannot be paid twice")
 	var dirty = original.duplicate(true)
-	dirty["campaign_cleared"] = [0,81,"x",3.0,3,2,-4,INF]
+	dirty["campaign_cleared"] = [0,201,"x",3.0,3,2,-4,INF]
 	check(state.sanitize(dirty).campaign_cleared==[2,3],"sanitise keeps only valid unique level numbers")
 	var old_save = original.duplicate(true)
 	old_save.erase("campaign_cleared")

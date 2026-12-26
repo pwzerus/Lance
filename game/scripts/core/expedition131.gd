@@ -10,9 +10,10 @@ const REWARDS = [0,30,55,80,100,140,180,200,250,300,350,390,430,470,500,700]
 const KITS = {
 	"light":["游骑士","轻杆骑枪 · 调枪灵活","horse_bay","eng_shield_0"],
 	"long":["巡境骑士","长杆骑枪 · 远距先手","horse_bay","fr_shield_0"],
-	"stout":["守门骑士","重杆骑枪 · 冲击强劲","horse_cob","de_shield_0"]
+	"stout":["守门骑士","重杆骑枪 · 伤害最高","horse_cob","de_shield_0"]
 }
 const START = {"armor":"mail_basic","helmet":"helm_nasal","crest":"crest_bend","caparison":"caparison_none"}
+# ROUTE-166: 伤害 is stats.power. It scales the wound and the shove alike.
 # Multipliers on known combat stats, flat points for protection, or a
 # one-time payment. Persistent benefits apply only inside this expedition.
 const CARDS = {
@@ -26,66 +27,66 @@ const CARDS = {
 	"stride":["长步","速度 +5% · 稳定 −3%",{"speed":.05,"stability":-.03}],
 	"reserve":["保存体力","耐力 +12% · 速度 −2%",{"endurance":.12,"speed":-.02}],
 	"balance":["深鞍","稳定 +9% · 速度 −3%",{"stability":.09,"speed":-.03}],
-	"grip":["握持训练","冲击 +8% · 调枪 −4%",{"power":.08,"lance_handling":-.04}],
-	"pivot":["轻握","调枪 +14% · 冲击 −3%",{"lance_handling":.14,"power":-.03}],
-	"cover":["包铁盾缘","盾耐久 +25% · 移盾 −5%",{"shield_capacity":.25,"shield_handling":-.05}],
-	"nimble":["轻盾带","移盾 +15% · 盾耐久 −8%",{"shield_handling":.15,"shield_capacity":-.08}],
+	"grip":["握持训练","伤害 +8% · 转枪速度 −4%",{"power":.08,"lance_handling":-.04}],
+	"pivot":["轻握","转枪速度 +14% · 伤害 −3%",{"lance_handling":.14,"power":-.03}],
+	"cover":["包铁盾缘","盾耐久 +25% · 换盾速度 −5%",{"shield_capacity":.25,"shield_handling":-.05}],
+	"nimble":["轻盾带","换盾速度 +15% · 盾耐久 −8%",{"shield_handling":.15,"shield_capacity":-.08}],
 	"lining":["双层衬垫","胸甲防护 +5 · 速度 −2%",{"armor":.05,"speed":-.02}],
-	"brow":["眉甲","头盔防护 +5 · 调枪 −3%",{"helmet":.05,"lance_handling":-.03}],
+	"brow":["眉甲","头盔防护 +5 · 转枪速度 −3%",{"helmet":.05,"lance_handling":-.03}],
 	"escort":["护送赏金","立即获得 60 远征银币 · 稳定 +3%",{"cash":60,"stability":.03}],
 	"sprint":["疾行","速度 +4% · 耐力 −3%",{"speed":.04,"endurance":-.03}],
 	"rivet":["铆接","枪耐久与盾耐久各 +10%",{"durability":.10,"shield_capacity":.10}],
 	"stable":["马房津贴","立即获得 70 远征银币 · 耐力 +4%",{"cash":70,"endurance":.04}],
-	"fury":["碎盾之怒","盾碎之后，下一次命中的冲击 +45%",{}],
-	"shatter":["舍盾保身","打碎你盾牌的那一击不伤体力，落马冲击只剩三成半",{}],
-	"riposte":["以守为攻","用盾接下来枪后，下一次命中的冲击 +22%",{}],
-	"mend":["修盾匠","盾未碎时，每轮之间修回三成耐久",{}],
-	"anchor":["稳如磐石","前倾支撑时，受到的落马冲击 −18%",{}],
-	"opener":["先声夺人","首轮命中的冲击 +28%，其余两轮 −6%",{}],
-	"breath":["越战越勇","每次命中，坐骑立刻恢复 30 马力",{}],
-	"feint":["变招","打中的部位与上次不同，冲击 +22%。盾不算",{}],
-	"focus":["专攻一处","接连打中同一部位，冲击 +24%。盾也算",{}],
-	"splinter":["断枪夺彩","有效命中并折断骑枪时，多得 1 分",{}],
+	"fury":["以牙还牙","被打中身体或头之后，你的下一枪伤害 +35%",{}],
+	"shatter":["护身符","每场第一次被打中身体或头时，受到的伤害减半",{}],
+	"riposte":["以守为攻","用盾挡住一枪之后，你的下一枪伤害 +22%",{}],
+	"mend":["修盾匠","每轮之间，盾自动修好三成。碎了就修不好",{}],
+	"anchor":["稳如磐石","身体前倾时，对手把你撞下马的力少 18%",{}],
+	"opener":["先声夺人","第一轮伤害 +28%，后面两轮伤害 −6%",{}],
+	"breath":["越战越勇","每打中一枪，马立刻恢复 30 点马力",{}],
+	"feint":["变招","这一枪和上一枪打中的部位不同，伤害 +22%。打盾不算",{}],
+	"focus":["专攻一处","连续两枪打中同一部位，伤害 +24%。打盾也算",{}],
+	"splinter":["断枪夺彩","打中并把自己的枪撞断，多得 1 分",{}],
 	"charger":["名驹","速度 +7% · 耐力 +5%",{"speed":.07,"endurance":.05}],
 	"smith":["王室铁匠","头盔与胸甲防护各 +6",{"helmet":.06,"armor":.06}],
-	"master":["武艺精进","调枪 +15% · 冲击 +5%",{"lance_handling":.15,"power":.05}],
+	"master":["武艺精进","转枪速度 +15% · 伤害 +5%",{"lance_handling":.15,"power":.05}],
 	"purse":["丰厚酬金","立即获得 240 远征银币",{"cash":240}],
-	"wedge":["锋芒","冲击 +12%",{"power":.12}],
+	"wedge":["锋芒","伤害 +12%",{"power":.12}],
 	"vault":["金库钥匙","立即获得 100 远征银币 · 商人减价 20%",{"cash":100,"discount":.20}],
-	"freehand":["弃盾轻身","盾碎之后，调枪 +30%，速度 +8%",{}],
-	"grudge":["血勇","体力每失去 20，命中的冲击 +7%",{}],
-	"squire":["换盾侍从","每场一次，盾碎后下一轮递上七成新的盾",{}],
-	"closer":["决胜一枪","第三轮命中的冲击 +35%",{}],
-	"fresh":["满力冲锋","晚些催马：命中时马力不低于六成，冲击 +18%",{}],
+	"freehand":["不服输","比分落后时，伤害 +25%",{}],
+	"grudge":["血勇","越伤越狠：生命每少 20，伤害 +7%",{}],
+	"squire":["换盾侍从","第三轮开始前，换上一面全新的盾",{}],
+	"closer":["决胜一枪","第三轮伤害 +35%",{}],
+	"fresh":["满力冲锋","打中时马力还剩一半以上，伤害 +18%。别太早催马",{}],
 	"helm":["夺盔","打中头部多得 1 分，打在盾上不得分",{}],
-	"last":["孤注一掷","只剩一条命时冲击 +25%、稳定 +12%",{"power":.25,"stability":.12}],
-	"windlord":["风之骑士","速度 +9% · 调枪 +16%",{"speed":.09,"lance_handling":.16}],
+	"last":["孤注一掷","只剩一条命时伤害 +25%、稳定 +12%",{"power":.25,"stability":.12}],
+	"windlord":["风之骑士","速度 +9% · 转枪速度 +16%",{"speed":.09,"lance_handling":.16}],
 	"tower":["移动堡垒","胸甲防护 +10 · 盾耐久 +40%",{"armor":.10,"shield_capacity":.40}],
-	"duke":["公爵赞助","立即获得 300 远征银币 · 冲击 +8%",{"cash":300,"power":.08}],
-	"oath":["不落之誓","每场一次，本会把你打落马的冲击减到一半以下",{}],
-	"adept":["融会贯通","规则增益带来的冲击加成提高一半",{}]
+	"duke":["公爵赞助","立即获得 300 远征银币 · 伤害 +8%",{"cash":300,"power":.08}],
+	"oath":["不落之誓","每场一次，大幅减轻本会撞你下马的那一枪",{}],
+	"adept":["融会贯通","右上角有图案的卡，伤害加成再多一半",{}]
 }
 # ROUTE-164 replaced these plain bonuses. A quest already under way keeps
 # the ones it holds; they are never offered again.
 const RETIRED = {
-	"wrist":["灵腕","调枪 +8%",{"lance_handling":.08}],
-	"guard":["举盾训练","移盾 +8%",{"shield_handling":.08}],
-	"force":["贯势","冲击 +5%",{"power":.05}],
+	"wrist":["灵腕","转枪速度 +8%",{"lance_handling":.08}],
+	"guard":["举盾训练","换盾速度 +8%",{"shield_handling":.08}],
+	"force":["贯势","伤害 +5%",{"power":.05}],
 	"padding":["加厚衬衣","胸甲防护 +3",{"armor":.03}],
 	"coif":["锁甲头巾","头盔防护 +3",{"helmet":.03}],
 	"rest":["牧场休整","耐力 +5% · 稳定 +2%",{"endurance":.05,"stability":.02}],
-	"drill":["晨练","移盾与调枪各 +5%",{"shield_handling":.05,"lance_handling":.05}],
+	"drill":["晨练","换盾与调枪各 +5%",{"shield_handling":.05,"lance_handling":.05}],
 	"escort_guard":["扈从","盾耐久 +10% · 胸甲防护 +2",{"shield_capacity":.10,"armor":.02}],
 	"rings":["密环","头盔与胸甲防护各 +2",{"helmet":.02,"armor":.02}],
-	"practice":["比武教习","调枪 +5% · 冲击 +3%",{"lance_handling":.05,"power":.03}],
+	"practice":["比武教习","转枪速度 +5% · 伤害 +3%",{"lance_handling":.05,"power":.03}],
 	"saddle":["骑士鞍","稳定 +11%",{"stability":.11}],
-	"guardian":["卫队长","移盾 +12% · 盾耐久 +20%",{"shield_handling":.12,"shield_capacity":.20}],
+	"guardian":["卫队长","换盾速度 +12% · 盾耐久 +20%",{"shield_handling":.12,"shield_capacity":.20}],
 	"oakheart":["橡木之心","盾耐久 +38%",{"shield_capacity":.38}],
-	"watch":["守夜人","稳定 +6% · 移盾 +12%",{"stability":.06,"shield_handling":.12}],
+	"watch":["守夜人","稳定 +6% · 换盾速度 +12%",{"stability":.06,"shield_handling":.12}],
 	"steward":["总管","耐力 +15% · 稳定 +5%",{"endurance":.15,"stability":.05}],
-	"banner":["掌旗官","枪耐久 +30% · 冲击 +7%",{"durability":.30,"power":.07}],
+	"banner":["掌旗官","枪耐久 +30% · 伤害 +7%",{"durability":.30,"power":.07}],
 	"crown":["不屈桂冠","稳定 +12% · 头盔防护 +8",{"stability":.12,"helmet":.08}],
-	"twins":["双星","移盾与调枪各 +22%",{"shield_handling":.22,"lance_handling":.22}]
+	"twins":["双星","换盾与调枪各 +22%",{"shield_handling":.22,"lance_handling":.22}]
 }
 
 static func rank_of(key: String) -> int:
@@ -104,29 +105,26 @@ static func knack_text(event: Dictionary, side: int) -> String:
 		if int(event.fighter)!=side: return ""
 		return _titles([event.key])+("：新盾已递上" if event.key=="squire" else "：盾牌已修补")
 	if int(event.get("defender",-1))==side and event.has("saved164"):
-		return _titles([event.saved164])+("：你稳在马上" if event.saved164=="oath" else "：盾替你挡下了这一击")
+		return _titles([event.saved164])+("：你稳在马上" if event.saved164=="oath" else "：这一下伤害减半")
 	if int(event.get("attacker",-1))!=side or not event.has("knacks164"): return ""
 	var share = roundi(float(event.get("knack_share164",0.0))*100)
 	var extra = event.knacks164.filter(func(key):return key in ["helm","splinter"]).size()
-	if share>0: return "%s：冲击 +%d%%" % [_titles(event.knacks164),share]
+	if share>0: return "%s：伤害 +%d%%" % [_titles(event.knacks164),share]
 	return "%s：多得 %d 分" % [_titles(event.knacks164),extra] if extra>0 else ""
 
 static func armed_text(fighter: Dictionary, pass_number: int) -> String:
 	var keys = Knacks.armed(fighter,pass_number)
 	return "" if keys.is_empty() else "就绪："+_titles(keys.slice(0,3))
 
-## Two of the four schools, fixed by the quest's seed. A seed never reveals
-## the other two, so one favourite set of cards cannot carry every quest. All
-## four open past the fifteenth win, where an endless season needs them.
-static func schools(run: Dictionary) -> Array:
+## Two of the four card groups, fixed by the quest's seed, so one favourite
+## set cannot carry every quest. All four open past the fifteenth win, where an
+## endless season needs them. ROUTE-166: this is never shown to the player.
+static func groups(run: Dictionary) -> Array:
 	if int(run.wins)>15: return Knacks.DRAWN.duplicate()
 	var pairs = []
 	for i in range(4):
 		for j in range(i+1,4): pairs.append([Knacks.DRAWN[i],Knacks.DRAWN[j]])
 	return pairs[posmod(hash("schools164:%d" % int(run.seed)),pairs.size())]
-
-static func school_names(run: Dictionary) -> String:
-	return "、".join(schools(run).map(func(key):return Knacks.SCHOOLS[key]))
 
 static func start(mode: String, kit: String, seed_value: int, day: String) -> Dictionary:
 	if not MODES.has(mode) or not KITS.has(kit): return {}
@@ -188,9 +186,9 @@ static func _distinct_choice(key: String, picks: Array) -> bool:
 
 static func offers(run: Dictionary) -> Array:
 	var rng = rng_for(run,53+int(run.reroll))
-	var open = schools(run)+["any"]
+	var open = groups(run)+["any"]
 	var pool = CARDS.keys().filter(func(key):return key not in run.cards and (not Knacks.CARDS.has(key) or Knacks.CARDS[key] in open))
-	# A school already begun turns up more often, so a style can grow.
+	# A group already begun turns up more often, so cards that fit gather.
 	var begun = run.cards.map(func(key):return Knacks.CARDS.get(key,""))
 	if run.reroll==1 and pool.size()>=6:
 		var original = run.duplicate()

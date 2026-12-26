@@ -201,9 +201,10 @@ func _draw_pace155()->void:
 		var cols=[22,110,208,309,418,515]
 		var names=["轮次","起跑","交锋","轮末","催马","交锋速度"]
 		for j in cols.size():UI.label(card,names[j],Vector2(cols[j],82),18,UI.MUTED)
+		var row_step=96 if rows.size()<=3 else 65
 		for j in rows.size():
 			var r:Dictionary=rows[j]
-			var y=119+j*96
+			var y=119+j*row_step
 			UI.separator(card,Vector2(22,y-8),595)
 			var sampled=r.point!=""
 			var tired=sampled and r.reserve<ledger.Horse.TIRED
@@ -225,7 +226,7 @@ func _draw_pace155()->void:
 			var reason="轮间 +%d    途中恢复 +%d    消耗 −%d    %s   %s"%[rest_points,regain,cost,r.point,cap]
 			var start=r.get("first_spur157",-1.0)
 			if start>=0.0:reason+="   首次催马 %.1f 秒"%start
-			UI.label(card,reason,Vector2(22,y+40),17,UI.MUTED)
+			UI.label(card,reason,Vector2(22,y+(40 if row_step>65 else 30)),17 if row_step>65 else 15,UI.MUTED)
 	UI.label(pace_panel155,ledger.advice(pace155[0]) if defence_line153<0 else "本项练习自动催马。双方使用固定借装，重试时马力恢复至满值。",Vector2(64,610),21,UI.GOLD,1300)
 	UI.label(pace_panel155,"首次催马从起跑时计时。催马按整轮累计，交锋速度单位为像素／秒。",Vector2(64,653),17,UI.MUTED)
 

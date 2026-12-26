@@ -130,7 +130,7 @@ static func review_cause120(events:Array,mode:String="arena")->String:
 		if event.get("type","")=="unseat" and int(event.get("defender",-1)) in [0,1]:last_fall[int(event.defender)]=event
 	if last_fall.is_empty():
 		if not events.any(func(event):return event.get("dead",false) or event.get("ko",false)):
-			return "三轮仍在马上：竞技场先比较得分，同分再比较伤势。" if mode=="arena" else "三轮后双方仍能战斗：实战比较双方累积伤势。"
+			return "双方仍在马上：竞技场先比较得分，同分再比较伤势。" if mode=="arena" else "双方仍能战斗：实战比较双方累积伤势。"
 		return summarize(events,mode)
 	var lines=PackedStringArray()
 	for side in range(2):
@@ -170,7 +170,7 @@ static func next_action(events: Array, mouse_only: bool = false, result: Diction
 			if int(hit.get("defender",-1))==1 and (hit.get("ko",false) or hit.get("type","")=="unseat"):
 				return _terminal_cause(hit)
 		if result.get("reason","")=="score":
-			return "三轮结束，你以 %d 比 %d 的得分获胜。"%[result.player_score,result.enemy_score]
+			return "比赛结束，你以 %d 比 %d 的得分获胜。"%[result.player_score,result.enemy_score]
 		if result.has("enemy_hp") and result.get("reason","")!="terminal":
 			return "双方仍在马上，你的累计伤势较轻。"
 	var injury = {"head":0.0,"body":0.0,"flank":0.0}

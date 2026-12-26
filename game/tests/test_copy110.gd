@@ -69,11 +69,11 @@ func run()->void:
 	check(head_advice.contains("头部受创最多") and not head_advice.contains("盾击"),"Head strike bonus cannot be mislabeled shield-block feedback")
 	var shield_bonus=head_bonus.duplicate(true);shield_bonus[0].zone="shield";shield_bonus[0].damage=2;shield_bonus[0].impulse=40
 	check(Report.next_action(shield_bonus,false,{"winner":1,"reason":"score"}).contains("盾击"),"Actual shield-bonus branch explains that event")
-	check(not Campaign.all_complete({"campaign_cleared":[80]}),"Final chapter alone is not all chapters")
-	check(not Campaign.all_complete({"campaign_cleared":range(1,80)}),"Missing final chapter remains incomplete")
-	check(Campaign.all_complete({"campaign_cleared":range(1,81)}),"All eighty unique clears complete campaign")
-	var dup=range(1,80);dup.append(79)
-	check(not Campaign.all_complete({"campaign_cleared":dup}),"Duplicate clear does not substitute missing eighty")
+	check(not Campaign.all_complete({"campaign_cleared":[200]}),"Final chapter alone is not all chapters")
+	check(not Campaign.all_complete({"campaign_cleared":range(1,200)}),"Missing final chapter remains incomplete")
+	check(Campaign.all_complete({"campaign_cleared":range(1,201)}),"All two hundred unique clears complete campaign")
+	var dup=range(1,200);dup.append(199)
+	check(not Campaign.all_complete({"campaign_cleared":dup}),"Duplicate clear does not substitute missing final level")
 	var state=root.get_node("GameState")
 	var profile=state.default_profile()
 	for level in Campaign.levels(state.items):

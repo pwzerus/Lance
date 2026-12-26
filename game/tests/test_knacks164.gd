@@ -20,14 +20,14 @@ func rules():
 	check(Journey.CARDS.size()==48 and Journey.RETIRED.size()==18,"deck size")
 	for key in Knacks.CARDS: check(Journey.CARDS.has(key),"no text for "+key)
 	for key in Journey.RETIRED: check(not Journey.CARDS.has(key),"still offered "+key)
-	# Schools: fixed by the seed, all six pairs appear, closed ones never do.
+	# Card groups: fixed by the seed, all six pairs appear, closed ones never do.
 	var pairs = {}
 	var decks = []
 	for seed_value in range(240):
 		var profile = state.default_profile()
 		profile.journey = Journey.start("quest",Journey.KITS.keys()[seed_value%3],9000+seed_value,"2026-12-25")
 		var run_state = profile.journey
-		var open = Journey.schools(run_state)
+		var open = Journey.groups(run_state)
 		pairs[str(open)] = pairs.get(str(open),0)+1
 		var held = []
 		for n in range(14):
@@ -36,11 +36,11 @@ func rules():
 			check(picks==Journey.offers(run_state),"offer moved")
 			var left = Knacks.CARDS.keys().filter(func(key):return Knacks.CARDS[key] in open+["any"] and key not in run_state.cards)
 			check(Knacks.CARDS.has(picks[1]) or left.is_empty() or left.all(func(key):return key==picks[0]),"no rule card in the middle")
-			for key in picks: check(not Knacks.CARDS.has(key) or Knacks.CARDS[key] in open+["any"],"closed school")
+			for key in picks: check(not Knacks.CARDS.has(key) or Knacks.CARDS[key] in open+["any"],"closed group")
 			var key = picks[1]
 			if Knacks.CARDS.has(key): held.append(key)
 			check(Journey.decide(run_state,key) and Journey.decide(run_state,"ride"),"cannot take "+key)
-			check(Journey.schools(run_state)==open,"schools moved")
+			check(Journey.groups(run_state)==open,"groups moved")
 			check(JSON.stringify(Journey.restore(run_state,state.items))==JSON.stringify(run_state),"resume")
 			if n==5: decks.append(held.duplicate())
 	check(pairs.size()==6,"pairs "+str(pairs))
@@ -71,11 +71,16 @@ func units():
 	check(not plain.has("knack164") and strike(plain,"head",3)==1.0 and Knacks.seat(plain,{},50.0,60.0)==50.0,"touched a plain rider")
 	var f = rider(["fury","freehand","riposte"])
 	check(strike(f,"body",1)==1.0,"early bonus")
-	var speed = f.stats.speed
-	Knacks.settle(plain,f,{"zone":"shield","shield_broke":true})
-	check(is_equal_approx(strike(f,"body",2),1.0+Knacks.FURY+Knacks.RIPOSTE),"broken shield")
-	check(is_equal_approx(f.stats.speed,speed*1.08),"freehand")
+	Knacks.settle(plain,f,{"zone":"shield"})
+	check(is_equal_approx(strike(f,"body",2),1.0+Knacks.RIPOSTE),"riposte")
+	Knacks.settle(plain,f,{"zone":"body"})
+	check(is_equal_approx(strike(f,"body",2),1.0+Knacks.FURY+Knacks.RIPOSTE),"fury")
 	Knacks.settle(f,plain,{"zone":"body"})
+	plain.score = 2
+	Knacks.watch([f,plain])
+	check(is_equal_approx(strike(f,"body",2),1.0+Knacks.BEHIND),"trailing")
+	f.score = 2
+	Knacks.watch([f,plain])
 	check(strike(f,"body",2)==1.0,"spent bonus kept")
 	f = rider(["feint","focus","closer","opener"])
 	check(is_equal_approx(strike(f,"head",1),1.28) and is_equal_approx(strike(f,"head",2),.94) and is_equal_approx(strike(f,"head",3),1.29),"pass order")
@@ -86,22 +91,26 @@ func units():
 	f.knack164.zone = "body"
 	check(is_equal_approx(strike(f,"head",2),1.33),"adept")
 	f = rider(["fresh","breath"])
-	f.stamina = 60.0
+	f.stamina = 50.0
 	check(is_equal_approx(strike(f,"body",2),1.18),"fresh")
-	f.stamina = 59.0
+	f.stamina = 49.0
 	check(strike(f,"body",2)==1.0,"tired horse")
 	Knacks.settle(f,plain,{"zone":"body"})
-	check(f.stamina==89.0,"breath")
+	check(f.stamina==79.0,"breath")
 	f = rider(["helm","splinter"])
 	check(Knacks.points(f,{},"head",false,true,4)==6 and Knacks.points(f,{},"shield",false,false,1)==0 and Knacks.points(f,{},"head",true,false,0)==0,"points")
 	f = rider(["squire","mend"])
 	var full = f.stats.shield_capacity
 	f.shield = full*.5
-	check(Knacks.rerack(f)=="mend" and is_equal_approx(f.shield,full*.8),"mend")
+	check(Knacks.rerack(f,2)=="mend" and is_equal_approx(f.shield,full*.8),"mend")
 	f.shield = 0.0
-	check(Knacks.rerack(f)=="squire" and is_equal_approx(f.shield,full*.7),"squire")
-	f.shield = 0.0
-	check(Knacks.rerack(f)=="" and f.shield==0.0,"second shield")
+	check(Knacks.rerack(f,2)=="" and f.shield==0.0,"mended a broken shield")
+	check(Knacks.rerack(f,3)=="squire" and f.shield==full and Knacks.rerack(f,3)=="","squire")
+	f = rider(["shatter"])
+	var blow = {"zone":"shield"}
+	check(Knacks.spare(f,blow,10.0)==10.0 and not blow.has("saved164"),"charm spent on the shield")
+	blow.zone = "head"
+	check(Knacks.spare(f,blow,30.0)==15.0 and blow.saved164=="shatter" and Knacks.spare(f,{"zone":"head"},30.0)==30.0,"charm")
 	f = rider(["oath","anchor"])
 	f.lean = 0.0
 	check(Knacks.seat(f,{},30.0,60.0)==30.0 and is_equal_approx(Knacks.seat(f,{},90.0,60.0),24.0) and Knacks.seat(f,{},90.0,60.0)==90.0,"oath")

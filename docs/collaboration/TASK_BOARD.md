@@ -1,5 +1,11 @@
 # 任务、审查建议与文件认领
 
+## 2026-12-25　ROUTE-166 / LEVEL-167　卡牌大白话与 200 关（Claude，进行中）
+
+codex/v0.6，基线 f88759e。用户反馈：看不懂“流派”和“冲击”，盾很难碎，靠盾碎生效的卡没用；要 200 关，目标是 App Store。
+
+认领文件：core/{knacks164,expedition131,campaign,rivals160,spoils161,joust_match}.gd、新增 core/rules167.gd、battle.gd、main.gd、ui/{expedition_ui131,rival_ui160,combat_report,contact_review120,combat_status098,equipment_comparison}.gd、data/lang/en.json 与相关测试。
+
 ## 2026-12-25　ROUTE-164 / RIVAL-165　远征改造与宿敌场次（Claude）
 
 codex/v0.6，基线 e8b5067。提交 90208c3 → 5815a8b。新包 v0.6.0-c39。用户要求做阶段 3，并评估宿敌场次，建议第 5、10 关之后每 10 关一位。

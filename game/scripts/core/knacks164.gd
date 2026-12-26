@@ -1,9 +1,10 @@
 extends RefCounted
 ## ROUTE-164. Expedition cards that change how a bout is ridden instead of
-## adding a flat bonus. Each names something the rider does or suffers. They
-## belong to four schools; a quest opens two of them, so two quests differ.
+## adding a flat bonus. Each names something the rider does or suffers. The
+## group only picks the badge and which half of the deck a quest draws from,
+## so two quests differ. ROUTE-166: players are never asked to learn groups,
+## and every condition is one that ordinary bouts meet (a broken shield is not).
 ## A fighter without these cards never enters any branch below.
-const SCHOOLS = {"last":"背水","hold":"守势","ride":"骑术","line":"枪术","any":"通用"}
 const DRAWN = ["last","hold","ride","line"]
 const CARDS = {
 	"fury":"last","shatter":"last","freehand":"last","grudge":"last",
@@ -11,32 +12,36 @@ const CARDS = {
 	"opener":"ride","breath":"ride","closer":"ride","fresh":"ride",
 	"feint":"line","focus":"line","splinter":"line","helm":"line",
 	"oath":"any","adept":"any"}
-const FURY = .45
+const FURY = .35
 const RIPOSTE = .22
 const OPENER = [.28,-.06]
 const CLOSER = .35
 const FRESH = .18
-const FRESH_AT = 60.0
+const FRESH_AT = 50.0
 const FEINT = .22
 const FOCUS = .24
 const GRUDGE = .0035 # per point of health lost: 7% for every 20
 const BREATH = 30.0
 const MEND = .30
-const SQUIRE = .70
 const ANCHOR = .82
 const ANCHOR_LEAN = .25
 const OATH_AT = .62
 const OATH_TO = .40
-const SHATTER_SEAT = .35
-const FREEHAND = {"speed":1.08,"lance_handling":1.30}
+const CHARM = .50
+const BEHIND = .25
 const LAST_PASS = 3
 
 static func begin(fighter: Dictionary) -> void:
 	if fighter.stats.get("knacks164",[]).is_empty(): return
-	fighter.knack164 = {"zone":"","riposte":false,"fury":false,"squire":true,"oath":true,"loose":false}
+	fighter.knack164 = {"zone":"","riposte":false,"fury":false,"behind":false,"charm":true,"oath":true}
 
 static func has(fighter: Dictionary, key: String) -> bool:
 	return fighter.has("knack164") and key in fighter.stats.knacks164
+
+## Read before the batch, like every other condition of a strike.
+static func watch(fighters: Array) -> void:
+	for i in range(2):
+		if fighters[i].has("knack164"): fighters[i].knack164.behind = int(fighters[i].score)<int(fighters[1-i].score)
 
 ## Conditional gains that this strike has earned: {card: share of impact}.
 static func gains(fighter: Dictionary, zone: String, pass_number: int) -> Dictionary:
@@ -45,6 +50,7 @@ static func gains(fighter: Dictionary, zone: String, pass_number: int) -> Dictio
 	var memory: Dictionary = fighter.knack164
 	if has(fighter,"fury") and memory.fury: found.fury = FURY
 	if has(fighter,"riposte") and memory.riposte: found.riposte = RIPOSTE
+	if has(fighter,"freehand") and memory.behind: found.freehand = BEHIND
 	if has(fighter,"opener"): found.opener = OPENER[0] if pass_number==1 else OPENER[1]
 	if has(fighter,"closer") and pass_number>=LAST_PASS: found.closer = CLOSER
 	if has(fighter,"fresh") and float(fighter.stamina)>=FRESH_AT: found.fresh = FRESH
@@ -80,10 +86,16 @@ static func points(fighter: Dictionary, contact: Dictionary, zone: String, glanc
 		_tell(contact,"splinter")
 	return score
 
+## The first blow of the bout past the shield, for the rider who takes it.
+static func spare(fighter: Dictionary, contact: Dictionary, damage: float) -> float:
+	if not has(fighter,"shatter") or not fighter.knack164.charm or str(contact.zone)=="shield": return damage
+	fighter.knack164.charm = false
+	contact["saved164"] = "shatter"
+	return damage*CHARM
+
 ## The saddle's share of a blow, for the rider who takes it.
 static func seat(fighter: Dictionary, contact: Dictionary, load: float, threshold: float) -> float:
 	if not fighter.has("knack164"): return load
-	if contact.get("shatter164",false): load *= SHATTER_SEAT
 	if has(fighter,"anchor") and float(fighter.lean)>=ANCHOR_LEAN: load *= ANCHOR
 	if has(fighter,"oath") and fighter.knack164.oath and load>threshold*OATH_AT:
 		fighter.knack164.oath = false
@@ -98,29 +110,16 @@ static func settle(attacker: Dictionary, defender: Dictionary, contact: Dictiona
 		attacker.knack164.riposte = false
 		attacker.knack164.fury = false
 		if has(attacker,"breath"): attacker.stamina = minf(100.0,float(attacker.stamina)+BREATH)
-	if defender.has("knack164") and str(contact.zone)=="shield":
-		defender.knack164.riposte = true
-		if contact.get("shield_broke",false):
-			defender.knack164.fury = true
-			if contact.get("shatter164",false): contact["saved164"] = "shatter"
-			loosen(defender,true)
-
-static func loosen(fighter: Dictionary, loose: bool) -> void:
-	if not has(fighter,"freehand") or fighter.knack164.loose==loose: return
-	fighter.knack164.loose = loose
-	for field in FREEHAND: fighter.stats[field] = float(fighter.stats.get(field,1.0))*(FREEHAND[field] if loose else 1.0/FREEHAND[field])
+	if defender.has("knack164"): defender.knack164["riposte" if str(contact.zone)=="shield" else "fury"] = true
 
 ## Between passes. Returns the card that visibly changed the shield, or "".
-static func rerack(fighter: Dictionary) -> String:
+static func rerack(fighter: Dictionary, pass_number: int) -> String:
 	if not fighter.has("knack164"): return ""
 	var full = float(fighter.stats.get("shield_capacity",78.0))
-	if float(fighter.shield)<=0.0:
-		if not has(fighter,"squire") or not fighter.knack164.squire: return ""
-		fighter.knack164.squire = false
-		fighter.shield = full*SQUIRE
-		loosen(fighter,false)
+	if has(fighter,"squire") and pass_number==LAST_PASS and float(fighter.shield)<full:
+		fighter.shield = full
 		return "squire"
-	if has(fighter,"mend") and float(fighter.shield)<full:
+	if has(fighter,"mend") and float(fighter.shield)>0.0 and float(fighter.shield)<full:
 		fighter.shield = minf(full,float(fighter.shield)+full*MEND)
 		return "mend"
 	return ""
@@ -131,6 +130,4 @@ static func _tell(contact: Dictionary, key: String) -> void:
 ## Cards whose condition is already met before this charge.
 static func armed(fighter: Dictionary, pass_number: int) -> Array:
 	var found = gains(fighter,"",pass_number)
-	var list = found.keys().filter(func(key):return found[key]>=.01)
-	if fighter.has("knack164") and fighter.knack164.loose: list.append("freehand")
-	return list
+	return found.keys().filter(func(key):return found[key]>=.01)

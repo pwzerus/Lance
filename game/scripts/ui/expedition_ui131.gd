@@ -79,7 +79,7 @@ static func lobby(main,state) -> void:
 		UI.label(panel,"三条命　·　150 远征银币",Vector2(26,201),17,UI.GOLD)
 		choice(main,panel,"选择并出征",key,-1)
 		i += 1
-	UI.label(parent,"落败扣一命，平局重赛。每胜一场选择增益，再决定下一站。每次远征开放四个流派中的两个。行装与远征银币仅在本次远征有效。",Vector2(66,670),18,UI.MUTED,1300)
+	UI.label(parent,"落败扣一命，平局重赛。每胜一场选择增益，再决定下一站。行装与远征银币仅在本次远征有效。",Vector2(66,670),18,UI.MUTED,1300)
 
 static func briefing(main,state,run: Dictionary) -> void:
 	var level = Journey.encounter(state.items,run)
@@ -105,14 +105,13 @@ static func briefing(main,state,run: Dictionary) -> void:
 static func rewards(main,run: Dictionary) -> void:
 	var parent = main.screen
 	UI.label(parent,"选择一项增益",Vector2(64,212),25,UI.INK)
-	UI.label(parent,"本次流派　%s" % Journey.school_names(run),Vector2(316,216),19,UI.GOLD).name = "Schools164"
-	UI.label(parent,"带徽记的规则增益会改变打法，数值增益受各项上限约束。",Vector2(316,247),15,UI.MUTED)
+	UI.label(parent,"右上角有图案的卡，要满足卡上写的条件才生效，战斗中会提示。伤害越高，对手掉血越多，也越容易落马。",Vector2(64,247),17,UI.MUTED,990).name = "BoonHelp166"
 	var i = 0
 	for key in Journey.offers(run):
 		var data = Journey.CARDS[key]
 		var rank = Journey.rank_of(key)
 		var rule = Knacks.CARDS.has(key)
-		var panel = card(parent,i,Journey.RANKS[rank]+("　·　"+Knacks.SCHOOLS[Knacks.CARDS[key]] if rule else ""),data[0],data[1])
+		var panel = card(parent,i,Journey.RANKS[rank],data[0],data[1])
 		if rule:
 			var badge = UI.Surface.Emblem.new()
 			badge.kind = EMBLEMS[Knacks.CARDS[key]]
@@ -141,9 +140,9 @@ static func trade_text(state,run: Dictionary,option: Dictionary) -> String:
 	var summary = ""
 	match option.slot:
 		"lance":
-			summary = "枪长 %d → %d　冲击 ×%.2f → ×%.2f" % [before.reach,after.reach,before.power,after.power]
+			summary = "枪长 %d → %d　伤害 ×%.2f → ×%.2f" % [before.reach,after.reach,before.power,after.power]
 		"shield":
-			summary = "耐久 %d → %d　移盾 ×%.2f → ×%.2f" % [before.shield_capacity,after.shield_capacity,before.shield_handling,after.shield_handling]
+			summary = "耐久 %d → %d　换盾 ×%.2f → ×%.2f" % [before.shield_capacity,after.shield_capacity,before.shield_handling,after.shield_handling]
 		"armor":
 			summary = "防护 %d → %d　重量 %.1f → %.1f kg" % [roundi(before.armor*100),roundi(after.armor*100),before.armor_kg,after.armor_kg]
 		"helmet":
@@ -194,7 +193,7 @@ static func inventory(main,state,run: Dictionary) -> void:
 		UI.label(panel,Catalogue.SLOT_NAMES[slot]+"　"+item.name,Vector2(50,y),19,UI.INK,460)
 		y += 57
 	var stats = Journey.stats(state.items,run)
-	UI.label(panel,"速度 ×%.2f　稳定 ×%.2f　耐力 ×%.2f\n冲击 ×%.2f　调枪 ×%.2f　盾耐久 %d" % [stats.speed,stats.stability,stats.endurance,stats.power,stats.lance_handling,stats.shield_capacity],Vector2(50,422),17,UI.GOLD,495)
+	UI.label(panel,"速度 ×%.2f　稳定 ×%.2f　耐力 ×%.2f\n伤害 ×%.2f　调枪 ×%.2f　盾耐久 %d" % [stats.speed,stats.stability,stats.endurance,stats.power,stats.lance_handling,stats.shield_capacity],Vector2(50,422),17,UI.GOLD,495)
 	var scroll = ScrollContainer.new()
 	scroll.position=Vector2(550,92)
 	scroll.size=Vector2(560,415)
@@ -202,7 +201,6 @@ static func inventory(main,state,run: Dictionary) -> void:
 	var rows = VBoxContainer.new()
 	rows.add_theme_constant_override("separation",14)
 	scroll.add_child(rows)
-	UI.label(rows,"本次流派　%s" % Journey.school_names(run),Vector2.ZERO,18,UI.GOLD,516)
 	if run.cards.is_empty(): UI.label(rows,"首胜后可选择第一项增益。",Vector2.ZERO,18,UI.MUTED,516)
 	for ruled in [true,false]:
 		for key in run.cards:

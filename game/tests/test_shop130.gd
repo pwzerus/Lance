@@ -13,7 +13,7 @@ func run() -> void:
 	var main = load("res://scripts/main.gd").new()
 	var names: Dictionary = {}
 	for item in items:
-		if item.slot!="lance" or not item.has("lance_type"): continue
+		if item.slot!="lance" or not item.has("lance_type") or item.has("trophy161"): continue
 		if names.has(item.name) or "初级" in str(item.name): failures.append(item.id)
 		names[item.name]=true
 	if names.size()!=72: failures.append("regional lance count")
@@ -38,7 +38,7 @@ func run() -> void:
 		for child in card.get_children():
 			if child is Label: labels.append(child.text)
 		var words = " ".join(labels)
-		var required: Array = {"lance":["枪长","调枪","冲击"],"armor":["重量","防护"],"helmet":["视野","防护"]}[item.slot]
+		var required: Array = {"lance":["枪长","调枪","伤害"],"armor":["重量","防护"],"helmet":["视野","防护"]}[item.slot]
 		for phrase in required:
 			if phrase not in words: failures.append(id+" missing "+phrase)
 		card.free()

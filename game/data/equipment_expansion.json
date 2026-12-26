@@ -21,7 +21,7 @@
       "lance_quality": 0,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=0"
   },
@@ -73,7 +73,7 @@
       "lance_quality": 0,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=0"
   },
@@ -177,7 +177,7 @@
       "lance_quality": 1,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=1"
   },
@@ -229,7 +229,7 @@
       "lance_quality": 1,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=1"
   },
@@ -333,7 +333,7 @@
       "lance_quality": 2,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=2"
   },
@@ -385,7 +385,7 @@
       "lance_quality": 2,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=2"
   },
@@ -489,7 +489,7 @@
       "lance_quality": 3,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=3"
   },
@@ -541,7 +541,7 @@
       "lance_quality": 3,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=3"
   },
@@ -645,7 +645,7 @@
       "lance_quality": 4,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=4"
   },
@@ -697,7 +697,7 @@
       "lance_quality": 4,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=4"
   },
@@ -801,7 +801,7 @@
       "lance_quality": 5,
       "lance_color": "416f8e"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=eng; quality=5"
   },
@@ -853,7 +853,7 @@
       "lance_quality": 5,
       "lance_color": "416f8e"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=eng; quality=5"
   },
@@ -957,7 +957,7 @@
       "lance_quality": 0,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=0"
   },
@@ -1009,7 +1009,7 @@
       "lance_quality": 0,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=0"
   },
@@ -1113,7 +1113,7 @@
       "lance_quality": 1,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=1"
   },
@@ -1165,7 +1165,7 @@
       "lance_quality": 1,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=1"
   },
@@ -1269,7 +1269,7 @@
       "lance_quality": 2,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=2"
   },
@@ -1321,7 +1321,7 @@
       "lance_quality": 2,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=2"
   },
@@ -1425,7 +1425,7 @@
       "lance_quality": 3,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=3"
   },
@@ -1477,7 +1477,7 @@
       "lance_quality": 3,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=3"
   },
@@ -1581,7 +1581,7 @@
       "lance_quality": 4,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=4"
   },
@@ -1633,7 +1633,7 @@
       "lance_quality": 4,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=4"
   },
@@ -1737,7 +1737,7 @@
       "lance_quality": 5,
       "lance_color": "a75042"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=fr; quality=5"
   },
@@ -1789,7 +1789,7 @@
       "lance_quality": 5,
       "lance_color": "a75042"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=fr; quality=5"
   },
@@ -1893,7 +1893,7 @@
       "lance_quality": 0,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=0"
   },
@@ -1945,7 +1945,7 @@
       "lance_quality": 0,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=0"
   },
@@ -2049,7 +2049,7 @@
       "lance_quality": 1,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=1"
   },
@@ -2101,7 +2101,7 @@
       "lance_quality": 1,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=1"
   },
@@ -2205,7 +2205,7 @@
       "lance_quality": 2,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=2"
   },
@@ -2257,7 +2257,7 @@
       "lance_quality": 2,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=2"
   },
@@ -2361,7 +2361,7 @@
       "lance_quality": 3,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=3"
   },
@@ -2413,7 +2413,7 @@
       "lance_quality": 3,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=3"
   },
@@ -2517,7 +2517,7 @@
       "lance_quality": 4,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=4"
   },
@@ -2569,7 +2569,7 @@
       "lance_quality": 4,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=4"
   },
@@ -2673,7 +2673,7 @@
       "lance_quality": 5,
       "lance_color": "b39758"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=de; quality=5"
   },
@@ -2725,7 +2725,7 @@
       "lance_quality": 5,
       "lance_color": "b39758"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=de; quality=5"
   },
@@ -2829,7 +2829,7 @@
       "lance_quality": 0,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=0"
   },
@@ -2881,7 +2881,7 @@
       "lance_quality": 0,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=0"
   },
@@ -2985,7 +2985,7 @@
       "lance_quality": 1,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=1"
   },
@@ -3037,7 +3037,7 @@
       "lance_quality": 1,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=1"
   },
@@ -3141,7 +3141,7 @@
       "lance_quality": 2,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=2"
   },
@@ -3193,7 +3193,7 @@
       "lance_quality": 2,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=2"
   },
@@ -3297,7 +3297,7 @@
       "lance_quality": 3,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=3"
   },
@@ -3349,7 +3349,7 @@
       "lance_quality": 3,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=3"
   },
@@ -3453,7 +3453,7 @@
       "lance_quality": 4,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=4"
   },
@@ -3505,7 +3505,7 @@
       "lance_quality": 4,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=4"
   },
@@ -3609,7 +3609,7 @@
       "lance_quality": 5,
       "lance_color": "598077"
     },
-    "description": "调枪较快、枪身轻；射程与冲击较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "调枪较快、枪身轻；射程与伤害较低。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "light; region=it; quality=5"
   },
@@ -3661,7 +3661,7 @@
       "lance_quality": 5,
       "lance_color": "598077"
     },
-    "description": "枪杆较粗、冲击较强；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
+    "description": "枪杆较粗、伤害较高；不具备长杆的距离优势。 竞技场装钝头、实战装尖头；模式不额外生成商品。",
     "source": "S01 / S24 · 结构参考；早期枪头为游戏适配",
     "appearance": "stout; region=it; quality=5"
   },

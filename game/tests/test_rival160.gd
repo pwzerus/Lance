@@ -50,7 +50,7 @@ func rules():
 	dirty.rivals160 = {"5":{"wins":2.0,"losses":-3,"draws":"x","last":9,"aims":[0.0,1,7,2,2,2],"guards":"no"},"4":{"wins":1},"x":3}
 	check(state.sanitize(dirty).rivals160=={"5":{"wins":2,"losses":0,"draws":0,"last":1,"aims":[0,1,2],"guards":[],"held":""}},"sanitize "+str(state.sanitize(dirty).rivals160))
 	# RIVAL-165: level 5, then every tenth. Riders who left hand gear back.
-	check(Rivals.numbers()==[5,10,20,30,40,50,60,70,80],"cadence "+str(Rivals.numbers()))
+	check(Rivals.numbers()==[5]+range(10,201,10),"cadence "+str(Rivals.numbers()))
 	var c38 = p.duplicate(true)
 	c38.owned.append_array(["trophy161_fox","trophy161_raider"])
 	c38.rivals160 = {"18":{"wins":3,"losses":1,"held":""},"27":{"wins":0,"losses":1,"held":"eng_armor_2"},"39":{"wins":0,"losses":1,"held":"eng_armor_2"},"20":{"wins":1,"held":"eng_shield_4"}}
@@ -76,7 +76,7 @@ func rules():
 	out.names = seen
 	var unique = {}
 	for name_value in seen: unique[name_value] = true
-	check(unique.size()==9,"names repeat")
+	check(unique.size()==21,"names repeat")
 	# Payment happens once, only on a win; the save survives a round trip.
 	state.profile = p
 	var purse = p.coins

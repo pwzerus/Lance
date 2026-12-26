@@ -160,6 +160,8 @@ var shop_confirm143 := false
 ## LEVEL-092: the campaign level being played (empty for free matches).
 var current_level: Dictionary = {}
 var level_chapter = -1
+const TABS167 = 8
+var level_page167 = 0
 var level_selected = 0
 var rival_selected160 = 0
 var rival_stake161 = ""
@@ -346,7 +348,7 @@ func show_home() -> void:
 	UI.label(screen,"尘土扬起之前，决定这一枪。",Vector2(80,211),23,UI.MUTED)
 	var cleared = GameState.profile.get("campaign_cleared",[]).size()
 	var campaign = UI.button(screen,"关卡挑战  %d/%d" % [cleared,Campaign.COUNT],Rect2(78,270,298,96),func():show_levels(),true)
-	UI.dress(campaign,"banner",Color("8c2f28"),"lance",27)
+	UI.dress(campaign,"banner",Color("8c2f28"),"lance",24)
 	var start = UI.button(screen,"自由对战",Rect2(394,270,298,96),show_match_setup)
 	UI.dress(start,"banner",Color("2b567a"),"cross",27)
 	var route143="全部关卡已通关  ·  挑战远征，争取不败桂冠。"
@@ -573,8 +575,9 @@ func _level_card132(card:Panel, number:int, unlocked:bool) -> void:
 		pick.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		pick.mouse_default_cursor_shape=Control.CURSOR_ARROW
 
-func show_levels(chapter: int = -1, notice: String = "") -> void:
-	# LEVEL-092: eight chapters of ten levels. Level n opens when n-1 is cleared.
+func show_levels(chapter: int = -1, notice: String = "", tab_page: int = -1) -> void:
+	# LEVEL-092: chapters of ten levels. Level n opens when n-1 is cleared.
+	# LEVEL-167: twenty chapters, eight tabs at a time.
 	page = "levels"
 	current_level = {}
 	_clear_screen()
@@ -589,13 +592,20 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	var completed122=CampaignHonors122.completed_chapters(GameState.profile)
 	_header("关卡挑战　已通过 %d / %d" % [cleared.size(),Campaign.COUNT])
 	UI.label(screen,("第 %d 章：%s" % [level_chapter+1,Campaign.CHAPTERS[level_chapter]])+(" · 已完成" if level_chapter in completed122 else ""),Vector2(60,90),34,UI.INK).name="ChapterHeading"
-	UI.label(screen,Campaign.CHAPTER_NOTES[level_chapter],Vector2(64,148),17,UI.MUTED,1100)
+	UI.label(screen,Campaign.chapter_note(level_chapter),Vector2(64,148),17,UI.MUTED,1100).name="ChapterNote167"
 	UI.button(screen,"返回营地",Rect2(1208,100,175,48),show_home)
-	for c in range(Campaign.CHAPTERS.size()):
+	var last_page167 = (Campaign.CHAPTERS.size()-1)/TABS167
+	level_page167 = clampi(tab_page,0,last_page167) if tab_page>=0 else level_chapter/TABS167
+	for step in [-1,1]:
+		var turned = level_page167+int(step)
+		var arrow = UI.button(screen,"‹" if step<0 else "›",Rect2(60 if step<0 else 1337,176,43,51),func():show_levels(level_chapter,"",turned))
+		arrow.name = "ChapterPagePrevious" if step<0 else "ChapterPageNext"
+		arrow.disabled = turned<0 or turned>last_page167
+	for c in range(level_page167*TABS167,mini(Campaign.CHAPTERS.size(),(level_page167+1)*TABS167)):
 		var target = c
 		var first = c*Campaign.PER_CHAPTER+1
 		var tab_caption122=("✓" if c in completed122 else str(c+1))+"　"+str(Campaign.CHAPTERS[c])
-		var tab = UI.button(screen,tab_caption122,Rect2(60+c*166,176,160,51),func():show_levels(target),c==level_chapter)
+		var tab = UI.button(screen,tab_caption122,Rect2(109+(c%TABS167)*153,176,147,51),func():show_levels(target),c==level_chapter)
 		tab.name="ChapterTab%d" % (c+1)
 		if c in completed122:tab.tooltip_text=CampaignHonors122.title(c)
 		tab.add_theme_font_size_override("font_size",14)
@@ -643,6 +653,10 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	briefing.name="OpeningRead"
 	briefing.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	UI.label(detail,"%s，来自%s" % [selected.archetype_name,selected.region],Vector2(22,50),17,UI.INK,860)
+	if selected.has("rules167"):
+		var house167 = UI.label(detail,"本关规矩："+Campaign.Rules.text(selected.rules167),Vector2(270,50),17,Color("efb566"),650)
+		house167.name = "HouseRule167"
+		house167.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var kit: Array = []
 	for slot in ["armor","helmet","shield","lance","horse"]:
 		var item = Catalogue.find(GameState.items,str(selected.equipment.get(slot,"")))
@@ -1286,11 +1300,11 @@ func show_result() -> void:
 		heading = "远征第 %d 关 · %s" % [current_level.number,current_level.opponent]
 	UI.label(panel,heading,Vector2(35,22),16,UI.GOLD,520)
 	var campaign_complete = not current_level.get("expedition",false) and not current_level.has("rival160") and int(current_level.get("number",0))==Campaign.COUNT and won and Campaign.all_complete(GameState.profile)
-	var title = "八章挑战完成" if campaign_complete else ("平局" if draw else ("本场获胜" if won else "本场落败"))
+	var title = "两百关全部通过" if campaign_complete else ("平局" if draw else ("本场获胜" if won else "本场落败"))
 	UI.label(panel,title,Vector2(35,62),42,UI.INK).name="ResultTitle"
 	if current_mode=="arena":
 		UI.label(panel,"比分 %d : %d" % [int(result.get("player_score",0)),int(result.get("enemy_score",0))],Vector2(485,76),25,UI.GOLD,255).name="ResultScore"
-	var explanation = "三轮后双方伤势相当。" if draw else ("三轮后双方仍在马上，对手的伤势较重。" if won else "三轮后双方仍在马上，你的伤势较重。")
+	var explanation = "比完后双方伤势相当。" if draw else ("比完后双方仍在马上，对手的伤势较重。" if won else "比完后双方仍在马上，你的伤势较重。")
 	if result.get("reason") == "terminal":
 		var player_fallen = bool(result.get("player_unseated",false))
 		var enemy_fallen = bool(result.get("enemy_unseated",false))
@@ -1299,7 +1313,7 @@ func show_result() -> void:
 		elif draw: explanation="双方均已失去战斗能力。"
 		else: explanation=("对手" if won else "你")+("落马出局。" if loser_fallen else "伤重退赛。")
 	elif result.get("reason") == "score":
-		explanation = "三轮结束，得分较高者胜。"
+		explanation = "比赛结束，得分较高者胜。"
 	elif current_mode=="arena":
 		explanation = "双方同分，伤势也相当。" if draw else ("双方同分，对手的伤势较重。" if won else "双方同分，你的伤势较重。")
 	if result.get("player_dead",false) or result.get("enemy_dead",false):
@@ -1319,6 +1333,7 @@ func show_result() -> void:
 	result_timeline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	result_timeline.name = "ContactTimeline"
 	panel.add_child(result_timeline)
+	result_timeline.pass_limit167 = int(result.get("pass_limit167",3))
 	result_timeline.refresh([],contacts,int(result.get("passes",3)))
 	result_detail_scroll = ScrollContainer.new()
 	result_detail_scroll.position = Vector2(35,190)
@@ -1360,7 +1375,7 @@ func show_result() -> void:
 	reward_label.set_meta("normal_text",reward_text)
 	var next_era = Catalogue.era_for_renown(int(GameState.profile.renown)) + 1
 	var progress = "全部时期已开放；继续收集工坊与纹章。" if next_era >= Catalogue.ERAS.size() else "%s 将在声望达到 %d 时开放（目前 %d）。" % [Catalogue.ERAS[next_era],Catalogue.ERA_REQUIREMENTS[next_era],GameState.profile.renown]
-	var advice = "八章已完成，可重玩挑战或继续收集装备。" if campaign_complete else report.next_action(contacts,bool(GameState.profile.settings.get("mouse_only",false)),result)
+	var advice = "两百关已全部通过，可重玩挑战或继续收集装备。" if campaign_complete else report.next_action(contacts,bool(GameState.profile.settings.get("mouse_only",false)),result)
 	var earned_honor122=CampaignHonors122.earned_title(GameState.profile,int(current_level.get("number",0)),reward,won and not practice_match)
 	if not earned_honor122.is_empty():advice="章节荣誉 · "+earned_honor122
 	if current_level.has("rival160"):
@@ -1708,7 +1723,7 @@ func _fill_armory_card(card: Button, item: Dictionary) -> void:
 			spec = "枪长 %d　调枪 ×%.2f" % [int(stats.get("reach",247)),stats.get("lance_handling",1.0)]
 			var use_case = {"light":"快速改线","long":"远距先手","stout":"重击压盾"}.get(stats.get("lance_type",""),"")
 			if use_case != "":
-				UI.label(card,"%s · 冲击 ×%.2f" % [use_case,stats.get("power",1.0)],Vector2(14,44),14,UI.INK,218)
+				UI.label(card,"%s · 伤害 ×%.2f" % [use_case,stats.get("power",1.0)],Vector2(14,44),14,UI.INK,218)
 	if item.get("shared_form",false):
 		UI.label(card,"新旧藏品共用形制",Vector2(14,44),13,UI.MUTED,218)
 	var period=UI.label(card,spec,Vector2(14,65),14,UI.MUTED,218)
@@ -1854,7 +1869,7 @@ func _update_item_panel() -> void:
 			"helmet_vision":
 				# ART-090: closed helms protect more but see less.
 				detail += "视野值  %d%s   " % [roundi(float(value)*100),"（开面）" if float(value)>=.85 else ("（窄眼缝）" if float(value)<.56 else "（面甲眼缝）")]
-			"power": detail += "冲击修正  ×%.2f   " % value
+			"power": detail += "伤害修正  ×%.2f   " % value
 			"reach": detail += "枪长  %d   " % value
 			"durability": detail += "耐久  %d   " % value
 			"speed": detail += "速度  ×%.2f   " % value

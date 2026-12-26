@@ -59,7 +59,7 @@ func run():
 	check(main.find_child("RivalMark40",true,false)!=null and main.find_child("RivalMark39",true,false)==null,"rival marks")
 	main.show_rivals160(30); await look("rivals")
 	main.show_journey(); await look("quest_lobby")
-	# A saved quest between stages, holding rule cards of three schools.
+	# A saved quest between stages, holding rule cards of three groups.
 	var run_state = Journey.start("quest","stout",77,"2026-12-25")
 	run_state.merge({"wins":7,"stage":"pick","silver":400,"cards":["fury","riposte","spurs","opener","feint","splinter"]},true)
 	state.profile.journey = run_state

@@ -1,5 +1,7 @@
 extends RefCounted
-## LEVEL-092: an 80-level jousting campaign (8 chapters x 10 levels).
+## LEVEL-092: a jousting campaign of chapters of ten levels. LEVEL-167 took it
+## from 80 levels to 200. Levels 1 to 80 are unchanged; every later chapter
+## plays under a house rule that binds both riders.
 ## Deterministic: every level is built from its number, never from RNG state,
 ## so saves only store which levels are cleared. Each opponent has a kit
 ## archetype (armour, helmet, lance, horse, shield combination) and an AI
@@ -8,9 +10,12 @@ extends RefCounted
 ## combat stats: only equipment and decisions differ.
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Appearance = preload("res://scripts/core/character_appearance.gd")
-const COUNT = 80
+const Rules = preload("res://scripts/core/rules167.gd")
+const COUNT = 200
 const PER_CHAPTER = 10
-const CHAPTERS = ["乡间比武","郡守之杯","勃艮第之路","莱茵骑士会","米兰金枪","王家比武大会","圣乔治骑士团","桂冠之巅"]
+const TAUGHT = 80 # last level of the original curve
+const CHAPTERS = ["乡间比武","郡守之杯","勃艮第之路","莱茵骑士会","米兰金枪","王家比武大会","圣乔治骑士团","桂冠之巅",
+	"碎盾大会","快马平原","重枪大会","长途赛场","一枪定胜负","五轮长赛","寻隙之战","落后追赶","快马碎盾","重枪一轮","绝地追分","桂冠决战"]
 const CHAPTER_NOTES = [
 	"先练催马和护胸，第6关起辨认提前亮出的高低枪；第10关挑战入门冠军。",
 	"每轮会换枪线，亮出后保持。第15关首次实战：有效重击可致命，收藏不会丢失。",
@@ -19,13 +24,28 @@ const CHAPTER_NOTES = [
 	"对手开始根据暴露部位选线。比较轻甲快马与重甲稳马，别把追头当作唯一解法。",
 	"四国好手齐聚，枪长、盾位和假动作各有不同。看清装备与来枪，再决定进攻位置。",
 	"精英反应更快，但枪盾仍需时间移动。保留催马余力，稳住最后一条枪线。",
-	"最后的冠军们。先读装备与出枪习惯；挑战失败可调整配装，重试不损失收藏。"]
+	"前八章的收官冠军。先读装备与出枪习惯；挑战失败可调整配装，重试不损失收藏。"]
+# One entry per chapter from the ninth. The last chapter changes every level.
+const LATE_RULES = [["thin"],["swift"],["heavy"],["tired"],["single"],["long"],["openline"],["behind"],["swift","thin"],["heavy","single"],["behind","openline"]]
+const FINAL_RULES = [["thin"],["swift"],["heavy"],["tired"],["single"],["long"],["openline"],["behind"],["swift","thin"],["heavy","long"]]
+const FINAL_NOTE = "最后十关，每关换一条规矩。先看清本关规矩，再选装备。"
+const LATE_BOSSES = ["bulwark","swift","heavy","balanced","headhunter","bulwark","trickster","reach","headhunter","heavy","trickster","balanced"]
 const REGION_KEYS = ["eng","fr","de","it"]
 const GIVEN = {
 	"eng":["威廉","托马斯","理查","约翰","亨利","休","罗伯特","杰弗里"],
 	"fr":["让","皮埃尔","路易","纪尧姆","贝特朗","雅克","于格","戈德弗鲁瓦"],
 	"de":["康拉德","奥托","海因里希","弗里德里希","鲁道夫","乌尔里希","沃尔夫冈","哈特曼"],
 	"it":["乔瓦尼","马可","洛伦佐","费德里科","安德烈亚","贾科莫","卢卡","朱利亚诺"]}
+const LATE_GIVEN = {
+	"eng":["爱德华","沃尔特","西蒙","吉尔伯特","拉尔夫","罗杰","雷金纳德","菲利普"],
+	"fr":["查理","艾蒂安","雷蒙","蒂博","阿兰","加斯东","奥利维耶","菲利贝尔"],
+	"de":["路德维希","埃伯哈德","格奥尔格","西格蒙德","莱茵哈特","迪特里希","瓦尔特","恩斯特"],
+	"it":["尼科洛","弗朗切斯科","加莱亚佐","埃尔科莱","马泰奥","安布罗焦","阿斯托雷","圭多"]}
+const LATE_EPITHETS = {
+	"balanced":["雪松","青石","晨钟","金雀"],"swift":["流星","赤狐","惊雷","雨燕"],
+	"heavy":["磐石","铁砧","巨熊","巨锤"],"reach":["长桥","高塔","孤松","银矛"],
+	"bulwark":["城门","玄龟","铜门","古橡"],"headhunter":["猎鹰","摘冠","黑羽","冷月"],
+	"trickster":["夜枭","幻术","幻影","渡鸦"]}
 ## Archetype: name, kit offsets (armor, helmet, shield quality), lance type,
 ## horse line, AI offsets (skill, awareness), aggression, head bias, feint,
 ## epithets and a one-line counter hint for the player.
@@ -108,13 +128,23 @@ static func training_strength(n: int) -> float:
 static func _region_index(n: int) -> int:
 	return (((n-1)/PER_CHAPTER)+((n-1)%PER_CHAPTER)/3)%REGION_KEYS.size()
 
+## The house rules of a level. Empty up to level 80.
+static func rules(n: int) -> Array:
+	if n<=TAUGHT: return []
+	var chapter = (n-1)/PER_CHAPTER
+	return FINAL_RULES[(n-1)%PER_CHAPTER] if chapter==CHAPTERS.size()-1 else LATE_RULES[chapter-TAUGHT/PER_CHAPTER]
+
+static func chapter_note(chapter: int) -> String:
+	if chapter<CHAPTER_NOTES.size(): return CHAPTER_NOTES[chapter]
+	return FINAL_NOTE if chapter==CHAPTERS.size()-1 else "本章规矩："+Rules.text(rules(chapter*PER_CHAPTER+1))+"。"
+
 static func _regional_ordinal(n: int) -> int:
 	# Twenty riders per region. Use each given-name/epithet combination once
 	# instead of the old modulo expression repeating whole names every 33
 	# levels. Display identity only: level IDs, saves, kits and RNG stay put.
 	var ordinal=0
 	var region_index=_region_index(n)
-	for earlier in range(1,n):
+	for earlier in range(1 if n<=TAUGHT else TAUGHT+1,n):
 		if _region_index(earlier)==region_index:ordinal+=1
 	return ordinal
 
@@ -123,6 +153,8 @@ static func build(items: Array, n: int) -> Dictionary:
 	var position = (n-1)%PER_CHAPTER
 	var boss = position==PER_CHAPTER-1
 	var kind = "heavy" if boss and chapter%2==1 else ("balanced" if boss else str(ORDER[(n*5+chapter)%ORDER.size()]))
+	var house = rules(n)
+	if boss and n>TAUGHT: kind = LATE_BOSSES[chapter-TAUGHT/PER_CHAPTER]
 	# The first few levels teach the basics against plain riders.
 	if n<=3:
 		kind = "balanced"
@@ -186,17 +218,26 @@ static func build(items: Array, n: int) -> Dictionary:
 			equipment.erase(slot)
 	# Smooth curve with a small saw-tooth inside each chapter: the first levels
 	# of a chapter are a breather after its boss.
-	var t = float(n-1)/float(COUNT-1)
+	var t = float(mini(n,TAUGHT)-1)/float(TAUGHT-1)
 	var curve = 1.95*pow(t,1.1)+.12*(float(position)/9.0-.5)
 	var skill = top_ease(clampf(curve+float(arche.skill)+(.20 if boss else 0.0),0.0,2.0),SKILL_TOP_SLOPE)
 	var awareness = top_ease(clampf(curve+float(arche.awareness)+(.20 if boss else 0.0),0.0,2.0),AWARENESS_TOP_SLOPE)
-	var given: Array = GIVEN[region]
-	var epithets: Array = arche.epithets
+	if n>TAUGHT:
+		# Past the taught curve the test is the house rule. Skill climbs within
+		# each chapter and only a little between them, so a new rule opens on a
+		# rider the player can already beat.
+		var climb = 1.42+.02*(chapter-TAUGHT/PER_CHAPTER)+.03*position+(.05 if boss else 0.0)
+		# He already leads by two points; he need not out-ride the player too.
+		if "behind" in house: climb -= .30
+		skill = clampf(climb+float(arche.skill)*.5,0.0,1.92)
+		awareness = clampf(climb+float(arche.awareness)*.5,0.0,1.88)
+	var given: Array = GIVEN[region] if n<=TAUGHT else LATE_GIVEN[region]
+	var epithets: Array = arche.epithets if n<=TAUGHT else LATE_EPITHETS[kind]
 	var ordinal=_regional_ordinal(n)
 	var opponent = "%s「%s」" % [given[ordinal%given.size()],epithets[(ordinal/given.size())%epithets.size()]]
 	if boss:
 		opponent = "冠军 "+opponent
-	var war = n>=15 and n%10==5
+	var war = n>=15 and n%10==5 and not Rules.scored(house)
 	var training=training_strength(n)
 	var ai={"skill":snappedf(skill,.01),"awareness":snappedf(awareness,.01),"aggression":float(arche.aggression),"head_bias":float(arche.head),"feint":bool(arche.feint) or skill>=1.75}
 	# Mid-campaign lessons teach accumulated shield pressure at a measured pace.
@@ -252,16 +293,24 @@ static func build(items: Array, n: int) -> Dictionary:
 		elif n<=24:hint="首轮先看清高低枪；第二轮会提前变一次线。盾心硬接会承压，找盾外空当还击。"
 		elif n<=28:hint="首轮亮线不变，后两轮会提前变一次高低线。看到枪尖转向再换盾，别一直硬接盾心。"
 		else:hint="远处先亮一枪，接近时可能变一次高低线，随后定线。稳住盾，别追着每次抖动乱换。"
-	return {"number":n,"chapter":chapter,"chapter_name":CHAPTERS[chapter],"position":position+1,"boss":boss,
+	var result = {"number":n,"chapter":chapter,"chapter_name":CHAPTERS[chapter],"position":position+1,"boss":boss,
 		"opponent":opponent,"region":Catalogue.REGIONS[REGION_KEYS.find(region)],"archetype":kind,"archetype_name":role_name,
 		"hint":hint,"mode":"war" if war else "arena","quality":_q(q),"equipment":equipment,
 		# Cosmetic identity belongs to the encounter, not its equipment colours.
 		# Local arithmetic does not consume combat RNG or encode nationality.
 		"appearance":Appearance.variant(n*409+10801),"ai":ai,
 		"reward_coins":reward_coins(n,boss),"reward_renown":3 if boss else 1}
+	if not house.is_empty():
+		result["rules167"] = house
+		# The general advice speaks of three passes; these bouts differ.
+		if "single" in house: result.hint = hint.replace("马力吃紧时松手收速，为后两轮留力。","只跑一轮，马力不用留。")
+		elif "long" in house: result.hint = hint.replace("为后两轮留力","给后面几轮留力")
+	return result
 
+## The purse stops growing at level 80: the shops hold about 130,000 coins of
+## goods, and 120 more rising purses would empty them half way.
 static func reward_coins(n: int, boss: bool) -> int:
-	return 120+12*(n-1)+(300 if boss else 0)
+	return 120+12*(mini(n,TAUGHT)-1)+(300 if boss else 0)
 
 ## Repeat clears pay a quarter of the coins and no renown.
 static func replay_coins(n: int, boss: bool) -> int:

@@ -48,8 +48,14 @@ func run() -> void:
 		say("%s · %s" % [level.archetype_name,"实战" if level.mode=="war" else "竞技场"])
 		say("%s，来自%s" % [level.archetype_name,level.region])
 		say(Campaign.ai_label(level.ai))
+		if level.has("rules167"):
+			say("本关规矩："+Campaign.Rules.text(level.rules167)); say(Campaign.Rules.notice(level.rules167))
 		say("对策："+str(level.hint))
 		say("对策："+str(level.hint).replace("按住 W","滚轮向上"))
+	for chapter in range(Campaign.CHAPTERS.size()):
+		say(Campaign.chapter_note(chapter)); say("第 %d 章：%s" % [chapter+1,Campaign.CHAPTERS[chapter]]); say(Campaign.CHAPTERS[chapter]+"优胜")
+	for turn in ["首轮","次轮","三轮","四轮","五轮","末轮"]: say("你出枪  "+turn); say("对手出枪  "+turn)
+	for limit in [1,3,5]: say("%02d/%02d · 比分 %d : %d" % [1,limit,0,2]); say("PASS  %02d / %02d" % [1,limit])
 	for spec in Rivals.Spoils.RETIRED.values(): say(spec.name)
 	for n in Rivals.numbers():
 		say(Rivals.RIVALS[n].title); say(Rivals.RIVALS[n].habit); say(Rivals.trophy(state.items,n).name); say(Rivals.Spoils.TROPHIES[n].trait)
@@ -59,9 +65,7 @@ func run() -> void:
 			var entry = {"wins":1,"losses":0,"draws":0,"aims":aims,"guards":guards,"held":""}
 			say(Rivals.memory_text(entry,true)); say(Rivals.memory_text(entry)); say(Rivals.advice(entry)); say(Rivals.callout(entry))
 	for card in Journey.CARDS.values()+Journey.RETIRED.values(): say("%s　%s" % [card[0],card[1]])
-	for seed_value in range(12): say("本次流派　%s" % Journey.school_names({"seed":seed_value,"wins":seed_value*2}))
 	for key in Journey.Knacks.CARDS:
-		say("稀有　·　"+Journey.Knacks.SCHOOLS[Journey.Knacks.CARDS[key]])
 		say("就绪："+Journey._titles([key])); say("就绪："+Journey._titles([key,"adept","riposte"]))
 		for share in [0.0,.24,1.05]: say(Journey.knack_text({"type":"hit","attacker":0,"defender":1,"knacks164":[key,"splinter"],"knack_share164":share},0))
 	for event in [{"type":"knack","key":"mend","fighter":0},{"type":"knack","key":"squire","fighter":0},{"type":"hit","attacker":1,"defender":0,"saved164":"oath"},{"type":"hit","attacker":1,"defender":0,"saved164":"shatter"}]: say(Journey.knack_text(event,0))

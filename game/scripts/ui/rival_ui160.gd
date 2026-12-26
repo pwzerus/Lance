@@ -14,21 +14,34 @@ static func render(main, state, notice: String) -> void:
 	UI.button(screen,"返回营地",Rect2(1208,98,175,54),main.show_home)
 	var open = Rivals.numbers().filter(func(n):return Rivals.unlocked(profile,n))
 	if main.rival_selected160 not in open: main.rival_selected160 = open[0] if not open.is_empty() else 0
+	# LEVEL-167: twenty-one riders. The register scrolls; the page does not.
+	var scroll = ScrollContainer.new()
+	scroll.name = "RivalScroll167"
+	scroll.position = Vector2(60,170)
+	scroll.size = Vector2(664,598)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	screen.add_child(scroll)
+	var roll = Control.new()
+	roll.mouse_filter = Control.MOUSE_FILTER_PASS
+	scroll.add_child(roll)
 	var i = 0
 	for value in Rivals.numbers():
 		var number: int = value
-		_card(main,state,number,Rect2(60+(i%2)*330,170+(i/2)*122,316,110),number in open)
+		_card(main,state,number,Rect2((i%2)*324,(i/2)*122,312,110),number in open,roll)
 		i += 1
+	roll.custom_minimum_size = Vector2(640,ceili(i*.5)*122-12)
+	var row = open.find(main.rival_selected160)/2
+	if row>3: scroll.set_deferred("scroll_vertical",(row-3)*122)
 	var panel = UI.sheet(screen,Rect2(740,170,643,598))
 	if main.rival_selected160==0:
 		UI.label(panel,"通过第 %d 关，第一位宿敌就会登场。" % Rivals.numbers()[0],Vector2(30,30),22,UI.INK,580)
 		return
 	_detail(main,state,panel,main.rival_selected160)
 
-static func _card(main, state, number: int, rect: Rect2, open: bool) -> void:
+static func _card(main, state, number: int, rect: Rect2, open: bool, parent: Control) -> void:
 	var entry = Rivals.record(state.profile,number)
 	var chosen = open and number==main.rival_selected160
-	var card = UI.panel(main.screen,rect,Color(.10,.16,.12,.96) if chosen else Color(.045,.085,.065,.94))
+	var card = UI.panel(parent,rect,Color(.10,.16,.12,.96) if chosen else Color(.045,.085,.065,.94))
 	card.add_theme_stylebox_override("panel",UI.Surface.make("crest",Color("4a2520") if chosen else (Color("1a2c24") if open else Color("141c19")),UI.GOLD,0))
 	var pick = UI.button(card,"",Rect2(Vector2.ZERO,rect.size),func():
 		if number!=main.rival_selected160: main.show_rivals160(number))
@@ -55,6 +68,12 @@ static func _detail(main, state, panel: Panel, number: int) -> void:
 	var level = Rivals.encounter(state.items,state.profile,number)
 	UI.label(panel,str(level.opponent),Vector2(30,22),32,UI.INK,580)
 	UI.label(panel,"%s　·　来自%s　·　%s" % [level.archetype_name,level.region,"已折服" if Rivals.settled(entry) else Rivals.STAGE_NAMES[Rivals.stage(entry)]],Vector2(30,72),18,UI.GOLD,580)
+	if level.has("rules167"):
+		# Two short lines beside the name; the longest pair of rules still fits.
+		var head = UI.label(panel,"本场规矩",Vector2(313,20),15,UI.GOLD,300)
+		var house = UI.label(panel,Campaign.Rules.shorts(level.rules167),Vector2(313,42),17,Color("efb566"),300)
+		house.name = "RivalRule167"
+		for line in [head,house]: line.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	UI.separator(panel,Vector2(30,108),583)
 	var rows = [["习惯",str(Rivals.RIVALS[number].habit)],["记忆",Rivals.memory_text(entry)],["对策",Rivals.advice(entry)]]
 	if rows[2][1].is_empty(): rows[2][1] = "按他的习惯准备盾位，再找露出的部位。"

@@ -59,6 +59,7 @@ var intermission: Label
 var pause_panel: Control
 var pause_save_notice: Label
 const Journey164 = preload("res://scripts/core/expedition131.gd")
+const Rules167 = preload("res://scripts/core/rules167.gd")
 var knack_told164 = ""
 var knack_until164 = 0
 var paused = false
@@ -195,7 +196,12 @@ func _ready() -> void:
 		player_stats.appearance=GameState.player_stats().appearance
 		enemy_stats=Brace153.kit(GameState.items)
 		demo_seed=Brace153.SEED
+	var house167: Array = level.get("rules167",[])
+	if not house167.is_empty():
+		player_stats = Rules167.fit(player_stats,house167)
+		enemy_stats = Rules167.fit(enemy_stats,house167)
 	match_model = Model.new(mode, player_stats, enemy_stats, demo_seed if demo_seed else int(Time.get_ticks_usec()))
+	Rules167.begin(match_model,house167)
 	if defence_line153>=0:Brace153.begin(match_model)
 	_initialize_pointer_aim123()
 	if practice_guide: practice_guide.begin_attempt(match_model.fighters[0])
@@ -1428,7 +1434,7 @@ func _update_hud() -> void:
 		elif not f.broken and float(f.lance_stability)<.65: tactics_text += "　· 枪未稳住"
 	if f.broken:
 		tactics_text += "　· 枪已断"
-		if mode=="arena" and match_model.pass_number<match_model.MAX_PASSES:
+		if mode=="arena" and match_model.pass_number<match_model.max_passes167:
 			tactics_text += "，下轮换新枪"
 		elif mode=="war":
 			tactics_text += "，仅余残柄"
@@ -1462,10 +1468,10 @@ func _update_hud() -> void:
 		if label.has_meta("compact_hit") and bool(label.get_meta("display_debug"))!=detailed:
 			label.text = str(label.get_meta("debug_hit" if detailed else "compact_hit"))
 			label.set_meta("display_debug",detailed)
-	pass_label.text = "PASS  %02d / 03" % match_model.pass_number
+	pass_label.text = "PASS  %02d / %02d" % [match_model.pass_number,match_model.max_passes167]
 	if match_model.mode=="arena":
 		# EQUIP-067 tournament scoring: shown beside the pass count.
-		pass_label.text = "%02d/03 · 比分 %d : %d" % [match_model.pass_number,int(match_model.fighters[0].get("score",0)),int(match_model.fighters[1].get("score",0))]
+		pass_label.text = "%02d/%02d · 比分 %d : %d" % [match_model.pass_number,match_model.max_passes167,int(match_model.fighters[0].get("score",0)),int(match_model.fighters[1].get("score",0))]
 	if phase == "ready":
 		callout.text = "准备 · %d" % maxi(1,ceili(match_model.phase_time))
 		callout.modulate.a = 1
@@ -1495,6 +1501,7 @@ func _update_hud() -> void:
 	if status_gauges.visible:
 		status_gauges.minimal113=true
 		status_gauges.contact_active113=contact_label.visible
+		status_gauges.pass_limit167 = match_model.max_passes167
 		status_gauges.refresh(match_model.fighters,exchange_log,match_model.pass_number)
 	debug_numbers.visible = detailed and not is_finished
 	if debug_numbers.visible:
@@ -1540,9 +1547,12 @@ func _update_hud() -> void:
 					if not attacks:aim_text="对手收枪护头 · 试攻露出的胸腹"
 					else:aim_text="末轮对手瞄胸 · 提前护胸稳住身体" if free_tier==0 else "对手开始出枪 · 看枪尖高度提前移盾"
 			# RIVAL-160: say what he remembers while there is still time to adapt.
-			if notice.is_empty() and level.has("rival160") and match_model.pass_number==1:
+			# LEVEL-167: the house rule first, his memory once the horses are off.
+			if notice.is_empty() and (level.has("rival160") or level.has("rules167")) and match_model.pass_number==1:
 				var gap160=float(match_model.fighters[1].x)-float(f.x)
-				if phase=="ready" or (phase=="charge" and gap160>2600.0):aim_text=str(level.rival160.callout)
+				var told167 = Rules167.notice(level.rules167) if level.has("rules167") else ""
+				if level.has("rival160") and not str(level.rival160.callout).is_empty() and (phase!="ready" or told167.is_empty()): told167 = str(level.rival160.callout)
+				if phase=="ready" or (phase=="charge" and gap160>2600.0):aim_text=told167
 			if notice.begins_with("鞍座失稳"):aim_text="失稳 · 回正身体"
 			aim_label.get_parent().visible=not aim_text.is_empty()
 		# If the notice is absent, the weapon gauges remain readable without
@@ -1629,7 +1639,7 @@ func _combat_notice() -> String:
 		return "头部重创 · 提前护头"
 	if bool(player.get("broken",false)):
 		if mode=="war": return "枪已断 · 残柄射程与冲力下降"
-		return "枪已断 · 下轮换新枪" if match_model.pass_number<match_model.MAX_PASSES else "枪已断 · 先护住身体"
+		return "枪已断 · 下轮换新枪" if match_model.pass_number<match_model.max_passes167 else "枪已断 · 先护住身体"
 	if float(player.get("unsteady",0.0))>.45: return "重心不稳 · 减少急摆"
 	if float(player.get("rear_motion153",0.0))>.32: return "重心后移 · 收住后仰"
 	if int(player.get("seat_warning153",0))>0: return "鞍座承压 · 稳住身体"

@@ -5,12 +5,19 @@ var main
 var state
 var part = "flow"
 
+# The register scrolls: rows past its edge are reachable, not lost.
+func scrolled(node: Node) -> bool:
+	while node!=null:
+		if node is ScrollContainer: return true
+		node = node.get_parent()
+	return false
+
 func page(label: String):
 	await create_timer(.7).timeout
 	for b in main.screen.find_children("*","Button",true,false):
-		if b.is_visible_in_tree(): check(root.get_visible_rect().encloses(b.get_global_rect()),"outside %s %s" % [label,b.name])
+		if b.is_visible_in_tree() and not scrolled(b): check(root.get_visible_rect().encloses(b.get_global_rect()),"outside %s %s" % [label,b.name])
 	for l in main.screen.find_children("*","Label",true,false):
-		if l.is_visible_in_tree(): check(root.get_visible_rect().encloses(l.get_global_rect()),"text outside %s %s" % [label,l.text.left(12)])
+		if l.is_visible_in_tree() and not scrolled(l): check(root.get_visible_rect().encloses(l.get_global_rect()),"text outside %s %s" % [label,l.text.left(12)])
 	await capture(label)
 
 func ride(label: String):

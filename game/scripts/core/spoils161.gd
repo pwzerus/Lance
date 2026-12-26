@@ -2,21 +2,27 @@ extends RefCounted
 ## WAGER-161. One named keepsake per rival. Each copies an existing item and
 ## trades a little of one trait for another. None of them is sold.
 const TROPHIES = {
-	4:{"id":"trophy161_gale","base":"fr_lance_light_2","name":"疾风轻枪","trait":"转枪更快，冲击略轻","scale":{"lance_handling":1.06,"power":.97}},
-	8:{"id":"trophy161_shadow","base":"de_lance_long_2","name":"长影枪","trait":"比同级长枪更远，转枪更慢","scale":{"reach":1.04,"lance_handling":.95}},
+	5:{"id":"trophy161_gale","base":"fr_lance_light_2","name":"疾风轻枪","trait":"转枪更快，冲击略轻","scale":{"lance_handling":1.06,"power":.97}},
 	10:{"id":"trophy161_hawk","base":"it_helmet_2","name":"灰鹰盔","trait":"护头更好，也更重","scale":{"helmet":1.08,"helmet_kg":1.15}},
-	18:{"id":"trophy161_fox","base":"it_shield_2","name":"狐影盾","trait":"换位更快，更易碎","scale":{"shield_speed":1.06,"shield_capacity":.90}},
 	20:{"id":"trophy161_tower","base":"eng_armor_4","name":"铁塔胸甲","trait":"护身更好，也更重","scale":{"armor":1.06,"armor_kg":1.12}},
-	27:{"id":"trophy161_wall","base":"eng_shield_5","name":"铁壁盾","trait":"更耐打，举起更慢","scale":{"shield_capacity":1.10,"shield_speed":.95}},
-	39:{"id":"trophy161_raider","base":"horse_e3","name":"断喉的战马","trait":"跑得更快，耐力更差","scale":{"speed":1.02,"endurance":.94}},
+	30:{"id":"trophy161_shadow","base":"de_lance_long_2","name":"长影枪","trait":"比同级长枪更远，转枪更慢","scale":{"reach":1.04,"lance_handling":.95}},
+	40:{"id":"trophy161_wall","base":"eng_shield_5","name":"铁壁盾","trait":"更耐打，举起更慢","scale":{"shield_capacity":1.10,"shield_speed":.95}},
 	50:{"id":"trophy161_gold","base":"it_lance_light_5","name":"金枪","trait":"冲击更重，枪杆更脆","scale":{"power":1.03,"durability":.88}},
 	60:{"id":"trophy161_hammer","base":"eng_lance_stout_5","name":"重锤枪","trait":"冲击更重，转枪更慢","scale":{"power":1.03,"lance_handling":.95}},
+	70:{"id":"trophy165_bridge","base":"horse_courser","name":"银桥快马","trait":"跑得更快，耐力更差","scale":{"speed":1.02,"endurance":.94}},
 	80:{"id":"trophy161_laurel","base":"de_helmet_5","name":"黑岩桂冠盔","trait":"护头更好，也更重","scale":{"helmet":1.06,"helmet_kg":1.15}}
+}
+# RIVAL-165. These two riders left the register. Whoever won their keepsakes
+# keeps them; nobody else is shown them.
+const RETIRED = {
+	18:{"id":"trophy161_fox","base":"it_shield_2","name":"狐影盾","trait":"换位更快，更易碎","scale":{"shield_speed":1.06,"shield_capacity":.90}},
+	39:{"id":"trophy161_raider","base":"horse_e3","name":"断喉的战马","trait":"跑得更快，耐力更差","scale":{"speed":1.02,"endurance":.94}}
 }
 
 static func append_to(items: Array) -> void:
-	for number in TROPHIES:
-		var spec: Dictionary = TROPHIES[number]
+	var all = TROPHIES.merged(RETIRED)
+	for number in all:
+		var spec: Dictionary = all[number]
 		var base = {}
 		for item in items:
 			if item.get("id","")==spec.base:

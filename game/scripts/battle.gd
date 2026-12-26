@@ -58,6 +58,9 @@ var hint: Label
 var intermission: Label
 var pause_panel: Control
 var pause_save_notice: Label
+const Journey164 = preload("res://scripts/core/expedition131.gd")
+var knack_told164 = ""
+var knack_until164 = 0
 var paused = false
 var pause_started = 0
 var is_finished = false
@@ -828,6 +831,12 @@ func _update_ai(delta: float) -> void:
 	ai_lean = decision.lean
 	ai_target_y = decision.target_y
 func _handle_event(event: Dictionary) -> void:
+	if match_model.fighters[0].has("knack164") and event.type in ["hit","knack"]:
+		var told164 = Journey164.knack_text(event,0)
+		if not told164.is_empty():
+			knack_told164 = told164
+			# Between passes leave time to read which cards are ready as well.
+			knack_until164 = Time.get_ticks_msec()+(800 if event.type=="knack" and Journey164.armed_text(match_model.fighters[0],match_model.pass_number)!="" else 2100)
 	match str(event.type):
 		"hit":
 			var recorded = event.duplicate(true)
@@ -1509,6 +1518,17 @@ func _update_hud() -> void:
 		enemy_contact_label.size = Vector2(350,24)
 		for label in [contact_label,enemy_contact_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			if UI.Lingo.english:
+				# English reports are wider and ran over the health loss beside them.
+				label.position.x += 80
+				label.size.x = 270
+				label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				if label.text!=str(label.get_meta("fitted164","")):
+					label.set_meta("fitted164",label.text)
+					var shown = 17
+					var said = UI.Lingo.say(label.text)
+					while shown>12 and label.get_theme_font("font").get_string_size(said,HORIZONTAL_ALIGNMENT_LEFT,-1,shown).x>268: shown -= 1
+					label.add_theme_font_size_override("font_size",shown)
 		if not practice_guide:
 			hint.visible=false
 			aim_text=notice.get_slice(" · ",0) if not notice.is_empty() else (Cues.line_text(projection) if show_aim and projection.active else "")
@@ -1596,8 +1616,14 @@ func _combat_notice() -> String:
 	var player: Dictionary = match_model.fighters[0]
 	if bool(player.get("ko",false)):
 		return _terminal_notice113(player)
+	# ROUTE-164: name the card that just changed this exchange, or the ones
+	# already earned while there is time to use them.
+	if player.has("knack164") and Time.get_ticks_msec()<knack_until164: return knack_told164
 	if match_model.phase=="ended": return ""
 	if float(player.get("seat_support",1.0))<.35: return "鞍座失稳 · 回正身体"
+	if player.has("knack164") and (match_model.phase=="ready" or (match_model.phase=="charge" and float(match_model.fighters[1].x)-float(player.x)>3400.0)):
+		var armed164 = Journey164.armed_text(player,match_model.pass_number)
+		if not armed164.is_empty(): return armed164
 	if float(player.get("shield",1.0))<=0.0: return "盾已破 · 用俯仰避开来枪"
 	if mode=="war" and float(player.get("head_load",0.0))>=Model.WAR_HEAD_LOAD_LIMIT*.5:
 		return "头部重创 · 提前护头"

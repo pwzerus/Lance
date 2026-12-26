@@ -21,7 +21,7 @@ static func render(main, state, notice: String) -> void:
 		i += 1
 	var panel = UI.sheet(screen,Rect2(740,170,643,598))
 	if main.rival_selected160==0:
-		UI.label(panel,"通过第 4 关，第一位宿敌就会登场。",Vector2(30,30),22,UI.INK,580)
+		UI.label(panel,"通过第 %d 关，第一位宿敌就会登场。" % Rivals.numbers()[0],Vector2(30,30),22,UI.INK,580)
 		return
 	_detail(main,state,panel,main.rival_selected160)
 

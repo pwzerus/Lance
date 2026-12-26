@@ -1,5 +1,13 @@
 # 任务、审查建议与文件认领
 
+## 2026-12-25　ROUTE-164 / RIVAL-165　远征改造与宿敌场次（Claude，进行中）
+
+codex/v0.6，基线 e8b5067。用户要求做阶段 3，并检查宿敌场次，建议第 5、10 关之后每 10 关一位。
+
+- ROUTE-164 认领：core/knacks164.gd（新）、core/expedition131.gd、core/joust_match.gd 的 164 标记处、ui/expedition_ui131.gd、ui/combat_report.gd、battle.gd、tests/test_expedition_rules131.gd、tests/test_knacks164.gd（新）。
+- RIVAL-165 认领：core/rivals160.gd、core/spoils161.gd、ui/rival_ui160.gd、main.gd、相关测试。
+- 两项共用：data/lang/en.json、DESIGN_DECISIONS.md、版本号与 Play-Latest.cmd、交接文档。
+
 ## 2026-12-25　BODY-163　手臂与碰撞复查（Claude）
 
 codex/v0.6，基线 24f4283。提交 525d328 → 668116b。新包 v0.6.0-c38。用户要求复查双手是否交叉、身体与各种碰撞是否合理。

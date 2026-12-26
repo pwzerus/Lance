@@ -4,6 +4,8 @@ const UI = preload("res://scripts/ui/ui_factory.gd")
 const Journey = preload("res://scripts/core/expedition131.gd")
 const Catalogue = preload("res://scripts/core/catalogue.gd")
 const Campaign = preload("res://scripts/core/campaign.gd")
+const Knacks = preload("res://scripts/core/knacks164.gd")
+const EMBLEMS = {"last":"swords","hold":"helm","ride":"shoe","line":"lance","any":"star"}
 
 static func render(main, state, notice: String) -> void:
 	var parent = main.screen
@@ -77,7 +79,7 @@ static func lobby(main,state) -> void:
 		UI.label(panel,"三条命　·　150 远征银币",Vector2(26,201),17,UI.GOLD)
 		choice(main,panel,"选择并出征",key,-1)
 		i += 1
-	UI.label(parent,"落败扣一命，平局重赛。每胜一场选择增益，再决定下一站。行装与远征银币仅在本次远征有效。",Vector2(66,670),18,UI.MUTED,1300)
+	UI.label(parent,"落败扣一命，平局重赛。每胜一场选择增益，再决定下一站。每次远征开放四个流派中的两个。行装与远征银币仅在本次远征有效。",Vector2(66,670),18,UI.MUTED,1300)
 
 static func briefing(main,state,run: Dictionary) -> void:
 	var level = Journey.encounter(state.items,run)
@@ -103,12 +105,22 @@ static func briefing(main,state,run: Dictionary) -> void:
 static func rewards(main,run: Dictionary) -> void:
 	var parent = main.screen
 	UI.label(parent,"选择一项增益",Vector2(64,212),25,UI.INK)
-	UI.label(parent,"属性增益按基础值相加，受各项上限约束。",Vector2(316,219),16,UI.MUTED)
+	UI.label(parent,"本次流派　%s" % Journey.school_names(run),Vector2(316,216),19,UI.GOLD).name = "Schools164"
+	UI.label(parent,"带徽记的规则增益会改变打法，数值增益受各项上限约束。",Vector2(316,247),15,UI.MUTED)
 	var i = 0
 	for key in Journey.offers(run):
 		var data = Journey.CARDS[key]
 		var rank = Journey.rank_of(key)
-		var panel = card(parent,i,Journey.RANKS[rank],data[0],data[1])
+		var rule = Knacks.CARDS.has(key)
+		var panel = card(parent,i,Journey.RANKS[rank]+("　·　"+Knacks.SCHOOLS[Knacks.CARDS[key]] if rule else ""),data[0],data[1])
+		if rule:
+			var badge = UI.Surface.Emblem.new()
+			badge.kind = EMBLEMS[Knacks.CARDS[key]]
+			badge.ink = Color("7a2418")
+			badge.shade = Color(0,0,0,.16)
+			badge.position = Vector2(350,9)
+			badge.size = Vector2(46,46)
+			panel.add_child(badge)
 		if rank>0:
 			# Rarity tints the sheet itself; the caption still names it.
 			panel.add_theme_stylebox_override("panel",UI.Surface.make("parchment",Color("b9c8cc") if rank==1 else Color("e3bd62"),UI.OCHRE))
@@ -190,10 +202,13 @@ static func inventory(main,state,run: Dictionary) -> void:
 	var rows = VBoxContainer.new()
 	rows.add_theme_constant_override("separation",14)
 	scroll.add_child(rows)
+	UI.label(rows,"本次流派　%s" % Journey.school_names(run),Vector2.ZERO,18,UI.GOLD,516)
 	if run.cards.is_empty(): UI.label(rows,"首胜后可选择第一项增益。",Vector2.ZERO,18,UI.MUTED,516)
-	for key in run.cards:
-		var data = Journey.CARDS[key]
-		UI.label(rows,data[0]+"　"+data[1],Vector2.ZERO,17,UI.INK,516)
+	for ruled in [true,false]:
+		for key in run.cards:
+			if Knacks.CARDS.has(key)!=ruled: continue
+			var data = Journey.card(key)
+			UI.label(rows,data[0]+"　"+data[1],Vector2.ZERO,17,Color("dcc184") if ruled else UI.INK,516)
 	UI.button(panel,"返回",Rect2(48,533,260,53),main.show_journey)
 
 static func overlay(main) -> Panel:

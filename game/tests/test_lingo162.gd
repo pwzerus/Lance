@@ -50,6 +50,7 @@ func run() -> void:
 		say(Campaign.ai_label(level.ai))
 		say("对策："+str(level.hint))
 		say("对策："+str(level.hint).replace("按住 W","滚轮向上"))
+	for spec in Rivals.Spoils.RETIRED.values(): say(spec.name)
 	for n in Rivals.numbers():
 		say(Rivals.RIVALS[n].title); say(Rivals.RIVALS[n].habit); say(Rivals.trophy(state.items,n).name); say(Rivals.Spoils.TROPHIES[n].trait)
 		say("夺得「%s」 · 银币 +%d · 声望 +1　交手 %d 胜 %d 负 %d 平" % [Rivals.trophy(state.items,n).name,40,2,1,0])
@@ -57,7 +58,15 @@ func run() -> void:
 		for guards in [[],[0,0,1],[1,1],[2,2,0],[0,1,2]]:
 			var entry = {"wins":1,"losses":0,"draws":0,"aims":aims,"guards":guards,"held":""}
 			say(Rivals.memory_text(entry,true)); say(Rivals.memory_text(entry)); say(Rivals.advice(entry)); say(Rivals.callout(entry))
-	for card in Journey.CARDS.values(): say("%s　%s" % [card[0],card[1]])
+	for card in Journey.CARDS.values()+Journey.RETIRED.values(): say("%s　%s" % [card[0],card[1]])
+	for seed_value in range(12): say("本次流派　%s" % Journey.school_names({"seed":seed_value,"wins":seed_value*2}))
+	for key in Journey.Knacks.CARDS:
+		say("稀有　·　"+Journey.Knacks.SCHOOLS[Journey.Knacks.CARDS[key]])
+		say("就绪："+Journey._titles([key])); say("就绪："+Journey._titles([key,"adept","riposte"]))
+		for share in [0.0,.24,1.05]: say(Journey.knack_text({"type":"hit","attacker":0,"defender":1,"knacks164":[key,"splinter"],"knack_share164":share},0))
+	for event in [{"type":"knack","key":"mend","fighter":0},{"type":"knack","key":"squire","fighter":0},{"type":"hit","attacker":1,"defender":0,"saved164":"oath"},{"type":"hit","attacker":1,"defender":0,"saved164":"shatter"}]: say(Journey.knack_text(event,0))
+	for number in [5,10]: say("首次通关 +%d 银币 +%d 声望　·　击败后成为宿敌" % [number*100,1])
+	say("通过第 %d 关，第一位宿敌就会登场。" % 5)
 	for item in state.items:
 		var short = Rivals.short_name(item)
 		say("「%s」被他拿走　交手 0 胜 2 负 0 平" % short)

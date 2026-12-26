@@ -56,17 +56,17 @@ func run():
 	check(main.find_child("OpenRivals160",true,false)==null,"register offered before any rival")
 	# First clear of an introducing level: use the real reward and result page.
 	state.profile.campaign_cleared = [1,2,3]
-	main.current_level = main.Campaign.level(state.items,4)
+	main.current_level = main.Campaign.level(state.items,5)
 	main.current_mode = "arena"
 	main.page = "battle"
 	main.session_id = "clear4"
-	main.reward = state.award_level("clear4",4,1)
+	main.reward = state.award_level("clear5",5,1)
 	main.pending_result = {"winner":0,"player_score":5,"enemy_score":2,"passes":3,"reason":"score","player_hp":90,"enemy_hp":60}
 	main._clear_screen()
 	main.show_result()
 	await page("unlock")
 	await click(main.find_child("NewRival160",true,false))
-	check(main.page=="rivals160" and main.rival_selected160==4,"unlock link")
+	check(main.page=="rivals160" and main.rival_selected160==5,"unlock link")
 	await page("register_new")
 	var matches = state.profile.matches
 	await click(main.find_child("FightRival160",true,false))
@@ -75,17 +75,17 @@ func run():
 	check(not "他记得" in str(quiet),"spoke of a memory he lacks")
 	await page("result_first")
 	check(state.profile.matches==matches+1,"bout counted once")
-	var entry = state.profile.rivals160["4"].duplicate(true)
+	var entry = state.profile.rivals160["5"].duplicate(true)
 	check(entry.wins+entry.losses+entry.draws==1 and not entry.aims.is_empty(),"no memory saved")
 	await click(main.find_child("Rematch160",true,false))
 	check(main.battle!=null and main.battle.level.rival160.callout==main.Rivals160.callout(entry),"rematch ignored the new memory")
 	var said = await ride("second")
 	check("他记得" in str(said),"memory not announced: "+str(said))
 	await page("result_second")
-	entry = state.profile.rivals160["4"].duplicate(true)
+	entry = state.profile.rivals160["5"].duplicate(true)
 	check(entry.wins+entry.losses+entry.draws==2,"second bout")
 	state.load_profile()
-	check(state.profile.rivals160["4"]==entry,"reload")
+	check(state.profile.rivals160["5"]==entry,"reload")
 	for n in main.Rivals160.numbers():
 		if n not in state.profile.campaign_cleared: state.profile.campaign_cleared.append(n)
 	state.profile.rivals160["80"] = {"wins":3,"losses":2,"draws":1,"last":1,"aims":[0,0,1],"guards":[1,1,2],"held":""}

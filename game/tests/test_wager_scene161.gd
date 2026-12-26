@@ -44,7 +44,7 @@ func run():
 	root.add_child(main)
 	current_scene = main
 	await create_timer(1.0).timeout
-	main.show_rivals160(4)
+	main.show_rivals160(5)
 	await page("stake_none")
 	check(main.find_child("Stake_helmet",true,false).disabled and not main.find_child("Stake_armor",true,false).disabled,"stake choices")
 	await press("Stake_coins")
@@ -62,7 +62,7 @@ func run():
 	await capture("pause_warning")
 	main.battle.exit_requested.emit()
 	await page("conceded")
-	check(main.page=="rivals160" and state.profile.rivals160["4"].held=="eng_armor_2" and state.profile.rivals160["4"].losses==1,"concede")
+	check(main.page=="rivals160" and state.profile.rivals160["5"].held=="eng_armor_2" and state.profile.rivals160["5"].losses==1,"concede")
 	await press("Ransom161")
 	check("eng_armor_2" in state.profile.owned and state.profile.coins==590,"ransom %d" % state.profile.coins)
 	# Leaving before the first charge costs nothing.
@@ -70,22 +70,22 @@ func run():
 	await press("FightRival160")
 	main.battle.exit_requested.emit()
 	await create_timer(.4).timeout
-	check(main.page=="home" and state.profile.coins==590 and state.profile.rivals160["4"].losses==1,"charged before the start")
+	check(main.page=="home" and state.profile.coins==590 and state.profile.rivals160["5"].losses==1,"charged before the start")
 	# Lose a lance, win it back, then win the keepsake.
-	main.show_rivals160(4)
+	main.show_rivals160(5)
 	await press("Stake_lance")
 	await press("FightRival160")
 	await charge(20)
 	await outcome(1)
 	await page("result_lost")
-	check(state.profile.rivals160["4"].held=="fr_lance_long_2","lance not taken")
+	check(state.profile.rivals160["5"].held=="fr_lance_long_2","lance not taken")
 	await press("Rematch160")
 	check(not main.battle.staked161 and main.wager161.is_empty(),"rematch kept a stake")
 	await charge(20)
 	await outcome(0)
 	await page("result_returned")
 	check("fr_lance_long_2" in state.profile.owned,"lance not returned")
-	main.show_rivals160(4)
+	main.show_rivals160(5)
 	await press("Stake_coins")
 	await press("FightRival160")
 	await charge(20)
@@ -94,7 +94,7 @@ func run():
 	await outcome(0)
 	await page("result_trophy")
 	check("trophy161_gale" in state.profile.owned,"no keepsake")
-	main.show_rivals160(4)
+	main.show_rivals160(5)
 	await page("register_won")
 	# Every keepsake must draw in the armoury and on the rider.
 	for n in main_numbers():

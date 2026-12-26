@@ -624,6 +624,14 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 			arms.size = Vector2(50,58)
 			arms.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card.add_child(arms)
+		if Rivals160.RIVALS.has(number):
+			var feud165 = UI.Surface.Emblem.new()
+			feud165.name = "RivalMark%d" % number
+			feud165.kind = "swords"
+			feud165.ink = UI.GOLD if unlocked else UI.MUTED.darkened(.3)
+			feud165.position = Vector2(150,121)
+			feud165.size = Vector2(28,28)
+			card.add_child(feud165)
 		var purse = int(level.reward_coins) if not done else Campaign.replay_coins(number,bool(level.boss))
 		UI.label(card,("重玩 %d 银币" if done else "奖励 %d 银币") % purse,Vector2(14,126),15,UI.GOLD,130)
 	var selected: Dictionary = levels[level_selected-1]
@@ -645,7 +653,9 @@ func show_levels(chapter: int = -1, notice: String = "") -> void:
 	if bool(GameState.profile.settings.mouse_only): hint=hint.replace("按住 W","滚轮向上")
 	UI.label(detail,"对策：" + hint,Vector2(22,110),16,UI.INK,860)
 	var first_clear = int(selected.number) not in cleared
-	UI.label(detail,("首次通关 +%d 银币 +%d 声望" % [int(selected.reward_coins),int(selected.reward_renown)]) if first_clear else ("重复通关 +%d 银币" % Campaign.replay_coins(int(selected.number),bool(selected.boss))),Vector2(22,145),18,UI.GOLD,860)
+	var terms = ("首次通关 +%d 银币 +%d 声望" % [int(selected.reward_coins),int(selected.reward_renown)]) if first_clear else ("重复通关 +%d 银币" % Campaign.replay_coins(int(selected.number),bool(selected.boss)))
+	if first_clear and Rivals160.RIVALS.has(int(selected.number)): terms += "　·　击败后成为宿敌"
+	UI.label(detail,terms,Vector2(22,145),18,UI.GOLD,860)
 	var go = UI.button(detail,"出战",Rect2(960,40,330,70),func():_start_level(int(selected.number)),true)
 	go.add_theme_font_size_override("font_size",26)
 	go.disabled = not GameState.campaign_unlocked(int(selected.number))
@@ -1805,7 +1815,8 @@ func _add_item_icon(parent: Control, item: Dictionary, point: Vector2, dimension
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(icon)
 	icon.set_deferred("size",dimensions)
-	if item.slot=="lance" and dimensions.x>=120:
+	# Small pictures have no room beside the shafts for these captions.
+	if item.slot=="lance" and dimensions.x>=120 and dimensions.y>=90:
 		UI.label(icon,"比武冠头",Vector2(0,3),11,UI.MUTED)
 		UI.label(icon,"实战尖头",Vector2(0,dimensions.y*.5),11,UI.MUTED)
 	return icon

@@ -64,6 +64,8 @@ static func summarize(events: Array, mode: String = "arena", detailed: bool = fa
 		if hit.get("broke",false):
 			note += " · 断枪"
 		if hit.get("shield_broke",false): note += " · 盾已破损"
+		if hit.has("knacks164"):
+			for key in hit.knacks164: note += " · "+preload("res://scripts/core/expedition131.gd").card(key)[0]
 		# War is decided by rider outcomes, never tournament points. Keep its
 		# result explanation consistent even though shared events carry points.
 		if mode=="arena":

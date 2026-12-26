@@ -94,7 +94,7 @@ func run():
 	main.show_settings(); await look("settings")
 	main.show_sound_settings(); await look("sound")
 	main.show_character(); await look("character")
-	main.show_rivals160(4); await look("rivals")
+	main.show_rivals160(5); await look("rivals")
 	main.show_journey(); await look("quest")
 	main.show_outfit143("padded"); await look("fitting")
 	for slot in ["armor","helmet","shield","lance","horse","crest","caparison"]:

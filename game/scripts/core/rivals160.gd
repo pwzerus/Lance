@@ -18,16 +18,17 @@ const ZONES = ["head","body","flank"]
 const ZONE_NAMES = ["头","胸","腹"]
 # Keyed by the campaign level that introduces the rider. "lines" is his own
 # attacking habit over three passes; riders without it choose for themselves.
+# RIVAL-165: one at level 5, then every chapter's champion. The former ten
+# crowded levels 4, 8, 10 and 18, 20, then left twenty levels before the last.
 const RIVALS = {
-	4:{"title":"抢跑的轻骑","habit":"冲得早，先胸后头。","lines":["body","head","body"]},
-	8:{"title":"长影下的枪手","habit":"枪长，爱从低处来。","lines":["flank","body","flank"]},
+	5:{"title":"抢跑的轻骑","habit":"冲得早，先胸后头。","lines":["body","head","body"]},
 	10:{"title":"乡间冠军","habit":"三轮换三条线，从胸口开始。","lines":["body","head","flank"]},
-	18:{"title":"换线的骗子","habit":"第二轮起，先亮一枪再变线。","lines":["body","flank","head"],"change":[2,3]},
 	20:{"title":"郡守的铁塔","habit":"重甲稳马，前两轮硬撞胸口。","lines":["body","body","head"]},
-	27:{"title":"不动的石门","habit":"大盾守得稳，三轮由低到高。","lines":["flank","body","head"]},
-	39:{"title":"夺盔的猎手","habit":"追着头盔打，末轮可能变线。","lines":["head","head","body"],"change":[3]},
+	30:{"title":"换线的骗子","habit":"第二轮起，先亮一枪再变线。","lines":["body","flank","head"],"change":[2,3]},
+	40:{"title":"不动的石门","habit":"大盾守得稳，三轮由低到高。","lines":["flank","body","head"]},
 	50:{"title":"金枪得主","habit":"没有固定枪线，看准空当才出手。","lines":[]},
 	60:{"title":"王家重骑","habit":"没有固定枪线，重枪压人。","lines":[]},
+	70:{"title":"夺盔的猎手","habit":"追着头盔打，末轮可能变线。","lines":["head","head","body"],"change":[3]},
 	80:{"title":"桂冠守护者","habit":"没有固定枪线，会用假动作试探。","lines":[]}
 }
 
@@ -78,6 +79,11 @@ static func sanitize(raw: Variant, items: Array = [], owned: Array = []) -> Dict
 			entry.held = str(piece.id)
 			held.append(piece.id)
 		clean[str(number)] = entry
+	# RIVAL-165: a rider who left the register hands back whatever he held.
+	for key in raw:
+		if clean.has(str(key)) or not raw[key] is Dictionary: continue
+		var piece = Catalogue.find(items,str(raw[key].get("held","")))
+		if not piece.is_empty() and _stakeable(piece) and piece.id not in owned and piece.id not in held: owned.append(str(piece.id))
 	return clean
 
 ## The line used in more than half of the remembered passes, or -1.

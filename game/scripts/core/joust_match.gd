@@ -3,6 +3,7 @@ extends RefCounted
 const HorseSurface113 = preload("res://scripts/core/horse_surface.gd")
 
 const Load152=preload("res://scripts/core/lance_load152.gd")
+const Knacks164=preload("res://scripts/core/knacks164.gd")
 const MAX_PASSES = 3
 # EQUIP-069: post-armour damage a body/helm strike needs to score in full.
 # Estimated from balance068 hit data: helm hits on light kit average ~24-29,
@@ -249,6 +250,7 @@ func _make_fighter(x: float, direction: int, stats: Dictionary) -> Dictionary:
 	# Both lanes carry the lance at the same physical elevation; aim is projected.
 	var depth:float=-2.0*float(fighter.lane_y)/lance_input_length122(fighter)
 	fighter.aim=asin(clampf(sin(-.08)+depth,-1.0,1.0))
+	Knacks164.begin(fighter)
 	return fighter
 
 func _reset_positions() -> void:
@@ -294,6 +296,8 @@ func _reset_positions() -> void:
 		if mode == "arena":
 			fighter.broken = false
 			fighter.durability = float(fighter.stats.get("durability", 100.0))
+		var renewed164 = Knacks164.rerack(fighter)
+		if renewed164!="": events.append({"type":"knack","key":renewed164,"fighter":i})
 		_cache_pose(fighter)
 
 static func pose_angle(fighter: Dictionary) -> float:
@@ -888,6 +892,7 @@ func step(delta: float) -> void:
 	# Existing injuries still affect strength; later physics steps recapture it.
 	for contact in contacts:
 		contact["attacker_strength113"] = RiderCondition.strength_factor(fighters[int(contact.attacker)])
+		contact["knack164"] = Knacks164.strike(fighters[int(contact.attacker)],contact,pass_number)
 	for contact in contacts:
 		_apply_contact(contact)
 	for fighter in fighters:
@@ -1081,6 +1086,7 @@ func _apply_contact(contact: Dictionary) -> void:
 	var power = float(attacker.stats.get("power",1.0))*(.66 if attacker.broken else 1.0)*(1.0+maxf(float(attacker.lean),0)*.08-maxf(-float(attacker.lean),0)*.28)*support
 	power *= Condition.drive(float(attacker.speed),GALLOP_SPEED)
 	power *= float(contact.get("attacker_strength113",RiderCondition.strength_factor(attacker)))
+	power *= float(contact.get("knack164",1.0))
 	contact["drive"] = Condition.drive(float(attacker.speed),GALLOP_SPEED)
 	var alignment = clampf(float(contact.get("shaft_alignment",cos(lance_angle(attacker)))), 0.4, 1.0)
 	var impulse = speed * 0.085 * power * alignment
@@ -1177,6 +1183,9 @@ func _apply_contact(contact: Dictionary) -> void:
 			defender.shield = maxf(0.0, float(defender.shield) - damage * (0.7 if glanced else 1.15))
 			damage *= float(tuning.shield_glance_damage) if glanced else float(tuning.shield_rider_damage)
 			impulse *= float(tuning.shield_glance_impulse) if glanced else float(tuning.shield_impulse)
+	if zone=="shield" and shield_before>0.0 and float(defender.shield)<=0.0 and Knacks164.has(defender,"shatter"):
+		contact["shatter164"] = true
+		damage = 0.0
 	if mode == "war" and zone != "shield":
 		damage *= 1.32
 	if mode=="war" and zone=="head":
@@ -1249,6 +1258,7 @@ func _apply_contact(contact: Dictionary) -> void:
 		var transfer_to_seat=lerpf(carry,1.0,maxf(overload,maxf(.55*unsteady,support_loss)))
 		seat_impulse*=lerpf(1.0,transfer_to_seat,blocked)
 		contact["shield_supported134"]=blocked
+	seat_impulse = Knacks164.seat(defender,contact,seat_impulse,threshold)
 	contact["seat_impulse"] = seat_impulse
 	defender.balance = maxf(0.0,float(defender.balance)-seat_impulse*(float(tuning.head_balance_loss) if zone=="head" else float(tuning.balance_loss))/seat*(1.0+UNSTEADY_BALANCE_GAIN*unsteady))
 	contact["unsteady"] = unsteady
@@ -1288,6 +1298,7 @@ func _apply_contact(contact: Dictionary) -> void:
 				points = 1
 		if broke_now:
 			points += 1
+	points = Knacks164.points(attacker,contact,zone,glanced,broke_now,points)
 	attacker.score = int(attacker.get("score",0))+points
 	attacker.surge = 0.20
 	defender.surge = 0.20
@@ -1298,6 +1309,7 @@ func _apply_contact(contact: Dictionary) -> void:
 		"attacker_speed":float(attacker.speed),"defender_speed":float(defender.speed),
 		"defender_ground_y":float(defender.get("lane_y",0.0))+Gait.GROUND,
 		"attacker_direction":int(attacker.direction),"defender_direction":int(defender.direction)})
+	Knacks164.settle(attacker,defender,contact)
 	var loading = reaction_strength(contact)
 	if bool(defender.get("physics115",false)):
 		var physical_hit=contact.duplicate(true)
